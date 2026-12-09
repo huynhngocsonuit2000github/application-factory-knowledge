@@ -7,3 +7,6 @@ Read ../AGENTS.md and ../PROJECTS.json before editing. The rendering contract is
 Diagram types include C4-style context/container, logical dependencies, state and data flow; these are structured graph visualizations, not a full UML sequence editor. Nodes are 220x62 with explicit coordinates and stable IDs. Edges reference existing nodes. Update model and evidence together. Run node --check docs/app.js and node docs/validate.cjs. Serve via HTTP for browser checks; branch-based Pages rebuilds on main pushes. See ../knowledge/OPERATING_PROTOCOL.md.
 
 Private canonical store, reviewed automated export, Jira/worker and post-merge AI synchronizer are not implemented here.
+
+## V3 AI owner workspace
+Stable feature/module IDs, topic packs, contextual prompts, logical impact explorer and clickable diagram nodes. Edit docs/knowledge.json, regenerate with node scripts/build-context.cjs, verify with --check and node docs/validate.cjs. Public drafts validate using node tests/contracts.cjs; no execution enabled.

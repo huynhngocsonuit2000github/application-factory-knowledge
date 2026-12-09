@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0",
+  "id": "REQ-12345678-1234-4234-8234-123456789abc",
+  "version": 1,
+  "status": "draft",
+  "projectId": "entertainment",
+  "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
+  "knowledgeRevision": 3,
+  "title": "Synthetic example only",
+  "objective": "Demonstrate contract",
+  "scope": [
+    "Example"
+  ],
+  "outOfScope": [
+    "Actual execution"
+  ],
+  "functionalRequirements": [
+    "Example behavior"
+  ],
+  "technicalRequirements": [
+    "Preserve interfaces"
+  ],
+  "impactedModules": [
+    "watch-player"
+  ],
+  "acceptanceCriteria": [
+    "Example criterion"
+  ],
+  "testingRequirements": [
+    "Example test"
+  ],
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "title": "Synthetic analysis",
+      "description": "Example only",
+      "moduleIds": [
+        "watch-player"
+      ],
+      "dependsOn": [],
+      "acceptanceCriteria": [
+        "Example criterion"
+      ],
+      "tests": [
+        "Example test"
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "title": "Synthetic verification",
+      "description": "Example only",
+      "moduleIds": [
+        "watch-player"
+      ],
+      "dependsOn": [
+        "TASK-001"
+      ],
+      "acceptanceCriteria": [
+        "Example criterion"
+      ],
+      "tests": [
+        "Example test"
+      ]
+    }
+  ],
+  "approval": null
+}
