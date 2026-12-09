@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 1,
+  "publication": "public-preview",
+  "revision": 1,
+  "projects": [
+    {
+      "id": "factory",
+      "name": "Application Factory",
+      "icon": "layers",
+      "tag": "Platform architecture",
+      "state": "Design",
+      "description": "A knowledge-centered software delivery architecture with human approval and independent execution services.",
+      "stack": [
+        "GitHub",
+        "ChatGPT",
+        "Static docs",
+        "Worker services"
+      ],
+      "diagramIds": [
+        "system",
+        "lifecycle",
+        "publication"
+      ],
+      "features": [
+        [
+          "Knowledge workspace",
+          "A shared, versioned project knowledge model."
+        ],
+        [
+          "Product discussion",
+          "A separate conversation surface for questions and proposed changes."
+        ],
+        [
+          "Visual documentation",
+          "Source-controlled diagrams and navigable reference pages."
+        ],
+        [
+          "Approval gate",
+          "A proposed contract separating discussion from execution."
+        ],
+        [
+          "Delivery feedback",
+          "A planned loop from merged changes back to knowledge."
+        ],
+        [
+          "Independent execution",
+          "A proposed boundary between task orchestration and implementation."
+        ]
+      ],
+      "modules": [
+        [
+          "Knowledge",
+          "Versioned reference and approved plans",
+          "Design"
+        ],
+        [
+          "Portal",
+          "Static read-only documentation",
+          "Preview"
+        ],
+        [
+          "Requirement contract",
+          "Structured request and approval boundary",
+          "Design"
+        ],
+        [
+          "Execution",
+          "Queue, runner and workers",
+          "Not verified"
+        ],
+        [
+          "Synchronization",
+          "Evidence-based documentation updates",
+          "Planned"
+        ]
+      ],
+      "roadmap": [
+        [
+          "P0",
+          "Connector proof of concept",
+          "Reported complete"
+        ],
+        [
+          "P1",
+          "Knowledge foundation",
+          "Design"
+        ],
+        [
+          "P2",
+          "Product and technical owner workflow",
+          "Design"
+        ],
+        [
+          "P2A",
+          "Documentation portal",
+          "Preview"
+        ],
+        [
+          "P3+",
+          "Execution integration",
+          "Planned"
+        ]
+      ],
+      "decisions": [
+        [
+          "D-01",
+          "Separate knowledge from source",
+          "Keep documentation readable without copying an entire source repository.",
+          "Proposed"
+        ],
+        [
+          "D-02",
+          "Text-based diagrams",
+          "Graph data is versionable, reviewable and easy to update.",
+          "Implemented in preview"
+        ],
+        [
+          "D-03",
+          "Publication boundary",
+          "Public pages must contain only reviewed, public-safe content.",
+          "Required"
+        ]
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Entertainment",
+      "icon": "play",
+      "tag": "Example application",
+      "state": "Illustrative",
+      "description": "A public-safe example of how an application can be documented. This is an illustrative model, not an inventory of deployed features.",
+      "stack": [
+        "Browser UI",
+        "Media embed",
+        "Local state"
+      ],
+      "diagramIds": [
+        "media"
+      ],
+      "features": [
+        [
+          "Video playback",
+          "Example: open a supported media link."
+        ],
+        [
+          "Content discovery",
+          "Example: browse a curated catalog."
+        ],
+        [
+          "Playback queue",
+          "Example: navigate selected media."
+        ],
+        [
+          "Local preferences",
+          "Example: keep browser-only settings."
+        ]
+      ],
+      "modules": [
+        [
+          "Input",
+          "Normalize and validate links",
+          "Illustrative"
+        ],
+        [
+          "Player",
+          "Provider embed lifecycle",
+          "Illustrative"
+        ],
+        [
+          "Catalog",
+          "Browse selectable content",
+          "Illustrative"
+        ],
+        [
+          "Storage",
+          "Local preferences",
+          "Illustrative"
+        ]
+      ],
+      "roadmap": [
+        [
+          "01",
+          "Establish source-verified baseline",
+          "Pending"
+        ],
+        [
+          "02",
+          "Review product and technical documentation",
+          "Pending"
+        ],
+        [
+          "03",
+          "Publish approved public views",
+          "Pending"
+        ]
+      ],
+      "decisions": [
+        [
+          "D-01",
+          "Evidence before claims",
+          "Do not infer production behavior from a conceptual diagram.",
+          "Required"
+        ]
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "system",
+      "title": "System context",
+      "summary": "Conceptual topology. Blue: experience; violet: knowledge; teal: execution; orange: delivery.",
+      "nodes": [
+        {
+          "id": "owner",
+          "label": "Product owner",
+          "sub": "Human approval",
+          "x": 350,
+          "y": 20,
+          "kind": "experience"
+        },
+        {
+          "id": "chat",
+          "label": "ChatGPT",
+          "sub": "Discuss · analyze",
+          "x": 60,
+          "y": 120,
+          "kind": "experience"
+        },
+        {
+          "id": "portal",
+          "label": "Docs portal",
+          "sub": "Browse · search",
+          "x": 630,
+          "y": 120,
+          "kind": "experience"
+        },
+        {
+          "id": "knowledge",
+          "label": "Knowledge store",
+          "sub": "Versioned documents",
+          "x": 350,
+          "y": 120,
+          "kind": "knowledge"
+        },
+        {
+          "id": "handler",
+          "label": "Requirement handler",
+          "sub": "Validate · materialize",
+          "x": 350,
+          "y": 230,
+          "kind": "service"
+        },
+        {
+          "id": "jira",
+          "label": "Task queue",
+          "sub": "Dependency gate",
+          "x": 60,
+          "y": 230,
+          "kind": "service"
+        },
+        {
+          "id": "worker",
+          "label": "Execution workers",
+          "sub": "Implement · test",
+          "x": 60,
+          "y": 340,
+          "kind": "service"
+        },
+        {
+          "id": "source",
+          "label": "Source repository",
+          "sub": "Review · merge",
+          "x": 350,
+          "y": 340,
+          "kind": "delivery"
+        },
+        {
+          "id": "sync",
+          "label": "Knowledge sync",
+          "sub": "Merged evidence",
+          "x": 630,
+          "y": 340,
+          "kind": "knowledge"
+        }
+      ],
+      "edges": [
+        {
+          "from": "owner",
+          "to": "chat",
+          "label": ""
+        },
+        {
+          "from": "owner",
+          "to": "portal",
+          "label": ""
+        },
+        {
+          "from": "chat",
+          "to": "knowledge",
+          "label": "Read / publish"
+        },
+        {
+          "from": "knowledge",
+          "to": "portal",
+          "label": "Approved docs"
+        },
+        {
+          "from": "knowledge",
+          "to": "handler",
+          "label": "Approved only"
+        },
+        {
+          "from": "handler",
+          "to": "jira",
+          "label": "Tasks"
+        },
+        {
+          "from": "jira",
+          "to": "worker",
+          "label": "Ready"
+        },
+        {
+          "from": "worker",
+          "to": "source",
+          "label": "PR"
+        },
+        {
+          "from": "source",
+          "to": "sync",
+          "label": "Merge"
+        },
+        {
+          "from": "sync",
+          "to": "knowledge",
+          "label": "Refresh"
+        }
+      ],
+      "width": 900,
+      "height": 450
+    },
+    {
+      "id": "lifecycle",
+      "title": "Requirement lifecycle",
+      "summary": "A proposed state model. Approval is a boundary; a processed receipt is not a completed implementation.",
+      "nodes": [
+        {
+          "id": "draft",
+          "label": "Draft",
+          "sub": "Discuss & refine",
+          "x": 30,
+          "y": 35,
+          "kind": "experience"
+        },
+        {
+          "id": "approve",
+          "label": "Approved",
+          "sub": "Explicit human consent",
+          "x": 280,
+          "y": 35,
+          "kind": "knowledge"
+        },
+        {
+          "id": "validate",
+          "label": "Validated",
+          "sub": "Schema · freshness",
+          "x": 530,
+          "y": 35,
+          "kind": "service"
+        },
+        {
+          "id": "reject",
+          "label": "Needs review",
+          "sub": "Invalid or stale",
+          "x": 530,
+          "y": 145,
+          "kind": "delivery"
+        },
+        {
+          "id": "queue",
+          "label": "Provisioned",
+          "sub": "Tickets & links",
+          "x": 280,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "run",
+          "label": "Executing",
+          "sub": "Ready dependencies",
+          "x": 30,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "review",
+          "label": "In review",
+          "sub": "PR & test evidence",
+          "x": 30,
+          "y": 265,
+          "kind": "delivery"
+        },
+        {
+          "id": "merged",
+          "label": "Merged",
+          "sub": "Authorized delivery",
+          "x": 280,
+          "y": 265,
+          "kind": "delivery"
+        },
+        {
+          "id": "fresh",
+          "label": "Knowledge updated",
+          "sub": "Revision + provenance",
+          "x": 530,
+          "y": 265,
+          "kind": "knowledge"
+        }
+      ],
+      "edges": [
+        {
+          "from": "draft",
+          "to": "approve",
+          "label": "Approve"
+        },
+        {
+          "from": "approve",
+          "to": "validate",
+          "label": "Publish"
+        },
+        {
+          "from": "validate",
+          "to": "reject",
+          "label": "Fail"
+        },
+        {
+          "from": "validate",
+          "to": "queue",
+          "label": "Pass"
+        },
+        {
+          "from": "queue",
+          "to": "run",
+          "label": "Dispatch"
+        },
+        {
+          "from": "run",
+          "to": "review",
+          "label": "PR"
+        },
+        {
+          "from": "review",
+          "to": "merged",
+          "label": "Merge"
+        },
+        {
+          "from": "merged",
+          "to": "fresh",
+          "label": "Sync"
+        }
+      ],
+      "width": 780,
+      "height": 380
+    },
+    {
+      "id": "publication",
+      "title": "Documentation publication",
+      "summary": "Proposed safe publication path. The public site must receive only explicitly approved content.",
+      "nodes": [
+        {
+          "id": "private",
+          "label": "Canonical knowledge",
+          "sub": "Private · versioned",
+          "x": 45,
+          "y": 45,
+          "kind": "knowledge"
+        },
+        {
+          "id": "review",
+          "label": "Publication review",
+          "sub": "Explicit allowlist",
+          "x": 325,
+          "y": 45,
+          "kind": "experience"
+        },
+        {
+          "id": "export",
+          "label": "Public export",
+          "sub": "Data-only documents",
+          "x": 605,
+          "y": 45,
+          "kind": "knowledge"
+        },
+        {
+          "id": "blocked",
+          "label": "Internal content",
+          "sub": "Never exported",
+          "x": 325,
+          "y": 180,
+          "kind": "delivery"
+        },
+        {
+          "id": "check",
+          "label": "Validation",
+          "sub": "Schema · links · diagrams",
+          "x": 605,
+          "y": 180,
+          "kind": "service"
+        },
+        {
+          "id": "build",
+          "label": "Static build",
+          "sub": "Search · visual pages",
+          "x": 325,
+          "y": 305,
+          "kind": "service"
+        },
+        {
+          "id": "pages",
+          "label": "GitHub Pages",
+          "sub": "Read-only public site",
+          "x": 45,
+          "y": 305,
+          "kind": "experience"
+        }
+      ],
+      "edges": [
+        {
+          "from": "private",
+          "to": "review",
+          "label": "Select"
+        },
+        {
+          "from": "review",
+          "to": "export",
+          "label": "Approved"
+        },
+        {
+          "from": "review",
+          "to": "blocked",
+          "label": "Exclude"
+        },
+        {
+          "from": "export",
+          "to": "check",
+          "label": "Validate"
+        },
+        {
+          "from": "check",
+          "to": "build",
+          "label": "Build"
+        },
+        {
+          "from": "build",
+          "to": "pages",
+          "label": "Deploy"
+        }
+      ],
+      "width": 860,
+      "height": 415
+    },
+    {
+      "id": "media",
+      "title": "Media player concept",
+      "summary": "Illustrative browser-only flow; not a verified runtime diagram.",
+      "nodes": [
+        {
+          "id": "input",
+          "label": "Video input",
+          "sub": "Link or catalog",
+          "x": 35,
+          "y": 35,
+          "kind": "experience"
+        },
+        {
+          "id": "parse",
+          "label": "Normalize",
+          "sub": "Validate media ID",
+          "x": 310,
+          "y": 35,
+          "kind": "service"
+        },
+        {
+          "id": "player",
+          "label": "Embed player",
+          "sub": "Provider API",
+          "x": 585,
+          "y": 35,
+          "kind": "service"
+        },
+        {
+          "id": "errors",
+          "label": "Unavailable",
+          "sub": "Show clear feedback",
+          "x": 585,
+          "y": 170,
+          "kind": "delivery"
+        },
+        {
+          "id": "queue",
+          "label": "Playback queue",
+          "sub": "Previous · next",
+          "x": 310,
+          "y": 170,
+          "kind": "knowledge"
+        },
+        {
+          "id": "ui",
+          "label": "Player controls",
+          "sub": "State & interactions",
+          "x": 35,
+          "y": 170,
+          "kind": "experience"
+        },
+        {
+          "id": "storage",
+          "label": "Browser storage",
+          "sub": "Local preferences",
+          "x": 310,
+          "y": 300,
+          "kind": "knowledge"
+        }
+      ],
+      "edges": [
+        {
+          "from": "input",
+          "to": "parse",
+          "label": "Select"
+        },
+        {
+          "from": "parse",
+          "to": "player",
+          "label": "Load"
+        },
+        {
+          "from": "player",
+          "to": "errors",
+          "label": "Error"
+        },
+        {
+          "from": "player",
+          "to": "queue",
+          "label": "Ended"
+        },
+        {
+          "from": "queue",
+          "to": "ui",
+          "label": "Update"
+        },
+        {
+          "from": "ui",
+          "to": "queue",
+          "label": "Navigate"
+        },
+        {
+          "from": "queue",
+          "to": "storage",
+          "label": "Save"
+        }
+      ],
+      "width": 845,
+      "height": 405
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "group": "Workspace"
+    },
+    {
+      "id": "product",
+      "label": "Product & features",
+      "group": "Product"
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture explorer",
+      "group": "Technical"
+    },
+    {
+      "id": "flows",
+      "label": "Flows & diagrams",
+      "group": "Technical"
+    },
+    {
+      "id": "engineering",
+      "label": "Module reference",
+      "group": "Technical"
+    },
+    {
+      "id": "roadmap",
+      "label": "Roadmap",
+      "group": "Management"
+    },
+    {
+      "id": "decisions",
+      "label": "Decision records",
+      "group": "Management"
+    },
+    {
+      "id": "publishing",
+      "label": "Knowledge publishing",
+      "group": "Reference"
+    }
+  ]
+}
