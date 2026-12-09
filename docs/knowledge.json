@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 3,
+  "revision": 4,
   "projects": [
     {
       "id": "factory",
@@ -1837,88 +1837,255 @@
     },
     {
       "id": "media",
-      "title": "Entertainment · browser context",
-      "summary": "Source-grounded C4-style context. External playback is unverified.",
+      "title": "Entertainment · six-layer browser architecture",
+      "summary": "Logical layers: Presentation, Application, Business Logic, Data Provider, Persistence and External Integration. Layers 1–5 run in the browser (bundled catalogs are static assets); layer 6 is external. No application backend or server database. Experimental Meta/TikTok playback unverified. Delivery is shown separately in release-flow.",
       "nodes": [
         {
           "id": "viewer",
           "label": "Viewer",
           "sub": "Browse and watch",
-          "x": 30,
-          "y": 30,
+          "x": 510,
+          "y": 20,
+          "kind": "experience"
+        },
+        {
+          "id": "layer-1",
+          "label": "1. Presentation",
+          "sub": "Browser boundary",
+          "x": 20,
+          "y": 120,
+          "kind": "experience"
+        },
+        {
+          "id": "layer-2",
+          "label": "2. Application",
+          "sub": "Browser boundary",
+          "x": 20,
+          "y": 260,
+          "kind": "experience"
+        },
+        {
+          "id": "layer-3",
+          "label": "3. Business Logic",
+          "sub": "Browser boundary",
+          "x": 20,
+          "y": 400,
+          "kind": "experience"
+        },
+        {
+          "id": "layer-4",
+          "label": "4. Data Provider",
+          "sub": "Browser boundary",
+          "x": 20,
+          "y": 540,
+          "kind": "experience"
+        },
+        {
+          "id": "layer-5",
+          "label": "5. Persistence",
+          "sub": "Browser boundary",
+          "x": 20,
+          "y": 680,
+          "kind": "experience"
+        },
+        {
+          "id": "layer-6",
+          "label": "6. External Integration",
+          "sub": "External platforms",
+          "x": 20,
+          "y": 820,
+          "kind": "experience"
+        },
+        {
+          "id": "ui",
+          "label": "Discovery / Library UI",
+          "sub": "React views",
+          "x": 300,
+          "y": 120,
+          "kind": "experience"
+        },
+        {
+          "id": "watch-ui",
+          "label": "Watch / Shorts UI",
+          "sub": "Playback views",
+          "x": 600,
+          "y": 120,
           "kind": "experience"
         },
         {
           "id": "app",
-          "label": "React application",
-          "sub": "Static Pages shell",
-          "x": 340,
-          "y": 30,
-          "kind": "experience"
+          "label": "Application shell",
+          "sub": "Hash routes / queue",
+          "x": 450,
+          "y": 260,
+          "kind": "service"
         },
         {
-          "id": "provider",
-          "label": "YouTube",
-          "sub": "Official external APIs",
-          "x": 650,
-          "y": 30,
-          "kind": "delivery"
+          "id": "ranking",
+          "label": "Recommendation",
+          "sub": "Local ranking / feedback",
+          "x": 300,
+          "y": 400,
+          "kind": "service"
+        },
+        {
+          "id": "library",
+          "label": "Personal library",
+          "sub": "Playlist / history / favorites",
+          "x": 600,
+          "y": 400,
+          "kind": "service"
+        },
+        {
+          "id": "player",
+          "label": "Watch / player",
+          "sub": "Queue and iframe lifecycle",
+          "x": 900,
+          "y": 400,
+          "kind": "service"
+        },
+        {
+          "id": "guest",
+          "label": "Guest provider",
+          "sub": "Catalog validation / filters",
+          "x": 300,
+          "y": 540,
+          "kind": "service"
+        },
+        {
+          "id": "live",
+          "label": "YouTube live provider",
+          "sub": "Optional API requests",
+          "x": 600,
+          "y": 540,
+          "kind": "service"
+        },
+        {
+          "id": "experimental",
+          "label": "Experimental adapters",
+          "sub": "Facebook / TikTok opt-in",
+          "x": 900,
+          "y": 540,
+          "kind": "service"
         },
         {
           "id": "catalog",
           "label": "Bundled catalogs",
-          "sub": "Guest discovery",
-          "x": 30,
-          "y": 145,
+          "sub": "Static JSON assets",
+          "x": 300,
+          "y": 680,
           "kind": "knowledge"
         },
         {
           "id": "state",
           "label": "LocalStorage",
           "sub": "Library and profile",
-          "x": 340,
-          "y": 145,
+          "x": 600,
+          "y": 680,
           "kind": "knowledge"
         },
         {
+          "id": "provider",
+          "label": "YouTube",
+          "sub": "Data API / IFrame API",
+          "x": 600,
+          "y": 820,
+          "kind": "delivery"
+        },
+        {
           "id": "external",
-          "label": "Experimental providers",
-          "sub": "Meta / TikTok",
-          "x": 650,
-          "y": 145,
+          "label": "Meta / TikTok",
+          "sub": "Experimental embeds",
+          "x": 900,
+          "y": 820,
           "kind": "delivery"
         }
       ],
       "edges": [
         {
           "from": "viewer",
+          "to": "ui",
+          "label": "Browse"
+        },
+        {
+          "from": "viewer",
+          "to": "watch-ui",
+          "label": "Watch"
+        },
+        {
+          "from": "ui",
           "to": "app",
-          "label": "Interact"
+          "label": "Navigate"
+        },
+        {
+          "from": "watch-ui",
+          "to": "app",
+          "label": "Route"
         },
         {
           "from": "app",
-          "to": "provider",
-          "label": "Embed / API"
+          "to": "ranking",
+          "label": "Discover"
         },
         {
-          "from": "catalog",
-          "to": "app",
+          "from": "app",
+          "to": "library",
+          "label": "Library"
+        },
+        {
+          "from": "app",
+          "to": "player",
+          "label": "Playback"
+        },
+        {
+          "from": "ranking",
+          "to": "guest",
+          "label": "Rank"
+        },
+        {
+          "from": "ranking",
+          "to": "library",
+          "label": "Signals"
+        },
+        {
+          "from": "guest",
+          "to": "catalog",
           "label": "Read"
         },
         {
-          "from": "app",
+          "from": "library",
           "to": "state",
           "label": "Persist"
         },
         {
-          "from": "app",
-          "to": "external",
+          "from": "player",
+          "to": "experimental",
           "label": "Opt-in"
+        },
+        {
+          "from": "player",
+          "to": "provider",
+          "label": "Embed"
+        },
+        {
+          "from": "live",
+          "to": "provider",
+          "label": "Data API"
+        },
+        {
+          "from": "experimental",
+          "to": "external",
+          "label": "Embed"
+        },
+        {
+          "from": "ui",
+          "to": "live",
+          "label": "Live search"
         }
       ],
-      "width": 940,
-      "height": 255,
-      "type": "C4 context"
+      "width": 1250,
+      "height": 890,
+      "type": "Layered architecture"
     },
     {
       "id": "discovery",
@@ -2583,6 +2750,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 4,
+      "title": "Entertainment six-layer architecture",
+      "description": "Clarify browser layers, persistence and external provider boundaries; preserve diagram IDs and separate delivery flow.",
+      "source": "f038b2586aca66d112b553afc0acf744a784544a"
+    },
     {
       "revision": 3,
       "title": "Structured AI knowledge and traceability",

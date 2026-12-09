@@ -9,7 +9,7 @@
       "source": "huynhngocsonuit2000github/application-factory-knowledge",
       "branch": "main",
       "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
-      "knowledgeRevision": 3,
+      "knowledgeRevision": 4,
       "projection": "docs/knowledge.json",
       "executionEnabled": false,
       "contextIndex": "knowledge/projects/application-factory/INDEX.json"
@@ -20,7 +20,7 @@
       "source": "huynhngocsonuit2000github/entertainment",
       "branch": "main",
       "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
-      "knowledgeRevision": 3,
+      "knowledgeRevision": 4,
       "projection": "docs/knowledge.json",
       "executionEnabled": false,
       "contextIndex": "knowledge/projects/entertainment/INDEX.json"
