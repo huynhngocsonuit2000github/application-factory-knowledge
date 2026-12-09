@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "projectId": "application-factory",
+  "revision": 3,
+  "visibility": "public",
+  "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
+  "questions": [
+    {
+      "q": "Does a docs update execute work?",
+      "answer": "No. Documentation publication and executable approval are separate.",
+      "section": "protocol"
+    },
+    {
+      "q": "How does ChatGPT retrieve knowledge?",
+      "answer": "Read registry and the selected project index; choose relevant topics and verify source drift.",
+      "section": "workspace"
+    }
+  ]
+}

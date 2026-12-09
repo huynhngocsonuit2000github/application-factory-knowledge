@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "projectId": "application-factory",
+  "revision": 3,
+  "visibility": "public",
+  "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
+  "diagrams": [
+    {
+      "id": "system",
+      "title": "System context",
+      "summary": "Conceptual topology. Blue: experience; violet: knowledge; teal: execution; orange: delivery.",
+      "nodes": [
+        {
+          "id": "owner",
+          "label": "Product owner",
+          "sub": "Human approval",
+          "x": 350,
+          "y": 20,
+          "kind": "experience"
+        },
+        {
+          "id": "chat",
+          "label": "ChatGPT",
+          "sub": "Discuss · analyze",
+          "x": 60,
+          "y": 120,
+          "kind": "experience"
+        },
+        {
+          "id": "portal",
+          "label": "Docs portal",
+          "sub": "Browse · search",
+          "x": 630,
+          "y": 120,
+          "kind": "experience"
+        },
+        {
+          "id": "knowledge",
+          "label": "Knowledge store",
+          "sub": "Versioned documents",
+          "x": 350,
+          "y": 120,
+          "kind": "knowledge"
+        },
+        {
+          "id": "handler",
+          "label": "Requirement handler",
+          "sub": "Validate · materialize",
+          "x": 350,
+          "y": 230,
+          "kind": "service"
+        },
+        {
+          "id": "jira",
+          "label": "Task queue",
+          "sub": "Dependency gate",
+          "x": 60,
+          "y": 230,
+          "kind": "service"
+        },
+        {
+          "id": "worker",
+          "label": "Execution workers",
+          "sub": "Implement · test",
+          "x": 60,
+          "y": 340,
+          "kind": "service"
+        },
+        {
+          "id": "source",
+          "label": "Source repository",
+          "sub": "Review · merge",
+          "x": 350,
+          "y": 340,
+          "kind": "delivery"
+        },
+        {
+          "id": "sync",
+          "label": "Knowledge sync",
+          "sub": "Merged evidence",
+          "x": 630,
+          "y": 340,
+          "kind": "knowledge"
+        }
+      ],
+      "edges": [
+        {
+          "from": "owner",
+          "to": "chat",
+          "label": ""
+        },
+        {
+          "from": "owner",
+          "to": "portal",
+          "label": ""
+        },
+        {
+          "from": "chat",
+          "to": "knowledge",
+          "label": "Read / publish"
+        },
+        {
+          "from": "knowledge",
+          "to": "portal",
+          "label": "Approved docs"
+        },
+        {
+          "from": "knowledge",
+          "to": "handler",
+          "label": "Approved only"
+        },
+        {
+          "from": "handler",
+          "to": "jira",
+          "label": "Tasks"
+        },
+        {
+          "from": "jira",
+          "to": "worker",
+          "label": "Ready"
+        },
+        {
+          "from": "worker",
+          "to": "source",
+          "label": "PR"
+        },
+        {
+          "from": "source",
+          "to": "sync",
+          "label": "Merge"
+        },
+        {
+          "from": "sync",
+          "to": "knowledge",
+          "label": "Refresh"
+        }
+      ],
+      "width": 900,
+      "height": 450,
+      "type": "System context"
+    },
+    {
+      "id": "factory-containers",
+      "title": "Factory · container boundaries",
+      "summary": "Proposed C4-style container view. No local service has been verified end to end.",
+      "nodes": [
+        {
+          "id": "user",
+          "label": "Owner",
+          "sub": "Human approval",
+          "x": 30,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "chat",
+          "label": "ChatGPT",
+          "sub": "Discussion and planning",
+          "x": 340,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "atlas",
+          "label": "Atlas",
+          "sub": "Public documentation",
+          "x": 650,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "registry",
+          "label": "Knowledge repository",
+          "sub": "Versioned context",
+          "x": 30,
+          "y": 145,
+          "kind": "knowledge"
+        },
+        {
+          "id": "handler",
+          "label": "Handler",
+          "sub": "Deterministic ingestion",
+          "x": 340,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "queue",
+          "label": "Jira / n8n",
+          "sub": "Task orchestration",
+          "x": 650,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "sync",
+          "label": "Synchronizer",
+          "sub": "Merged evidence",
+          "x": 30,
+          "y": 260,
+          "kind": "knowledge"
+        },
+        {
+          "id": "source",
+          "label": "Source repository",
+          "sub": "Review and merge",
+          "x": 340,
+          "y": 260,
+          "kind": "delivery"
+        },
+        {
+          "id": "runner",
+          "label": "Runner / workers",
+          "sub": "Isolated execution",
+          "x": 650,
+          "y": 260,
+          "kind": "service"
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "chat",
+          "label": "Discuss"
+        },
+        {
+          "from": "user",
+          "to": "atlas",
+          "label": "Read"
+        },
+        {
+          "from": "chat",
+          "to": "registry",
+          "label": "Read / publish"
+        },
+        {
+          "from": "registry",
+          "to": "atlas",
+          "label": "Public export"
+        },
+        {
+          "from": "registry",
+          "to": "handler",
+          "label": "Approved"
+        },
+        {
+          "from": "handler",
+          "to": "queue",
+          "label": "Provision"
+        },
+        {
+          "from": "queue",
+          "to": "runner",
+          "label": "Dispatch"
+        },
+        {
+          "from": "runner",
+          "to": "source",
+          "label": "PR"
+        },
+        {
+          "from": "source",
+          "to": "sync",
+          "label": "Merge"
+        },
+        {
+          "from": "sync",
+          "to": "registry",
+          "label": "Revise"
+        }
+      ],
+      "width": 940,
+      "height": 370,
+      "type": "C4 container"
+    },
+    {
+      "id": "lifecycle",
+      "title": "Requirement lifecycle",
+      "summary": "A proposed state model. Approval is a boundary; a processed receipt is not a completed implementation.",
+      "nodes": [
+        {
+          "id": "draft",
+          "label": "Draft",
+          "sub": "Discuss & refine",
+          "x": 30,
+          "y": 35,
+          "kind": "experience"
+        },
+        {
+          "id": "approve",
+          "label": "Approved",
+          "sub": "Explicit human consent",
+          "x": 280,
+          "y": 35,
+          "kind": "knowledge"
+        },
+        {
+          "id": "validate",
+          "label": "Validated",
+          "sub": "Schema · freshness",
+          "x": 530,
+          "y": 35,
+          "kind": "service"
+        },
+        {
+          "id": "reject",
+          "label": "Needs review",
+          "sub": "Invalid or stale",
+          "x": 530,
+          "y": 145,
+          "kind": "delivery"
+        },
+        {
+          "id": "queue",
+          "label": "Provisioned",
+          "sub": "Tickets & links",
+          "x": 280,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "run",
+          "label": "Executing",
+          "sub": "Ready dependencies",
+          "x": 30,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "review",
+          "label": "In review",
+          "sub": "PR & test evidence",
+          "x": 30,
+          "y": 265,
+          "kind": "delivery"
+        },
+        {
+          "id": "merged",
+          "label": "Merged",
+          "sub": "Authorized delivery",
+          "x": 280,
+          "y": 265,
+          "kind": "delivery"
+        },
+        {
+          "id": "fresh",
+          "label": "Knowledge updated",
+          "sub": "Revision + provenance",
+          "x": 530,
+          "y": 265,
+          "kind": "knowledge"
+        }
+      ],
+      "edges": [
+        {
+          "from": "draft",
+          "to": "approve",
+          "label": "Approve"
+        },
+        {
+          "from": "approve",
+          "to": "validate",
+          "label": "Publish"
+        },
+        {
+          "from": "validate",
+          "to": "reject",
+          "label": "Fail"
+        },
+        {
+          "from": "validate",
+          "to": "queue",
+          "label": "Pass"
+        },
+        {
+          "from": "queue",
+          "to": "run",
+          "label": "Dispatch"
+        },
+        {
+          "from": "run",
+          "to": "review",
+          "label": "PR"
+        },
+        {
+          "from": "review",
+          "to": "merged",
+          "label": "Merge"
+        },
+        {
+          "from": "merged",
+          "to": "fresh",
+          "label": "Sync"
+        }
+      ],
+      "width": 780,
+      "height": 380,
+      "type": "State machine"
+    },
+    {
+      "id": "publication",
+      "title": "Documentation publication",
+      "summary": "Proposed safe publication path. The public site must receive only explicitly approved content.",
+      "nodes": [
+        {
+          "id": "private",
+          "label": "Canonical knowledge",
+          "sub": "Private · versioned",
+          "x": 45,
+          "y": 45,
+          "kind": "knowledge"
+        },
+        {
+          "id": "review",
+          "label": "Publication review",
+          "sub": "Explicit allowlist",
+          "x": 325,
+          "y": 45,
+          "kind": "experience"
+        },
+        {
+          "id": "export",
+          "label": "Public export",
+          "sub": "Data-only documents",
+          "x": 605,
+          "y": 45,
+          "kind": "knowledge"
+        },
+        {
+          "id": "blocked",
+          "label": "Internal content",
+          "sub": "Never exported",
+          "x": 325,
+          "y": 180,
+          "kind": "delivery"
+        },
+        {
+          "id": "check",
+          "label": "Validation",
+          "sub": "Schema · links · diagrams",
+          "x": 605,
+          "y": 180,
+          "kind": "service"
+        },
+        {
+          "id": "build",
+          "label": "Static build",
+          "sub": "Search · visual pages",
+          "x": 325,
+          "y": 305,
+          "kind": "service"
+        },
+        {
+          "id": "pages",
+          "label": "GitHub Pages",
+          "sub": "Read-only public site",
+          "x": 45,
+          "y": 305,
+          "kind": "experience"
+        }
+      ],
+      "edges": [
+        {
+          "from": "private",
+          "to": "review",
+          "label": "Select"
+        },
+        {
+          "from": "review",
+          "to": "export",
+          "label": "Approved"
+        },
+        {
+          "from": "review",
+          "to": "blocked",
+          "label": "Exclude"
+        },
+        {
+          "from": "export",
+          "to": "check",
+          "label": "Validate"
+        },
+        {
+          "from": "check",
+          "to": "build",
+          "label": "Build"
+        },
+        {
+          "from": "build",
+          "to": "pages",
+          "label": "Deploy"
+        }
+      ],
+      "width": 860,
+      "height": 415,
+      "type": "Data flow"
+    }
+  ]
+}

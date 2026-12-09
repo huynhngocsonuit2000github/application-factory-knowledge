@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "projectId": "entertainment",
+  "routeId": "media",
+  "revision": 3,
+  "visibility": "public",
+  "executionEnabled": false,
+  "source": {
+    "repository": "huynhngocsonuit2000github/entertainment",
+    "branch": "main",
+    "commit": "f038b2586aca66d112b553afc0acf744a784544a",
+    "version": "12.0.0",
+    "status": "Merged source and repository documents reviewed; production playback not independently verified."
+  },
+  "topics": [
+    {
+      "id": "product",
+      "path": "knowledge/projects/entertainment/product.json"
+    },
+    {
+      "id": "technical",
+      "path": "knowledge/projects/entertainment/technical.json"
+    },
+    {
+      "id": "operations",
+      "path": "knowledge/projects/entertainment/operations.json"
+    },
+    {
+      "id": "visuals",
+      "path": "knowledge/projects/entertainment/visuals.json"
+    },
+    {
+      "id": "questions",
+      "path": "knowledge/projects/entertainment/questions.json"
+    }
+  ]
+}

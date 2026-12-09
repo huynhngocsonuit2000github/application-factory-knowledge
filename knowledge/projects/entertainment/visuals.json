@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "projectId": "entertainment",
+  "revision": 3,
+  "visibility": "public",
+  "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
+  "diagrams": [
+    {
+      "id": "media",
+      "title": "Entertainment · browser context",
+      "summary": "Source-grounded C4-style context. External playback is unverified.",
+      "nodes": [
+        {
+          "id": "viewer",
+          "label": "Viewer",
+          "sub": "Browse and watch",
+          "x": 30,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "app",
+          "label": "React application",
+          "sub": "Static Pages shell",
+          "x": 340,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "provider",
+          "label": "YouTube",
+          "sub": "Official external APIs",
+          "x": 650,
+          "y": 30,
+          "kind": "delivery"
+        },
+        {
+          "id": "catalog",
+          "label": "Bundled catalogs",
+          "sub": "Guest discovery",
+          "x": 30,
+          "y": 145,
+          "kind": "knowledge"
+        },
+        {
+          "id": "state",
+          "label": "LocalStorage",
+          "sub": "Library and profile",
+          "x": 340,
+          "y": 145,
+          "kind": "knowledge"
+        },
+        {
+          "id": "external",
+          "label": "Experimental providers",
+          "sub": "Meta / TikTok",
+          "x": 650,
+          "y": 145,
+          "kind": "delivery"
+        }
+      ],
+      "edges": [
+        {
+          "from": "viewer",
+          "to": "app",
+          "label": "Interact"
+        },
+        {
+          "from": "app",
+          "to": "provider",
+          "label": "Embed / API"
+        },
+        {
+          "from": "catalog",
+          "to": "app",
+          "label": "Read"
+        },
+        {
+          "from": "app",
+          "to": "state",
+          "label": "Persist"
+        },
+        {
+          "from": "app",
+          "to": "external",
+          "label": "Opt-in"
+        }
+      ],
+      "width": 940,
+      "height": 255,
+      "type": "C4 context"
+    },
+    {
+      "id": "discovery",
+      "title": "Discovery & recommendation flow",
+      "summary": "Guest path and optional Live path; local signals and provider fallback.",
+      "nodes": [
+        {
+          "id": "home",
+          "label": "Home / Explore",
+          "sub": "Filters and query",
+          "x": 30,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "mode",
+          "label": "Source selection",
+          "sub": "Guest default",
+          "x": 340,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "live",
+          "label": "Live Data API",
+          "sub": "Opt-in key",
+          "x": 650,
+          "y": 30,
+          "kind": "delivery"
+        },
+        {
+          "id": "profile",
+          "label": "Local signals",
+          "sub": "History and interests",
+          "x": 30,
+          "y": 145,
+          "kind": "knowledge"
+        },
+        {
+          "id": "guest",
+          "label": "Guest catalog",
+          "sub": "Validate and rank",
+          "x": 340,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "fallback",
+          "label": "Guest fallback",
+          "sub": "On provider failure",
+          "x": 650,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "cards",
+          "label": "Result grid",
+          "sub": "Stable pagination",
+          "x": 30,
+          "y": 260,
+          "kind": "experience"
+        },
+        {
+          "id": "watch",
+          "label": "Watch queue",
+          "sub": "Selected result",
+          "x": 340,
+          "y": 260,
+          "kind": "service"
+        },
+        {
+          "id": "iframe",
+          "label": "Official iframe",
+          "sub": "Playback boundary",
+          "x": 650,
+          "y": 260,
+          "kind": "delivery"
+        }
+      ],
+      "edges": [
+        {
+          "from": "home",
+          "to": "mode",
+          "label": "Browse"
+        },
+        {
+          "from": "mode",
+          "to": "guest",
+          "label": "Guest"
+        },
+        {
+          "from": "mode",
+          "to": "live",
+          "label": "Live"
+        },
+        {
+          "from": "profile",
+          "to": "guest",
+          "label": "Rank"
+        },
+        {
+          "from": "live",
+          "to": "fallback",
+          "label": "Failure"
+        },
+        {
+          "from": "fallback",
+          "to": "guest",
+          "label": "Local"
+        },
+        {
+          "from": "guest",
+          "to": "cards",
+          "label": "Results"
+        },
+        {
+          "from": "live",
+          "to": "cards",
+          "label": "Results"
+        },
+        {
+          "from": "cards",
+          "to": "watch",
+          "label": "Select"
+        },
+        {
+          "from": "watch",
+          "to": "iframe",
+          "label": "Load"
+        }
+      ],
+      "width": 940,
+      "height": 370,
+      "type": "Data flow"
+    },
+    {
+      "id": "player-state",
+      "title": "YouTube playback lifecycle",
+      "summary": "Conceptual state transitions derived from player architecture; not a literal exported state machine.",
+      "nodes": [
+        {
+          "id": "load",
+          "label": "Loading",
+          "sub": "Create embed",
+          "x": 30,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "ready",
+          "label": "Ready",
+          "sub": "API initialized",
+          "x": 340,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "play",
+          "label": "Playing",
+          "sub": "History evidence",
+          "x": 650,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "retry",
+          "label": "Retry",
+          "sub": "New attempt",
+          "x": 30,
+          "y": 145,
+          "kind": "experience"
+        },
+        {
+          "id": "error",
+          "label": "Unavailable / stalled",
+          "sub": "Show fallback",
+          "x": 340,
+          "y": 145,
+          "kind": "delivery"
+        },
+        {
+          "id": "end",
+          "label": "Ended",
+          "sub": "Queue navigation",
+          "x": 650,
+          "y": 145,
+          "kind": "service"
+        }
+      ],
+      "edges": [
+        {
+          "from": "load",
+          "to": "ready",
+          "label": "Ready"
+        },
+        {
+          "from": "ready",
+          "to": "play",
+          "label": "Play"
+        },
+        {
+          "from": "load",
+          "to": "error",
+          "label": "Timeout/error"
+        },
+        {
+          "from": "error",
+          "to": "retry",
+          "label": "Retry"
+        },
+        {
+          "from": "retry",
+          "to": "load",
+          "label": "Reload"
+        },
+        {
+          "from": "play",
+          "to": "end",
+          "label": "Ended"
+        },
+        {
+          "from": "end",
+          "to": "load",
+          "label": "Auto-next"
+        }
+      ],
+      "width": 940,
+      "height": 255,
+      "type": "State machine"
+    },
+    {
+      "id": "provider-sequence",
+      "title": "Experimental provider message flow",
+      "summary": "TikTok checks exact origin and active iframe source; Facebook only has observable frame loading. Neither proves guest playback.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "Browser UI",
+          "sub": "Opt-in required",
+          "x": 30,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "frame",
+          "label": "Provider iframe",
+          "sub": "External origin",
+          "x": 340,
+          "y": 30,
+          "kind": "delivery"
+        },
+        {
+          "id": "events",
+          "label": "Observable events",
+          "sub": "Load / message",
+          "x": 650,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "gate",
+          "label": "TikTok validation",
+          "sub": "Origin + source",
+          "x": 30,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "status",
+          "label": "Player state",
+          "sub": "Validated messages",
+          "x": 340,
+          "y": 145,
+          "kind": "knowledge"
+        },
+        {
+          "id": "diag",
+          "label": "Diagnostics",
+          "sub": "Timeout / error",
+          "x": 650,
+          "y": 145,
+          "kind": "delivery"
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "frame",
+          "label": "Mount"
+        },
+        {
+          "from": "frame",
+          "to": "events",
+          "label": "Event"
+        },
+        {
+          "from": "events",
+          "to": "gate",
+          "label": "TikTok"
+        },
+        {
+          "from": "gate",
+          "to": "status",
+          "label": "Valid"
+        },
+        {
+          "from": "events",
+          "to": "diag",
+          "label": "Load / timeout"
+        },
+        {
+          "from": "status",
+          "to": "ui",
+          "label": "Render"
+        }
+      ],
+      "width": 940,
+      "height": 255,
+      "type": "Sequence flow"
+    },
+    {
+      "id": "storage-map",
+      "title": "Browser persistence model",
+      "summary": "Logical storage map; not a SQL schema. Independent provider keys and catalog imports.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "App shell",
+          "sub": "Settings and actions",
+          "x": 30,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "library",
+          "label": "Personal library",
+          "sub": "History / playlists",
+          "x": 340,
+          "y": 30,
+          "kind": "knowledge"
+        },
+        {
+          "id": "rec",
+          "label": "Recommendations",
+          "sub": "Signals and feedback",
+          "x": 650,
+          "y": 30,
+          "kind": "knowledge"
+        },
+        {
+          "id": "guest",
+          "label": "Guest / Shorts",
+          "sub": "Catalog overrides",
+          "x": 30,
+          "y": 145,
+          "kind": "knowledge"
+        },
+        {
+          "id": "fb",
+          "label": "Facebook library",
+          "sub": "Separate local state",
+          "x": 340,
+          "y": 145,
+          "kind": "knowledge"
+        },
+        {
+          "id": "tt",
+          "label": "TikTok library",
+          "sub": "Separate local state",
+          "x": 650,
+          "y": 145,
+          "kind": "knowledge"
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "library",
+          "label": "Persist"
+        },
+        {
+          "from": "ui",
+          "to": "rec",
+          "label": "Persist"
+        },
+        {
+          "from": "ui",
+          "to": "guest",
+          "label": "Import"
+        },
+        {
+          "from": "ui",
+          "to": "fb",
+          "label": "Opt-in"
+        },
+        {
+          "from": "ui",
+          "to": "tt",
+          "label": "Opt-in"
+        }
+      ],
+      "width": 940,
+      "height": 255,
+      "type": "Data model"
+    },
+    {
+      "id": "module-deps",
+      "title": "Module dependency map",
+      "summary": "Logical dependencies from architecture documentation; not a static import graph.",
+      "nodes": [
+        {
+          "id": "shell",
+          "label": "Shell / router",
+          "sub": "src/app.tsx",
+          "x": 30,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "discover",
+          "label": "Discovery UI",
+          "sub": "Browse and search",
+          "x": 340,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "player",
+          "label": "Watch / player",
+          "sub": "Playback",
+          "x": 650,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "catalog",
+          "label": "Catalog / ranking",
+          "sub": "Guest data",
+          "x": 30,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "api",
+          "label": "YouTube data",
+          "sub": "Live provider",
+          "x": 340,
+          "y": 145,
+          "kind": "delivery"
+        },
+        {
+          "id": "library",
+          "label": "Library data",
+          "sub": "Local persistence",
+          "x": 650,
+          "y": 145,
+          "kind": "knowledge"
+        }
+      ],
+      "edges": [
+        {
+          "from": "shell",
+          "to": "discover",
+          "label": "Route"
+        },
+        {
+          "from": "shell",
+          "to": "player",
+          "label": "Route"
+        },
+        {
+          "from": "discover",
+          "to": "catalog",
+          "label": "Guest"
+        },
+        {
+          "from": "discover",
+          "to": "api",
+          "label": "Live"
+        },
+        {
+          "from": "discover",
+          "to": "library",
+          "label": "Signals"
+        },
+        {
+          "from": "player",
+          "to": "library",
+          "label": "History"
+        }
+      ],
+      "width": 940,
+      "height": 255,
+      "type": "Dependency map"
+    },
+    {
+      "id": "release-flow",
+      "title": "Delivery and verification",
+      "summary": "Repository workflow design; actual latest CI result and runtime playback must be verified separately.",
+      "nodes": [
+        {
+          "id": "pr",
+          "label": "Pull request",
+          "sub": "Review",
+          "x": 30,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "ci",
+          "label": "CI checks",
+          "sub": "Type / lint / tests",
+          "x": 340,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "main",
+          "label": "Main",
+          "sub": "Merged source",
+          "x": 650,
+          "y": 30,
+          "kind": "knowledge"
+        },
+        {
+          "id": "pages",
+          "label": "GitHub Pages",
+          "sub": "Static site",
+          "x": 30,
+          "y": 145,
+          "kind": "delivery"
+        },
+        {
+          "id": "build",
+          "label": "Production build",
+          "sub": "Base path and smoke",
+          "x": 340,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "manual",
+          "label": "Manual acceptance",
+          "sub": "Actual playback",
+          "x": 650,
+          "y": 145,
+          "kind": "experience"
+        }
+      ],
+      "edges": [
+        {
+          "from": "pr",
+          "to": "ci",
+          "label": "Validate"
+        },
+        {
+          "from": "ci",
+          "to": "main",
+          "label": "Merge"
+        },
+        {
+          "from": "main",
+          "to": "build",
+          "label": "Build"
+        },
+        {
+          "from": "build",
+          "to": "pages",
+          "label": "Deploy"
+        },
+        {
+          "from": "pages",
+          "to": "manual",
+          "label": "Verify"
+        }
+      ],
+      "width": 940,
+      "height": 255,
+      "type": "Delivery flow"
+    }
+  ]
+}

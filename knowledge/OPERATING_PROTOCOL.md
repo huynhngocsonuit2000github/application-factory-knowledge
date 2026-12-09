@@ -11,3 +11,6 @@ Future private store: stable UUID requirement ID, immutable approved JSON, schem
 
 ## Synchronization
 For source changes, detect drift via scripts/check-source.cjs, review merged diff, update affected documents and diagrams, increment revision/history, validate and commit. GitHub Pages redeploys public projection. AI source-to-knowledge automation and reviewed private export are future work. Never auto-copy unreviewed source text into public site.
+
+## V3 retrieval and impact
+Use project index to choose only needed topic packs. Answer with file paths and pinned commits; classify documented, experimental, proposed and unverified facts. Reverse logical dependsOn links and feature moduleIds identify candidate impacts, not a complete source import graph. Check targeted source/tests before final plan. Preserve stable IDs; update docs/knowledge.json, increment revision/history and regenerate packs atomically. Do not publish actual requirements here. For a new chat, open AGENTS.md and PROJECTS.json first.

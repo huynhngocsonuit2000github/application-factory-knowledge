@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "projectId": "entertainment",
+  "revision": 3,
+  "visibility": "public",
+  "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
+  "modules": [
+    {
+      "id": "shell",
+      "name": "Application shell & routes",
+      "description": "src/app.tsx · src/routes.ts — hash routing, navigation and active playback queue",
+      "evidence": "Source reviewed",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; not a measured import graph",
+      "sources": [
+        {
+          "path": "src/app.tsx",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/app.tsx"
+        },
+        {
+          "path": "src/routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/routes.ts"
+        }
+      ]
+    },
+    {
+      "id": "discovery-ui",
+      "name": "Discovery UI",
+      "description": "src/browse-ui.tsx · src/discovery.tsx — cards, filters, pagination observer",
+      "evidence": "Source documented",
+      "status": "source-documented",
+      "dependsOn": [
+        "guest-catalog",
+        "recommendations",
+        "youtube-data",
+        "library"
+      ],
+      "relationType": "logical; not a measured import graph",
+      "sources": [
+        {
+          "path": "src/browse-ui.tsx",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/browse-ui.tsx"
+        },
+        {
+          "path": "src/discovery.tsx",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/discovery.tsx"
+        }
+      ]
+    },
+    {
+      "id": "guest-catalog",
+      "name": "Guest provider",
+      "description": "src/catalog.ts · src/discovery-data.ts — manifest, validation, filter and queue helpers",
+      "evidence": "Source documented",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; not a measured import graph",
+      "sources": [
+        {
+          "path": "src/catalog.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/catalog.ts"
+        },
+        {
+          "path": "src/discovery-data.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/discovery-data.ts"
+        }
+      ]
+    },
+    {
+      "id": "recommendations",
+      "name": "Recommendation engine",
+      "description": "src/recommendation-data.ts · src/recommendation-settings.tsx — local ranking, interests and feedback",
+      "evidence": "Source documented",
+      "status": "source-documented",
+      "dependsOn": [
+        "library",
+        "guest-catalog"
+      ],
+      "relationType": "logical; not a measured import graph",
+      "sources": [
+        {
+          "path": "src/recommendation-data.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/recommendation-data.ts"
+        },
+        {
+          "path": "src/recommendation-settings.tsx",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/recommendation-settings.tsx"
+        }
+      ]
+    },
+    {
+      "id": "youtube-data",
+      "name": "YouTube live provider",
+      "description": "src/youtube-data.ts — Data API requests, enrichment, region checks, caching",
+      "evidence": "Source documented",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; not a measured import graph",
+      "sources": [
+        {
+          "path": "src/youtube-data.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/youtube-data.ts"
+        }
+      ]
+    },
+    {
+      "id": "watch-player",
+      "name": "Watch & player",
+      "description": "src/watch.tsx · src/player.tsx — iframe lifecycle, queue and controls",
+      "evidence": "Runtime unverified",
+      "status": "runtime-unverified",
+      "dependsOn": [
+        "feed-parser",
+        "library"
+      ],
+      "relationType": "logical; not a measured import graph",
+      "sources": [
+        {
+          "path": "src/watch.tsx",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/watch.tsx"
+        },
+        {
+          "path": "src/player.tsx",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/player.tsx"
+        }
+      ]
+    },
+    {
+      "id": "feed-parser",
+      "name": "Feed & URL parser",
+      "description": "src/feed.tsx · src/feed-data.ts · src/youtube.ts — legacy feed, Shorts and URL validation",
+      "evidence": "Source documented",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; not a measured import graph",
+      "sources": [
+        {
+          "path": "src/feed.tsx",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/feed.tsx"
+        },
+        {
+          "path": "src/feed-data.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/feed-data.ts"
+        },
+        {
+          "path": "src/youtube.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/youtube.ts"
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "name": "Personal library",
+      "description": "src/library-data.ts · src/library-pages.tsx — validated storage, favorites, playlists and preferences",
+      "evidence": "Source reviewed",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; not a measured import graph",
+      "sources": [
+        {
+          "path": "src/library-data.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/library-data.ts"
+        },
+        {
+          "path": "src/library-pages.tsx",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/library-pages.tsx"
+        }
+      ]
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook provider",
+      "description": "src/facebook/ · src/experimental.tsx — independent routing, catalog and native embed",
+      "evidence": "Experimental",
+      "status": "experimental",
+      "dependsOn": [
+        "shell"
+      ],
+      "relationType": "logical; not a measured import graph",
+      "sources": [
+        {
+          "path": "src/facebook/facebook.tsx",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/facebook/facebook.tsx"
+        },
+        {
+          "path": "docs/facebook-guest.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/facebook-guest.md"
+        }
+      ]
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok provider",
+      "description": "src/tiktok*.tsx · src/tiktok-data.ts — opt-in routes, iframe protocol and storage",
+      "evidence": "Experimental",
+      "status": "experimental",
+      "dependsOn": [
+        "shell",
+        "recommendations"
+      ],
+      "relationType": "logical; not a measured import graph",
+      "sources": [
+        {
+          "path": "src/tiktok-player.tsx",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/tiktok-player.tsx"
+        },
+        {
+          "path": "docs/tiktok-guest.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/tiktok-guest.md"
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": "Delivery & tests",
+      "description": "public/ · .github/workflows/ · tests/ — bundled data, CI and deploy",
+      "evidence": "Run results not checked",
+      "status": "runtime-unverified",
+      "dependsOn": [],
+      "relationType": "logical; not a measured import graph",
+      "sources": [
+        {
+          "path": "package.json",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/package.json"
+        },
+        {
+          "path": "docs/deployment.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/deployment.md"
+        }
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "routes",
+      "title": "Hash navigation",
+      "summary": "The static Pages entry point supports client-side deep links.",
+      "items": [
+        "#watch/{id} opens video; #search?q=music opens search; #shorts, #feed and #manual preserve legacy routes.",
+        "#facebook namespace is guarded by a browser-local opt-in; TikTok routes are gated by build flag.",
+        "Direct URL refresh remains under /entertainment/. No application-owned REST backend is evidenced."
+      ],
+      "refs": [
+        {
+          "label": "src/routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/routes.ts"
+        },
+        {
+          "label": "src/facebook/routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/facebook/routes.ts"
+        }
+      ]
+    },
+    {
+      "id": "youtube-api",
+      "title": "YouTube API contract",
+      "summary": "Official Data API v3 for optional live discovery; IFrame API for playback.",
+      "items": [
+        "search.list: explicitly submitted video search, embedding filter; videos.list: batched metadata enrichment preserving order.",
+        "videoCategories.list: regional category assignability; popular charts and category fallback.",
+        "Bounded memory cache, superseded request cancellation and debounce; provider-wide errors fall back to Guest for current visit."
+      ],
+      "refs": [
+        {
+          "label": "src/youtube-data.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/youtube-data.ts"
+        },
+        {
+          "label": "ARCHITECTURE.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/ARCHITECTURE.md"
+        }
+      ]
+    },
+    {
+      "id": "embed-api",
+      "title": "Provider iframe integration",
+      "summary": "External platforms control actual media visibility.",
+      "items": [
+        "YouTube: official iframe + API loader; handle readiness, playback, completion and unavailable errors.",
+        "Facebook: Meta video.php and post.php iframe; observable frame load and timeout do not reveal cross-origin playback or login state.",
+        "TikTok: single-video player/v1/{id}; validate exact origin and iframe source; supported messages drive state; 12-second timeout."
+      ],
+      "refs": [
+        {
+          "label": "docs/facebook-guest.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/facebook-guest.md"
+        },
+        {
+          "label": "src/tiktok-player.tsx",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/tiktok-player.tsx"
+        },
+        {
+          "label": "docs/tiktok-guest.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/tiktok-guest.md"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "id": "storage",
+      "title": "Browser data model",
+      "summary": "No server database or server authentication in documented architecture.",
+      "items": [
+        "entertainment:library:v1 — history, favorites, playlists, searches, preferences; validated import replaces library.",
+        "entertainment:recommendations:v1 — interests, recent impressions, category counts and hidden IDs; reset independently.",
+        "entertainment:imported:feed and entertainment:imported:shorts — independent catalog overrides; legacy keys retained.",
+        "entertainment:experimental:facebook and entertainment:facebook:library:v1 — provider opt-in, imported links, favorites and opened history.",
+        "entertainment:tiktok:v1 — provider catalog override, favorites, history and recommendation signals."
+      ],
+      "refs": [
+        {
+          "label": "ARCHITECTURE.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/ARCHITECTURE.md"
+        },
+        {
+          "label": "src/library-data.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/library-data.ts"
+        }
+      ]
+    },
+    {
+      "id": "catalog",
+      "title": "Catalog contract",
+      "summary": "Public bundled catalogs and optional browser imports.",
+      "items": [
+        "Manifest public/catalogs/index.json points to themed collections. V11 catalog notes report 188 source-backed entries across seven collections; current playback availability not verified.",
+        "YouTube video IDs are 11 characters; source/reference metadata, title, category, tags and language where known.",
+        "Imports validate before replacing active Guest or Shorts catalog. Facebook import merges unique permalinks; TikTok IDs are strings to preserve precision."
+      ],
+      "refs": [
+        {
+          "label": "docs/catalogs.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/catalogs.md"
+        },
+        {
+          "label": "docs/facebook-guest.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/facebook-guest.md"
+        },
+        {
+          "label": "docs/tiktok-guest.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/tiktok-guest.md"
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Secrets and privacy",
+      "summary": "Browser data is not private server storage.",
+      "items": [
+        "Optional YouTube API key is kept separately and excluded from library export; build-time keys are visible in public JavaScript.",
+        "Restrict API and allowed websites; never publish key values in docs or repository.",
+        "Live metadata expires after 29 days according to architecture docs."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/README.md"
+        },
+        {
+          "label": "ARCHITECTURE.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/ARCHITECTURE.md"
+        }
+      ]
+    }
+  ]
+}

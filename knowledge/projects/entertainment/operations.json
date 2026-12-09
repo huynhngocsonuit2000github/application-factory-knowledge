@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "projectId": "entertainment",
+  "revision": 3,
+  "visibility": "public",
+  "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
+  "quality": [
+    {
+      "id": "build",
+      "title": "Build & release",
+      "summary": "Node 24, npm and Vite production base path.",
+      "items": [
+        "npm ci; npm run typecheck; npm run lint; npm test; npm run build; npm run test:production.",
+        "PR CI and main deployment workflows are present; check actual runs for release state.",
+        "Verify built assets and catalog JSON under /entertainment/; deep links and refresh; desktop/mobile layout."
+      ],
+      "refs": [
+        {
+          "label": "package.json",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/package.json"
+        },
+        {
+          "label": "docs/deployment.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/deployment.md"
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Verification matrix",
+      "summary": "Source tests and real network behavior are separate.",
+      "items": [
+        "Unit/UI coverage uses mocked provider integrations for routes, catalog validation, ranking, persistence and player lifecycle.",
+        "Production smoke check loads built JS, CSS and catalog assets.",
+        "Real guest playback for Facebook/TikTok is not verified; source reports network/proxy blockers in earlier tests.",
+        "Manual check: fresh signed-out profile, native Play, observable advancing media; test unavailable links and timeout; preserve YouTube regression coverage."
+      ],
+      "refs": [
+        {
+          "label": "PROGRESS.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/PROGRESS.md"
+        },
+        {
+          "label": "docs/facebook-guest.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/facebook-guest.md"
+        },
+        {
+          "label": "docs/tiktok-guest.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/tiktok-guest.md"
+        }
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": "Troubleshooting",
+      "summary": "Do not interpret a timeout as proof of a specific cause.",
+      "items": [
+        "Check external provider availability, embed permission, browser privacy or network; use retry or original platform link.",
+        "Player diagnostics report frame load/initialization and official TikTok error code when available, not confirmed guest access.",
+        "For Live discovery, check restricted key, origin, quota and region; Guest fallback remains available."
+      ],
+      "refs": [
+        {
+          "label": "PROGRESS.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/PROGRESS.md"
+        },
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/README.md"
+        }
+      ]
+    }
+  ],
+  "roadmap": [
+    [
+      "V8",
+      "Initial player baseline",
+      "Historical"
+    ],
+    [
+      "V10",
+      "Discovery, optional live API and local library",
+      "Merged source"
+    ],
+    [
+      "V11",
+      "Vietnamese-first recommendations and themed collections",
+      "Merged source"
+    ],
+    [
+      "V12",
+      "Experimental Facebook and TikTok integrations",
+      "Merged source; runtime unverified"
+    ],
+    [
+      "Next",
+      "Verify guest playback, production smoke checks and catalog quality",
+      "Pending verification"
+    ]
+  ],
+  "decisions": [
+    [
+      "D-01",
+      "Browser-only architecture",
+      "React/Vite static deployment avoids a backend and account service; local state belongs to the browser.",
+      "Documented"
+    ],
+    [
+      "D-02",
+      "Official provider interfaces",
+      "Respect embed restrictions and use fallback to original platform; native iframe is not owned by the app.",
+      "Documented"
+    ],
+    [
+      "D-03",
+      "Guest default, Live opt-in",
+      "Curated results remain usable without an API key; optional live requests can fail back to Guest.",
+      "Documented"
+    ],
+    [
+      "D-04",
+      "Provider isolation",
+      "Facebook and TikTok have separate flags, data and routes; do not enable by default without evidence.",
+      "Documented"
+    ],
+    [
+      "D-05",
+      "Playback evidence",
+      "Frame load or ready event alone is not proof of actual guest playback.",
+      "Documented"
+    ]
+  ]
+}

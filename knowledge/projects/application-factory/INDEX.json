@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "projectId": "application-factory",
+  "routeId": "factory",
+  "revision": 3,
+  "visibility": "public",
+  "executionEnabled": false,
+  "source": {
+    "repository": "huynhngocsonuit2000github/application-factory-knowledge",
+    "branch": "main",
+    "commit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
+    "version": "Atlas V2 / Factory design",
+    "status": "Prior portal source pinned; local services not verified."
+  },
+  "topics": [
+    {
+      "id": "product",
+      "path": "knowledge/projects/application-factory/product.json"
+    },
+    {
+      "id": "technical",
+      "path": "knowledge/projects/application-factory/technical.json"
+    },
+    {
+      "id": "operations",
+      "path": "knowledge/projects/application-factory/operations.json"
+    },
+    {
+      "id": "visuals",
+      "path": "knowledge/projects/application-factory/visuals.json"
+    },
+    {
+      "id": "questions",
+      "path": "knowledge/projects/application-factory/questions.json"
+    }
+  ]
+}

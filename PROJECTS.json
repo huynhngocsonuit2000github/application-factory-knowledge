@@ -8,10 +8,11 @@
       "routeId": "factory",
       "source": "huynhngocsonuit2000github/application-factory-knowledge",
       "branch": "main",
-      "sourceCommit": "deff39af88a1d2b8c1024bf380a601bfb8159dd8",
-      "knowledgeRevision": 2,
+      "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
+      "knowledgeRevision": 3,
       "projection": "docs/knowledge.json",
-      "executionEnabled": false
+      "executionEnabled": false,
+      "contextIndex": "knowledge/projects/application-factory/INDEX.json"
     },
     {
       "id": "entertainment",
@@ -19,9 +20,10 @@
       "source": "huynhngocsonuit2000github/entertainment",
       "branch": "main",
       "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
-      "knowledgeRevision": 2,
+      "knowledgeRevision": 3,
       "projection": "docs/knowledge.json",
-      "executionEnabled": false
+      "executionEnabled": false,
+      "contextIndex": "knowledge/projects/entertainment/INDEX.json"
     }
   ]
 }

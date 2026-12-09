@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 2,
+  "revision": 3,
   "projects": [
     {
       "id": "factory",
@@ -149,9 +149,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/application-factory-knowledge",
         "branch": "main",
-        "commit": "deff39af88a1d2b8c1024bf380a601bfb8159dd8",
-        "version": "Architecture V1.2 / public design",
-        "status": "Portal source exists; execution and canonical private knowledge remain unverified."
+        "commit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
+        "version": "Atlas V2 / Factory design",
+        "status": "Prior portal source pinned; local services not verified."
       },
       "details": {
         "journeys": [
@@ -230,7 +230,266 @@
             "refs": []
           }
         ]
-      }
+      },
+      "moduleRecords": [
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT workspace",
+          "description": "Product/technical discussion and explicit approval",
+          "evidence": "POC reported",
+          "status": "connector-poc",
+          "dependsOn": [
+            "knowledge"
+          ],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "AGENTS.md",
+              "url": "https://github.com/huynhngocsonuit2000github/application-factory-knowledge/blob/7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3/AGENTS.md"
+            },
+            {
+              "path": "knowledge/OPERATING_PROTOCOL.md",
+              "url": "https://github.com/huynhngocsonuit2000github/application-factory-knowledge/blob/7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3/knowledge/OPERATING_PROTOCOL.md"
+            }
+          ]
+        },
+        {
+          "id": "knowledge",
+          "name": "Knowledge repository",
+          "description": "Canonical versioned context and publication boundary",
+          "evidence": "Public preview only",
+          "status": "public-projection",
+          "dependsOn": [],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "PROJECTS.json",
+              "url": "https://github.com/huynhngocsonuit2000github/application-factory-knowledge/blob/7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3/PROJECTS.json"
+            },
+            {
+              "path": "docs/knowledge.json",
+              "url": "https://github.com/huynhngocsonuit2000github/application-factory-knowledge/blob/7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3/docs/knowledge.json"
+            }
+          ]
+        },
+        {
+          "id": "atlas",
+          "name": "Atlas",
+          "description": "Static public documentation renderer",
+          "evidence": "Implemented",
+          "status": "implemented",
+          "dependsOn": [
+            "knowledge"
+          ],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "docs/app.js",
+              "url": "https://github.com/huynhngocsonuit2000github/application-factory-knowledge/blob/7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3/docs/app.js"
+            },
+            {
+              "path": "docs/knowledge.json",
+              "url": "https://github.com/huynhngocsonuit2000github/application-factory-knowledge/blob/7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3/docs/knowledge.json"
+            }
+          ]
+        },
+        {
+          "id": "handler",
+          "name": "Requirement Handler",
+          "description": "Proposed deterministic validation and task materialization",
+          "evidence": "Planned",
+          "status": "planned",
+          "dependsOn": [
+            "knowledge",
+            "orchestration"
+          ],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "knowledge/REQUIREMENT_CONTRACT.md",
+              "url": "https://github.com/huynhngocsonuit2000github/application-factory-knowledge/blob/7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3/knowledge/REQUIREMENT_CONTRACT.md"
+            }
+          ]
+        },
+        {
+          "id": "orchestration",
+          "name": "Jira / orchestration",
+          "description": "Proposed queue and dependency release gate",
+          "evidence": "Not verified",
+          "status": "unverified",
+          "dependsOn": [
+            "workers"
+          ],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "knowledge/OPERATING_PROTOCOL.md",
+              "url": "https://github.com/huynhngocsonuit2000github/application-factory-knowledge/blob/7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3/knowledge/OPERATING_PROTOCOL.md"
+            }
+          ]
+        },
+        {
+          "id": "workers",
+          "name": "Runner / workers",
+          "description": "Proposed isolated implementation, test and PR",
+          "evidence": "Compatibility unverified",
+          "status": "unverified",
+          "dependsOn": [],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "knowledge/OPERATING_PROTOCOL.md",
+              "url": "https://github.com/huynhngocsonuit2000github/application-factory-knowledge/blob/7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3/knowledge/OPERATING_PROTOCOL.md"
+            }
+          ]
+        },
+        {
+          "id": "sync",
+          "name": "Knowledge Synchronizer",
+          "description": "Proposed post-merge evidence update",
+          "evidence": "Planned",
+          "status": "planned",
+          "dependsOn": [
+            "knowledge"
+          ],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "scripts/check-source.cjs",
+              "url": "https://github.com/huynhngocsonuit2000github/application-factory-knowledge/blob/7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3/scripts/check-source.cjs"
+            }
+          ]
+        }
+      ],
+      "featureRecords": [
+        {
+          "id": "knowledge-workspace",
+          "name": "Knowledge workspace",
+          "description": "A shared, versioned project knowledge model.",
+          "status": "design-or-partial",
+          "moduleIds": [
+            "knowledge",
+            "chatgpt"
+          ],
+          "rules": [
+            "Executable changes require separate explicit approval."
+          ],
+          "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+        },
+        {
+          "id": "product-discussion",
+          "name": "Product discussion",
+          "description": "A separate conversation surface for questions and proposed changes.",
+          "status": "design-or-partial",
+          "moduleIds": [
+            "chatgpt",
+            "knowledge"
+          ],
+          "rules": [
+            "Executable changes require separate explicit approval."
+          ],
+          "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+        },
+        {
+          "id": "visual-docs",
+          "name": "Visual documentation",
+          "description": "Source-controlled diagrams and navigable reference pages.",
+          "status": "implemented-public-portal",
+          "moduleIds": [
+            "atlas",
+            "knowledge"
+          ],
+          "rules": [
+            "Executable changes require separate explicit approval."
+          ],
+          "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+        },
+        {
+          "id": "approval-gate",
+          "name": "Approval gate",
+          "description": "A proposed contract separating discussion from execution.",
+          "status": "design-or-partial",
+          "moduleIds": [
+            "chatgpt",
+            "knowledge",
+            "handler"
+          ],
+          "rules": [
+            "Executable changes require separate explicit approval."
+          ],
+          "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+        },
+        {
+          "id": "delivery-feedback",
+          "name": "Delivery feedback",
+          "description": "A planned loop from merged changes back to knowledge.",
+          "status": "design-or-partial",
+          "moduleIds": [
+            "workers",
+            "sync",
+            "knowledge"
+          ],
+          "rules": [
+            "Executable changes require separate explicit approval."
+          ],
+          "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+        },
+        {
+          "id": "independent-execution",
+          "name": "Independent execution",
+          "description": "A proposed boundary between task orchestration and implementation.",
+          "status": "design-or-partial",
+          "moduleIds": [
+            "orchestration",
+            "workers"
+          ],
+          "rules": [
+            "Executable changes require separate explicit approval."
+          ],
+          "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+        },
+        {
+          "id": "evidence-freshness",
+          "name": "Evidence & freshness",
+          "description": "Pin source revisions, distinguish proposed architecture from merged implementation, and detect knowledge drift.",
+          "status": "design-or-partial",
+          "moduleIds": [
+            "knowledge",
+            "sync"
+          ],
+          "rules": [
+            "Executable changes require separate explicit approval."
+          ],
+          "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+        },
+        {
+          "id": "public-projection",
+          "name": "Rich public projection",
+          "description": "Product, technical, operations, version history and editable diagrams with reviewed disclosure.",
+          "status": "implemented-public-portal",
+          "moduleIds": [
+            "atlas",
+            "knowledge"
+          ],
+          "rules": [
+            "Executable changes require separate explicit approval."
+          ],
+          "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Does a docs update execute work?",
+          "answer": "No. Documentation publication and executable approval are separate.",
+          "section": "protocol"
+        },
+        {
+          "q": "How does ChatGPT retrieve knowledge?",
+          "answer": "Read registry and the selected project index; choose relevant topics and verify source drift.",
+          "section": "workspace"
+        }
+      ],
+      "contextPath": "knowledge/projects/application-factory/INDEX.json"
     },
     {
       "id": "media",
@@ -686,7 +945,403 @@
             ]
           }
         ]
-      }
+      },
+      "moduleRecords": [
+        {
+          "id": "shell",
+          "name": "Application shell & routes",
+          "description": "src/app.tsx · src/routes.ts — hash routing, navigation and active playback queue",
+          "evidence": "Source reviewed",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "src/app.tsx",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/app.tsx"
+            },
+            {
+              "path": "src/routes.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/routes.ts"
+            }
+          ]
+        },
+        {
+          "id": "discovery-ui",
+          "name": "Discovery UI",
+          "description": "src/browse-ui.tsx · src/discovery.tsx — cards, filters, pagination observer",
+          "evidence": "Source documented",
+          "status": "source-documented",
+          "dependsOn": [
+            "guest-catalog",
+            "recommendations",
+            "youtube-data",
+            "library"
+          ],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "src/browse-ui.tsx",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/browse-ui.tsx"
+            },
+            {
+              "path": "src/discovery.tsx",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/discovery.tsx"
+            }
+          ]
+        },
+        {
+          "id": "guest-catalog",
+          "name": "Guest provider",
+          "description": "src/catalog.ts · src/discovery-data.ts — manifest, validation, filter and queue helpers",
+          "evidence": "Source documented",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "src/catalog.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/catalog.ts"
+            },
+            {
+              "path": "src/discovery-data.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/discovery-data.ts"
+            }
+          ]
+        },
+        {
+          "id": "recommendations",
+          "name": "Recommendation engine",
+          "description": "src/recommendation-data.ts · src/recommendation-settings.tsx — local ranking, interests and feedback",
+          "evidence": "Source documented",
+          "status": "source-documented",
+          "dependsOn": [
+            "library",
+            "guest-catalog"
+          ],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "src/recommendation-data.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/recommendation-data.ts"
+            },
+            {
+              "path": "src/recommendation-settings.tsx",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/recommendation-settings.tsx"
+            }
+          ]
+        },
+        {
+          "id": "youtube-data",
+          "name": "YouTube live provider",
+          "description": "src/youtube-data.ts — Data API requests, enrichment, region checks, caching",
+          "evidence": "Source documented",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "src/youtube-data.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/youtube-data.ts"
+            }
+          ]
+        },
+        {
+          "id": "watch-player",
+          "name": "Watch & player",
+          "description": "src/watch.tsx · src/player.tsx — iframe lifecycle, queue and controls",
+          "evidence": "Runtime unverified",
+          "status": "runtime-unverified",
+          "dependsOn": [
+            "feed-parser",
+            "library"
+          ],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "src/watch.tsx",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/watch.tsx"
+            },
+            {
+              "path": "src/player.tsx",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/player.tsx"
+            }
+          ]
+        },
+        {
+          "id": "feed-parser",
+          "name": "Feed & URL parser",
+          "description": "src/feed.tsx · src/feed-data.ts · src/youtube.ts — legacy feed, Shorts and URL validation",
+          "evidence": "Source documented",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "src/feed.tsx",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/feed.tsx"
+            },
+            {
+              "path": "src/feed-data.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/feed-data.ts"
+            },
+            {
+              "path": "src/youtube.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/youtube.ts"
+            }
+          ]
+        },
+        {
+          "id": "library",
+          "name": "Personal library",
+          "description": "src/library-data.ts · src/library-pages.tsx — validated storage, favorites, playlists and preferences",
+          "evidence": "Source reviewed",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "src/library-data.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/library-data.ts"
+            },
+            {
+              "path": "src/library-pages.tsx",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/library-pages.tsx"
+            }
+          ]
+        },
+        {
+          "id": "facebook",
+          "name": "Facebook provider",
+          "description": "src/facebook/ · src/experimental.tsx — independent routing, catalog and native embed",
+          "evidence": "Experimental",
+          "status": "experimental",
+          "dependsOn": [
+            "shell"
+          ],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "src/facebook/facebook.tsx",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/facebook/facebook.tsx"
+            },
+            {
+              "path": "docs/facebook-guest.md",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/facebook-guest.md"
+            }
+          ]
+        },
+        {
+          "id": "tiktok",
+          "name": "TikTok provider",
+          "description": "src/tiktok*.tsx · src/tiktok-data.ts — opt-in routes, iframe protocol and storage",
+          "evidence": "Experimental",
+          "status": "experimental",
+          "dependsOn": [
+            "shell",
+            "recommendations"
+          ],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "src/tiktok-player.tsx",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/tiktok-player.tsx"
+            },
+            {
+              "path": "docs/tiktok-guest.md",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/tiktok-guest.md"
+            }
+          ]
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery & tests",
+          "description": "public/ · .github/workflows/ · tests/ — bundled data, CI and deploy",
+          "evidence": "Run results not checked",
+          "status": "runtime-unverified",
+          "dependsOn": [],
+          "relationType": "logical; not a measured import graph",
+          "sources": [
+            {
+              "path": "package.json",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/package.json"
+            },
+            {
+              "path": "docs/deployment.md",
+              "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/deployment.md"
+            }
+          ]
+        }
+      ],
+      "featureRecords": [
+        {
+          "id": "guest-discovery",
+          "name": "Guest Home & Explore",
+          "description": "Local curated discovery, category, collection and language filters, stable pagination, shuffle and refresh.",
+          "status": "source-documented",
+          "moduleIds": [
+            "shell",
+            "discovery-ui",
+            "guest-catalog",
+            "recommendations"
+          ],
+          "rules": [
+            "Preserve documented Guest and provider boundaries."
+          ],
+          "verification": "Source documentation reviewed; runtime acceptance pending."
+        },
+        {
+          "id": "search",
+          "name": "Search",
+          "description": "Search the active source; recent browser queries and relevance/date/views sorting.",
+          "status": "source-documented",
+          "moduleIds": [
+            "shell",
+            "discovery-ui",
+            "guest-catalog",
+            "youtube-data"
+          ],
+          "rules": [
+            "Preserve documented Guest and provider boundaries."
+          ],
+          "verification": "Source documentation reviewed; runtime acceptance pending."
+        },
+        {
+          "id": "watch",
+          "name": "Watch",
+          "description": "Official YouTube iframe, related queue, controls, autoplay-next, direct provider fallback.",
+          "status": "source-documented",
+          "moduleIds": [
+            "shell",
+            "watch-player",
+            "library"
+          ],
+          "rules": [
+            "Provider and browser govern availability and autoplay."
+          ],
+          "verification": "Source documentation reviewed; runtime acceptance pending."
+        },
+        {
+          "id": "shorts",
+          "name": "Shorts",
+          "description": "Dedicated curated vertical feed, navigation keys and gestures outside iframe, independent import/export.",
+          "status": "source-documented",
+          "moduleIds": [
+            "shell",
+            "watch-player",
+            "feed-parser"
+          ],
+          "rules": [
+            "Preserve documented Guest and provider boundaries."
+          ],
+          "verification": "Source documentation reviewed; runtime acceptance pending."
+        },
+        {
+          "id": "manual-feed",
+          "name": "Manual & Random Feed",
+          "description": "Supported YouTube URLs; sample up to ten videos from the active Guest catalog.",
+          "status": "source-documented",
+          "moduleIds": [
+            "shell",
+            "feed-parser",
+            "watch-player"
+          ],
+          "rules": [
+            "Preserve documented Guest and provider boundaries."
+          ],
+          "verification": "Source documentation reviewed; runtime acceptance pending."
+        },
+        {
+          "id": "personal-library",
+          "name": "Personal library",
+          "description": "Local history from playing events, favorites, playlists, theme, region, search history; import/export.",
+          "status": "source-documented",
+          "moduleIds": [
+            "library",
+            "shell"
+          ],
+          "rules": [
+            "Browser-local library; keys excluded from export."
+          ],
+          "verification": "Source documentation reviewed; runtime acceptance pending."
+        },
+        {
+          "id": "recommendations",
+          "name": "Recommendations",
+          "description": "Browser-local signals, interests, exposure diversity, Not interested, reset independent of library.",
+          "status": "source-documented",
+          "moduleIds": [
+            "recommendations",
+            "library",
+            "discovery-ui"
+          ],
+          "rules": [
+            "Preserve documented Guest and provider boundaries."
+          ],
+          "verification": "Source documentation reviewed; runtime acceptance pending."
+        },
+        {
+          "id": "live-discovery",
+          "name": "Live discovery · opt-in",
+          "description": "YouTube Data API v3 with restricted key, explicit search, cancellation, cache, Guest fallback.",
+          "status": "opt-in",
+          "moduleIds": [
+            "youtube-data",
+            "discovery-ui",
+            "guest-catalog"
+          ],
+          "rules": [
+            "Live opt-in, restricted key and Guest fallback."
+          ],
+          "verification": "Source documentation reviewed; runtime acceptance pending."
+        },
+        {
+          "id": "facebook",
+          "name": "Facebook · experimental",
+          "description": "Opt-in browser flag; separate catalogs, links, favorites and history; guest playback unverified.",
+          "status": "experimental",
+          "moduleIds": [
+            "facebook",
+            "shell"
+          ],
+          "rules": [
+            "Browser opt-in; frame load is not proof of playback."
+          ],
+          "verification": "Source documentation reviewed; runtime acceptance pending."
+        },
+        {
+          "id": "tiktok",
+          "name": "TikTok · experimental",
+          "description": "Build flag default off; separate queue, catalog and message validation; zero verified default videos.",
+          "status": "experimental",
+          "moduleIds": [
+            "tiktok",
+            "shell"
+          ],
+          "rules": [
+            "Build flag defaults off; no verified default videos."
+          ],
+          "verification": "Source documentation reviewed; runtime acceptance pending."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Do Facebook and TikTok work without login?",
+          "answer": "Guest playback is unverified. Facebook is browser opt-in; TikTok build flag defaults off and default catalog has zero verified entries.",
+          "section": "interfaces"
+        },
+        {
+          "q": "Where are playlists stored?",
+          "answer": "In browser LocalStorage, not an application backend database.",
+          "section": "data"
+        },
+        {
+          "q": "What should I inspect for playback changes?",
+          "answer": "Watch/player, shell, feed parser, library and provider constraints. Verify actual imports and regression tests.",
+          "section": "impact"
+        }
+      ],
+      "contextPath": "knowledge/projects/entertainment/INDEX.json"
     }
   ],
   "diagrams": [
@@ -1852,6 +2507,11 @@
       "group": "Workspace"
     },
     {
+      "id": "workspace",
+      "label": "AI owner workspace",
+      "group": "Workspace"
+    },
+    {
       "id": "product",
       "label": "Product & features",
       "group": "Product"
@@ -1892,6 +2552,11 @@
       "group": "Technical"
     },
     {
+      "id": "impact",
+      "label": "Impact explorer",
+      "group": "Technical"
+    },
+    {
       "id": "roadmap",
       "label": "Roadmap",
       "group": "Management"
@@ -1918,6 +2583,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 3,
+      "title": "Structured AI knowledge and traceability",
+      "description": "Stable IDs, linked feature/module records, targeted context packs and evidence-aware owner workflow.",
+      "source": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3"
+    },
     {
       "revision": 2,
       "title": "Source-grounded knowledge expansion",

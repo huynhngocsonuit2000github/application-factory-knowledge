@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "projectId": "entertainment",
+  "revision": 3,
+  "visibility": "public",
+  "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
+  "features": [
+    {
+      "id": "guest-discovery",
+      "name": "Guest Home & Explore",
+      "description": "Local curated discovery, category, collection and language filters, stable pagination, shuffle and refresh.",
+      "status": "source-documented",
+      "moduleIds": [
+        "shell",
+        "discovery-ui",
+        "guest-catalog",
+        "recommendations"
+      ],
+      "rules": [
+        "Preserve documented Guest and provider boundaries."
+      ],
+      "verification": "Source documentation reviewed; runtime acceptance pending."
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "description": "Search the active source; recent browser queries and relevance/date/views sorting.",
+      "status": "source-documented",
+      "moduleIds": [
+        "shell",
+        "discovery-ui",
+        "guest-catalog",
+        "youtube-data"
+      ],
+      "rules": [
+        "Preserve documented Guest and provider boundaries."
+      ],
+      "verification": "Source documentation reviewed; runtime acceptance pending."
+    },
+    {
+      "id": "watch",
+      "name": "Watch",
+      "description": "Official YouTube iframe, related queue, controls, autoplay-next, direct provider fallback.",
+      "status": "source-documented",
+      "moduleIds": [
+        "shell",
+        "watch-player",
+        "library"
+      ],
+      "rules": [
+        "Provider and browser govern availability and autoplay."
+      ],
+      "verification": "Source documentation reviewed; runtime acceptance pending."
+    },
+    {
+      "id": "shorts",
+      "name": "Shorts",
+      "description": "Dedicated curated vertical feed, navigation keys and gestures outside iframe, independent import/export.",
+      "status": "source-documented",
+      "moduleIds": [
+        "shell",
+        "watch-player",
+        "feed-parser"
+      ],
+      "rules": [
+        "Preserve documented Guest and provider boundaries."
+      ],
+      "verification": "Source documentation reviewed; runtime acceptance pending."
+    },
+    {
+      "id": "manual-feed",
+      "name": "Manual & Random Feed",
+      "description": "Supported YouTube URLs; sample up to ten videos from the active Guest catalog.",
+      "status": "source-documented",
+      "moduleIds": [
+        "shell",
+        "feed-parser",
+        "watch-player"
+      ],
+      "rules": [
+        "Preserve documented Guest and provider boundaries."
+      ],
+      "verification": "Source documentation reviewed; runtime acceptance pending."
+    },
+    {
+      "id": "personal-library",
+      "name": "Personal library",
+      "description": "Local history from playing events, favorites, playlists, theme, region, search history; import/export.",
+      "status": "source-documented",
+      "moduleIds": [
+        "library",
+        "shell"
+      ],
+      "rules": [
+        "Browser-local library; keys excluded from export."
+      ],
+      "verification": "Source documentation reviewed; runtime acceptance pending."
+    },
+    {
+      "id": "recommendations",
+      "name": "Recommendations",
+      "description": "Browser-local signals, interests, exposure diversity, Not interested, reset independent of library.",
+      "status": "source-documented",
+      "moduleIds": [
+        "recommendations",
+        "library",
+        "discovery-ui"
+      ],
+      "rules": [
+        "Preserve documented Guest and provider boundaries."
+      ],
+      "verification": "Source documentation reviewed; runtime acceptance pending."
+    },
+    {
+      "id": "live-discovery",
+      "name": "Live discovery · opt-in",
+      "description": "YouTube Data API v3 with restricted key, explicit search, cancellation, cache, Guest fallback.",
+      "status": "opt-in",
+      "moduleIds": [
+        "youtube-data",
+        "discovery-ui",
+        "guest-catalog"
+      ],
+      "rules": [
+        "Live opt-in, restricted key and Guest fallback."
+      ],
+      "verification": "Source documentation reviewed; runtime acceptance pending."
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook · experimental",
+      "description": "Opt-in browser flag; separate catalogs, links, favorites and history; guest playback unverified.",
+      "status": "experimental",
+      "moduleIds": [
+        "facebook",
+        "shell"
+      ],
+      "rules": [
+        "Browser opt-in; frame load is not proof of playback."
+      ],
+      "verification": "Source documentation reviewed; runtime acceptance pending."
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok · experimental",
+      "description": "Build flag default off; separate queue, catalog and message validation; zero verified default videos.",
+      "status": "experimental",
+      "moduleIds": [
+        "tiktok",
+        "shell"
+      ],
+      "rules": [
+        "Build flag defaults off; no verified default videos."
+      ],
+      "verification": "Source documentation reviewed; runtime acceptance pending."
+    }
+  ],
+  "journeys": [
+    {
+      "id": "discovery-journey",
+      "title": "Discover and watch",
+      "summary": "Guest path requires no account or API key.",
+      "items": [
+        "Open Home → browse ranked local catalog → apply category, collection or language filters → select video → Watch → navigate queue.",
+        "Submit search explicitly; use recent queries and sorting. Refresh recomputes ranking; Shuffle changes seeded ordering.",
+        "If playback unavailable, Retry or Open on YouTube; browser autoplay may need user input."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/README.md"
+        },
+        {
+          "label": "ARCHITECTURE.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/ARCHITECTURE.md"
+        }
+      ]
+    },
+    {
+      "id": "library-journey",
+      "title": "Personal library",
+      "summary": "Browser-local ownership, no server-side user profile.",
+      "items": [
+        "Playing event records history; favorites and custom playlists are explicit actions.",
+        "Settings export/import replaces validated personal library but excludes API key and independent catalog imports.",
+        "Recommendation reset preserves library while discarding recommendation profile and suppressing old signals until new activity."
+      ],
+      "refs": [
+        {
+          "label": "src/library-data.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/library-data.ts"
+        },
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/README.md"
+        }
+      ]
+    },
+    {
+      "id": "provider-rules",
+      "title": "External provider boundaries",
+      "summary": "Experimental is not equivalent to working guest playback.",
+      "items": [
+        "Facebook defaults off per browser. History records opened links, not confirmed playback. Native Meta controls own media.",
+        "TikTok defaults off at build time. Catalog is empty pending verification; shortened links, profiles, photos and LIVE are unsupported.",
+        "Do not bypass login, regional, owner or provider restrictions; distinguish load, initialization and actual media advancement."
+      ],
+      "refs": [
+        {
+          "label": "docs/facebook-guest.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/facebook-guest.md"
+        },
+        {
+          "label": "docs/tiktok-guest.md",
+          "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/tiktok-guest.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "projectId": "application-factory",
+  "revision": 3,
+  "visibility": "public",
+  "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
+  "quality": [
+    {
+      "id": "gates",
+      "title": "Validation & reliability",
+      "summary": "Proposed execution gates.",
+      "items": [
+        "Validate schema, project mapping, source revision, unique task IDs and acyclic dependencies.",
+        "Use durable idempotency ledger and reconcile ambiguous external results; release tasks after all links exist.",
+        "Test restart at each write boundary, stale plans, duplicate polling, rejected inputs and partial provisioning.",
+        "Public portal must use data-only content, safe references, valid graph IDs and no credentials."
+      ],
+      "refs": []
+    },
+    {
+      "id": "operations",
+      "title": "Deployment boundaries",
+      "summary": "Static site can be published without local services.",
+      "items": [
+        "Current portal uses branch-based GitHub Pages and no backend.",
+        "Private canonical repository and public export pipeline remain pending; source drift requires review before updating docs.",
+        "Actual Jira/Runner/n8n E2E integration and worker compatibility not verified."
+      ],
+      "refs": []
+    }
+  ],
+  "roadmap": [
+    [
+      "P0",
+      "GitHub read/write connector",
+      "POC reported; portal pushes verified"
+    ],
+    [
+      "P1",
+      "Knowledge registry and domain contracts",
+      "Public foundation; private canonical pending"
+    ],
+    [
+      "P2",
+      "Discussion, requirement and approval protocol",
+      "Contract proposal"
+    ],
+    [
+      "P2A",
+      "Atlas documentation",
+      "Portal deployed; V2 expansion"
+    ],
+    [
+      "P3–P5",
+      "Handler, Jira, orchestration integration",
+      "Pending"
+    ],
+    [
+      "P6–P9",
+      "Synchronization, pilot, E2E and multi-project",
+      "Pending"
+    ]
+  ],
+  "decisions": [
+    [
+      "D-01",
+      "Separate knowledge from source",
+      "Keep documentation readable without copying an entire source repository.",
+      "Proposed"
+    ],
+    [
+      "D-02",
+      "Text-based diagrams",
+      "Graph data is versionable, reviewable and easy to update.",
+      "Implemented in preview"
+    ],
+    [
+      "D-03",
+      "Publication boundary",
+      "Public pages must contain only reviewed, public-safe content.",
+      "Required"
+    ]
+  ]
+}

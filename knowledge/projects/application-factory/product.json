@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "projectId": "application-factory",
+  "revision": 3,
+  "visibility": "public",
+  "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
+  "features": [
+    {
+      "id": "knowledge-workspace",
+      "name": "Knowledge workspace",
+      "description": "A shared, versioned project knowledge model.",
+      "status": "design-or-partial",
+      "moduleIds": [
+        "knowledge",
+        "chatgpt"
+      ],
+      "rules": [
+        "Executable changes require separate explicit approval."
+      ],
+      "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+    },
+    {
+      "id": "product-discussion",
+      "name": "Product discussion",
+      "description": "A separate conversation surface for questions and proposed changes.",
+      "status": "design-or-partial",
+      "moduleIds": [
+        "chatgpt",
+        "knowledge"
+      ],
+      "rules": [
+        "Executable changes require separate explicit approval."
+      ],
+      "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+    },
+    {
+      "id": "visual-docs",
+      "name": "Visual documentation",
+      "description": "Source-controlled diagrams and navigable reference pages.",
+      "status": "implemented-public-portal",
+      "moduleIds": [
+        "atlas",
+        "knowledge"
+      ],
+      "rules": [
+        "Executable changes require separate explicit approval."
+      ],
+      "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+    },
+    {
+      "id": "approval-gate",
+      "name": "Approval gate",
+      "description": "A proposed contract separating discussion from execution.",
+      "status": "design-or-partial",
+      "moduleIds": [
+        "chatgpt",
+        "knowledge",
+        "handler"
+      ],
+      "rules": [
+        "Executable changes require separate explicit approval."
+      ],
+      "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+    },
+    {
+      "id": "delivery-feedback",
+      "name": "Delivery feedback",
+      "description": "A planned loop from merged changes back to knowledge.",
+      "status": "design-or-partial",
+      "moduleIds": [
+        "workers",
+        "sync",
+        "knowledge"
+      ],
+      "rules": [
+        "Executable changes require separate explicit approval."
+      ],
+      "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+    },
+    {
+      "id": "independent-execution",
+      "name": "Independent execution",
+      "description": "A proposed boundary between task orchestration and implementation.",
+      "status": "design-or-partial",
+      "moduleIds": [
+        "orchestration",
+        "workers"
+      ],
+      "rules": [
+        "Executable changes require separate explicit approval."
+      ],
+      "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+    },
+    {
+      "id": "evidence-freshness",
+      "name": "Evidence & freshness",
+      "description": "Pin source revisions, distinguish proposed architecture from merged implementation, and detect knowledge drift.",
+      "status": "design-or-partial",
+      "moduleIds": [
+        "knowledge",
+        "sync"
+      ],
+      "rules": [
+        "Executable changes require separate explicit approval."
+      ],
+      "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+    },
+    {
+      "id": "public-projection",
+      "name": "Rich public projection",
+      "description": "Product, technical, operations, version history and editable diagrams with reviewed disclosure.",
+      "status": "implemented-public-portal",
+      "moduleIds": [
+        "atlas",
+        "knowledge"
+      ],
+      "rules": [
+        "Executable changes require separate explicit approval."
+      ],
+      "verification": "Public portal evidence or proposed architecture only; end-to-end execution unverified."
+    }
+  ],
+  "journeys": [
+    {
+      "id": "owner-journey",
+      "title": "Owner discussion",
+      "summary": "Ask questions or propose changes without dispatching work.",
+      "items": [
+        "Resolve project identity → read latest approved knowledge → answer with sources and evidence status.",
+        "For a change: compare options, scope and impact, identify unknowns, propose tasks and tests.",
+        "User approves exact final plan before any executable requirement is published. Documentation edits do not authorize implementation."
+      ],
+      "refs": []
+    }
+  ]
+}

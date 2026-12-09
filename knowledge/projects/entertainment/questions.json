@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "projectId": "entertainment",
+  "revision": 3,
+  "visibility": "public",
+  "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
+  "questions": [
+    {
+      "q": "Do Facebook and TikTok work without login?",
+      "answer": "Guest playback is unverified. Facebook is browser opt-in; TikTok build flag defaults off and default catalog has zero verified entries.",
+      "section": "interfaces"
+    },
+    {
+      "q": "Where are playlists stored?",
+      "answer": "In browser LocalStorage, not an application backend database.",
+      "section": "data"
+    },
+    {
+      "q": "What should I inspect for playback changes?",
+      "answer": "Watch/player, shell, feed parser, library and provider constraints. Verify actual imports and regression tests.",
+      "section": "impact"
+    }
+  ]
+}
