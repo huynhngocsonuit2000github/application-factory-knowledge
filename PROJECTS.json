@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "visibility": "public-projection",
+  "executionEnabled": false,
+  "projects": [
+    {
+      "id": "application-factory",
+      "routeId": "factory",
+      "source": "huynhngocsonuit2000github/application-factory-knowledge",
+      "branch": "main",
+      "sourceCommit": "deff39af88a1d2b8c1024bf380a601bfb8159dd8",
+      "knowledgeRevision": 2,
+      "projection": "docs/knowledge.json",
+      "executionEnabled": false
+    },
+    {
+      "id": "entertainment",
+      "routeId": "media",
+      "source": "huynhngocsonuit2000github/entertainment",
+      "branch": "main",
+      "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
+      "knowledgeRevision": 2,
+      "projection": "docs/knowledge.json",
+      "executionEnabled": false
+    }
+  ]
+}

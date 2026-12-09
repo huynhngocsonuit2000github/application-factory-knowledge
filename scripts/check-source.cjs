@@ -1,0 +1,4 @@
+// Read-only source freshness check. No credentials or automatic publication.
+const fs=require("node:fs"),path=require("node:path");
+const registry=JSON.parse(fs.readFileSync(path.join(__dirname,"../PROJECTS.json"),"utf8"));
+(async()=>{for(const p of registry.projects){if(p.id==="application-factory")continue;const res=await fetch("https://api.github.com/repos/"+p.source+"/commits/"+encodeURIComponent(p.branch),{headers:{"Accept":"application/vnd.github+json","User-Agent":"atlas-source-check"}});if(!res.ok)throw Error("Source check failed: "+res.status);const head=(await res.json()).sha;console.log(p.id+": "+(head===p.sourceCommit?"CURRENT":"REVIEW REQUIRED")+" pinned="+p.sourceCommit+" head="+head);if(head!==p.sourceCommit)process.exitCode=2;}})().catch(e=>{console.error(e.message);process.exitCode=1});

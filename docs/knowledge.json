@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "publication": "public-preview",
-  "revision": 1,
+  "publication": "public-reviewed-projection",
+  "revision": 2,
   "projects": [
     {
       "id": "factory",
       "name": "Application Factory",
       "icon": "layers",
       "tag": "Platform architecture",
-      "state": "Design",
-      "description": "A knowledge-centered software delivery architecture with human approval and independent execution services.",
+      "state": "Architecture design · Portal live",
+      "description": "A proposed human-led product and technical workspace: ChatGPT discusses requirements, GitHub stores versioned knowledge, Atlas renders reviewed documents, and local services execute approved work.",
       "stack": [
         "GitHub",
         "ChatGPT",
@@ -18,6 +18,7 @@
       ],
       "diagramIds": [
         "system",
+        "factory-containers",
         "lifecycle",
         "publication"
       ],
@@ -45,60 +46,83 @@
         [
           "Independent execution",
           "A proposed boundary between task orchestration and implementation."
+        ],
+        [
+          "Evidence & freshness",
+          "Pin source revisions, distinguish proposed architecture from merged implementation, and detect knowledge drift."
+        ],
+        [
+          "Rich public projection",
+          "Product, technical, operations, version history and editable diagrams with reviewed disclosure."
         ]
       ],
       "modules": [
         [
-          "Knowledge",
-          "Versioned reference and approved plans",
-          "Design"
+          "ChatGPT workspace",
+          "Product/technical discussion and explicit approval",
+          "POC reported"
         ],
         [
-          "Portal",
-          "Static read-only documentation",
-          "Preview"
+          "Knowledge repository",
+          "Canonical versioned context and publication boundary",
+          "Public preview only"
         ],
         [
-          "Requirement contract",
-          "Structured request and approval boundary",
-          "Design"
+          "Atlas",
+          "Static public documentation renderer",
+          "Implemented"
         ],
         [
-          "Execution",
-          "Queue, runner and workers",
+          "Requirement Handler",
+          "Proposed deterministic validation and task materialization",
+          "Planned"
+        ],
+        [
+          "Jira / orchestration",
+          "Proposed queue and dependency release gate",
           "Not verified"
         ],
         [
-          "Synchronization",
-          "Evidence-based documentation updates",
+          "Runner / workers",
+          "Proposed isolated implementation, test and PR",
+          "Compatibility unverified"
+        ],
+        [
+          "Knowledge Synchronizer",
+          "Proposed post-merge evidence update",
           "Planned"
         ]
       ],
       "roadmap": [
         [
           "P0",
-          "Connector proof of concept",
-          "Reported complete"
+          "GitHub read/write connector",
+          "POC reported; portal pushes verified"
         ],
         [
           "P1",
-          "Knowledge foundation",
-          "Design"
+          "Knowledge registry and domain contracts",
+          "Public foundation; private canonical pending"
         ],
         [
           "P2",
-          "Product and technical owner workflow",
-          "Design"
+          "Discussion, requirement and approval protocol",
+          "Contract proposal"
         ],
         [
           "P2A",
-          "Documentation portal",
-          "Preview"
+          "Atlas documentation",
+          "Portal deployed; V2 expansion"
         ],
         [
-          "P3+",
-          "Execution integration",
-          "Planned"
+          "P3–P5",
+          "Handler, Jira, orchestration integration",
+          "Pending"
+        ],
+        [
+          "P6–P9",
+          "Synchronization, pilot, E2E and multi-project",
+          "Pending"
         ]
       ],
       "decisions": [
@@ -120,88 +144,549 @@
           "Public pages must contain only reviewed, public-safe content.",
           "Required"
         ]
-      ]
+      ],
+      "projectId": "application-factory",
+      "source": {
+        "repository": "huynhngocsonuit2000github/application-factory-knowledge",
+        "branch": "main",
+        "commit": "deff39af88a1d2b8c1024bf380a601bfb8159dd8",
+        "version": "Architecture V1.2 / public design",
+        "status": "Portal source exists; execution and canonical private knowledge remain unverified."
+      },
+      "details": {
+        "journeys": [
+          {
+            "id": "owner-journey",
+            "title": "Owner discussion",
+            "summary": "Ask questions or propose changes without dispatching work.",
+            "items": [
+              "Resolve project identity → read latest approved knowledge → answer with sources and evidence status.",
+              "For a change: compare options, scope and impact, identify unknowns, propose tasks and tests.",
+              "User approves exact final plan before any executable requirement is published. Documentation edits do not authorize implementation."
+            ],
+            "refs": []
+          }
+        ],
+        "interfaces": [
+          {
+            "id": "contracts",
+            "title": "Proposed interface contracts",
+            "summary": "Boundaries are design contracts, not deployed APIs.",
+            "items": [
+              "GitHub: pinned read of knowledge; create-only approved requirement; readback verification.",
+              "Handler → Jira: validated mapping, durable correlation ID, dependency links, receipt after provisioning.",
+              "Orchestrator → Runner: authorized task, selected worker and isolated workspace; collect result and PR evidence.",
+              "Synchronizer: merged source SHA → validated knowledge revision; public export through reviewed allowlist."
+            ],
+            "refs": []
+          }
+        ],
+        "data": [
+          {
+            "id": "registry",
+            "title": "Project knowledge model",
+            "summary": "Canonical private store is not yet provisioned.",
+            "items": [
+              "Registry: stable project ID, source repository/branch, revision, source commit and verification status.",
+              "Product, technical, UI/UX, engineering, operations, management, decisions, history and diagram records.",
+              "Public projection has separate reviewed fields; never mirror private requirement files, credentials or sensitive runtime logs."
+            ],
+            "refs": []
+          },
+          {
+            "id": "state",
+            "title": "Proposed requirement state",
+            "summary": "Approval, provisioning and delivery are separate.",
+            "items": [
+              "Draft → approved immutable payload → validation → provisioning → receipt.",
+              "Track rejected, retry-pending and reconcile-required states locally; avoid blind retries after ambiguous writes.",
+              "Execution status belongs to task system; merged evidence updates knowledge, not merely an opened PR."
+            ],
+            "refs": []
+          }
+        ],
+        "quality": [
+          {
+            "id": "gates",
+            "title": "Validation & reliability",
+            "summary": "Proposed execution gates.",
+            "items": [
+              "Validate schema, project mapping, source revision, unique task IDs and acyclic dependencies.",
+              "Use durable idempotency ledger and reconcile ambiguous external results; release tasks after all links exist.",
+              "Test restart at each write boundary, stale plans, duplicate polling, rejected inputs and partial provisioning.",
+              "Public portal must use data-only content, safe references, valid graph IDs and no credentials."
+            ],
+            "refs": []
+          },
+          {
+            "id": "operations",
+            "title": "Deployment boundaries",
+            "summary": "Static site can be published without local services.",
+            "items": [
+              "Current portal uses branch-based GitHub Pages and no backend.",
+              "Private canonical repository and public export pipeline remain pending; source drift requires review before updating docs.",
+              "Actual Jira/Runner/n8n E2E integration and worker compatibility not verified."
+            ],
+            "refs": []
+          }
+        ]
+      }
     },
     {
       "id": "media",
       "name": "Entertainment",
       "icon": "play",
-      "tag": "Example application",
-      "state": "Illustrative",
-      "description": "A public-safe example of how an application can be documented. This is an illustrative model, not an inventory of deployed features.",
+      "tag": "Source-grounded application",
+      "state": "V12 · Source reviewed",
+      "description": "Frontend-only Vietnamese-first video discovery, playback and personal library. Guest YouTube catalog by default; opt-in live discovery and experimental external providers.",
       "stack": [
-        "Browser UI",
-        "Media embed",
-        "Local state"
+        "React 19",
+        "TypeScript",
+        "Vite 6",
+        "Node 24",
+        "LocalStorage",
+        "GitHub Pages"
       ],
       "diagramIds": [
-        "media"
+        "media",
+        "discovery",
+        "player-state",
+        "provider-sequence",
+        "storage-map",
+        "module-deps",
+        "release-flow"
       ],
       "features": [
         [
-          "Video playback",
-          "Example: open a supported media link."
+          "Guest Home & Explore",
+          "Local curated discovery, category, collection and language filters, stable pagination, shuffle and refresh."
         ],
         [
-          "Content discovery",
-          "Example: browse a curated catalog."
+          "Search",
+          "Search the active source; recent browser queries and relevance/date/views sorting."
         ],
         [
-          "Playback queue",
-          "Example: navigate selected media."
+          "Watch",
+          "Official YouTube iframe, related queue, controls, autoplay-next, direct provider fallback."
         ],
         [
-          "Local preferences",
-          "Example: keep browser-only settings."
+          "Shorts",
+          "Dedicated curated vertical feed, navigation keys and gestures outside iframe, independent import/export."
+        ],
+        [
+          "Manual & Random Feed",
+          "Supported YouTube URLs; sample up to ten videos from the active Guest catalog."
+        ],
+        [
+          "Personal library",
+          "Local history from playing events, favorites, playlists, theme, region, search history; import/export."
+        ],
+        [
+          "Recommendations",
+          "Browser-local signals, interests, exposure diversity, Not interested, reset independent of library."
+        ],
+        [
+          "Live discovery · opt-in",
+          "YouTube Data API v3 with restricted key, explicit search, cancellation, cache, Guest fallback."
+        ],
+        [
+          "Facebook · experimental",
+          "Opt-in browser flag; separate catalogs, links, favorites and history; guest playback unverified."
+        ],
+        [
+          "TikTok · experimental",
+          "Build flag default off; separate queue, catalog and message validation; zero verified default videos."
         ]
       ],
       "modules": [
         [
-          "Input",
-          "Normalize and validate links",
-          "Illustrative"
+          "Application shell & routes",
+          "src/app.tsx · src/routes.ts — hash routing, navigation and active playback queue",
+          "Source reviewed"
         ],
         [
-          "Player",
-          "Provider embed lifecycle",
-          "Illustrative"
+          "Discovery UI",
+          "src/browse-ui.tsx · src/discovery.tsx — cards, filters, pagination observer",
+          "Source documented"
         ],
         [
-          "Catalog",
-          "Browse selectable content",
-          "Illustrative"
+          "Guest provider",
+          "src/catalog.ts · src/discovery-data.ts — manifest, validation, filter and queue helpers",
+          "Source documented"
         ],
         [
-          "Storage",
-          "Local preferences",
-          "Illustrative"
+          "Recommendation engine",
+          "src/recommendation-data.ts · src/recommendation-settings.tsx — local ranking, interests and feedback",
+          "Source documented"
+        ],
+        [
+          "YouTube live provider",
+          "src/youtube-data.ts — Data API requests, enrichment, region checks, caching",
+          "Source documented"
+        ],
+        [
+          "Watch & player",
+          "src/watch.tsx · src/player.tsx — iframe lifecycle, queue and controls",
+          "Runtime unverified"
+        ],
+        [
+          "Feed & URL parser",
+          "src/feed.tsx · src/feed-data.ts · src/youtube.ts — legacy feed, Shorts and URL validation",
+          "Source documented"
+        ],
+        [
+          "Personal library",
+          "src/library-data.ts · src/library-pages.tsx — validated storage, favorites, playlists and preferences",
+          "Source reviewed"
+        ],
+        [
+          "Facebook provider",
+          "src/facebook/ · src/experimental.tsx — independent routing, catalog and native embed",
+          "Experimental"
+        ],
+        [
+          "TikTok provider",
+          "src/tiktok*.tsx · src/tiktok-data.ts — opt-in routes, iframe protocol and storage",
+          "Experimental"
+        ],
+        [
+          "Delivery & tests",
+          "public/ · .github/workflows/ · tests/ — bundled data, CI and deploy",
+          "Run results not checked"
         ]
       ],
       "roadmap": [
         [
-          "01",
-          "Establish source-verified baseline",
-          "Pending"
+          "V8",
+          "Initial player baseline",
+          "Historical"
         ],
         [
-          "02",
-          "Review product and technical documentation",
-          "Pending"
+          "V10",
+          "Discovery, optional live API and local library",
+          "Merged source"
         ],
         [
-          "03",
-          "Publish approved public views",
-          "Pending"
+          "V11",
+          "Vietnamese-first recommendations and themed collections",
+          "Merged source"
+        ],
+        [
+          "V12",
+          "Experimental Facebook and TikTok integrations",
+          "Merged source; runtime unverified"
+        ],
+        [
+          "Next",
+          "Verify guest playback, production smoke checks and catalog quality",
+          "Pending verification"
         ]
       ],
       "decisions": [
         [
           "D-01",
-          "Evidence before claims",
-          "Do not infer production behavior from a conceptual diagram.",
-          "Required"
+          "Browser-only architecture",
+          "React/Vite static deployment avoids a backend and account service; local state belongs to the browser.",
+          "Documented"
+        ],
+        [
+          "D-02",
+          "Official provider interfaces",
+          "Respect embed restrictions and use fallback to original platform; native iframe is not owned by the app.",
+          "Documented"
+        ],
+        [
+          "D-03",
+          "Guest default, Live opt-in",
+          "Curated results remain usable without an API key; optional live requests can fail back to Guest.",
+          "Documented"
+        ],
+        [
+          "D-04",
+          "Provider isolation",
+          "Facebook and TikTok have separate flags, data and routes; do not enable by default without evidence.",
+          "Documented"
+        ],
+        [
+          "D-05",
+          "Playback evidence",
+          "Frame load or ready event alone is not proof of actual guest playback.",
+          "Documented"
         ]
-      ]
+      ],
+      "projectId": "entertainment",
+      "source": {
+        "repository": "huynhngocsonuit2000github/entertainment",
+        "branch": "main",
+        "commit": "f038b2586aca66d112b553afc0acf744a784544a",
+        "version": "12.0.0",
+        "status": "Merged source and repository documents reviewed; production playback not independently verified."
+      },
+      "details": {
+        "journeys": [
+          {
+            "id": "discovery-journey",
+            "title": "Discover and watch",
+            "summary": "Guest path requires no account or API key.",
+            "items": [
+              "Open Home → browse ranked local catalog → apply category, collection or language filters → select video → Watch → navigate queue.",
+              "Submit search explicitly; use recent queries and sorting. Refresh recomputes ranking; Shuffle changes seeded ordering.",
+              "If playback unavailable, Retry or Open on YouTube; browser autoplay may need user input."
+            ],
+            "refs": [
+              {
+                "label": "README.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/README.md"
+              },
+              {
+                "label": "ARCHITECTURE.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/ARCHITECTURE.md"
+              }
+            ]
+          },
+          {
+            "id": "library-journey",
+            "title": "Personal library",
+            "summary": "Browser-local ownership, no server-side user profile.",
+            "items": [
+              "Playing event records history; favorites and custom playlists are explicit actions.",
+              "Settings export/import replaces validated personal library but excludes API key and independent catalog imports.",
+              "Recommendation reset preserves library while discarding recommendation profile and suppressing old signals until new activity."
+            ],
+            "refs": [
+              {
+                "label": "src/library-data.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/library-data.ts"
+              },
+              {
+                "label": "README.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/README.md"
+              }
+            ]
+          },
+          {
+            "id": "provider-rules",
+            "title": "External provider boundaries",
+            "summary": "Experimental is not equivalent to working guest playback.",
+            "items": [
+              "Facebook defaults off per browser. History records opened links, not confirmed playback. Native Meta controls own media.",
+              "TikTok defaults off at build time. Catalog is empty pending verification; shortened links, profiles, photos and LIVE are unsupported.",
+              "Do not bypass login, regional, owner or provider restrictions; distinguish load, initialization and actual media advancement."
+            ],
+            "refs": [
+              {
+                "label": "docs/facebook-guest.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/facebook-guest.md"
+              },
+              {
+                "label": "docs/tiktok-guest.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/tiktok-guest.md"
+              }
+            ]
+          }
+        ],
+        "interfaces": [
+          {
+            "id": "routes",
+            "title": "Hash navigation",
+            "summary": "The static Pages entry point supports client-side deep links.",
+            "items": [
+              "#watch/{id} opens video; #search?q=music opens search; #shorts, #feed and #manual preserve legacy routes.",
+              "#facebook namespace is guarded by a browser-local opt-in; TikTok routes are gated by build flag.",
+              "Direct URL refresh remains under /entertainment/. No application-owned REST backend is evidenced."
+            ],
+            "refs": [
+              {
+                "label": "src/routes.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/routes.ts"
+              },
+              {
+                "label": "src/facebook/routes.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/facebook/routes.ts"
+              }
+            ]
+          },
+          {
+            "id": "youtube-api",
+            "title": "YouTube API contract",
+            "summary": "Official Data API v3 for optional live discovery; IFrame API for playback.",
+            "items": [
+              "search.list: explicitly submitted video search, embedding filter; videos.list: batched metadata enrichment preserving order.",
+              "videoCategories.list: regional category assignability; popular charts and category fallback.",
+              "Bounded memory cache, superseded request cancellation and debounce; provider-wide errors fall back to Guest for current visit."
+            ],
+            "refs": [
+              {
+                "label": "src/youtube-data.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/youtube-data.ts"
+              },
+              {
+                "label": "ARCHITECTURE.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/ARCHITECTURE.md"
+              }
+            ]
+          },
+          {
+            "id": "embed-api",
+            "title": "Provider iframe integration",
+            "summary": "External platforms control actual media visibility.",
+            "items": [
+              "YouTube: official iframe + API loader; handle readiness, playback, completion and unavailable errors.",
+              "Facebook: Meta video.php and post.php iframe; observable frame load and timeout do not reveal cross-origin playback or login state.",
+              "TikTok: single-video player/v1/{id}; validate exact origin and iframe source; supported messages drive state; 12-second timeout."
+            ],
+            "refs": [
+              {
+                "label": "docs/facebook-guest.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/facebook-guest.md"
+              },
+              {
+                "label": "src/tiktok-player.tsx",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/tiktok-player.tsx"
+              },
+              {
+                "label": "docs/tiktok-guest.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/tiktok-guest.md"
+              }
+            ]
+          }
+        ],
+        "data": [
+          {
+            "id": "storage",
+            "title": "Browser data model",
+            "summary": "No server database or server authentication in documented architecture.",
+            "items": [
+              "entertainment:library:v1 — history, favorites, playlists, searches, preferences; validated import replaces library.",
+              "entertainment:recommendations:v1 — interests, recent impressions, category counts and hidden IDs; reset independently.",
+              "entertainment:imported:feed and entertainment:imported:shorts — independent catalog overrides; legacy keys retained.",
+              "entertainment:experimental:facebook and entertainment:facebook:library:v1 — provider opt-in, imported links, favorites and opened history.",
+              "entertainment:tiktok:v1 — provider catalog override, favorites, history and recommendation signals."
+            ],
+            "refs": [
+              {
+                "label": "ARCHITECTURE.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/ARCHITECTURE.md"
+              },
+              {
+                "label": "src/library-data.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/src/library-data.ts"
+              }
+            ]
+          },
+          {
+            "id": "catalog",
+            "title": "Catalog contract",
+            "summary": "Public bundled catalogs and optional browser imports.",
+            "items": [
+              "Manifest public/catalogs/index.json points to themed collections. V11 catalog notes report 188 source-backed entries across seven collections; current playback availability not verified.",
+              "YouTube video IDs are 11 characters; source/reference metadata, title, category, tags and language where known.",
+              "Imports validate before replacing active Guest or Shorts catalog. Facebook import merges unique permalinks; TikTok IDs are strings to preserve precision."
+            ],
+            "refs": [
+              {
+                "label": "docs/catalogs.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/catalogs.md"
+              },
+              {
+                "label": "docs/facebook-guest.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/facebook-guest.md"
+              },
+              {
+                "label": "docs/tiktok-guest.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/tiktok-guest.md"
+              }
+            ]
+          },
+          {
+            "id": "privacy",
+            "title": "Secrets and privacy",
+            "summary": "Browser data is not private server storage.",
+            "items": [
+              "Optional YouTube API key is kept separately and excluded from library export; build-time keys are visible in public JavaScript.",
+              "Restrict API and allowed websites; never publish key values in docs or repository.",
+              "Live metadata expires after 29 days according to architecture docs."
+            ],
+            "refs": [
+              {
+                "label": "README.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/README.md"
+              },
+              {
+                "label": "ARCHITECTURE.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/ARCHITECTURE.md"
+              }
+            ]
+          }
+        ],
+        "quality": [
+          {
+            "id": "build",
+            "title": "Build & release",
+            "summary": "Node 24, npm and Vite production base path.",
+            "items": [
+              "npm ci; npm run typecheck; npm run lint; npm test; npm run build; npm run test:production.",
+              "PR CI and main deployment workflows are present; check actual runs for release state.",
+              "Verify built assets and catalog JSON under /entertainment/; deep links and refresh; desktop/mobile layout."
+            ],
+            "refs": [
+              {
+                "label": "package.json",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/package.json"
+              },
+              {
+                "label": "docs/deployment.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/deployment.md"
+              }
+            ]
+          },
+          {
+            "id": "testing",
+            "title": "Verification matrix",
+            "summary": "Source tests and real network behavior are separate.",
+            "items": [
+              "Unit/UI coverage uses mocked provider integrations for routes, catalog validation, ranking, persistence and player lifecycle.",
+              "Production smoke check loads built JS, CSS and catalog assets.",
+              "Real guest playback for Facebook/TikTok is not verified; source reports network/proxy blockers in earlier tests.",
+              "Manual check: fresh signed-out profile, native Play, observable advancing media; test unavailable links and timeout; preserve YouTube regression coverage."
+            ],
+            "refs": [
+              {
+                "label": "PROGRESS.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/PROGRESS.md"
+              },
+              {
+                "label": "docs/facebook-guest.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/facebook-guest.md"
+              },
+              {
+                "label": "docs/tiktok-guest.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/docs/tiktok-guest.md"
+              }
+            ]
+          },
+          {
+            "id": "diagnostics",
+            "title": "Troubleshooting",
+            "summary": "Do not interpret a timeout as proof of a specific cause.",
+            "items": [
+              "Check external provider availability, embed permission, browser privacy or network; use retry or original platform link.",
+              "Player diagnostics report frame load/initialization and official TikTok error code when available, not confirmed guest access.",
+              "For Live discovery, check restricted key, origin, quota and region; Guest fallback remains available."
+            ],
+            "refs": [
+              {
+                "label": "PROGRESS.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/PROGRESS.md"
+              },
+              {
+                "label": "README.md",
+                "url": "https://github.com/huynhngocsonuit2000github/entertainment/blob/f038b2586aca66d112b553afc0acf744a784544a/README.md"
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "diagrams": [
@@ -336,7 +821,8 @@
         }
       ],
       "width": 900,
-      "height": 450
+      "height": 450,
+      "type": "System context"
     },
     {
       "id": "lifecycle",
@@ -459,7 +945,8 @@
         }
       ],
       "width": 780,
-      "height": 380
+      "height": 380,
+      "type": "State machine"
     },
     {
       "id": "publication",
@@ -556,109 +1043,806 @@
         }
       ],
       "width": 860,
-      "height": 415
+      "height": 415,
+      "type": "Data flow"
     },
     {
-      "id": "media",
-      "title": "Media player concept",
-      "summary": "Illustrative browser-only flow; not a verified runtime diagram.",
+      "id": "factory-containers",
+      "title": "Factory · container boundaries",
+      "summary": "Proposed C4-style container view. No local service has been verified end to end.",
       "nodes": [
         {
-          "id": "input",
-          "label": "Video input",
-          "sub": "Link or catalog",
-          "x": 35,
-          "y": 35,
+          "id": "user",
+          "label": "Owner",
+          "sub": "Human approval",
+          "x": 30,
+          "y": 30,
           "kind": "experience"
         },
         {
-          "id": "parse",
-          "label": "Normalize",
-          "sub": "Validate media ID",
-          "x": 310,
-          "y": 35,
-          "kind": "service"
+          "id": "chat",
+          "label": "ChatGPT",
+          "sub": "Discussion and planning",
+          "x": 340,
+          "y": 30,
+          "kind": "experience"
         },
         {
-          "id": "player",
-          "label": "Embed player",
-          "sub": "Provider API",
-          "x": 585,
-          "y": 35,
-          "kind": "service"
+          "id": "atlas",
+          "label": "Atlas",
+          "sub": "Public documentation",
+          "x": 650,
+          "y": 30,
+          "kind": "experience"
         },
         {
-          "id": "errors",
-          "label": "Unavailable",
-          "sub": "Show clear feedback",
-          "x": 585,
-          "y": 170,
-          "kind": "delivery"
-        },
-        {
-          "id": "queue",
-          "label": "Playback queue",
-          "sub": "Previous · next",
-          "x": 310,
-          "y": 170,
+          "id": "registry",
+          "label": "Knowledge repository",
+          "sub": "Versioned context",
+          "x": 30,
+          "y": 145,
           "kind": "knowledge"
         },
         {
-          "id": "ui",
-          "label": "Player controls",
-          "sub": "State & interactions",
-          "x": 35,
-          "y": 170,
+          "id": "handler",
+          "label": "Handler",
+          "sub": "Deterministic ingestion",
+          "x": 340,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "queue",
+          "label": "Jira / n8n",
+          "sub": "Task orchestration",
+          "x": 650,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "sync",
+          "label": "Synchronizer",
+          "sub": "Merged evidence",
+          "x": 30,
+          "y": 260,
+          "kind": "knowledge"
+        },
+        {
+          "id": "source",
+          "label": "Source repository",
+          "sub": "Review and merge",
+          "x": 340,
+          "y": 260,
+          "kind": "delivery"
+        },
+        {
+          "id": "runner",
+          "label": "Runner / workers",
+          "sub": "Isolated execution",
+          "x": 650,
+          "y": 260,
+          "kind": "service"
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "chat",
+          "label": "Discuss"
+        },
+        {
+          "from": "user",
+          "to": "atlas",
+          "label": "Read"
+        },
+        {
+          "from": "chat",
+          "to": "registry",
+          "label": "Read / publish"
+        },
+        {
+          "from": "registry",
+          "to": "atlas",
+          "label": "Public export"
+        },
+        {
+          "from": "registry",
+          "to": "handler",
+          "label": "Approved"
+        },
+        {
+          "from": "handler",
+          "to": "queue",
+          "label": "Provision"
+        },
+        {
+          "from": "queue",
+          "to": "runner",
+          "label": "Dispatch"
+        },
+        {
+          "from": "runner",
+          "to": "source",
+          "label": "PR"
+        },
+        {
+          "from": "source",
+          "to": "sync",
+          "label": "Merge"
+        },
+        {
+          "from": "sync",
+          "to": "registry",
+          "label": "Revise"
+        }
+      ],
+      "width": 940,
+      "height": 370,
+      "type": "C4 container"
+    },
+    {
+      "id": "media",
+      "title": "Entertainment · browser context",
+      "summary": "Source-grounded C4-style context. External playback is unverified.",
+      "nodes": [
+        {
+          "id": "viewer",
+          "label": "Viewer",
+          "sub": "Browse and watch",
+          "x": 30,
+          "y": 30,
           "kind": "experience"
         },
         {
-          "id": "storage",
-          "label": "Browser storage",
-          "sub": "Local preferences",
-          "x": 310,
-          "y": 300,
+          "id": "app",
+          "label": "React application",
+          "sub": "Static Pages shell",
+          "x": 340,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "provider",
+          "label": "YouTube",
+          "sub": "Official external APIs",
+          "x": 650,
+          "y": 30,
+          "kind": "delivery"
+        },
+        {
+          "id": "catalog",
+          "label": "Bundled catalogs",
+          "sub": "Guest discovery",
+          "x": 30,
+          "y": 145,
+          "kind": "knowledge"
+        },
+        {
+          "id": "state",
+          "label": "LocalStorage",
+          "sub": "Library and profile",
+          "x": 340,
+          "y": 145,
+          "kind": "knowledge"
+        },
+        {
+          "id": "external",
+          "label": "Experimental providers",
+          "sub": "Meta / TikTok",
+          "x": 650,
+          "y": 145,
+          "kind": "delivery"
+        }
+      ],
+      "edges": [
+        {
+          "from": "viewer",
+          "to": "app",
+          "label": "Interact"
+        },
+        {
+          "from": "app",
+          "to": "provider",
+          "label": "Embed / API"
+        },
+        {
+          "from": "catalog",
+          "to": "app",
+          "label": "Read"
+        },
+        {
+          "from": "app",
+          "to": "state",
+          "label": "Persist"
+        },
+        {
+          "from": "app",
+          "to": "external",
+          "label": "Opt-in"
+        }
+      ],
+      "width": 940,
+      "height": 255,
+      "type": "C4 context"
+    },
+    {
+      "id": "discovery",
+      "title": "Discovery & recommendation flow",
+      "summary": "Guest path and optional Live path; local signals and provider fallback.",
+      "nodes": [
+        {
+          "id": "home",
+          "label": "Home / Explore",
+          "sub": "Filters and query",
+          "x": 30,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "mode",
+          "label": "Source selection",
+          "sub": "Guest default",
+          "x": 340,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "live",
+          "label": "Live Data API",
+          "sub": "Opt-in key",
+          "x": 650,
+          "y": 30,
+          "kind": "delivery"
+        },
+        {
+          "id": "profile",
+          "label": "Local signals",
+          "sub": "History and interests",
+          "x": 30,
+          "y": 145,
+          "kind": "knowledge"
+        },
+        {
+          "id": "guest",
+          "label": "Guest catalog",
+          "sub": "Validate and rank",
+          "x": 340,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "fallback",
+          "label": "Guest fallback",
+          "sub": "On provider failure",
+          "x": 650,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "cards",
+          "label": "Result grid",
+          "sub": "Stable pagination",
+          "x": 30,
+          "y": 260,
+          "kind": "experience"
+        },
+        {
+          "id": "watch",
+          "label": "Watch queue",
+          "sub": "Selected result",
+          "x": 340,
+          "y": 260,
+          "kind": "service"
+        },
+        {
+          "id": "iframe",
+          "label": "Official iframe",
+          "sub": "Playback boundary",
+          "x": 650,
+          "y": 260,
+          "kind": "delivery"
+        }
+      ],
+      "edges": [
+        {
+          "from": "home",
+          "to": "mode",
+          "label": "Browse"
+        },
+        {
+          "from": "mode",
+          "to": "guest",
+          "label": "Guest"
+        },
+        {
+          "from": "mode",
+          "to": "live",
+          "label": "Live"
+        },
+        {
+          "from": "profile",
+          "to": "guest",
+          "label": "Rank"
+        },
+        {
+          "from": "live",
+          "to": "fallback",
+          "label": "Failure"
+        },
+        {
+          "from": "fallback",
+          "to": "guest",
+          "label": "Local"
+        },
+        {
+          "from": "guest",
+          "to": "cards",
+          "label": "Results"
+        },
+        {
+          "from": "live",
+          "to": "cards",
+          "label": "Results"
+        },
+        {
+          "from": "cards",
+          "to": "watch",
+          "label": "Select"
+        },
+        {
+          "from": "watch",
+          "to": "iframe",
+          "label": "Load"
+        }
+      ],
+      "width": 940,
+      "height": 370,
+      "type": "Data flow"
+    },
+    {
+      "id": "player-state",
+      "title": "YouTube playback lifecycle",
+      "summary": "Conceptual state transitions derived from player architecture; not a literal exported state machine.",
+      "nodes": [
+        {
+          "id": "load",
+          "label": "Loading",
+          "sub": "Create embed",
+          "x": 30,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "ready",
+          "label": "Ready",
+          "sub": "API initialized",
+          "x": 340,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "play",
+          "label": "Playing",
+          "sub": "History evidence",
+          "x": 650,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "retry",
+          "label": "Retry",
+          "sub": "New attempt",
+          "x": 30,
+          "y": 145,
+          "kind": "experience"
+        },
+        {
+          "id": "error",
+          "label": "Unavailable / stalled",
+          "sub": "Show fallback",
+          "x": 340,
+          "y": 145,
+          "kind": "delivery"
+        },
+        {
+          "id": "end",
+          "label": "Ended",
+          "sub": "Queue navigation",
+          "x": 650,
+          "y": 145,
+          "kind": "service"
+        }
+      ],
+      "edges": [
+        {
+          "from": "load",
+          "to": "ready",
+          "label": "Ready"
+        },
+        {
+          "from": "ready",
+          "to": "play",
+          "label": "Play"
+        },
+        {
+          "from": "load",
+          "to": "error",
+          "label": "Timeout/error"
+        },
+        {
+          "from": "error",
+          "to": "retry",
+          "label": "Retry"
+        },
+        {
+          "from": "retry",
+          "to": "load",
+          "label": "Reload"
+        },
+        {
+          "from": "play",
+          "to": "end",
+          "label": "Ended"
+        },
+        {
+          "from": "end",
+          "to": "load",
+          "label": "Auto-next"
+        }
+      ],
+      "width": 940,
+      "height": 255,
+      "type": "State machine"
+    },
+    {
+      "id": "provider-sequence",
+      "title": "Experimental provider message flow",
+      "summary": "TikTok checks exact origin and active iframe source; Facebook only has observable frame loading. Neither proves guest playback.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "Browser UI",
+          "sub": "Opt-in required",
+          "x": 30,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "frame",
+          "label": "Provider iframe",
+          "sub": "External origin",
+          "x": 340,
+          "y": 30,
+          "kind": "delivery"
+        },
+        {
+          "id": "events",
+          "label": "Observable events",
+          "sub": "Load / message",
+          "x": 650,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "gate",
+          "label": "TikTok validation",
+          "sub": "Origin + source",
+          "x": 30,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "status",
+          "label": "Player state",
+          "sub": "Validated messages",
+          "x": 340,
+          "y": 145,
+          "kind": "knowledge"
+        },
+        {
+          "id": "diag",
+          "label": "Diagnostics",
+          "sub": "Timeout / error",
+          "x": 650,
+          "y": 145,
+          "kind": "delivery"
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "frame",
+          "label": "Mount"
+        },
+        {
+          "from": "frame",
+          "to": "events",
+          "label": "Event"
+        },
+        {
+          "from": "events",
+          "to": "gate",
+          "label": "TikTok"
+        },
+        {
+          "from": "gate",
+          "to": "status",
+          "label": "Valid"
+        },
+        {
+          "from": "events",
+          "to": "diag",
+          "label": "Load / timeout"
+        },
+        {
+          "from": "status",
+          "to": "ui",
+          "label": "Render"
+        }
+      ],
+      "width": 940,
+      "height": 255,
+      "type": "Sequence flow"
+    },
+    {
+      "id": "storage-map",
+      "title": "Browser persistence model",
+      "summary": "Logical storage map; not a SQL schema. Independent provider keys and catalog imports.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "App shell",
+          "sub": "Settings and actions",
+          "x": 30,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "library",
+          "label": "Personal library",
+          "sub": "History / playlists",
+          "x": 340,
+          "y": 30,
+          "kind": "knowledge"
+        },
+        {
+          "id": "rec",
+          "label": "Recommendations",
+          "sub": "Signals and feedback",
+          "x": 650,
+          "y": 30,
+          "kind": "knowledge"
+        },
+        {
+          "id": "guest",
+          "label": "Guest / Shorts",
+          "sub": "Catalog overrides",
+          "x": 30,
+          "y": 145,
+          "kind": "knowledge"
+        },
+        {
+          "id": "fb",
+          "label": "Facebook library",
+          "sub": "Separate local state",
+          "x": 340,
+          "y": 145,
+          "kind": "knowledge"
+        },
+        {
+          "id": "tt",
+          "label": "TikTok library",
+          "sub": "Separate local state",
+          "x": 650,
+          "y": 145,
           "kind": "knowledge"
         }
       ],
       "edges": [
         {
-          "from": "input",
-          "to": "parse",
-          "label": "Select"
-        },
-        {
-          "from": "parse",
-          "to": "player",
-          "label": "Load"
-        },
-        {
-          "from": "player",
-          "to": "errors",
-          "label": "Error"
-        },
-        {
-          "from": "player",
-          "to": "queue",
-          "label": "Ended"
-        },
-        {
-          "from": "queue",
-          "to": "ui",
-          "label": "Update"
+          "from": "ui",
+          "to": "library",
+          "label": "Persist"
         },
         {
           "from": "ui",
-          "to": "queue",
-          "label": "Navigate"
+          "to": "rec",
+          "label": "Persist"
         },
         {
-          "from": "queue",
-          "to": "storage",
-          "label": "Save"
+          "from": "ui",
+          "to": "guest",
+          "label": "Import"
+        },
+        {
+          "from": "ui",
+          "to": "fb",
+          "label": "Opt-in"
+        },
+        {
+          "from": "ui",
+          "to": "tt",
+          "label": "Opt-in"
         }
       ],
-      "width": 845,
-      "height": 405
+      "width": 940,
+      "height": 255,
+      "type": "Data model"
+    },
+    {
+      "id": "module-deps",
+      "title": "Module dependency map",
+      "summary": "Logical dependencies from architecture documentation; not a static import graph.",
+      "nodes": [
+        {
+          "id": "shell",
+          "label": "Shell / router",
+          "sub": "src/app.tsx",
+          "x": 30,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "discover",
+          "label": "Discovery UI",
+          "sub": "Browse and search",
+          "x": 340,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "player",
+          "label": "Watch / player",
+          "sub": "Playback",
+          "x": 650,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "catalog",
+          "label": "Catalog / ranking",
+          "sub": "Guest data",
+          "x": 30,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "api",
+          "label": "YouTube data",
+          "sub": "Live provider",
+          "x": 340,
+          "y": 145,
+          "kind": "delivery"
+        },
+        {
+          "id": "library",
+          "label": "Library data",
+          "sub": "Local persistence",
+          "x": 650,
+          "y": 145,
+          "kind": "knowledge"
+        }
+      ],
+      "edges": [
+        {
+          "from": "shell",
+          "to": "discover",
+          "label": "Route"
+        },
+        {
+          "from": "shell",
+          "to": "player",
+          "label": "Route"
+        },
+        {
+          "from": "discover",
+          "to": "catalog",
+          "label": "Guest"
+        },
+        {
+          "from": "discover",
+          "to": "api",
+          "label": "Live"
+        },
+        {
+          "from": "discover",
+          "to": "library",
+          "label": "Signals"
+        },
+        {
+          "from": "player",
+          "to": "library",
+          "label": "History"
+        }
+      ],
+      "width": 940,
+      "height": 255,
+      "type": "Dependency map"
+    },
+    {
+      "id": "release-flow",
+      "title": "Delivery and verification",
+      "summary": "Repository workflow design; actual latest CI result and runtime playback must be verified separately.",
+      "nodes": [
+        {
+          "id": "pr",
+          "label": "Pull request",
+          "sub": "Review",
+          "x": 30,
+          "y": 30,
+          "kind": "experience"
+        },
+        {
+          "id": "ci",
+          "label": "CI checks",
+          "sub": "Type / lint / tests",
+          "x": 340,
+          "y": 30,
+          "kind": "service"
+        },
+        {
+          "id": "main",
+          "label": "Main",
+          "sub": "Merged source",
+          "x": 650,
+          "y": 30,
+          "kind": "knowledge"
+        },
+        {
+          "id": "pages",
+          "label": "GitHub Pages",
+          "sub": "Static site",
+          "x": 30,
+          "y": 145,
+          "kind": "delivery"
+        },
+        {
+          "id": "build",
+          "label": "Production build",
+          "sub": "Base path and smoke",
+          "x": 340,
+          "y": 145,
+          "kind": "service"
+        },
+        {
+          "id": "manual",
+          "label": "Manual acceptance",
+          "sub": "Actual playback",
+          "x": 650,
+          "y": 145,
+          "kind": "experience"
+        }
+      ],
+      "edges": [
+        {
+          "from": "pr",
+          "to": "ci",
+          "label": "Validate"
+        },
+        {
+          "from": "ci",
+          "to": "main",
+          "label": "Merge"
+        },
+        {
+          "from": "main",
+          "to": "build",
+          "label": "Build"
+        },
+        {
+          "from": "build",
+          "to": "pages",
+          "label": "Deploy"
+        },
+        {
+          "from": "pages",
+          "to": "manual",
+          "label": "Verify"
+        }
+      ],
+      "width": 940,
+      "height": 255,
+      "type": "Delivery flow"
     }
   ],
   "sections": [
@@ -670,6 +1854,11 @@
     {
       "id": "product",
       "label": "Product & features",
+      "group": "Product"
+    },
+    {
+      "id": "journeys",
+      "label": "User journeys & rules",
       "group": "Product"
     },
     {
@@ -688,6 +1877,21 @@
       "group": "Technical"
     },
     {
+      "id": "interfaces",
+      "label": "API & integrations",
+      "group": "Technical"
+    },
+    {
+      "id": "data",
+      "label": "Data & state",
+      "group": "Technical"
+    },
+    {
+      "id": "quality",
+      "label": "Quality & operations",
+      "group": "Technical"
+    },
+    {
       "id": "roadmap",
       "label": "Roadmap",
       "group": "Management"
@@ -701,6 +1905,56 @@
       "id": "publishing",
       "label": "Knowledge publishing",
       "group": "Reference"
+    },
+    {
+      "id": "history",
+      "label": "Version history",
+      "group": "Reference"
+    },
+    {
+      "id": "protocol",
+      "label": "AI knowledge protocol",
+      "group": "Reference"
+    }
+  ],
+  "history": [
+    {
+      "revision": 2,
+      "title": "Source-grounded knowledge expansion",
+      "description": "Entertainment V12 public source snapshot, detailed reference pages, richer diagrams, knowledge protocol and validation. No runtime verification.",
+      "source": "f038b2586aca66d112b553afc0acf744a784544a"
+    },
+    {
+      "revision": 1,
+      "title": "Atlas portal foundation",
+      "description": "Static public preview, two project views and four diagrams.",
+      "source": "deff39af88a1d2b8c1024bf380a601bfb8159dd8"
+    }
+  ],
+  "protocol": [
+    {
+      "title": "Read",
+      "description": "Resolve the canonical project ID; read current registry, knowledge revision, source commit and relevant sections. Verify source HEAD if the question depends on current behavior."
+    },
+    {
+      "title": "Discuss",
+      "description": "Answer product and technical questions using cited evidence; label implementation, design, experimental, unknown and runtime verification separately."
+    },
+    {
+      "title": "Propose",
+      "description": "Analyze scope, impact, dependencies, acceptance and tests; request missing material evidence when necessary. A conversation is not an execution approval."
+    },
+    {
+      "title": "Edit docs",
+      "description": "Update reviewed document content, structured graph data, source references and revision together. Do not mix unapproved feature proposals into implemented capability claims."
+    },
+    {
+      "title": "Publish",
+      "description": "Only explicit approval of the exact final requirement permits executable publication; use create-only immutable IDs, read back commit and content. Public portal contains no executable approved requests."
+    },
+    {
+      "title": "Refresh",
+      "description": "Compare source SHA, inspect merged changes and update only affected evidence. Require review before public export; do not automatically claim new behavior."
     }
   ]
 }
