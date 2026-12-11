@@ -76,11 +76,13 @@ function approve(d,snapshot,knowledgeSha,hash,schemas,exact,at){
 }
 
 function parseApproved(raw){const v=JSON.parse(raw);if(v.status!=="approved"||raw!==canonical(v)+"\n")throw Error("Approved file must be canonical JSON plus LF");return v}
-module.exports={canonical,payload,statement,expectedPath,validate,approve,parseApproved,hash,schemas};
+function decodeUtf8(bytes){return new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(bytes)}
+function parseApprovedBytes(bytes){return parseApproved(decodeUtf8(bytes))}
+module.exports={canonical,payload,statement,expectedPath,validate,approve,parseApproved,parseApprovedBytes,decodeUtf8,hash,schemas};
 if(require.main===module){try{
   const [cmd,file,snapshotFile,knowledgeSha,exact,at]=process.argv.slice(2);
   if(!["hash","validate","approve"].includes(cmd)||!file||!snapshotFile||!knowledgeSha)throw Error("Usage: node scripts/requirement-v2.cjs <hash|validate|approve> <requirement.json> <pinned-knowledge.json> <pinned-knowledge-commit> [exact-approval-statement] [UTC-time]");
-  const raw=fs.readFileSync(file,"utf8"),parsed=JSON.parse(raw),v=parsed.status==="approved"?parseApproved(raw):parsed;
+  const raw=decodeUtf8(fs.readFileSync(file)),parsed=JSON.parse(raw),v=parsed.status==="approved"?parseApproved(raw):parsed;
   const snapshot=JSON.parse(fs.readFileSync(snapshotFile,"utf8"));
   if(cmd==="approve"){process.stdout.write(canonical(approve(v,snapshot,knowledgeSha,hash,schemas,exact,at))+"\n")}
   else{console.log(JSON.stringify(validate(v,snapshot,knowledgeSha,hash,schemas),null,2))}

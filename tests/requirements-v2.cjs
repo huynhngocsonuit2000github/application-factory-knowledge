@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
-const {validate,approve,parseApproved,canonical,payload,expectedPath,hash,schemas}=require("../scripts/requirement-v2.cjs");
+const {validate,approve,parseApproved,parseApprovedBytes,canonical,payload,expectedPath,hash,schemas}=require("../scripts/requirement-v2.cjs");
 const read=p=>JSON.parse(fs.readFileSync(path.join(__dirname,"..",p),"utf8"));
 const draft=read("templates/requirement.v2.draft.json"),snapshot=read("tests/fixtures/knowledge-rev4.json"),pin=draft.knowledgeCommit;
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -12,6 +12,9 @@ assert.equal(hash(canonical({b:1,a:2})),hash(canonical({a:2,b:1})));
 const approved=approve(draft,snapshot,pin,hash,schemas,d.approvalStatement,"2026-12-01T12:00:00Z");
 assert.equal(check(approved).payloadHash,d.payloadHash);
 const bytes=canonical(approved)+"\n";assert.deepEqual(parseApproved(bytes),approved);
+assert.equal(d.payloadHash,"b3f6d4ebf04c8a4f2141b7e62a538ceec89525880f70d0097a11546f187ec719");
+assert.equal(fs.readFileSync(path.join(__dirname,"../templates/requirement.approved.example.json"),"utf8"),bytes);
+assert.deepEqual(parseApprovedBytes(Buffer.from(bytes,"utf8")),approved);
 assert.equal(expectedPath(approved),"requirements/approved/entertainment/REQ-12345678-1234-4234-8234-123456789abc/v0001.json");
 const v2={...draft,version:2,supersedes:1};assert.notEqual(check(v2).payloadHash,d.payloadHash);
 const single=clone(draft);single.tasks=single.tasks.slice(0,1);single.impactedModules=["library","new-playlist-module"];assert.equal(check(single).topologicalOrder.length,1);
@@ -27,6 +30,7 @@ v=>v.version=2,v=>v.supersedes=1,v=>v.extra=true,v=>v.title="\ud800",v=>v.tasks=
 ]){const v=clone(approved);mutate(v);reject(()=>check(v))}
 reject(()=>approve(draft,snapshot,pin,hash,schemas,"OK","2026-12-01T12:00:00Z"));
 reject(()=>parseApproved(JSON.stringify(approved,null,2)+"\n"));reject(()=>parseApproved(bytes.replace(/\n$/,"\r\n")));reject(()=>parseApproved('{"status":"draft",'+bytes.slice(1)));reject(()=>parseApproved("\ufeff"+bytes));
+reject(()=>parseApprovedBytes(Buffer.concat([Buffer.from(bytes.slice(0,-2)),Buffer.from([0xff]),Buffer.from("}\n")])));
 reject(()=>validate(draft,snapshot,"0".repeat(40),hash,schemas));
 const tamper=clone(draft);tamper.tasks[0].dependsOn=["TASK-002"];reject(()=>check(tamper));
 const bad=clone(draft);bad.tasks[1].id=bad.tasks[0].id;reject(()=>check(bad));

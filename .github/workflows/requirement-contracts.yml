@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -20,3 +22,8 @@ jobs:
       - run: node scripts/validate-requirement.cjs templates/requirement.draft.json
       - run: node tests/contracts.cjs
       - run: node tests/requirements-v2.cjs
+      - run: node tests/approved-inbox.cjs
+      - run: node scripts/validate-approved-inbox.cjs
+        env:
+          INBOX_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          INBOX_PUBLICATION_PR: ${{ github.event_name == 'pull_request' }}

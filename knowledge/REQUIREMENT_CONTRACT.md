@@ -24,3 +24,6 @@ Legacy: `node scripts/validate-requirement.cjs templates/requirement.draft.json`
 V2 sample: `node scripts/requirement-v2.cjs validate templates/requirement.v2.draft.json tests/fixtures/knowledge-rev4.json 258d99abf7b325a8b8df833b7a45cdfe853664de`.
 Real work: obtain pinned docs/knowledge.json at knowledgeCommit, verify registry/source freshness, run hash, obtain exact approval, then approve and validate canonical output.
 Tests: `node tests/contracts.cjs`, `node tests/requirements-v2.cjs`, `node scripts/build-context.cjs --check`, `node docs/validate.cjs`.
+
+## Inbox checks and cross-language fixture
+`templates/requirement.approved.example.json` is synthetic, never eligible for publication; its ID is reserved. Expected sample hash: `b3f6d4ebf04c8a4f2141b7e62a538ceec89525880f70d0097a11546f187ec719`. Node and an independent Python implementation agree on the canonical payload hash. Run `node scripts/validate-approved-inbox.cjs` on a full Git checkout to validate actual tracked inbox files, historical snapshot pins and version continuity. CI also rejects edits/deletes and mixed or multi-file publication PRs. This is a content check, not GitHub actor provenance verification. Maximum approved file size is 2 MiB. Run `node tests/approved-inbox.cjs` for regression tests.
