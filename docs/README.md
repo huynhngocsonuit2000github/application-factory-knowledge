@@ -1,6 +1,6 @@
 # Atlas V2 — reviewed public knowledge projection
 
-The site is public and serves static documents from docs/ on main. It is not the private canonical knowledge store. Do not add private data, credentials, internal Jira mapping, actual approved requirements, or runtime logs. Existing POC file is not executable.
+The site is public and serves static documents from docs/ on main. It is not the private canonical knowledge store. Do not add private data, credentials, internal Jira mapping, copies of actual approved requirement files, or runtime logs. Existing POC file is not executable.
 
 Read ../AGENTS.md and ../PROJECTS.json before editing. The rendering contract is knowledge.json (schemaVersion 1). Each application has stable projectId, route id, source repository/branch/commit, product features, modules, detail pages, decisions and diagrams. Revision and history track content changes separately from source releases. Source-grounded entries must cite public pinned references. Experimental and proposed behavior must remain labeled.
 
@@ -10,3 +10,6 @@ Private canonical store, reviewed automated export, Jira/worker and post-merge A
 
 ## V3 AI owner workspace
 Stable feature/module IDs, topic packs, contextual prompts, logical impact explorer and clickable diagram nodes. Edit docs/knowledge.json, regenerate with node scripts/build-context.cjs, verify with --check and node docs/validate.cjs. Public drafts validate using node tests/contracts.cjs; no execution enabled.
+
+## Approved Requirements viewer
+The Management navigation includes a read-only Approved Requirements page. It discovers canonical public inbox paths for the selected project from a pinned current-main tree and fetches those exact public JSON files at that commit. It displays only title, objective, IDs, version, recorded approval time, tasks/dependencies and pinned links; no private data, credentials, operational receipts or Jira status. This is a browsing convenience, not the trusted Factory Central ingress validator. Public GitHub network/API limits are shown as errors with a repository fallback link. No new generated files are required in single-file publication PRs. UI-only navigation changes do not change the knowledge snapshot revision.
