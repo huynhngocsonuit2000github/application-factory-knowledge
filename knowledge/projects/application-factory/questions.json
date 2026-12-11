@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectId": "application-factory",
-  "revision": 4,
+  "revision": 5,
   "visibility": "public",
   "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
   "questions": [
@@ -14,6 +14,16 @@
       "q": "How does ChatGPT retrieve knowledge?",
       "answer": "Read registry and the selected project index; choose relevant topics and verify source drift.",
       "section": "workspace"
+    },
+    {
+      "q": "How large is a feature ticket?",
+      "answer": "One substantial end-to-end capability per ticket. AI owns implementation steps; dependencies reflect genuine prerequisite outcomes.",
+      "section": "protocol"
+    },
+    {
+      "q": "Does a public approved file automatically execute?",
+      "answer": "No. Factory Central must verify provenance, hash, mapping and local enablement; Jira manual review is required.",
+      "section": "protocol"
     }
   ]
 }

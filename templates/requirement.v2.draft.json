@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "2.0",
+  "id": "REQ-12345678-1234-4234-8234-123456789abc",
+  "version": 1,
+  "supersedes": null,
+  "projectId": "entertainment",
+  "sourceRepository": "huynhngocsonuit2000github/entertainment",
+  "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
+  "knowledgeCommit": "258d99abf7b325a8b8df833b7a45cdfe853664de",
+  "knowledgeRevision": 4,
+  "title": "Synthetic feature planning example — not for execution",
+  "objective": "Demonstrate business feature decomposition, not authorize a real change.",
+  "scope": [
+    "Example playlist and library features"
+  ],
+  "outOfScope": [
+    "Actual implementation or Jira creation"
+  ],
+  "functionalRequirements": [
+    "Demonstrate coherent feature outcomes"
+  ],
+  "technicalRequirements": [
+    "Preserve existing interfaces and tests"
+  ],
+  "impactedModules": [
+    "library",
+    "watch-player",
+    "new-playlist-module"
+  ],
+  "newModules": [
+    "new-playlist-module"
+  ],
+  "acceptanceCriteria": [
+    "Each feature has an independently testable outcome"
+  ],
+  "testingRequirements": [
+    "Feature integration and regression tests"
+  ],
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "kind": "feature",
+      "title": "Playlist Management",
+      "description": "Illustrative end-to-end playlist feature.",
+      "deliverable": "A complete usable playlist capability.",
+      "scope": [
+        "Data model, UI, persistence and validation where relevant"
+      ],
+      "technicalRequirements": [
+        "Keep library compatibility"
+      ],
+      "moduleIds": [
+        "library",
+        "new-playlist-module"
+      ],
+      "dependsOn": [],
+      "acceptanceCriteria": [
+        "A user can create, edit and delete a playlist"
+      ],
+      "tests": [
+        "Cover persistence, empty state and invalid names"
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "kind": "feature",
+      "title": "Playlist Playback",
+      "description": "Illustrative end-to-end playback feature.",
+      "deliverable": "A complete usable playback flow.",
+      "scope": [
+        "Playback UI, integration, errors and tests"
+      ],
+      "technicalRequirements": [
+        "Preserve existing player behavior"
+      ],
+      "moduleIds": [
+        "watch-player",
+        "new-playlist-module"
+      ],
+      "dependsOn": [
+        "TASK-001"
+      ],
+      "acceptanceCriteria": [
+        "A user can play and navigate an existing playlist"
+      ],
+      "tests": [
+        "Cover ordered playback, empty playlists and regression"
+      ]
+    }
+  ],
+  "status": "draft",
+  "payloadHash": null,
+  "approval": null
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectId": "application-factory",
-  "revision": 4,
+  "revision": 5,
   "visibility": "public",
   "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
   "diagrams": [
@@ -112,7 +112,7 @@
         {
           "from": "handler",
           "to": "jira",
-          "label": "Tasks"
+          "label": "Feature tickets"
         },
         {
           "from": "jira",
@@ -178,7 +178,7 @@
         },
         {
           "id": "handler",
-          "label": "Handler",
+          "label": "Requirement Sync",
           "sub": "Deterministic ingestion",
           "x": 340,
           "y": 145,
@@ -210,7 +210,7 @@
         },
         {
           "id": "runner",
-          "label": "Runner / workers",
+          "label": "Factory Central",
           "sub": "Isolated execution",
           "x": 650,
           "y": 260,
@@ -375,7 +375,7 @@
         {
           "from": "queue",
           "to": "run",
-          "label": "Dispatch"
+          "label": "Jira review"
         },
         {
           "from": "run",
@@ -405,7 +405,7 @@
         {
           "id": "private",
           "label": "Canonical knowledge",
-          "sub": "Private · versioned",
+          "sub": "Public-safe · versioned",
           "x": 45,
           "y": 45,
           "kind": "knowledge"

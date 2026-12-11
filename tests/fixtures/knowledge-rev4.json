@@ -1,0 +1,83 @@
+{
+  "revision": 4,
+  "projects": [
+    {
+      "projectId": "application-factory",
+      "source": {
+        "repository": "huynhngocsonuit2000github/application-factory-knowledge",
+        "branch": "main",
+        "commit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
+        "version": "Atlas V2 / Factory design",
+        "status": "Prior portal source pinned; local services not verified."
+      },
+      "moduleRecords": [
+        {
+          "id": "chatgpt"
+        },
+        {
+          "id": "knowledge"
+        },
+        {
+          "id": "atlas"
+        },
+        {
+          "id": "handler"
+        },
+        {
+          "id": "orchestration"
+        },
+        {
+          "id": "workers"
+        },
+        {
+          "id": "sync"
+        }
+      ]
+    },
+    {
+      "projectId": "entertainment",
+      "source": {
+        "repository": "huynhngocsonuit2000github/entertainment",
+        "branch": "main",
+        "commit": "f038b2586aca66d112b553afc0acf744a784544a",
+        "version": "12.0.0",
+        "status": "Merged source and repository documents reviewed; production playback not independently verified."
+      },
+      "moduleRecords": [
+        {
+          "id": "shell"
+        },
+        {
+          "id": "discovery-ui"
+        },
+        {
+          "id": "guest-catalog"
+        },
+        {
+          "id": "recommendations"
+        },
+        {
+          "id": "youtube-data"
+        },
+        {
+          "id": "watch-player"
+        },
+        {
+          "id": "feed-parser"
+        },
+        {
+          "id": "library"
+        },
+        {
+          "id": "facebook"
+        },
+        {
+          "id": "tiktok"
+        },
+        {
+          "id": "delivery"
+        }
+      ]
+    }
+  ]
+}

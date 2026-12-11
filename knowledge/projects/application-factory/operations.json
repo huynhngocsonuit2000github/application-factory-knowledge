@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectId": "application-factory",
-  "revision": 4,
+  "revision": 5,
   "visibility": "public",
   "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
   "quality": [
@@ -10,7 +10,7 @@
       "title": "Validation & reliability",
       "summary": "Proposed execution gates.",
       "items": [
-        "Validate schema, project mapping, source revision, unique task IDs and acyclic dependencies.",
+        "Validate schema, pinned source/knowledge, exact payload hash, publication provenance, local mapping, unique feature IDs and acyclic dependencies.",
         "Use durable idempotency ledger and reconcile ambiguous external results; release tasks after all links exist.",
         "Test restart at each write boundary, stale plans, duplicate polling, rejected inputs and partial provisioning.",
         "Public portal must use data-only content, safe references, valid graph IDs and no credentials."
@@ -23,7 +23,7 @@
       "summary": "Static site can be published without local services.",
       "items": [
         "Current portal uses branch-based GitHub Pages and no backend.",
-        "Private canonical repository and public export pipeline remain pending; source drift requires review before updating docs.",
+        "Public contract V2 available; Factory Central activation and provenance verification remain pending. Source drift requires review.",
         "Actual Jira/Runner/n8n E2E integration and worker compatibility not verified."
       ],
       "refs": []
@@ -38,12 +38,12 @@
     [
       "P1",
       "Knowledge registry and domain contracts",
-      "Public foundation; private canonical pending"
+      "Public knowledge foundation; V2 contract implemented"
     ],
     [
       "P2",
       "Discussion, requirement and approval protocol",
-      "Contract proposal"
+      "V2 approval protocol; Assistant update pending"
     ],
     [
       "P2A",
@@ -53,7 +53,7 @@
     [
       "P3–P5",
       "Handler, Jira, orchestration integration",
-      "Pending"
+      "Factory Central Requirement Sync, Jira and execution integration pending"
     ],
     [
       "P6–P9",
@@ -79,6 +79,18 @@
       "Publication boundary",
       "Public pages must contain only reviewed, public-safe content.",
       "Required"
+    ],
+    [
+      "D-04",
+      "Feature-level tickets",
+      "One substantial business capability per task; AI owns technical steps; preserve genuine dependencies.",
+      "Adopted"
+    ],
+    [
+      "D-05",
+      "Public-safe approved inbox",
+      "Public GitHub retains reviewed requirements; exact chat approval and independently verified merged-PR provenance; activation local only.",
+      "Contract implemented; integration pending"
     ]
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 4,
+  "revision": 5,
   "projects": [
     {
       "id": "factory",
@@ -9,7 +9,7 @@
       "icon": "layers",
       "tag": "Platform architecture",
       "state": "Architecture design · Portal live",
-      "description": "A proposed human-led product and technical workspace: ChatGPT discusses requirements, GitHub stores versioned knowledge, Atlas renders reviewed documents, and local services execute approved work.",
+      "description": "Human-led product and technical workflow: ChatGPT discusses and approves feature-level requirements, public GitHub stores reviewed knowledge and immutable public-safe requirements, Atlas renders documentation, and Factory Central is planned to provision Jira and coordinate local execution.",
       "stack": [
         "GitHub",
         "ChatGPT",
@@ -65,7 +65,7 @@
         [
           "Knowledge repository",
           "Canonical versioned context and publication boundary",
-          "Public preview only"
+          "Public knowledge + V2 contract; execution disabled"
         ],
         [
           "Atlas",
@@ -102,12 +102,12 @@
         [
           "P1",
           "Knowledge registry and domain contracts",
-          "Public foundation; private canonical pending"
+          "Public knowledge foundation; V2 contract implemented"
         ],
         [
           "P2",
           "Discussion, requirement and approval protocol",
-          "Contract proposal"
+          "V2 approval protocol; Assistant update pending"
         ],
         [
           "P2A",
@@ -117,7 +117,7 @@
         [
           "P3–P5",
           "Handler, Jira, orchestration integration",
-          "Pending"
+          "Factory Central Requirement Sync, Jira and execution integration pending"
         ],
         [
           "P6–P9",
@@ -143,6 +143,18 @@
           "Publication boundary",
           "Public pages must contain only reviewed, public-safe content.",
           "Required"
+        ],
+        [
+          "D-04",
+          "Feature-level tickets",
+          "One substantial business capability per task; AI owns technical steps; preserve genuine dependencies.",
+          "Adopted"
+        ],
+        [
+          "D-05",
+          "Public-safe approved inbox",
+          "Public GitHub retains reviewed requirements; exact chat approval and independently verified merged-PR provenance; activation local only.",
+          "Contract implemented; integration pending"
         ]
       ],
       "projectId": "application-factory",
@@ -161,7 +173,7 @@
             "summary": "Ask questions or propose changes without dispatching work.",
             "items": [
               "Resolve project identity → read latest approved knowledge → answer with sources and evidence status.",
-              "For a change: compare options, scope and impact, identify unknowns, propose tasks and tests.",
+              "For a change: compare options, scope and impact, identify unknowns, propose large end-to-end feature tasks and tests.",
               "User approves exact final plan before any executable requirement is published. Documentation edits do not authorize implementation."
             ],
             "refs": []
@@ -173,8 +185,8 @@
             "title": "Proposed interface contracts",
             "summary": "Boundaries are design contracts, not deployed APIs.",
             "items": [
-              "GitHub: pinned read of knowledge; create-only approved requirement; readback verification.",
-              "Handler → Jira: validated mapping, durable correlation ID, dependency links, receipt after provisioning.",
+              "GitHub: pinned knowledge reads; canonical create-only approved requirement via trusted merged PR; readback verification.",
+              "Factory Central → Jira: one ticket per large feature, local durable correlation, dependency links, non-executable review state.",
               "Orchestrator → Runner: authorized task, selected worker and isolated workspace; collect result and PR evidence.",
               "Synchronizer: merged source SHA → validated knowledge revision; public export through reviewed allowlist."
             ],
@@ -185,20 +197,20 @@
           {
             "id": "registry",
             "title": "Project knowledge model",
-            "summary": "Canonical private store is not yet provisioned.",
+            "summary": "Public canonical project knowledge and public-safe V2 requirement contract.",
             "items": [
               "Registry: stable project ID, source repository/branch, revision, source commit and verification status.",
               "Product, technical, UI/UX, engineering, operations, management, decisions, history and diagram records.",
-              "Public projection has separate reviewed fields; never mirror private requirement files, credentials or sensitive runtime logs."
+              "Atlas is a reviewed public projection; approved public-safe files live outside docs/. Never publish sensitive requirements, credentials, Jira keys or runtime logs."
             ],
             "refs": []
           },
           {
             "id": "state",
             "title": "Proposed requirement state",
-            "summary": "Approval, provisioning and delivery are separate.",
+            "summary": "V2 approval, trusted publication, provisioning and delivery are separate.",
             "items": [
-              "Draft → approved immutable payload → validation → provisioning → receipt.",
+              "Draft → exact hash-bound chat approval → immutable trusted merged PR → local validation → Jira feature tickets → manual Jira review.",
               "Track rejected, retry-pending and reconcile-required states locally; avoid blind retries after ambiguous writes.",
               "Execution status belongs to task system; merged evidence updates knowledge, not merely an opened PR."
             ],
@@ -211,7 +223,7 @@
             "title": "Validation & reliability",
             "summary": "Proposed execution gates.",
             "items": [
-              "Validate schema, project mapping, source revision, unique task IDs and acyclic dependencies.",
+              "Validate schema, pinned source/knowledge, exact payload hash, publication provenance, local mapping, unique feature IDs and acyclic dependencies.",
               "Use durable idempotency ledger and reconcile ambiguous external results; release tasks after all links exist.",
               "Test restart at each write boundary, stale plans, duplicate polling, rejected inputs and partial provisioning.",
               "Public portal must use data-only content, safe references, valid graph IDs and no credentials."
@@ -224,7 +236,7 @@
             "summary": "Static site can be published without local services.",
             "items": [
               "Current portal uses branch-based GitHub Pages and no backend.",
-              "Private canonical repository and public export pipeline remain pending; source drift requires review before updating docs.",
+              "Public contract V2 available; Factory Central activation and provenance verification remain pending. Source drift requires review.",
               "Actual Jira/Runner/n8n E2E integration and worker compatibility not verified."
             ],
             "refs": []
@@ -257,7 +269,7 @@
           "id": "knowledge",
           "name": "Knowledge repository",
           "description": "Canonical versioned context and publication boundary",
-          "evidence": "Public preview only",
+          "evidence": "Public knowledge and V2 requirement contract; handler not activated",
           "status": "public-projection",
           "dependsOn": [],
           "relationType": "logical; not a measured import graph",
@@ -296,7 +308,7 @@
         {
           "id": "handler",
           "name": "Requirement Handler",
-          "description": "Proposed deterministic validation and task materialization",
+          "description": "Planned Factory Central deterministic requirement validation and Jira feature provisioning",
           "evidence": "Planned",
           "status": "planned",
           "dependsOn": [
@@ -407,7 +419,7 @@
         {
           "id": "approval-gate",
           "name": "Approval gate",
-          "description": "A proposed contract separating discussion from execution.",
+          "description": "Exact hash-bound chat approval and trusted merged-PR publication contract; operational verification pending.",
           "status": "design-or-partial",
           "moduleIds": [
             "chatgpt",
@@ -487,6 +499,16 @@
           "q": "How does ChatGPT retrieve knowledge?",
           "answer": "Read registry and the selected project index; choose relevant topics and verify source drift.",
           "section": "workspace"
+        },
+        {
+          "q": "How large is a feature ticket?",
+          "answer": "One substantial end-to-end capability per ticket. AI owns implementation steps; dependencies reflect genuine prerequisite outcomes.",
+          "section": "protocol"
+        },
+        {
+          "q": "Does a public approved file automatically execute?",
+          "answer": "No. Factory Central must verify provenance, hash, mapping and local enablement; Jira manual review is required.",
+          "section": "protocol"
         }
       ],
       "contextPath": "knowledge/projects/application-factory/INDEX.json"
@@ -1452,7 +1474,7 @@
         {
           "from": "handler",
           "to": "jira",
-          "label": "Tasks"
+          "label": "Feature tickets"
         },
         {
           "from": "jira",
@@ -1581,7 +1603,7 @@
         {
           "from": "queue",
           "to": "run",
-          "label": "Dispatch"
+          "label": "Jira review"
         },
         {
           "from": "run",
@@ -1611,7 +1633,7 @@
         {
           "id": "private",
           "label": "Canonical knowledge",
-          "sub": "Private · versioned",
+          "sub": "Public-safe · versioned",
           "x": 45,
           "y": 45,
           "kind": "knowledge"
@@ -1740,7 +1762,7 @@
         },
         {
           "id": "handler",
-          "label": "Handler",
+          "label": "Requirement Sync",
           "sub": "Deterministic ingestion",
           "x": 340,
           "y": 145,
@@ -1772,7 +1794,7 @@
         },
         {
           "id": "runner",
-          "label": "Runner / workers",
+          "label": "Factory Central",
           "sub": "Isolated execution",
           "x": 650,
           "y": 260,
@@ -2751,6 +2773,12 @@
   ],
   "history": [
     {
+      "revision": 5,
+      "title": "Public-safe V2 feature requirement contract",
+      "description": "Large feature tickets, exact payload approval, immutable trusted publication and local Jira review gate; regenerate context packs. Handler remains pending.",
+      "source": "258d99abf7b325a8b8df833b7a45cdfe853664de"
+    },
+    {
       "revision": 4,
       "title": "Entertainment six-layer architecture",
       "description": "Clarify browser layers, persistence and external provider boundaries; preserve diagram IDs and separate delivery flow.",
@@ -2786,7 +2814,7 @@
     },
     {
       "title": "Propose",
-      "description": "Analyze scope, impact, dependencies, acceptance and tests; request missing material evidence when necessary. A conversation is not an execution approval."
+      "description": "Analyze scope, impact, large feature-level tasks, real dependencies, acceptance and tests. A conversation is not execution approval."
     },
     {
       "title": "Edit docs",
@@ -2794,7 +2822,7 @@
     },
     {
       "title": "Publish",
-      "description": "Only explicit approval of the exact final requirement permits executable publication; use create-only immutable IDs, read back commit and content. Public portal contains no executable approved requests."
+      "description": "Only exact hash-bound approval permits immutable public-safe V2 publication via trusted merged PR. Factory Central must independently verify provenance; Jira review precedes execution."
     },
     {
       "title": "Refresh",

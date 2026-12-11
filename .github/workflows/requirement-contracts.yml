@@ -1,0 +1,22 @@
+name: Requirement contracts
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-context.cjs --check
+      - run: node docs/validate.cjs
+      - run: node scripts/validate-requirement.cjs templates/requirement.draft.json
+      - run: node tests/contracts.cjs
+      - run: node tests/requirements-v2.cjs

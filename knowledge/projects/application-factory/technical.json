@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectId": "application-factory",
-  "revision": 4,
+  "revision": 5,
   "visibility": "public",
   "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
   "modules": [
@@ -30,7 +30,7 @@
       "id": "knowledge",
       "name": "Knowledge repository",
       "description": "Canonical versioned context and publication boundary",
-      "evidence": "Public preview only",
+      "evidence": "Public knowledge and V2 requirement contract; handler not activated",
       "status": "public-projection",
       "dependsOn": [],
       "relationType": "logical; not a measured import graph",
@@ -69,7 +69,7 @@
     {
       "id": "handler",
       "name": "Requirement Handler",
-      "description": "Proposed deterministic validation and task materialization",
+      "description": "Planned Factory Central deterministic requirement validation and Jira feature provisioning",
       "evidence": "Planned",
       "status": "planned",
       "dependsOn": [
@@ -140,8 +140,8 @@
       "title": "Proposed interface contracts",
       "summary": "Boundaries are design contracts, not deployed APIs.",
       "items": [
-        "GitHub: pinned read of knowledge; create-only approved requirement; readback verification.",
-        "Handler → Jira: validated mapping, durable correlation ID, dependency links, receipt after provisioning.",
+        "GitHub: pinned knowledge reads; canonical create-only approved requirement via trusted merged PR; readback verification.",
+        "Factory Central → Jira: one ticket per large feature, local durable correlation, dependency links, non-executable review state.",
         "Orchestrator → Runner: authorized task, selected worker and isolated workspace; collect result and PR evidence.",
         "Synchronizer: merged source SHA → validated knowledge revision; public export through reviewed allowlist."
       ],
@@ -152,20 +152,20 @@
     {
       "id": "registry",
       "title": "Project knowledge model",
-      "summary": "Canonical private store is not yet provisioned.",
+      "summary": "Public canonical project knowledge and public-safe V2 requirement contract.",
       "items": [
         "Registry: stable project ID, source repository/branch, revision, source commit and verification status.",
         "Product, technical, UI/UX, engineering, operations, management, decisions, history and diagram records.",
-        "Public projection has separate reviewed fields; never mirror private requirement files, credentials or sensitive runtime logs."
+        "Atlas is a reviewed public projection; approved public-safe files live outside docs/. Never publish sensitive requirements, credentials, Jira keys or runtime logs."
       ],
       "refs": []
     },
     {
       "id": "state",
       "title": "Proposed requirement state",
-      "summary": "Approval, provisioning and delivery are separate.",
+      "summary": "V2 approval, trusted publication, provisioning and delivery are separate.",
       "items": [
-        "Draft → approved immutable payload → validation → provisioning → receipt.",
+        "Draft → exact hash-bound chat approval → immutable trusted merged PR → local validation → Jira feature tickets → manual Jira review.",
         "Track rejected, retry-pending and reconcile-required states locally; avoid blind retries after ambiguous writes.",
         "Execution status belongs to task system; merged evidence updates knowledge, not merely an opened PR."
       ],
