@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectId": "application-factory",
-  "revision": 4,
+  "revision": 5,
   "visibility": "public",
   "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
   "features": [
@@ -50,7 +50,7 @@
     {
       "id": "approval-gate",
       "name": "Approval gate",
-      "description": "A proposed contract separating discussion from execution.",
+      "description": "Exact hash-bound chat approval and trusted merged-PR publication contract; operational verification pending.",
       "status": "design-or-partial",
       "moduleIds": [
         "chatgpt",
@@ -127,7 +127,7 @@
       "summary": "Ask questions or propose changes without dispatching work.",
       "items": [
         "Resolve project identity → read latest approved knowledge → answer with sources and evidence status.",
-        "For a change: compare options, scope and impact, identify unknowns, propose tasks and tests.",
+        "For a change: compare options, scope and impact, identify unknowns, propose large end-to-end feature tasks and tests.",
         "User approves exact final plan before any executable requirement is published. Documentation edits do not authorize implementation."
       ],
       "refs": []

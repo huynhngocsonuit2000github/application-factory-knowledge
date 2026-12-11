@@ -9,7 +9,7 @@
       "source": "huynhngocsonuit2000github/application-factory-knowledge",
       "branch": "main",
       "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
-      "knowledgeRevision": 4,
+      "knowledgeRevision": 5,
       "projection": "docs/knowledge.json",
       "executionEnabled": false,
       "contextIndex": "knowledge/projects/application-factory/INDEX.json"
@@ -20,10 +20,19 @@
       "source": "huynhngocsonuit2000github/entertainment",
       "branch": "main",
       "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
-      "knowledgeRevision": 4,
+      "knowledgeRevision": 5,
       "projection": "docs/knowledge.json",
       "executionEnabled": false,
       "contextIndex": "knowledge/projects/entertainment/INDEX.json"
     }
-  ]
+  ],
+  "requirementContract": {
+    "schemaVersion": "2.0",
+    "draftSchema": "schemas/requirement.v2.draft.schema.json",
+    "approvedSchema": "schemas/approved-requirement.schema.json",
+    "approvedRoot": "requirements/approved",
+    "publication": "public-safe-trusted-merged-pr",
+    "handlerActivation": "local-disabled-by-default",
+    "protocol": "knowledge/APPROVAL_PROTOCOL.md"
+  }
 }
