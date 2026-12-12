@@ -32,6 +32,7 @@ jobs:
       - run: node docs/planned.test.cjs
       - run: node docs/project-links.test.cjs
       - run: node docs/jira-sync.test.cjs
+      - run: node docs/management.test.cjs
       - run: node scripts/validate-jira-sync.cjs
         env:
           INBOX_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}

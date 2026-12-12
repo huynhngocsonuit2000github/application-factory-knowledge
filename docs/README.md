@@ -34,3 +34,6 @@ Atlas discovers approved V3 and historical V2/Greenfield records together. Exist
 
 ## Jira sync-back
 Management shows verified-by-Central snapshots from docs/jira-sync/ with observation time and issue links. See ../knowledge/JIRA_SYNC_BACK.md. No live Jira API from Atlas.
+
+## Compact Management
+Shared four-page Management for registered and planned projects: Status Overview, Upcoming Features, Approved Requirements and Approval History. Status derives from published Jira 1.0/1.1 observations; no snapshot is unknown. Latest versions drive active counts, all versions appear in history. Task graphs and detail remain in immutable JSON and AI context. No change to product/technical evidence or execution.

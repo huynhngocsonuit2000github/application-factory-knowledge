@@ -1,6 +1,7 @@
 "use strict";
 // Presentation only. All project-specific facts originate in approved intake records.
 const AtlasPlanned=(()=>{
+ const managementUI=typeof module!=="undefined"?require("./management.js"):AtlasManagement;
  const editorial=typeof module!=="undefined"?require("./planned-knowledge.js"):AtlasPlannedKnowledge;
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const sections=[
@@ -9,7 +10,7 @@ const AtlasPlanned=(()=>{
  ["architecture","System Architecture","Technical"],
  ["engineering","Components & Modules","Technical"],["interfaces","API & Integrations","Technical"],
  ["data","Database & State","Technical"],["quality","Quality & Tests","Technical"],
- ["roadmap","Development Roadmap","Management"],["flows","Task Dependencies","Management"],["requirements","Approved Requirements","Management"],["history","Version History","Management"]
+ ...managementUI.sections.map(s=>[s.id,s.label,s.group])
  ].map(([id,label,group])=>({id,label,group}));
  const route=(p,s)=>"#"+p.id+"/"+s,tag=s=>'<span class="tag">'+esc(s)+'</span>',h=(id,t)=>'<h2 id="'+esc(id)+'">'+esc(t)+'</h2>';
  const list=a=>'<ul class="plan-list">'+a.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
@@ -47,9 +48,10 @@ const AtlasPlanned=(()=>{
  function featureCards(d){return '<div class="record-grid">'+d.features.map(([id,name,desc])=>'<article class="record-card"><div class="record-top"><code>'+esc(id)+'</code></div><h3>'+esc(name)+'</h3><p>'+esc(desc)+'</p></article>').join("")+'</div>'}
  function table(headers,rows){return '<div class="tablewrap"><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'}
  function recordHeader(r,i){return h("intake-"+i,r.title)+'<div class="plan-record-meta">'+tag("Approved planning")+tag("v"+r.version)+'<code>'+esc(r.id)+'</code> '+link(r)+'</div>'}
- function overview(p){const m=metrics(p);return (typeof AtlasProjectLinks!=="undefined"?AtlasProjectLinks.render(p):"")+stats([[m.features,"Functional requirements"],[m.modules,"Proposed modules"]])+h("capabilities","What the application does")+p.latest.map(r=>featureCards(design(r))).join("")+h("explore","Explore project documentation")+'<div class="grid">'+sections.filter(s=>s.id!=="overview"&&s.group!=="Management").map(s=>'<a class="tile" href="'+route(p,s.id)+'"><span class="eyebrow">'+esc(s.group)+'</span><h3>'+esc(s.label)+'</h3><p>Explore product and design ↗</p></a>').join("")+'</div>'+h("management","Delivery management")+'<p>Approved requirements, implementation tickets and execution dependencies are kept separate from product documentation.</p><a class="primary" href="'+route(p,"roadmap")+'">Open Management ↗</a>'}
+ function overview(p){const m=metrics(p);return managementUI.shell("overview")+(typeof AtlasProjectLinks!=="undefined"?AtlasProjectLinks.render(p):"")+stats([[m.features,"Functional requirements"],[m.modules,"Proposed modules"]])+h("capabilities","What the application does")+p.latest.map(r=>featureCards(design(r))).join("")+h("explore","Explore project documentation")+'<div class="grid">'+sections.filter(s=>s.id!=="overview"&&s.group!=="Management").map(s=>'<a class="tile" href="'+route(p,s.id)+'"><span class="eyebrow">'+esc(s.group)+'</span><h3>'+esc(s.label)+'</h3><p>Explore product and design ↗</p></a>').join("")+'</div>'+h("management","Delivery management")+'<p>Approved requirements, implementation tickets and execution dependencies are kept separate from product documentation.</p><a class="primary" href="'+route(p,"roadmap")+'">Open Management ↗</a>'}
  function content(p,s){
   if(s==="overview")return overview(p);
+  if(managementUI.pages.has(s))return managementUI.shell(s);
   if(s==="workspace")return h("discuss","Discuss the product or design")+'<div class="record-grid">'+[["ask","Ask about the application"],["product","Discuss product scope"],["technical","Review technical design"],["change","Plan a new change"]].map(([mode,title])=>'<article class="record-card"><h3>'+title+'</h3><p>Copy a prompt with approved knowledge links.</p><button class="primary" data-mode="'+mode+'">Copy AI prompt ↗</button></article>').join("")+'</div>';
   if(s==="history")return h("versions","Published requirement history")+'<div class="timeline">'+p.records.map(r=>'<div class="milestone">'+tag("v"+r.version)+'<h3>'+esc(r.title)+'</h3><p>'+esc(r.approvedAt)+' · '+r.tasks.length+' planned tickets</p><code>'+esc(r.id)+'</code><p>'+link(r)+'</p></div>').join("")+'</div>';
   const management=["flows","roadmap","requirements"].includes(s);
@@ -69,7 +71,7 @@ const AtlasPlanned=(()=>{
    }return (management?recordHeader(r,i):docHeader(r,i))+((["requirements","roadmap"].includes(s)&&typeof AtlasJiraSync!=="undefined")?AtlasJiraSync.placeholder(r):"")+body;
   }).join("");
  }
- function render(p,s){const selected=sections.find(x=>x.id===s)||sections[0];return '<div class="crumb">Applications / '+esc(p.name)+' / '+esc(selected.label)+'</div><section class="hero plan-hero"><span class="eyebrow">PROJECT / '+esc(selected.label)+'</span><h1>'+esc(s==="overview"?p.name:selected.label)+'</h1><p>'+esc(s==="overview"?p.description:p.name+" · Approved planning knowledge")+'</p><div class="tags">'+tag(p.links?"Onboarded":"Planned")+tag("Execution disabled")+tag("Source snapshot not verified")+'</div><div class="heroactions"><a href="'+route(p,"product")+'">Product & features ↗</a><a class="secondary" href="'+route(p,"architecture")+'">System architecture ↗</a></div></section><div class="notice">Read-only projection from approved requirements. Jira snapshots are shown only in Management; no live status or implementation is inferred.</div>'+content(p,selected.id)}
+ function render(p,s){const selected=sections.find(x=>x.id===(s==="flows"?"roadmap":s))||sections[0];if(managementUI.pages.has(selected.id))return '<div class="crumb">Applications / '+esc(p.name)+' / Management</div><h1>'+esc(selected.label)+'</h1><p>'+esc(p.name)+' · Approval and delivery overview</p>'+managementUI.shell(selected.id);return '<div class="crumb">Applications / '+esc(p.name)+' / '+esc(selected.label)+'</div><section class="hero plan-hero"><span class="eyebrow">PROJECT / '+esc(selected.label)+'</span><h1>'+esc(s==="overview"?p.name:selected.label)+'</h1><p>'+esc(s==="overview"?p.description:p.name+" · Approved planning knowledge")+'</p><div class="tags">'+tag(p.links?"Onboarded":"Planned")+tag("Execution disabled")+tag("Source snapshot not verified")+'</div><div class="heroactions"><a href="'+route(p,"product")+'">Product & features ↗</a><a class="secondary" href="'+route(p,"architecture")+'">System architecture ↗</a></div></section><div class="notice">Read-only projection from approved requirements. Jira snapshots are shown only in Management; no live status or implementation is inferred.</div>'+content(p,selected.id)}
  return {sections,render,metrics,graph,design};
 })();
 if(typeof module!=="undefined")module.exports=AtlasPlanned;
