@@ -1,2 +1,3 @@
-# Approved requirement inbox (V2)
-Only new files at `requirements/approved/<projectId>/<requirementId>/v0001.json` (or subsequent four-digit version) are candidates. Publication is public-safe only and requires exact human approval plus trusted merged-PR provenance. See [contract](../../knowledge/REQUIREMENT_CONTRACT.md) and [publication protocol](../../knowledge/APPROVAL_PROTOCOL.md). No actual approved requirement is included in this contract release. Factory Central must be explicitly enabled and independently configured before any Jira side effects. Never publish receipts, credentials, Jira keys, account details, private source or runtime logs here.
+# Unified approved requirements
+
+All new publications use schemaVersion 3.0 at requirements/approved/<projectId>/<requirementId>/vNNNN.json. Existing V2 and historical Greenfield records remain immutable and discoverable. See ../../knowledge/UNIFIED_REQUIREMENT.md. Public approval never authorizes automatic Jira or Worker writes.

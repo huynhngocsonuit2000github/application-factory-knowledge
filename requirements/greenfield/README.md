@@ -1,3 +1,3 @@
-# Greenfield intake — non-executable
+# Historical approved requirements — read only
 
-Approved planning envelopes for unregistered projects only. See ../../knowledge/GREENFIELD_INTAKE.md. Never consume this directory in the V2 execution handler. Only canonical, exact-approved, append-only single-file publication PRs are allowed; no sample or draft files.
+No new files in this directory. Original envelopes, hashes and versions remain immutable; Central reads them alongside the unified approved inbox. No migration or promotion required. See ../../knowledge/UNIFIED_REQUIREMENT.md.
