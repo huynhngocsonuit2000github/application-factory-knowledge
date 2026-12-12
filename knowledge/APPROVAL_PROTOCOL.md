@@ -1,6 +1,8 @@
 # V2 approval and trusted public publication
 
 ## Conversation gate
+Product Approval confirms business scope only; ask for Feature Mode or Plan Mode afterward. Ticket Plan Approval confirms the reviewed decomposition only. Neither authorizes publication; the exact frozen-payload challenge below remains mandatory.
+
 Discussion, brainstorming, planning, a docs edit, or informal "OK" before the exact frozen payload do not authorize execution. Show the complete frozen public-safe draft, feature boundaries, dependencies, acceptance/test plan, source pins and computed SHA-256 challenge. Request exact explicit approval (the challenge in REQUIREMENT_CONTRACT.md). Do not change any hashed field after approval. If source or relevant knowledge changes materially before publication, refresh, re-review and re-approve. Do not publish without a real hash calculated by a tool, schema/semantic validation, and exact approval. Keep the full conversation private; public record contains only the minimal approval metadata. Never include credentials, company-confidential information, private source or personal data.
 
 ## Publication protocol
