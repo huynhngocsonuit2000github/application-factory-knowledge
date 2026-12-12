@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Public Jira lifecycle snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "requirementId",
+    "version",
+    "payloadHash",
+    "revision",
+    "observedAt",
+    "jiraProjectUrl",
+    "tasks",
+    "links",
+    "provisioningState"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1"
+    },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "requirementId": {
+      "type": "string",
+      "pattern": "^REQ-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "payloadHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "observedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "jiraProjectUrl": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^https://[a-z0-9][a-z0-9-]*\\.atlassian\\.net/browse/[A-Z][A-Z0-9]{1,19}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "taskId",
+          "issueKey",
+          "status"
+        ],
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^TASK-[0-9]{3,}$"
+          },
+          "issueKey": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]{1,19}-[1-9][0-9]*$"
+          },
+          "status": {
+            "enum": [
+              "To Do",
+              "In Progress",
+              "Done",
+              "Other"
+            ]
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "maxItems": 1225,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "blocks",
+          "blocked"
+        ],
+        "properties": {
+          "blocks": {
+            "type": "string",
+            "pattern": "^TASK-[0-9]{3,}$"
+          },
+          "blocked": {
+            "type": "string",
+            "pattern": "^TASK-[0-9]{3,}$"
+          }
+        }
+      }
+    },
+    "provisioningState": {
+      "enum": [
+        "awaiting",
+        "partial",
+        "created",
+        "failed",
+        "complete"
+      ]
+    }
+  }
+}
