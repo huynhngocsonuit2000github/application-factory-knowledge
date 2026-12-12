@@ -1,0 +1,13 @@
+"use strict";
+const assert=require("node:assert/strict"),v3=require("../scripts/requirement-v3.cjs"),v2=require("../scripts/requirement-v2.cjs"),g=require("../scripts/greenfield.cjs"),inbox=require("../scripts/validate-approved-inbox.cjs"),atlas=require("../docs/greenfield.js"),viewer=require("../docs/requirements.js");
+const snapshot=require("./fixtures/knowledge-rev4.json"),original=require("../templates/requirement.v2.draft.json"),{sourceRepository,sourceCommit,...rest}=original;
+const d={...rest,id:"REQ-98765432-4321-4321-8321-cba987654322",schemaVersion:"3.0",projectName:"Existing project"},sha=d.knowledgeCommit,at="2026-12-12T00:00:00Z";
+const validate=x=>v3.validate(x,snapshot,sha),approve=x=>v3.approve(x,snapshot,sha,validate(x).approvalStatement,at),item=x=>[v3.expectedPath(x),Buffer.from(v2.canonical(x)+"\n")],resolve=()=>snapshot;
+const a=approve(d),fresh={...d,id:"REQ-98765432-4321-4321-8321-cba987654323",projectId:"new-app",projectName:"New App",newModules:[...d.impactedModules]},b=approve(fresh);
+assert.equal(inbox.validateEntries([item(a),item(b)],resolve),2);
+assert.throws(()=>validate({...d,sourceCommit}));assert.throws(()=>validate({...d,executionEligible:false}));assert.throws(()=>validate({...fresh,newModules:[]}));assert.throws(()=>validate({...a,title:"Tampered"}));assert.throws(()=>v3.approve(d,snapshot,sha,"APPROVE",at));assert.throws(()=>validate({...d,tasks:d.tasks.map((t,i)=>i===0?{...t,dependsOn:[t.id]}:t)}));
+const oldDraft={...fresh,schemaVersion:"greenfield-1.0",executionEligible:false},old=g.approve(oldDraft,snapshot,sha,g.validate(oldDraft,snapshot,sha).approvalStatement,at),oldItem=[g.expectedPath(old),Buffer.from(v2.canonical(old)+"\n")],next=approve({...fresh,version:2,supersedes:1});
+assert.equal(inbox.validateEntries([oldItem,item(next)],resolve),2);assert.throws(()=>inbox.validateEntries([oldItem,item(b)],resolve));
+assert.throws(()=>inbox.checkNewContracts([{status:"A",path:oldItem[0]}],()=>oldItem[1]));inbox.checkNewContracts([{status:"A",path:item(b)[0]}],()=>item(b)[1]);
+const entry={path:item(b)[0],type:"blob",size:item(b)[1].length},record=atlas.summarize(b,atlas.rows([entry])[0],sha);assert.equal(atlas.group([record])[0].projectId,"new-app");assert.equal(viewer.summarize(b,viewer.projectRows([entry],"new-app")[0],sha).id,b.id);
+console.log("PASS: unified V3 existing/new projects, immutable legacy lineage, exact approval, DAG, new-publication guard and Atlas discovery");

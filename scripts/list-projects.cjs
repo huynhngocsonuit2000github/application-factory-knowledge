@@ -29,7 +29,7 @@ function discover(ref="main"){
  if(!/^[a-f0-9]{40}$/.test(commit))throw Error("Invalid commit");
  const paths=git("ls-tree","-r","--name-only",commit).split("\n"), known=new Set(paths);
  const read=path=>JSON.parse(git("show",commit+":"+path));
- const entries=greenfield.rows(paths.filter(path=>path.startsWith("requirements/greenfield/")).map(path=>({path,type:"blob"})));
+ const entries=greenfield.rows(paths.map(path=>({path,type:"blob"})));
  const records=entries.map(e=>{const body=git("show",commit+":"+e.path);if(Buffer.byteLength(body)>2097152)throw Error("Intake exceeds size limit");return greenfield.summarize(JSON.parse(body),e,commit)});
  return inventory(read("PROJECTS.json"),read("docs/knowledge.json"),records,id=>{const path="docs/project-links/"+id+".json";return known.has(path)?read(path):null},commit);
 }

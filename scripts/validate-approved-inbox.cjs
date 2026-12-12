@@ -2,7 +2,7 @@
 const {execFileSync}=require("node:child_process");
 const {parseApprovedBytes,validate,hash,schemas,expectedPath}=require("./requirement-v2.cjs");
 const ROOT="requirements/approved/", GREEN="requirements/greenfield/";
-const greenfield=require("./greenfield.cjs");
+const greenfield=require("./greenfield.cjs"),v3=require("./requirement-v3.cjs");
 const SAMPLE_ID="REQ-12345678-1234-4234-8234-123456789abc";
 const isCandidate=p=>[ROOT,GREEN].some(root=>p.startsWith(root)&&p!==root+"README.md");
 function validateEntries(entries,resolveSnapshot){
@@ -15,15 +15,15 @@ function validateEntries(entries,resolveSnapshot){
     const green=path.startsWith(GREEN);
     if(path!==(green?greenfield.expectedPath(v):expectedPath(v)))throw Error("Incorrect approved path: "+path);
     const snapshot=resolveSnapshot(v.knowledgeCommit);
-    if(green)greenfield.validate(v,snapshot,v.knowledgeCommit);else validate(v,snapshot,v.knowledgeCommit,hash,schemas);
-    if(types.has(v.id)&&types.get(v.id)!==v.schemaVersion)throw Error("Requirement ID reused across contract types");
-    types.set(v.id,v.schemaVersion);
+    if(green)greenfield.validate(v,snapshot,v.knowledgeCommit);else if(v.schemaVersion==="3.0")v3.validate(v,snapshot,v.knowledgeCommit);else validate(v,snapshot,v.knowledgeCommit,hash,schemas);
+    if(!types.has(v.id))types.set(v.id,new Map());types.get(v.id).set(v.version,v.schemaVersion);
     if(projects.has(v.id)&&projects.get(v.id)!==v.projectId)throw Error("Requirement ID reused across projects");
     projects.set(v.id,v.projectId);
     if(!versions.has(v.id))versions.set(v.id,new Set());
     const set=versions.get(v.id);if(set.has(v.version))throw Error("Duplicate version");set.add(v.version);
   }
   for(const [id,set] of versions)for(const v of set)if(v>1&&!set.has(v-1))throw Error("Missing predecessor for "+id+" v"+v);
+  for(const [id,byVersion] of types){let prev;for(const [,type] of [...byVersion].sort((a,b)=>a[0]-b[0])){if(prev&&prev!==type&&type!=="3.0")throw Error("Invalid contract version transition for "+id);prev=type;}}
   return [...versions.values()].reduce((n,s)=>n+s.size,0);
 }
 function checkChanges(changes,publicationPR){
@@ -32,6 +32,7 @@ function checkChanges(changes,publicationPR){
   if(publicationPR&&relevant.length&&(relevant.length!==1||changes.length!==1))throw Error("Publication PR must add exactly one approved file and no other changes");
   return relevant.length;
 }
+function checkNewContracts(changes,read){for(const x of changes.filter(x=>isCandidate(x.path))){if(x.status!=="A"||x.path.startsWith(GREEN)||parseApprovedBytes(read(x.path)).schemaVersion!=="3.0")throw Error("New publications must use unified V3 approved inbox");}}
 function git(args){return execFileSync("git",args,{maxBuffer:32*1024*1024,stdio:["ignore","pipe","pipe"]})}
 function run(){
   const list=git(["ls-tree","-r","--name-only","-z","HEAD","--",ROOT,GREEN]).toString("utf8").split("\0").filter(Boolean);
@@ -50,8 +51,9 @@ function run(){
     if(parts.length%2)throw Error("Unexpected Git diff format");
     const changes=[];for(let i=0;i<parts.length;i+=2)changes.push({status:parts[i],path:parts[i+1]});
     checkChanges(changes,pr);
+    checkNewContracts(changes,p=>git(["show","HEAD:"+p]));
   }
   console.log("PASS: "+n+" approved and greenfield inbox versions; content and append-only checks only, no provenance authorization.");
 }
-module.exports={validateEntries,checkChanges};
+module.exports={validateEntries,checkChanges,checkNewContracts};
 if(require.main===module){try{run()}catch(e){console.error(e.message);process.exitCode=1}}

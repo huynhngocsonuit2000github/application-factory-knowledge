@@ -27,12 +27,19 @@
     }
   ],
   "requirementContract": {
-    "schemaVersion": "2.0",
-    "draftSchema": "schemas/requirement.v2.draft.schema.json",
-    "approvedSchema": "schemas/approved-requirement.schema.json",
+    "schemaVersion": "3.0",
+    "draftSchema": "schemas/requirement.v3.draft.schema.json",
+    "approvedSchema": "schemas/requirement.v3.approved.schema.json",
     "approvedRoot": "requirements/approved",
     "publication": "public-safe-trusted-merged-pr",
-    "handlerActivation": "local-disabled-by-default",
-    "protocol": "knowledge/APPROVAL_PROTOCOL.md"
+    "handlerActivation": "local-dry-run-explicit-sync",
+    "protocol": "knowledge/APPROVAL_PROTOCOL.md",
+    "legacyReadOnlyRoots": [
+      "requirements/greenfield"
+    ],
+    "legacySchemaVersions": [
+      "2.0",
+      "greenfield-1.0"
+    ]
   }
 }

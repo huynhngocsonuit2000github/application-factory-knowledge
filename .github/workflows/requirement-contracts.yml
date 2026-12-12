@@ -24,6 +24,7 @@ jobs:
       - run: node tests/requirements-v2.cjs
       - run: node tests/approved-inbox.cjs
       - run: node tests/greenfield.cjs
+      - run: node tests/requirement-v3.cjs
       - run: node --check docs/app.js
       - run: node docs/requirements.test.cjs
       - run: node docs/greenfield.test.cjs

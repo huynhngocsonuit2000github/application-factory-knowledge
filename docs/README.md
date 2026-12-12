@@ -28,3 +28,6 @@ Optional docs/project-links/<projectId>.json records show verified local onboard
 
 ## Complete project inventory
 For assistant and CLI discovery use ../knowledge/PROJECT_DISCOVERY.md and `node scripts/list-projects.cjs HEAD`. This is a derived read-only inventory, not an execution registry; Atlas discovers the same sources. CI tests cover actual published projects and deduplication.
+
+## Unified V3
+Atlas discovers approved V3 and historical V2/Greenfield records together. Existing immutable paths remain readable. Registered documentation takes precedence. Public display is not local Jira or Worker authorization. See ../knowledge/UNIFIED_REQUIREMENT.md.
