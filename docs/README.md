@@ -25,3 +25,6 @@ Product/technical documentation is independent from delivery management. Overvie
 
 ## Public project connections
 Optional docs/project-links/<projectId>.json records show verified local onboarding metadata on project Overview. Links may be redacted. Planned design remains separate from source verification and execution. No public metadata changes approved requirements or the registered snapshot. See ../knowledge/PROJECT_ONBOARDING.md.
+
+## Complete project inventory
+For assistant and CLI discovery use ../knowledge/PROJECT_DISCOVERY.md and `node scripts/list-projects.cjs HEAD`. This is a derived read-only inventory, not an execution registry; Atlas discovers the same sources. CI tests cover actual published projects and deduplication.

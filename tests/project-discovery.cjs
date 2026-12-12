@@ -1,0 +1,17 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {inventory,discover}=require("../scripts/list-projects.cjs");
+const actual=discover("HEAD");
+for(const id of ["application-factory","entertainment","personal-expense-tracker","todo-app"])assert(actual.projects.some(p=>p.projectId===id),id+" must be discoverable");
+assert.equal(actual.total,new Set(actual.projects.map(p=>p.projectId)).size);
+assert.equal(actual.total,Object.values(actual.counts).reduce((a,b)=>a+b,0));
+const reg={projects:[{id:"existing"}]},model={projects:[{projectId:"existing",name:"Existing"}]},sha="a".repeat(40);
+const record=(projectId,version=1)=>({projectId,projectName:projectId,id:"REQ-test",version,approvedAt:"2026-01-01T00:00:00Z",url:"https://github.com/example/"+version});
+const records=[record("existing"),record("new-app"),record("new-app",2),record("other-app"),record("unknown-app")];
+const result=inventory(reg,model,records,id=>id==="other-app"?{schemaVersion:"1.0",projectId:id,revision:1,status:"onboarded",updatedAt:"2026-01-01T00:00:00Z",source:null,jira:null,executionEligible:false}:id==="unknown-app"?{}:null,sha);
+assert.equal(result.total,4);assert.deepEqual(result.counts,{Registered:1,Planned:1,Onboarded:1,Unknown:1});
+assert(result.projects.every(p=>p.executionEnabled===false));
+assert.equal(result.projects.find(p=>p.projectId==="new-app").evidence.length,1);
+assert(result.projects.find(p=>p.projectId==="new-app").evidence[0].endsWith("/2"));
+assert.throws(()=>inventory(reg,{projects:[]},records,()=>null,sha),/mismatch/);
+console.log("PASS: actual project inventory, Todo App, version deduplication, registered precedence, onboarding and unknown status");
