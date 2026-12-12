@@ -16,3 +16,6 @@ The Management navigation includes a read-only Approved Requirements page. It di
 
 ## Planned projects
 Atlas reads public Greenfield Intake records from current main, pins each fetch to the discovered commit, groups versions by project, and exposes a Planned project selector with scope, technical requirements, modules, acceptance criteria, ticket details and dependency waves. Registered projects take precedence. No source registry or runtime changes. If GitHub public API fails, registered documentation remains available with an error and inbox link. Run node docs/greenfield.test.cjs and node docs/requirements.test.cjs.
+
+## Planned workspace
+All published unregistered projects have a shared 13-page read-only workspace with overview, product requirements, rules, proposed technical architecture, module ownership, task dependency graph, API/data evidence views, quality, roadmap, history and AI prompts. API/data sections match explicit approved text; no new design or implementation evidence is inferred. Task DAG edges are prerequisites, not code dependencies or runtime status. `node docs/planned.test.cjs` checks both published intakes.
