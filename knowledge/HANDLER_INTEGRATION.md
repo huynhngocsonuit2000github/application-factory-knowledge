@@ -10,3 +10,6 @@ Reject the reserved synthetic sample ID `REQ-12345678-1234-4234-8234-123456789ab
 
 ## Greenfield isolation
 Current V2 Handler MUST continue enumerating only requirements/approved/. Never ingest requirements/greenfield/ as executable, even if status is approved. A future intake-only reader may independently verify trusted PR provenance and display AwaitingOnboarding; it must make zero Jira/Runner writes. Promotion requires actual source, registered snapshot, reviewed V2 payload and new exact approval with a distinct V2 requirement ID; keep a local mapping to the immutable intake ID/version/hash, prevent duplicate promotion. No runtime change is included here.
+
+## Project onboarding and public metadata
+See PROJECT_ONBOARDING.md. The optional docs/project-links/ projection is display-only, never an ingress path or source pin. No public metadata enables execution. Factory Central retains credentials and private resource IDs locally.

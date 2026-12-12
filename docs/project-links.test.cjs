@@ -1,0 +1,7 @@
+"use strict";
+const assert=require("node:assert/strict"),m=require("./project-links.js");
+const v={schemaVersion:"1.0",projectId:"synthetic-project",revision:1,status:"onboarded",updatedAt:"2026-12-12T00:00:00Z",source:{url:"https://github.com/example/example",branch:"main"},jira:{url:"https://example.atlassian.net/browse/DEMO"},executionEligible:false};
+assert.deepEqual(m.validate(v,v.projectId),v);assert(m.render({projectId:v.projectId,links:v}).includes(v.source.url));assert(m.render({projectId:v.projectId,links:{...v,source:null,jira:null}}).includes("Link not published"));
+for(const x of [{...v,executionEligible:true},{...v,token:"secret"},{...v,source:{...v.source,url:"https://github.com/example/example?token=secret"}},{...v,jira:{url:"https://internal.example.com/browse/DEMO"}},{...v,jira:{url:"javascript:alert(1)"}},{...v,revision:0},{...v,updatedAt:"2026-02-31T00:00:00Z"},{...v,source:{...v.source,branch:"../main"}}])assert.throws(()=>m.validate(x,v.projectId));
+assert.throws(()=>m.validate(v,"other-project"));
+(async()=>{assert.equal(await m.load(v.projectId,async()=>({status:404})),null);assert.deepEqual(await m.load(v.projectId,async(url,opt)=>{assert.equal(url,"project-links/synthetic-project.json");assert.equal(opt.credentials,"omit");return {ok:true,json:async()=>v}}),v);await assert.rejects(m.load(v.projectId,async()=>({status:403,ok:false})));console.log("PASS: public metadata shape, redaction, link restrictions, read-only display and failure handling")})().catch(e=>{console.error(e);process.exitCode=1});

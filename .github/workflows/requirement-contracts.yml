@@ -28,6 +28,11 @@ jobs:
       - run: node docs/requirements.test.cjs
       - run: node docs/greenfield.test.cjs
       - run: node docs/planned.test.cjs
+      - run: node docs/project-links.test.cjs
+      - run: node scripts/validate-project-links.cjs
+        env:
+          INBOX_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          INBOX_PUBLICATION_PR: ${{ github.event_name == 'pull_request' }}
       - run: node scripts/validate-approved-inbox.cjs
         env:
           INBOX_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
