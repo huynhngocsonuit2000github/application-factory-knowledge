@@ -7,3 +7,6 @@ Show status: Draft / Not published; proposed ticket count and expected PRs (one 
 
 ## Project instruction integration
 Add the workflow above to the ChatGPT Project Master Instructions and Operating SKILL, replacing earlier default-mode or mandatory feature-only rules. Preserve repository retrieval, public-safe boundaries, validator/hash, trusted PR and human Jira review rules. Do not treat this repository document as a claim that ChatGPT Project settings were edited.
+
+## Greenfield project intake
+For an unregistered project, use knowledge/GREENFIELD_INTAKE.md after Product Approval and Ticket Plan Approval. Publish an approved non-executable intake without source repository, source commit or registry entry; never use fake pins or the executable V2 inbox. Exact greenfield payload approval and trusted single-file PR remain mandatory. Existing project V2 rules are unchanged.

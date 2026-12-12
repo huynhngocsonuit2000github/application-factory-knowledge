@@ -30,3 +30,6 @@ Tests: `node tests/contracts.cjs`, `node tests/requirements-v2.cjs`, `node scrip
 
 ## Inbox checks and cross-language fixture
 `templates/requirement.approved.example.json` is synthetic, never eligible for publication; its ID is reserved. Expected sample hash: `b3f6d4ebf04c8a4f2141b7e62a538ceec89525880f70d0097a11546f187ec719`. Node and an independent Python implementation agree on the canonical payload hash. Run `node scripts/validate-approved-inbox.cjs` on a full Git checkout to validate actual tracked inbox files, historical snapshot pins and version continuity. CI also rejects edits/deletes and mixed or multi-file publication PRs. This is a content check, not GitHub actor provenance verification. Maximum approved file size is 2 MiB. Run `node tests/approved-inbox.cjs` for regression tests.
+
+## Greenfield project intake
+For an unregistered project, use knowledge/GREENFIELD_INTAKE.md after Product Approval and Ticket Plan Approval. Publish an approved non-executable intake without source repository, source commit or registry entry; never use fake pins or the executable V2 inbox. Exact greenfield payload approval and trusted single-file PR remain mandatory. Existing project V2 rules are unchanged.

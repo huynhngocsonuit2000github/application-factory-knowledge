@@ -10,3 +10,6 @@ For documentation edits: update only authorized public-safe docs/knowledge.json 
 
 ## Targeted knowledge
 Read PROJECTS.json → selected contextIndex → product/technical/operations/visuals/questions. Reverse logical dependsOn and feature moduleIds identify candidate impact, not a measured import graph. Check targeted source/tests before final plan. Only merged source justifies implemented claims. No credentials, Jira keys or runtime receipts in public files.
+
+## Greenfield project intake
+For an unregistered project, use knowledge/GREENFIELD_INTAKE.md after Product Approval and Ticket Plan Approval. Publish an approved non-executable intake without source repository, source commit or registry entry; never use fake pins or the executable V2 inbox. Exact greenfield payload approval and trusted single-file PR remain mandatory. Existing project V2 rules are unchanged.

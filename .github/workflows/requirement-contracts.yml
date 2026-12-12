@@ -23,6 +23,7 @@ jobs:
       - run: node tests/contracts.cjs
       - run: node tests/requirements-v2.cjs
       - run: node tests/approved-inbox.cjs
+      - run: node tests/greenfield.cjs
       - run: node scripts/validate-approved-inbox.cjs
         env:
           INBOX_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
