@@ -1,0 +1,8 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),m=require("./jira-sync.js");
+const r=JSON.parse(fs.readFileSync("requirements/greenfield/personal-expense-tracker/REQ-2e6527c7-d070-4312-957c-92e150e61439/v0001.json","utf8"));
+const v={schemaVersion:"1.0",projectId:r.projectId,requirementId:r.id,version:r.version,payloadHash:r.payloadHash,revision:1,observedAt:"2026-12-12T00:00:00Z",jiraProjectUrl:"https://example.atlassian.net/browse/DEMO",tasks:r.tasks.map((t,i)=>({taskId:t.id,issueKey:"DEMO-"+(i+1),status:"To Do"})),links:r.tasks.flatMap(t=>t.dependsOn.map(d=>({blocks:d,blocked:t.id})))};
+assert.equal(v.tasks.length,13);assert.equal(v.links.length,22);assert.equal(m.validate(v,r.projectId,r),v);
+for(const x of [{...v,payloadHash:"0".repeat(64)},{...v,tasks:v.tasks.slice(1)},{...v,links:v.links.slice(1)},{...v,links:v.links.map((l,i)=>i?l:{blocks:l.blocked,blocked:l.blocks})},{...v,tasks:v.tasks.map((t,i)=>i?t:{...t,issueKey:v.tasks[1].issueKey})},{...v,jiraProjectUrl:"javascript:alert(1)"},{...v,token:"secret"}])assert.throws(()=>m.validate(x,r.projectId,r));
+assert(m.render(v,r).includes("13 / 13"));assert(m.render(v,r).includes("DEMO-1"));assert(m.render(v,r).includes("22"));assert(m.render(null,r).includes("unknown"));assert(m.placeholder(r).includes(r.id));
+(async()=>{assert.equal(await m.load(r.projectId,r,async()=>({status:404})),null);assert.equal((await m.load(r.projectId,r,async()=>({ok:true,text:async()=>JSON.stringify(v)}))).tasks.length,13);console.log("PASS: exact 13-task mapping / 22 edges, reversed/partial/duplicate rejection and snapshot UI")})().catch(e=>{console.error(e);process.exitCode=1});
