@@ -16,3 +16,6 @@ Independently validate trusted merged PR provenance and local operator allowlist
 
 ## Tests / deployment boundary
 Run node tests/requirement-v3.cjs and full CI. Repo provides schemas, validation, protocols, Atlas readers only. Factory Central must implement and test local review/Sync and worker gates before enabling. Keep polling and dispatch paused until verified. Existing Personal Expense Tracker 13 tasks/22 links and Todo 20 tasks/36 links require no republication.
+
+## Jira sync-back (public projection exception)
+Follow JIRA_SYNC_BACK.md. For explicitly authorized public personal projects, Central publishes the minimal reconciled Jira task/issue mapping, normalized status and verified directed edges after successful Sync. No raw receipts or credentials; no automatic execution. This narrow display-only exception supersedes earlier prohibitions on public issue keys only for these authorized snapshots.

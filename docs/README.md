@@ -31,3 +31,6 @@ For assistant and CLI discovery use ../knowledge/PROJECT_DISCOVERY.md and `node 
 
 ## Unified V3
 Atlas discovers approved V3 and historical V2/Greenfield records together. Existing immutable paths remain readable. Registered documentation takes precedence. Public display is not local Jira or Worker authorization. See ../knowledge/UNIFIED_REQUIREMENT.md.
+
+## Jira sync-back
+Management shows verified-by-Central snapshots from docs/jira-sync/ with observation time and issue links. See ../knowledge/JIRA_SYNC_BACK.md. No live Jira API from Atlas.
