@@ -22,3 +22,6 @@ All published unregistered projects have a shared 13-page read-only workspace wi
 
 ## Knowledge vs Management
 Product/technical documentation is independent from delivery management. Overview, feature descriptions, illustrative user stories, conceptual architecture, component responsibilities, API contract behavior, data model and quality contain no ticket IDs or task cards. Management alone shows approved requirements, tasks, dependency DAG, waves and version history. The optional editorial projection (planned-knowledge.js) is bound to the exact approved payload hash and must not introduce new approved scope. Other or changed projects use an automatic product/technical projection from approved text; missing details are explicitly marked, not fabricated. A separate editorial update may enrich documentation without editing immutable requirements. Runtime progress is never inferred.
+
+## Public project connections
+Optional docs/project-links/<projectId>.json records show verified local onboarding metadata on project Overview. Links may be redacted. Planned design remains separate from source verification and execution. No public metadata changes approved requirements or the registered snapshot. See ../knowledge/PROJECT_ONBOARDING.md.
