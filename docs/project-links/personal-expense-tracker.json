@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "personal-expense-tracker",
+  "revision": 1,
+  "status": "onboarded",
+  "updatedAt": "2026-12-12T16:49:08Z",
+  "source": null,
+  "jira": {
+    "url": "https://huynhngocsonuit2000.atlassian.net/browse/PERSONAL"
+  },
+  "executionEligible": false
+}
