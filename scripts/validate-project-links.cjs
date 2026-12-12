@@ -5,7 +5,7 @@ const git=args=>execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:32*1
 function run(){
  const registered=JSON.parse(fs.readFileSync(path.join(root,"PROJECTS.json"),"utf8")).projects.map(p=>p.id);
  const known=new Set(registered);
- for(const p of git(["ls-tree","-r","--name-only","HEAD","--","requirements/greenfield/"]).split("\n")){const m=/^requirements\/greenfield\/([a-z][a-z0-9-]*)\/REQ-[a-f0-9-]+\/v\d{4}\.json$/.exec(p);if(m)known.add(m[1])}
+ for(const p of git(["ls-tree","-r","--name-only","HEAD","--","requirements/greenfield/","requirements/approved/"]).split("\n")){const m=/^requirements\/(?:greenfield|approved)\/([a-z][a-z0-9-]*)\/REQ-[a-f0-9-]+\/v\d{4}\.json$/.exec(p);if(m)known.add(m[1])}
  let count=0;for(const name of fs.readdirSync(path.join(root,dir))){if(name==="README.md")continue;if(!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.json$/.test(name))throw Error("Invalid metadata filename");const id=name.slice(0,-5);if(!known.has(id))throw Error("Unknown project: "+id);const file=path.join(root,dir,name);if(!fs.lstatSync(file).isFile()||fs.statSync(file).size>16384)throw Error("Invalid metadata file");validate(JSON.parse(fs.readFileSync(file,"utf8")),id);count++}
  const base=process.env.INBOX_BASE_SHA,pr=process.env.INBOX_PUBLICATION_PR==="true";
  if(base&&!/^0{40}$/.test(base)){if(!/^[a-f0-9]{40}$/.test(base))throw Error("Invalid base SHA");const parts=git(["diff","--name-status","--no-renames","-z",base,"HEAD"]).split("\0").filter(Boolean);if(parts.length%2)throw Error("Invalid diff");const changes=[];for(let i=0;i<parts.length;i+=2)changes.push({status:parts[i],path:parts[i+1]});
