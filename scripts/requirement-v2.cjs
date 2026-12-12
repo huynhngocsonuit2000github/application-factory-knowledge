@@ -39,13 +39,8 @@ function statement(v,h){return "APPROVE "+v.id+" v"+v.version+" sha256:"+h}
 
 function expectedPath(v){return "requirements/approved/"+v.projectId+"/"+v.id+"/v"+String(v.version).padStart(4,"0")+".json"}
 
-function validate(v,snapshot,knowledgeSha,hash,schemas){
-  const approved=v?.status==="approved";shape(approved?schemas.approved:schemas.draft,v);canonical(v);
-  if(v.version===1?v.supersedes!==null:v.supersedes!==v.version-1)throw Error("Invalid supersession");
-  if(v.knowledgeCommit!==knowledgeSha||snapshot.revision!==v.knowledgeRevision)throw Error("Knowledge snapshot mismatch");
-  const p=snapshot.projects.find(x=>x.projectId===v.projectId);
-  if(!p||p.source.repository!==v.sourceRepository||p.source.commit!==v.sourceCommit)throw Error("Unknown project or source snapshot mismatch");
-  const known=new Set(p.moduleRecords.map(x=>x.id)),newIds=new Set(v.newModules);
+function validatePlan(v,known){
+  const newIds=new Set(v.newModules);
   if([...newIds].some(x=>known.has(x)||!v.impactedModules.includes(x)))throw Error("Invalid new module");
   if(v.impactedModules.some(x=>!known.has(x)&&!newIds.has(x)))throw Error("Unknown impacted module");
   const ids=new Set(v.tasks.map(t=>t.id));if(ids.size!==v.tasks.length)throw Error("Duplicate task ID");
@@ -59,6 +54,16 @@ function validate(v,snapshot,knowledgeSha,hash,schemas){
   }
   const order=[];
   while(graph.size){const ready=[...graph].filter(([,d])=>!d.size).map(([id])=>id).sort();if(!ready.length)throw Error("Dependency cycle");for(const id of ready){graph.delete(id);order.push(id)}for(const deps of graph.values())for(const id of ready)deps.delete(id)}
+  return order;
+}
+
+function validate(v,snapshot,knowledgeSha,hash,schemas){
+  const approved=v?.status==="approved";shape(approved?schemas.approved:schemas.draft,v);canonical(v);
+  if(v.version===1?v.supersedes!==null:v.supersedes!==v.version-1)throw Error("Invalid supersession");
+  if(v.knowledgeCommit!==knowledgeSha||snapshot.revision!==v.knowledgeRevision)throw Error("Knowledge snapshot mismatch");
+  const p=snapshot.projects.find(x=>x.projectId===v.projectId);
+  if(!p||p.source.repository!==v.sourceRepository||p.source.commit!==v.sourceCommit)throw Error("Unknown project or source snapshot mismatch");
+  const order=validatePlan(v,new Set(p.moduleRecords.map(x=>x.id)));
   const h=hash(canonical(payload(v)));
   if(approved){
     if(v.payloadHash!==h||v.approval.approvedPayloadHash!==h||v.approval.statement!==statement(v,h))throw Error("Approval payload mismatch");
@@ -78,7 +83,7 @@ function approve(d,snapshot,knowledgeSha,hash,schemas,exact,at){
 function parseApproved(raw){const v=JSON.parse(raw);if(v.status!=="approved"||raw!==canonical(v)+"\n")throw Error("Approved file must be canonical JSON plus LF");return v}
 function decodeUtf8(bytes){return new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(bytes)}
 function parseApprovedBytes(bytes){return parseApproved(decodeUtf8(bytes))}
-module.exports={canonical,payload,statement,expectedPath,validate,approve,parseApproved,parseApprovedBytes,decodeUtf8,hash,schemas};
+module.exports={shape,validatePlan,canonical,payload,statement,expectedPath,validate,approve,parseApproved,parseApprovedBytes,decodeUtf8,hash,schemas};
 if(require.main===module){try{
   const [cmd,file,snapshotFile,knowledgeSha,exact,at]=process.argv.slice(2);
   if(!["hash","validate","approve"].includes(cmd)||!file||!snapshotFile||!knowledgeSha)throw Error("Usage: node scripts/requirement-v2.cjs <hash|validate|approve> <requirement.json> <pinned-knowledge.json> <pinned-knowledge-commit> [exact-approval-statement] [UTC-time]");

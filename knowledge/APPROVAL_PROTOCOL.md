@@ -17,3 +17,6 @@ This mechanism authenticates GitHub publication by an allowed account, not the h
 Contract support is not execution enablement. Public registry and Atlas keep executionEnabled=false; this is a documentation boundary, not an authorization switch. Factory Central must start disabled, configure local allowlists and Jira mapping, verify provenance with a controlled pilot and explicitly enable the integration. No Jira ticket or execution is created by the repository itself. No receipts or Jira credentials/keys are published back here.
 
 CI validates the actual inbox and checks append-only diffs, pinned historical snapshots and single-file publication PRs. Its success is not proof of publication actor or approval. Before merging a publication PR verify the head-specific checks; Factory Central must still independently verify authenticated GitHub metadata and local policy.
+
+## Greenfield project intake
+For an unregistered project, use knowledge/GREENFIELD_INTAKE.md after Product Approval and Ticket Plan Approval. Publish an approved non-executable intake without source repository, source commit or registry entry; never use fake pins or the executable V2 inbox. Exact greenfield payload approval and trusted single-file PR remain mandatory. Existing project V2 rules are unchanged.

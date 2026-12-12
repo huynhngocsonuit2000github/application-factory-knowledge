@@ -1,19 +1,23 @@
 "use strict";
 const {execFileSync}=require("node:child_process");
 const {parseApprovedBytes,validate,hash,schemas,expectedPath}=require("./requirement-v2.cjs");
-const ROOT="requirements/approved/";
+const ROOT="requirements/approved/", GREEN="requirements/greenfield/";
+const greenfield=require("./greenfield.cjs");
 const SAMPLE_ID="REQ-12345678-1234-4234-8234-123456789abc";
-const isCandidate=p=>p.startsWith(ROOT)&&p!==ROOT+"README.md";
+const isCandidate=p=>[ROOT,GREEN].some(root=>p.startsWith(root)&&p!==root+"README.md");
 function validateEntries(entries,resolveSnapshot){
-  const versions=new Map(),projects=new Map();
+  const versions=new Map(),projects=new Map(),types=new Map();
   for(const [path,bytes] of entries){
     if(!isCandidate(path))continue;
     if(bytes.length>2*1024*1024)throw Error("Requirement exceeds 2 MiB: "+path);
     const v=parseApprovedBytes(bytes);
     if(v.id===SAMPLE_ID)throw Error("Reserved synthetic example ID");
-    if(path!==expectedPath(v))throw Error("Incorrect approved path: "+path);
+    const green=path.startsWith(GREEN);
+    if(path!==(green?greenfield.expectedPath(v):expectedPath(v)))throw Error("Incorrect approved path: "+path);
     const snapshot=resolveSnapshot(v.knowledgeCommit);
-    validate(v,snapshot,v.knowledgeCommit,hash,schemas);
+    if(green)greenfield.validate(v,snapshot,v.knowledgeCommit);else validate(v,snapshot,v.knowledgeCommit,hash,schemas);
+    if(types.has(v.id)&&types.get(v.id)!==v.schemaVersion)throw Error("Requirement ID reused across contract types");
+    types.set(v.id,v.schemaVersion);
     if(projects.has(v.id)&&projects.get(v.id)!==v.projectId)throw Error("Requirement ID reused across projects");
     projects.set(v.id,v.projectId);
     if(!versions.has(v.id))versions.set(v.id,new Set());
@@ -30,7 +34,7 @@ function checkChanges(changes,publicationPR){
 }
 function git(args){return execFileSync("git",args,{maxBuffer:32*1024*1024,stdio:["ignore","pipe","pipe"]})}
 function run(){
-  const list=git(["ls-tree","-r","--name-only","-z","HEAD","--",ROOT]).toString("utf8").split("\0").filter(Boolean);
+  const list=git(["ls-tree","-r","--name-only","-z","HEAD","--",ROOT,GREEN]).toString("utf8").split("\0").filter(Boolean);
   const entries=list.filter(isCandidate).map(p=>[p,git(["show","HEAD:"+p])]);
   const n=validateEntries(entries,sha=>{
     if(!/^[a-f0-9]{40}$/.test(sha)||git(["cat-file","-t",sha]).toString().trim()!=="commit")throw Error("Invalid snapshot commit");
@@ -47,7 +51,7 @@ function run(){
     const changes=[];for(let i=0;i<parts.length;i+=2)changes.push({status:parts[i],path:parts[i+1]});
     checkChanges(changes,pr);
   }
-  console.log("PASS: "+n+" approved inbox versions; content and append-only checks only, no provenance authorization.");
+  console.log("PASS: "+n+" approved and greenfield inbox versions; content and append-only checks only, no provenance authorization.");
 }
 module.exports={validateEntries,checkChanges};
 if(require.main===module){try{run()}catch(e){console.error(e.message);process.exitCode=1}}
