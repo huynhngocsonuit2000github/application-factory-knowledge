@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 24,
+  "revision": 25,
   "visibility": "public",
-  "sourceCommit": "4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e",
+  "sourceCommit": "ff1207b8418055d8a2883b1bb834d35ab312664d",
   "quality": [
     {
       "id": "verification-coverage",
@@ -354,6 +354,24 @@
         {
           "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "local-setup-and-e2e-validation",
+      "title": "Local Setup Documentation & End-to-End Validation",
+      "summary": "PR #20 (TODOAPP-20 / TASK-058) updated README.md with project documentation and recorded acceptance validation across all eight requirements.",
+      "items": [
+        "Documents the stack in README.md as Angular 19, ASP.NET Core Web API (.NET 8), Entity Framework Core, and SQLite.",
+        "Lists local development prerequisites: .NET 8 SDK and Node.js (LTS) with npm.",
+        "Documents project structure across backend/TodoApp.Api/ (todoapp.db with AutoMigrate: true), backend/TodoApp.Api.Tests/, frontend/ (proxy.conf.json and localStorage theme persistence), and contracts/ (openapi.yaml and todo-api.types.ts).",
+        "Adds a Local Setup section beginning with restoring TodoApp.sln and running the backend project.",
+        "Acceptance criteria confirm all eight requirements pass acceptance checks covering approved features, responsive UI, theme compatibility, and restart persistence."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/ff1207b8418055d8a2883b1bb834d35ab312664d/README.md"
         }
       ]
     }
