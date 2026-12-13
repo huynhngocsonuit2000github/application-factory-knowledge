@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0",
   "projectId": "todo-app",
-  "revision": 26,
-  "updatedAt": "2026-12-13T10:54:48Z",
-  "lastKnowledgeSyncAt": "2026-12-13T10:54:48Z",
+  "revision": 29,
+  "updatedAt": "2026-12-13T12:17:32Z",
+  "lastKnowledgeSyncAt": "2026-12-13T12:17:32Z",
   "knowledgeCommitSha": null,
-  "knowledgeRevision": 26,
+  "knowledgeRevision": 29,
   "pagesStatus": "repo_published_pending_pages",
   "pagesVerifiedAt": null,
   "publicSourcePublished": true,
@@ -26,7 +26,26 @@
       "lastSyncedAt": "2026-12-13T09:55:38.2392917+00:00",
       "lastCommitSha": "135837ac16c614aea4629311483b206f585b2730",
       "lastError": null
+    },
+    {
+      "requirementId": "REQ-03375c08-7dcb-4f81-9742-6490fcd25050",
+      "version": 1,
+      "title": "Todo App V2 - Personal Productivity Workspace",
+      "approvedAt": "Synced",
+      "approvalStatus": "Approved v1",
+      "jiraCreated": 5,
+      "jiraTotal": 5,
+      "implementedCount": 1,
+      "knowledgeSyncedCount": 1,
+      "implementationStatus": "In Progress",
+      "knowledgeSyncStatus": "Partial",
+      "overallStatus": "In Progress",
+      "lastSyncedAt": "2026-12-13T12:17:31Z",
+      "lastCommitSha": null,
+      "lastError": null
     }
   ],
-  "upcomingFeatures": []
+  "upcomingFeatures": [
+    "Todo App V2 - Personal Productivity Workspace"
+  ]
 }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 28,
+  "revision": 29,
   "visibility": "public",
-  "sourceCommit": "420ea6b6ea50f90ec75bfe81bb02d13b963d6eef",
+  "sourceCommit": "91c91a17860480f50079e8218e8e0cf36687c484",
   "features": [
     {
       "id": "todo-read-apis",
@@ -215,6 +215,25 @@
         "Changes persist and the todo list refreshes correctly against the integrated APIs."
       ],
       "verification": "Verified via merged PR #18 (TODOAPP-18 / TASK-056) and HttpTestingController unit tests in frontend/src/app/core/services/todo-http.service.spec.ts."
+    },
+    {
+      "id": "task-059",
+      "name": "Task Priority Management",
+      "description": "[TASK-059] Task Priority Management (Files: backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs, backend/TodoApp.Api.Tests/Contracts/TodoContractSerializationTests.cs, backend/TodoApp.Api.Tests/Contracts/TodoContractValidationTests.cs, backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs, backend/TodoApp.Api.Tests/Controllers/UpdateTodoControllerTests.cs)",
+      "status": "source-documented",
+      "moduleIds": [
+        "automated-tests",
+        "core-application",
+        "backend-api",
+        "data-persistence",
+        "frontend-ui"
+      ],
+      "rules": [
+        "Existing records retain their data and default to Medium.",
+        "Priority persists in SQLite.",
+        "Filtering and sorting work with existing filters."
+      ],
+      "verification": "Merged PR #27 @ 91c91a178604"
     }
   ],
   "journeys": [
@@ -407,6 +426,32 @@
         {
           "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
+        }
+      ]
+    },
+    {
+      "id": "ux-task-059",
+      "title": "Task Priority Management UI flow",
+      "summary": "[TASK-059] Task Priority Management",
+      "items": [
+        "UI components updated: frontend/src/app/core/contracts/todo-contracts.ts, frontend/src/app/core/models/todo.models.spec.ts, frontend/src/app/core/models/todo.models.ts, frontend/src/app/core/services/todo-http.service.spec.ts, frontend/src/app/core/services/todo-http.service.ts, frontend/src/app/core/services/todo-mock.service.spec.ts (PR #27)."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/core/contracts/todo-contracts.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/91c91a17860480f50079e8218e8e0cf36687c484/frontend/src/app/core/contracts/todo-contracts.ts"
+        },
+        {
+          "label": "frontend/src/app/core/models/todo.models.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/91c91a17860480f50079e8218e8e0cf36687c484/frontend/src/app/core/models/todo.models.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/core/models/todo.models.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/91c91a17860480f50079e8218e8e0cf36687c484/frontend/src/app/core/models/todo.models.ts"
+        },
+        {
+          "label": "frontend/src/app/core/services/todo-http.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/91c91a17860480f50079e8218e8e0cf36687c484/frontend/src/app/core/services/todo-http.service.spec.ts"
         }
       ]
     }
