@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 20,
+  "revision": 21,
   "visibility": "public",
-  "sourceCommit": "90184f937359abf624f713525693e75215933d17",
+  "sourceCommit": "128ec503c3565b462255ca377e2730881a58a2ca",
   "quality": [
     {
       "id": "verification-coverage",
@@ -287,6 +287,25 @@
         {
           "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "todo-create-edit-ui-tests",
+      "title": "Create & Edit Todo UI Automated Tests",
+      "summary": "Angular TestBed unit and shell integration specs covering TodoFormComponent and TodosShellComponent create/edit behavior.",
+      "items": [
+        "Added todo-form.component.spec.ts covering TodoFormComponent, TODO_VALIDATION_LIMITS, TodoFormSubmitEvent, formatDateTimeLocalValue, and parseDeadlineInput.",
+        "Expanded todos-shell.component.spec.ts using TodoMockService, TODO_MOCK_CLOCK, TODO_API_SERVICE, TodoApiError, and createValidationErrorResponse."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/features/todos/components/todo-form/todo-form.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
         }
       ]
     }
