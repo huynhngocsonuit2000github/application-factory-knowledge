@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 13,
+  "revision": 14,
   "visibility": "public",
-  "sourceCommit": "30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89",
+  "sourceCommit": "33dfa158cff5861893bdd804dffa1b1b49b49719",
   "quality": [
     {
       "id": "verification-coverage",
@@ -149,6 +149,20 @@
         {
           "label": "backend/TodoApp.Api.Tests/TodoCompletionEndpointsTests.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89/backend/TodoApp.Api.Tests/TodoCompletionEndpointsTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "todo-read-search-filter-integration-tests",
+      "title": "GET /api/todos Search and Filter Integration Tests",
+      "summary": "Adds integration test coverage in TodosReadControllerTests for collection search and filtering.",
+      "items": [
+        "Added 131 lines of integration tests in TodosReadControllerTests, including GetAll_WithSearchQuery_FiltersByTitleCaseInsensitively."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/33dfa158cff5861893bdd804dffa1b1b49b49719/backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs"
         }
       ]
     }
