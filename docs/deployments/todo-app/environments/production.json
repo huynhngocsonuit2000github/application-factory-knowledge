@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "projectId": "todo-app",
   "environment": "production",
-  "generatedAt": "2026-12-13T14:41:39Z",
+  "generatedAt": "2026-12-13T14:48:38Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/todo-app",
     "branch": "main",
@@ -13,35 +13,35 @@
   "deployedVersion": {
     "mode": "docker-compose",
     "environment": "production",
-    "version": "6b0709d00e214b49b0d797f86f08c785",
-    "deployedCommitSha": "d3f4644ba6edd6f980506a2f679944ba20e08693",
-    "deployedAt": "2026-12-13T14:29:31.5190000+00:00",
+    "version": "9e247e01b1a74e03b412e680572f5bec",
+    "deployedCommitSha": "85971c5b50a80855206300ea2756b4d08bb9fe35",
+    "deployedAt": "2026-12-13T14:47:31.9140000+00:00",
     "applicationUrl": "http://127.0.0.1:49784/",
-    "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": false,
+    "sourceCommitMatchesDeployed": true,
+    "includesLatestMergedSource": true,
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage"
   },
-  "sourceCommitMatchesDeployed": false,
-  "includesLatestMergedSource": false,
+  "sourceCommitMatchesDeployed": true,
+  "includesLatestMergedSource": true,
   "lastDeploymentOutcome": {
     "status": "Running",
     "mode": "docker-compose",
     "environment": "production",
-    "version": "6b0709d00e214b49b0d797f86f08c785",
-    "deployedCommitSha": "d3f4644ba6edd6f980506a2f679944ba20e08693",
-    "timestamp": "2026-12-13T14:29:31.5190000+00:00",
+    "version": "9e247e01b1a74e03b412e680572f5bec",
+    "deployedCommitSha": "85971c5b50a80855206300ea2756b4d08bb9fe35",
+    "timestamp": "2026-12-13T14:47:31.9140000+00:00",
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage",
     "applicationUrl": "http://127.0.0.1:49784/",
-    "recordPath": "docs/deployments/todo-app/docker-compose/1797171509442-6b0709d00e214b49b0d797f86f08c785.json",
-    "pullRequestNumber": 94
+    "recordPath": "docs/deployments/todo-app/docker-compose/1797172805558-9e247e01b1a74e03b412e680572f5bec.json",
+    "pullRequestNumber": 99
   },
   "observedRuntimeHealth": {
     "status": "Healthy",
-    "lastObservedAt": "2026-12-13T14:29:31.5190000+00:00",
+    "lastObservedAt": "2026-12-13T14:47:31.9140000+00:00",
     "isLiveCheck": false,
-    "summary": "Historical verification observed at 2026-12-13T14:29:31.5190000+00:00 during docker-compose deployment (Healthy). Static public knowledge does not continuously poll live runtime health.",
+    "summary": "Historical verification observed at 2026-12-13T14:47:31.9140000+00:00 during docker-compose deployment (Healthy). Static public knowledge does not continuously poll live runtime health.",
     "services": [
       {
         "name": "backend",
@@ -101,6 +101,7 @@
       "TODOAPP-21",
       "TODOAPP-22",
       "TODOAPP-23",
+      "TODOAPP-24",
       "TODOAPP-25",
       "TODOAPP-3",
       "TODOAPP-4",
@@ -111,11 +112,19 @@
       "TODOAPP-9",
       "TODOAPP-999"
     ],
-    "implementedPendingDeployTickets": [
-      "TODOAPP-24"
-    ]
+    "implementedPendingDeployTickets": []
   },
   "recentRecords": [
+    {
+      "mode": "docker-compose",
+      "environment": "production",
+      "status": "Running",
+      "version": "9e247e01b1a74e03b412e680572f5bec",
+      "deployedCommitSha": "85971c5b50a80855206300ea2756b4d08bb9fe35",
+      "timestamp": "2026-12-13T14:47:31.9140000+00:00",
+      "runtimeHealthStatus": "Healthy",
+      "recordPath": "docs/deployments/todo-app/docker-compose/1797172805558-9e247e01b1a74e03b412e680572f5bec.json"
+    },
     {
       "mode": "docker-compose",
       "environment": "production",
