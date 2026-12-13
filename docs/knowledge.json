@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 20,
+  "revision": 21,
   "projects": [
     {
       "id": "factory",
@@ -1415,7 +1415,7 @@
         ],
         [
           "Todo List UI",
-          "Standalone OnPush Angular component (TodoListComponent / app-todo-list) integrated into TodosShellComponent via TODO_API_SERVICE to display loaded todo records, total item count, loading/empty states, load and action error alert states, completion and overdue indicators, per-item completion toggle (Complete/Reopen), and inline delete confirmation/cancellation."
+          "Standalone OnPush Angular component (TodoListComponent / app-todo-list) integrated into TodosShellComponent via TODO_API_SERVICE to display loaded todo records, total item count, loading/empty states, load and action error alert states, completion and overdue indicators, per-item completion toggle (Complete/Reopen), inline delete confirmation/cancellation, and a per-item Edit action that tracks the currently edited record via editingId and emits editTodo."
         ],
         [
           "Todo Search & Filter UI",
@@ -1424,6 +1424,10 @@
         [
           "Todo Statistics Panel UI",
           "Standalone OnPush Angular component (TodoStatisticsPanelComponent / app-todo-statistics-panel) integrated into StatisticsShellComponent and backed by TODO_API_SERVICE to render loading, error alert, and 8 statistic metric cards (StatMetricCard) from TodoStatisticsDto."
+        ],
+        [
+          "Todo Create & Edit UI",
+          "Reusable reactive Angular form component (TodoFormComponent) integrated into the sticky secondary panel of TodosShellComponent so users can create new tasks and edit existing mock todo records with title validation, description, and optional deadline."
         ]
       ],
       "modules": [
@@ -1465,6 +1469,11 @@
         [
           "Frontend Todos Feature",
           "Angular standalone components for the Todos feature (TodoListComponent and TodosShellComponent), now supporting per-item completion toggling, inline delete confirmation and cancellation, pending action state tracking, and action error alerts.",
+          "source-documented"
+        ],
+        [
+          "Todos Feature UI",
+          "Angular todos feature UI components and workspace shell page (TodoFormComponent, TodoListComponent, and TodosShellComponent) providing task listing, create/edit reactive forms with title validation and optional deadline handling, and integration with TODO_API_SERVICE / TodoMockService.",
           "source-documented"
         ]
       ],
@@ -1541,9 +1550,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "90184f937359abf624f713525693e75215933d17",
-        "version": "sync-20261213-r20",
-        "status": "Merged implementation verified via PR #16; knowledge synchronized."
+        "commit": "128ec503c3565b462255ca377e2730881a58a2ca",
+        "version": "sync-20261213-r21",
+        "status": "Merged implementation verified via PR #15; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -1665,6 +1674,34 @@
               {
                 "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
+              }
+            ]
+          },
+          {
+            "id": "create-and-edit-todo-journey",
+            "title": "Create and Edit Todo Workspace Journey",
+            "summary": "Workspace flow in TodosShellComponent enabling creation of new tasks and editing of existing mock records.",
+            "items": [
+              "TodosShellComponent updates its workspace header badge to 'Create & Edit Active' and widens the .workspace-grid secondary panel to 23rem with sticky positioning.",
+              "Selecting Edit on a non-pending item in TodoListComponent emits editTodo and highlights the active item with aria-pressed and 'Editing' button text.",
+              "TodoFormComponent displays mode-specific accessible form labels ('Create todo form' / 'Edit todo form'), header badges, title character counter, and serverError alert feedback."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts"
+              },
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
+              },
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.css",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.css"
+              },
+              {
+                "label": "frontend/src/app/features/todos/components/todo-form/todo-form.component.html",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.html"
               }
             ]
           }
@@ -2044,6 +2081,34 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
               }
             ]
+          },
+          {
+            "id": "todo-form-and-list-component-contracts",
+            "title": "TodoFormComponent and TodoListComponent Interfaces",
+            "summary": "Component inputs, outputs, exported types, and deadline helper functions added or updated for creating and editing todos.",
+            "items": [
+              "TodoFormComponent exports TodoFormEditableItem (TodoItem | TodoItemDto), discriminated union TodoFormSubmitEvent ('create' and 'edit' modes), formatDateTimeLocalValue, and parseDeadlineInput.",
+              "TodoFormComponent uses ReactiveFormsModule and FormBuilder along with todo.models helpers (TODO_VALIDATION_LIMITS, parseIso8601Utc, toCreateTodoRequest, toUpdateTodoRequest).",
+              "TodoListComponent adds signal input editingId (number | null, default null), signal output editTodo (TodoItemDto), and onEditTodo(item) emitter."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/todos/components/todo-form/todo-form.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.ts"
+              },
+              {
+                "label": "frontend/src/app/features/todos/components/todo-form/todo-form.component.html",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.html"
+              },
+              {
+                "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
+              },
+              {
+                "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
+              }
+            ]
           }
         ],
         "data": [
@@ -2415,6 +2480,25 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
               }
             ]
+          },
+          {
+            "id": "todo-create-edit-ui-tests",
+            "title": "Create & Edit Todo UI Automated Tests",
+            "summary": "Angular TestBed unit and shell integration specs covering TodoFormComponent and TodosShellComponent create/edit behavior.",
+            "items": [
+              "Added todo-form.component.spec.ts covering TodoFormComponent, TODO_VALIDATION_LIMITS, TodoFormSubmitEvent, formatDateTimeLocalValue, and parseDeadlineInput.",
+              "Expanded todos-shell.component.spec.ts using TodoMockService, TODO_MOCK_CLOCK, TODO_API_SERVICE, TodoApiError, and createValidationErrorResponse."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/todos/components/todo-form/todo-form.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.spec.ts"
+              },
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -2612,6 +2696,41 @@
               "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
             }
           ]
+        },
+        {
+          "id": "todos-feature-ui",
+          "name": "Todos Feature UI",
+          "description": "Angular todos feature UI components and workspace shell page (TodoFormComponent, TodoListComponent, and TodosShellComponent) providing task listing, create/edit reactive forms with title validation and optional deadline handling, and integration with TODO_API_SERVICE / TodoMockService.",
+          "evidence": "Merged PR #15",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "frontend/src/app/features/todos/components/todo-form/todo-form.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.ts"
+            },
+            {
+              "path": "frontend/src/app/features/todos/components/todo-form/todo-form.component.html",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.html"
+            },
+            {
+              "path": "frontend/src/app/features/todos/components/todo-form/todo-form.component.css",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.css"
+            },
+            {
+              "path": "frontend/src/app/features/todos/components/todo-form/todo-form.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.spec.ts"
+            },
+            {
+              "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
+            },
+            {
+              "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
+            }
+          ]
         }
       ],
       "featureRecords": [
@@ -2741,11 +2860,12 @@
         {
           "id": "todo-list-ui",
           "name": "Todo List UI",
-          "description": "Standalone OnPush Angular component (TodoListComponent / app-todo-list) integrated into TodosShellComponent via TODO_API_SERVICE to display loaded todo records, total item count, loading/empty states, load and action error alert states, completion and overdue indicators, per-item completion toggle (Complete/Reopen), and inline delete confirmation/cancellation.",
+          "description": "Standalone OnPush Angular component (TodoListComponent / app-todo-list) integrated into TodosShellComponent via TODO_API_SERVICE to display loaded todo records, total item count, loading/empty states, load and action error alert states, completion and overdue indicators, per-item completion toggle (Complete/Reopen), inline delete confirmation/cancellation, and a per-item Edit action that tracks the currently edited record via editingId and emits editTodo.",
           "status": "source-documented",
           "moduleIds": [
             "todos-ui",
-            "frontend-todos"
+            "frontend-todos",
+            "todos-feature-ui"
           ],
           "rules": [
             "When loading() is true, TodoListComponent renders a polite status container displaying 'Loading todos…'; when not loading and items() is empty, it renders an empty state with configurable emptyTitle and emptyDescription.",
@@ -2755,9 +2875,11 @@
             "Delete confirmation is tracked inline per item via confirmingDeleteId, supporting both cancellation and confirmed deletion.",
             "Action buttons are disabled when an item's id is in pendingIds (checked via isPending(item.id)).",
             "Action errors in TodosShellComponent are rendered in a role=\"alert\" container using actionErrorMessage().",
-            "Delete, cancel, complete, and reopen behaviors work with the mock service."
+            "Delete, cancel, complete, and reopen behaviors work with the mock service.",
+            "Each todo item exposes an Edit button (aria-label 'Edit <title>') that is disabled while the item is pending (isPending(item.id)).",
+            "When editingId() matches an item's id, the Edit button reflects active selection with aria-pressed=\"true\" and 'Editing' label text."
           ],
-          "verification": "Verified via merged PR #16 unit specs in todo-list.component.spec.ts and todos-shell.component.spec.ts with mock service"
+          "verification": "Verified via merged PR #15 (TODOAPP-14 / TASK-053)"
         },
         {
           "id": "todo-search-filter-ui",
@@ -2787,6 +2909,22 @@
             "Renders an error alert banner (role='alert') when errorMessage is present and a polite live status banner ('Loading statistics...') when loading is true."
           ],
           "verification": "Verified via merged PR #14 unit specs in todo-statistics-panel.component.spec.ts"
+        },
+        {
+          "id": "todo-create-edit-ui",
+          "name": "Todo Create & Edit UI",
+          "description": "Reusable reactive Angular form component (TodoFormComponent) integrated into the sticky secondary panel of TodosShellComponent so users can create new tasks and edit existing mock todo records with title validation, description, and optional deadline.",
+          "status": "source-documented",
+          "moduleIds": [
+            "todos-feature-ui"
+          ],
+          "rules": [
+            "Title input is marked required and displays a live character counter against TODO_VALIDATION_LIMITS.titleMaxLength.",
+            "Form switches between Create Todo ('New Task') and Edit Todo ('Editing #<id>') modes based on the bound todo item.",
+            "Server or validation errors passed via serverError render in a role=\"alert\" banner.",
+            "Users can create and edit mock todo records via TodosShellComponent backed by TODO_API_SERVICE."
+          ],
+          "verification": "Verified via merged PR #15 (TODOAPP-14 / TASK-053) and unit tests in todo-form.component.spec.ts and todos-shell.component.spec.ts"
         }
       ],
       "questions": [
@@ -2801,11 +2939,11 @@
         "Todo App MVP"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T09:17:51Z",
-        "ticket": "TODOAPP-15",
-        "pullRequestNumber": 16,
-        "sourceCommit": "90184f937359abf624f713525693e75215933d17",
-        "revision": 20
+        "syncedAt": "2026-12-13T09:50:49Z",
+        "ticket": "TODOAPP-14",
+        "pullRequestNumber": 15,
+        "sourceCommit": "128ec503c3565b462255ca377e2730881a58a2ca",
+        "revision": 21
       }
     }
   ],
@@ -4261,6 +4399,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 21,
+      "title": "Implement Create & Edit Todo UI (PR #15)",
+      "description": "Added the reusable TodoFormComponent with reactive form handling, title validation counter, description, optional deadline helpers, and server error alerts, and wired edit selection into TodoListComponent and TodosShellComponent so users can create and edit mock todo records.",
+      "source": "128ec503c3565b462255ca377e2730881a58a2ca"
+    },
     {
       "revision": 20,
       "title": "Implement Delete & Completion UI (PR #16)",

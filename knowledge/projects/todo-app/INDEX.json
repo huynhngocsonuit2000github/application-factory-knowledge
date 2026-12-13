@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "projectId": "todo-app",
   "routeId": "todo-app",
-  "revision": 20,
+  "revision": 21,
   "visibility": "public",
   "executionEnabled": false,
   "source": {
     "repository": "huynhngocsonuit2000github/todo-app",
     "branch": "main",
-    "commit": "90184f937359abf624f713525693e75215933d17",
-    "version": "sync-20261213-r20",
-    "status": "Merged implementation verified via PR #16; knowledge synchronized."
+    "commit": "128ec503c3565b462255ca377e2730881a58a2ca",
+    "version": "sync-20261213-r21",
+    "status": "Merged implementation verified via PR #15; knowledge synchronized."
   },
   "topics": [
     {

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 20,
+  "revision": 21,
   "visibility": "public",
-  "sourceCommit": "90184f937359abf624f713525693e75215933d17",
+  "sourceCommit": "128ec503c3565b462255ca377e2730881a58a2ca",
   "modules": [
     {
       "id": "todoapp-api",
@@ -196,6 +196,41 @@
         {
           "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "todos-feature-ui",
+      "name": "Todos Feature UI",
+      "description": "Angular todos feature UI components and workspace shell page (TodoFormComponent, TodoListComponent, and TodosShellComponent) providing task listing, create/edit reactive forms with title validation and optional deadline handling, and integration with TODO_API_SERVICE / TodoMockService.",
+      "evidence": "Merged PR #15",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/features/todos/components/todo-form/todo-form.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.ts"
+        },
+        {
+          "path": "frontend/src/app/features/todos/components/todo-form/todo-form.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.html"
+        },
+        {
+          "path": "frontend/src/app/features/todos/components/todo-form/todo-form.component.css",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.css"
+        },
+        {
+          "path": "frontend/src/app/features/todos/components/todo-form/todo-form.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.spec.ts"
+        },
+        {
+          "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
+        },
+        {
+          "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
         }
       ]
     }
@@ -573,6 +608,34 @@
         {
           "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
+        }
+      ]
+    },
+    {
+      "id": "todo-form-and-list-component-contracts",
+      "title": "TodoFormComponent and TodoListComponent Interfaces",
+      "summary": "Component inputs, outputs, exported types, and deadline helper functions added or updated for creating and editing todos.",
+      "items": [
+        "TodoFormComponent exports TodoFormEditableItem (TodoItem | TodoItemDto), discriminated union TodoFormSubmitEvent ('create' and 'edit' modes), formatDateTimeLocalValue, and parseDeadlineInput.",
+        "TodoFormComponent uses ReactiveFormsModule and FormBuilder along with todo.models helpers (TODO_VALIDATION_LIMITS, parseIso8601Utc, toCreateTodoRequest, toUpdateTodoRequest).",
+        "TodoListComponent adds signal input editingId (number | null, default null), signal output editTodo (TodoItemDto), and onEditTodo(item) emitter."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/features/todos/components/todo-form/todo-form.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.ts"
+        },
+        {
+          "label": "frontend/src/app/features/todos/components/todo-form/todo-form.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.html"
+        },
+        {
+          "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
+        },
+        {
+          "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
         }
       ]
     }
