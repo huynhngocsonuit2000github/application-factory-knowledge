@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 21,
+  "revision": 22,
   "projects": [
     {
       "id": "factory",
@@ -1407,7 +1407,7 @@
         ],
         [
           "Angular Application Shell",
-          "Responsive Angular 19 web application shell featuring a sticky header, skip-to-content accessibility link, desktop and mobile navigation between Todos (/todos) and Statistics (/statistics) views, light/dark theme toggling persisted in localStorage, and placeholder feature shell pages for upcoming task management and statistics integration."
+          "Responsive Angular 19 web application shell featuring a sticky header, skip-to-content accessibility link, desktop and mobile navigation between Todos (/todos) and Statistics (/statistics) views, light/dark theme toggling persisted in localStorage, pre-bootstrap inline theme initialization in index.html reading the 'todoapp.theme' localStorage key with '(prefers-color-scheme: dark)' fallback so light and dark modes survive reload, and placeholder feature shell pages for upcoming task management and statistics integration."
         ],
         [
           "Angular Todo Models & Mock Service",
@@ -1419,11 +1419,11 @@
         ],
         [
           "Todo Search & Filter UI",
-          "Standalone OnPush Angular component (TodoQueryBarComponent / app-todo-query-bar) integrated into TodosShellComponent to provide search input and completion/deadline filter and sort controls that emit TodoQueryParameters via queryChange and support resetting via resetQuery."
+          "Standalone OnPush Angular component (TodoQueryBarComponent / app-todo-query-bar) integrated into TodosShellComponent to provide search input and completion/deadline filter and sort controls that emit TodoQueryParameters via queryChange and support resetting via resetQuery, themed with CSS variables (--bg-surface-elevated, --text-muted for search input placeholders, and --bg-subtle / --text-primary for inactive status button hover states)."
         ],
         [
           "Todo Statistics Panel UI",
-          "Standalone OnPush Angular component (TodoStatisticsPanelComponent / app-todo-statistics-panel) integrated into StatisticsShellComponent and backed by TODO_API_SERVICE to render loading, error alert, and 8 statistic metric cards (StatMetricCard) from TodoStatisticsDto."
+          "Standalone OnPush Angular component (TodoStatisticsPanelComponent / app-todo-statistics-panel) integrated into StatisticsShellComponent and backed by TODO_API_SERVICE to render loading, error alert, and 8 statistic metric cards (StatMetricCard) from TodoStatisticsDto, styled with CSS theme variables (--bg-surface for panel states and --status-danger-soft for .stats-error)."
         ],
         [
           "Todo Create & Edit UI",
@@ -1550,9 +1550,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "128ec503c3565b462255ca377e2730881a58a2ca",
-        "version": "sync-20261213-r21",
-        "status": "Merged implementation verified via PR #15; knowledge synchronized."
+        "commit": "1d747c3dfebb67b8b163e80f3cbe0c09be2c7965",
+        "version": "sync-20261213-r22",
+        "status": "Merged implementation verified via PR #17; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -1702,6 +1702,30 @@
               {
                 "label": "frontend/src/app/features/todos/components/todo-form/todo-form.component.html",
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-form/todo-form.component.html"
+              }
+            ]
+          },
+          {
+            "id": "dark-mode-theme-persistence-and-styling",
+            "title": "Pre-Render Theme Resolution & CSS Variable Theme Tokens",
+            "summary": "Initializes the light or dark theme in index.html before Angular bootstraps and updates component stylesheets to use theme-aware CSS variables.",
+            "items": [
+              "frontend/src/index.html executes an inline script that checks window.localStorage.getItem('todoapp.theme') for 'light' or 'dark' and falls back to window.matchMedia('(prefers-color-scheme: dark)').matches (including when localStorage access throws).",
+              "todo-query-bar.component.css replaces --surface-bg with --bg-surface-elevated on form controls, styles .search-input::placeholder with --text-muted, and adds .status-btn:not(.active):hover styling using --bg-subtle and --text-primary.",
+              "todo-statistics-panel.component.css adds background-color: var(--bg-surface) on the base panel status rule and background-color: var(--status-danger-soft) on .stats-error."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/index.html",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/1d747c3dfebb67b8b163e80f3cbe0c09be2c7965/frontend/src/index.html"
+              },
+              {
+                "label": "frontend/src/app/features/todos/components/todo-query-bar/todo-query-bar.component.css",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/1d747c3dfebb67b8b163e80f3cbe0c09be2c7965/frontend/src/app/features/todos/components/todo-query-bar/todo-query-bar.component.css"
+              },
+              {
+                "label": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.css",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/1d747c3dfebb67b8b163e80f3cbe0c09be2c7965/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.css"
               }
             ]
           }
@@ -2499,6 +2523,25 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
               }
             ]
+          },
+          {
+            "id": "dark-mode-theme-unit-tests",
+            "title": "ThemeService & AppComponent Theme Spec Updates",
+            "summary": "Expands Jasmine/TestBed specifications for theme preference persistence, system color-scheme detection, and DOM cleanup.",
+            "items": [
+              "frontend/src/app/core/services/theme.service.spec.ts adds a mockMatchMedia spy helper for '(prefers-color-scheme: dark)' and resets documentElement data-theme and style.colorScheme in beforeEach alongside THEME_STORAGE_KEY cleanup.",
+              "frontend/src/app/app.component.spec.ts injects DOCUMENT, clears documentElement data-theme and style.colorScheme in afterEach, and expands theme toggle and localStorage persistence test coverage."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/core/services/theme.service.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/1d747c3dfebb67b8b163e80f3cbe0c09be2c7965/frontend/src/app/core/services/theme.service.spec.ts"
+              },
+              {
+                "label": "frontend/src/app/app.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/1d747c3dfebb67b8b163e80f3cbe0c09be2c7965/frontend/src/app/app.component.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -2830,7 +2873,7 @@
         {
           "id": "angular-application-shell",
           "name": "Angular Application Shell",
-          "description": "Responsive Angular 19 web application shell featuring a sticky header, skip-to-content accessibility link, desktop and mobile navigation between Todos (/todos) and Statistics (/statistics) views, light/dark theme toggling persisted in localStorage, and placeholder feature shell pages for upcoming task management and statistics integration.",
+          "description": "Responsive Angular 19 web application shell featuring a sticky header, skip-to-content accessibility link, desktop and mobile navigation between Todos (/todos) and Statistics (/statistics) views, light/dark theme toggling persisted in localStorage, pre-bootstrap inline theme initialization in index.html reading the 'todoapp.theme' localStorage key with '(prefers-color-scheme: dark)' fallback so light and dark modes survive reload, and placeholder feature shell pages for upcoming task management and statistics integration.",
           "status": "source-documented",
           "moduleIds": [
             "frontend"
@@ -2838,9 +2881,10 @@
           "rules": [
             "Root path ('') and unknown wildcard routes ('**') redirect to '/todos'.",
             "Primary shell navigation exposes '/todos' (Todos) and '/statistics' (Statistics) routes.",
-            "Theme preference ('light' or 'dark') is applied at app initialization and persisted in browser localStorage under the 'todoapp.theme' key."
+            "Theme preference ('light' or 'dark') is applied at app initialization and persisted in browser localStorage under the 'todoapp.theme' key.",
+            "Light and dark modes survive reload via 'todoapp.theme' localStorage resolution with prefers-color-scheme fallback before application render."
           ],
-          "verification": "Verified via merged PR #11 (Jasmine/Karma unit specs for AppComponent, ThemeService, TodosShellComponent, and StatisticsShellComponent, and acceptance criterion that the application builds and renders)."
+          "verification": "Verified via merged PR #17 and unit tests in frontend/src/app/app.component.spec.ts and frontend/src/app/core/services/theme.service.spec.ts"
         },
         {
           "id": "angular-todo-models-mock-service",
@@ -2884,7 +2928,7 @@
         {
           "id": "todo-search-filter-ui",
           "name": "Todo Search & Filter UI",
-          "description": "Standalone OnPush Angular component (TodoQueryBarComponent / app-todo-query-bar) integrated into TodosShellComponent to provide search input and completion/deadline filter and sort controls that emit TodoQueryParameters via queryChange and support resetting via resetQuery.",
+          "description": "Standalone OnPush Angular component (TodoQueryBarComponent / app-todo-query-bar) integrated into TodosShellComponent to provide search input and completion/deadline filter and sort controls that emit TodoQueryParameters via queryChange and support resetting via resetQuery, themed with CSS variables (--bg-surface-elevated, --text-muted for search input placeholders, and --bg-subtle / --text-primary for inactive status button hover states).",
           "status": "source-documented",
           "moduleIds": [
             "frontend"
@@ -2894,12 +2938,12 @@
             "Deadline filters map to all ('All Deadlines'), overdue ('Overdue'), dueToday ('Due Today'), upcoming ('Upcoming'), hasDeadline ('Has Deadline'), and none ('No Deadline').",
             "Controls emit updated TodoQueryParameters via queryChange and notify parent shells to reset via resetQuery."
           ],
-          "verification": "Verified via merged PR #14 unit specs in todo-query-bar.component.spec.ts and todos-shell.component.spec.ts"
+          "verification": "Verified via merged PR #17"
         },
         {
           "id": "todo-statistics-panel-ui",
           "name": "Todo Statistics Panel UI",
-          "description": "Standalone OnPush Angular component (TodoStatisticsPanelComponent / app-todo-statistics-panel) integrated into StatisticsShellComponent and backed by TODO_API_SERVICE to render loading, error alert, and 8 statistic metric cards (StatMetricCard) from TodoStatisticsDto.",
+          "description": "Standalone OnPush Angular component (TodoStatisticsPanelComponent / app-todo-statistics-panel) integrated into StatisticsShellComponent and backed by TODO_API_SERVICE to render loading, error alert, and 8 statistic metric cards (StatMetricCard) from TodoStatisticsDto, styled with CSS theme variables (--bg-surface for panel states and --status-danger-soft for .stats-error).",
           "status": "source-documented",
           "moduleIds": [
             "frontend"
@@ -2908,7 +2952,7 @@
             "Displays all 8 statistic cards with default '0' values when the statistics input is null.",
             "Renders an error alert banner (role='alert') when errorMessage is present and a polite live status banner ('Loading statistics...') when loading is true."
           ],
-          "verification": "Verified via merged PR #14 unit specs in todo-statistics-panel.component.spec.ts"
+          "verification": "Verified via merged PR #17"
         },
         {
           "id": "todo-create-edit-ui",
@@ -2939,11 +2983,11 @@
         "Todo App MVP"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T09:50:49Z",
-        "ticket": "TODOAPP-14",
-        "pullRequestNumber": 15,
-        "sourceCommit": "128ec503c3565b462255ca377e2730881a58a2ca",
-        "revision": 21
+        "syncedAt": "2026-12-13T09:51:59Z",
+        "ticket": "TODOAPP-17",
+        "pullRequestNumber": 17,
+        "sourceCommit": "1d747c3dfebb67b8b163e80f3cbe0c09be2c7965",
+        "revision": 22
       }
     }
   ],
@@ -4399,6 +4443,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 22,
+      "title": "Implement Dark Mode CSS variables and reload persistence (PR #17)",
+      "description": "Added pre-bootstrap theme resolution in index.html using the 'todoapp.theme' localStorage key with '(prefers-color-scheme: dark)' fallback, updated TodoQueryBarComponent and TodoStatisticsPanelComponent CSS variable tokens, and expanded ThemeService and AppComponent unit tests.",
+      "source": "1d747c3dfebb67b8b163e80f3cbe0c09be2c7965"
+    },
     {
       "revision": 21,
       "title": "Implement Create & Edit Todo UI (PR #15)",

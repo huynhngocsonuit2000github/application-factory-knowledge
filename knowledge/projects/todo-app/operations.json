@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 21,
+  "revision": 22,
   "visibility": "public",
-  "sourceCommit": "128ec503c3565b462255ca377e2730881a58a2ca",
+  "sourceCommit": "1d747c3dfebb67b8b163e80f3cbe0c09be2c7965",
   "quality": [
     {
       "id": "verification-coverage",
@@ -306,6 +306,25 @@
         {
           "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "dark-mode-theme-unit-tests",
+      "title": "ThemeService & AppComponent Theme Spec Updates",
+      "summary": "Expands Jasmine/TestBed specifications for theme preference persistence, system color-scheme detection, and DOM cleanup.",
+      "items": [
+        "frontend/src/app/core/services/theme.service.spec.ts adds a mockMatchMedia spy helper for '(prefers-color-scheme: dark)' and resets documentElement data-theme and style.colorScheme in beforeEach alongside THEME_STORAGE_KEY cleanup.",
+        "frontend/src/app/app.component.spec.ts injects DOCUMENT, clears documentElement data-theme and style.colorScheme in afterEach, and expands theme toggle and localStorage persistence test coverage."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/core/services/theme.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/1d747c3dfebb67b8b163e80f3cbe0c09be2c7965/frontend/src/app/core/services/theme.service.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/app.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/1d747c3dfebb67b8b163e80f3cbe0c09be2c7965/frontend/src/app/app.component.spec.ts"
         }
       ]
     }
