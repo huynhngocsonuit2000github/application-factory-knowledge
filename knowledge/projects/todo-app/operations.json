@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 14,
+  "revision": 15,
   "visibility": "public",
-  "sourceCommit": "33dfa158cff5861893bdd804dffa1b1b49b49719",
+  "sourceCommit": "1d831d75516e788b9bd58aab792d642b3adf543b",
   "quality": [
     {
       "id": "verification-coverage",
@@ -163,6 +163,21 @@
         {
           "label": "backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/33dfa158cff5861893bdd804dffa1b1b49b49719/backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "delete-todo-integration-tests",
+      "title": "Delete Todo Integration Tests",
+      "summary": "xUnit integration tests in DeleteTodoControllerTests verifying DELETE /api/todos/{id} behavior against SQLite persistence.",
+      "items": [
+        "Verifies permanent deletion and persistence via EF Core TodoDbContext and SQLite",
+        "Verifies route ID validation and 404 responses using WebApplicationFactory"
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api.Tests/Controllers/DeleteTodoControllerTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/1d831d75516e788b9bd58aab792d642b3adf543b/backend/TodoApp.Api.Tests/Controllers/DeleteTodoControllerTests.cs"
         }
       ]
     }

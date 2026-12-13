@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 14,
+  "revision": 15,
   "visibility": "public",
-  "sourceCommit": "33dfa158cff5861893bdd804dffa1b1b49b49719",
+  "sourceCommit": "1d831d75516e788b9bd58aab792d642b3adf543b",
   "features": [
     {
       "id": "todo-read-apis",
@@ -82,6 +82,21 @@
         "ITodoCompletionService.UpdateCompletionAsync returns null when id is less than TodoContractConstants.MinId or no matching todo exists."
       ],
       "verification": "Verified via merged PR #8 (TodoCompletionEndpointsTests)"
+    },
+    {
+      "id": "todo-delete-api",
+      "name": "Todo Delete API",
+      "description": "REST endpoint for permanently deleting an existing Todo item via DELETE /api/todos/{id}, backed by EF Core TodoDbContext persistence so deleted records no longer exist.",
+      "status": "source-documented",
+      "moduleIds": [
+        "todoapp-api",
+        "todoapp-api-tests"
+      ],
+      "rules": [
+        "Permanently deletes an existing Todo item identified by route ID so deleted records no longer exist.",
+        "Applies route ID validation via TodoValidationProblemFilter and returns 404 responses when applicable."
+      ],
+      "verification": "Verified via merged PR #10 (DeleteTodoControllerTests integration tests)"
     }
   ],
   "journeys": [
