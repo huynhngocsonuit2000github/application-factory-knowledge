@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 31,
+  "revision": 32,
   "visibility": "public",
-  "sourceCommit": "0985e669a8582154b2a2a2680c63f6910e7a61dd",
+  "sourceCommit": "5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced",
   "features": [
     {
       "id": "todo-read-apis",
@@ -257,6 +257,27 @@
         "Creating and editing tasks updates the calendar and list, and TodoFormComponent prefills its deadline control from defaultDeadline in create mode before converting to UTC on submit."
       ],
       "verification": "Verified via merged PR #29 (0985e669a8582154b2a2a2680c63f6910e7a61dd) and acceptance criteria for TODOAPP-25 / TASK-063"
+    },
+    {
+      "id": "subtask-management",
+      "name": "Subtask Management",
+      "description": "Nested task checklist and progress tracking under a parent Todo item. Supports creating, listing, editing, completing, and deleting subtasks independently via REST endpoints and Angular HTTP/mock services, reporting completion progress (totalCount, completedCount, completionPercentage) without automatically completing the parent Todo when all subtasks are completed, and deleting subtasks when their parent Todo is deleted.",
+      "status": "source-documented",
+      "moduleIds": [
+        "subtasks-api",
+        "subtasks-persistence",
+        "subtask-contracts",
+        "angular-todo-services",
+        "subtask-checklist-styles"
+      ],
+      "rules": [
+        "Subtasks can be created, edited, deleted, and completed independently.",
+        "Subtask progress (totalCount, completedCount, completionPercentage) updates as subtasks are modified or completed.",
+        "Completing all subtasks does not automatically complete the parent Todo.",
+        "Deleting a Todo deletes its subtasks.",
+        "Subtask Title is required and must be between 1 and 200 characters."
+      ],
+      "verification": "Verified via merged PR #26 (SubtaskEndpointsTests, ContractSpecificationAlignmentTests, todo-http.service.spec.ts, todo-mock.service.spec.ts)"
     }
   ],
   "journeys": [
@@ -503,6 +524,35 @@
         {
           "label": "frontend/src/app/features/todos/components/todo-form/todo-form.component.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/features/todos/components/todo-form/todo-form.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "subtask-progress-lifecycle",
+      "title": "Subtask Checklist & Progress Lifecycle",
+      "summary": "Independent subtask operations and progress tracking without mutating parent Todo completion state.",
+      "items": [
+        "Subtasks can be created, edited, completed, and deleted independently under a parent Todo.",
+        "Progress fields (totalCount, completedCount, completionPercentage) reflect subtask completion state.",
+        "Completing all subtasks does not automatically mark the parent Todo as completed.",
+        "TodoMockService supports subtask operations, validates titles, and clears subtasks on clear() and seed()."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Services/SubtaskService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Services/SubtaskService.cs"
+        },
+        {
+          "label": "frontend/src/app/core/services/todo-http.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/frontend/src/app/core/services/todo-http.service.ts"
+        },
+        {
+          "label": "frontend/src/app/core/services/todo-mock.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/frontend/src/app/core/services/todo-mock.service.ts"
+        },
+        {
+          "label": "frontend/src/app/features/todos/components/subtask-checklist/subtask-checklist.component.css",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/frontend/src/app/features/todos/components/subtask-checklist/subtask-checklist.component.css"
         }
       ]
     }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 31,
+  "revision": 32,
   "visibility": "public",
-  "sourceCommit": "0985e669a8582154b2a2a2680c63f6910e7a61dd",
+  "sourceCommit": "5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced",
   "modules": [
     {
       "id": "todoapp-api",
@@ -515,6 +515,162 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs"
         }
       ]
+    },
+    {
+      "id": "subtasks-api",
+      "name": "Subtasks API & Service",
+      "description": "ASP.NET Core SubtasksController at api/todos/{todoId:int}/subtasks and EF Core-backed ISubtaskService / SubtaskService registered in DependencyInjection for subtask CRUD, completion updates, progress calculation, and not-found handling.",
+      "evidence": "Merged PR #26",
+      "status": "source-documented",
+      "dependsOn": [
+        "subtasks-persistence",
+        "subtask-contracts"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Controllers/SubtasksController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Controllers/SubtasksController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/ISubtaskService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Services/ISubtaskService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/SubtaskService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Services/SubtaskService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/SubtaskEndpointsTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api.Tests/SubtaskEndpointsTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "subtasks-persistence",
+      "name": "Subtasks Persistence & Schema",
+      "description": "Subtask entity, Todo.Subtasks navigation collection, EF Core SubtaskConfiguration, TodoDbContext.Subtasks DbSet, and migration 20261213120000_AddSubtasks creating the SQLite Subtasks table.",
+      "evidence": "Merged PR #26",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Entities/Subtask.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Entities/Subtask.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Entities/Todo.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Entities/Todo.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Persistence/TodoDbContext.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Persistence/TodoDbContext.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Persistence/Configurations/SubtaskConfiguration.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Persistence/Configurations/SubtaskConfiguration.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Persistence/Migrations/20261213120000_AddSubtasks.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Persistence/Migrations/20261213120000_AddSubtasks.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Persistence/Migrations/20261213120000_AddSubtasks.Designer.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Persistence/Migrations/20261213120000_AddSubtasks.Designer.cs"
+        }
+      ]
+    },
+    {
+      "id": "subtask-contracts",
+      "name": "Subtask API Contracts",
+      "description": "OpenAPI specification, TypeScript route/error/type definitions, C# DTOs (SubtaskItemDto, SubtaskListResponse, CreateSubtaskRequest, UpdateSubtaskRequest, UpdateSubtaskCompletionRequest), and SUBTASK_NOT_FOUND error contract verified by ContractSpecificationAlignmentTests.",
+      "evidence": "Merged PR #26",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "contracts/openapi.yaml",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/contracts/openapi.yaml"
+        },
+        {
+          "path": "contracts/README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/contracts/README.md"
+        },
+        {
+          "path": "contracts/todo-api.types.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/contracts/todo-api.types.ts"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/TodoDtos.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Contracts/TodoDtos.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/ApiErrorContracts.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Contracts/ApiErrorContracts.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "angular-todo-services",
+      "name": "Angular Todo Services & Contracts",
+      "description": "Updated frontend contract/model re-exports, TodoHttpService, and TodoMockService with subtask CRUD, completion updates, title validation, clear()/seed() subtask reset, and TODO_NOT_FOUND vs SUBTASK_NOT_FOUND error handling.",
+      "evidence": "Merged PR #26",
+      "status": "source-documented",
+      "dependsOn": [
+        "subtask-contracts"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/core/contracts/todo-contracts.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/frontend/src/app/core/contracts/todo-contracts.ts"
+        },
+        {
+          "path": "frontend/src/app/core/models/todo.models.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/frontend/src/app/core/models/todo.models.ts"
+        },
+        {
+          "path": "frontend/src/app/core/services/todo-http.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/frontend/src/app/core/services/todo-http.service.ts"
+        },
+        {
+          "path": "frontend/src/app/core/services/todo-http.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/frontend/src/app/core/services/todo-http.service.spec.ts"
+        },
+        {
+          "path": "frontend/src/app/core/services/todo-mock.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/frontend/src/app/core/services/todo-mock.service.ts"
+        },
+        {
+          "path": "frontend/src/app/core/services/todo-mock.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/frontend/src/app/core/services/todo-mock.service.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "subtask-checklist-styles",
+      "name": "Subtask Checklist Styling",
+      "description": "CSS styling for the nested subtask checklist container, header, progress text and progress bar (.subtask-checklist, .subtask-header, .subtask-progress-text, .subtask-progress-bar, .subtask-progress-fill, .subtask-items, .subtask-item).",
+      "evidence": "Merged PR #26",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/features/todos/components/subtask-checklist/subtask-checklist.component.css",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/frontend/src/app/features/todos/components/subtask-checklist/subtask-checklist.component.css"
+        }
+      ]
     }
   ],
   "interfaces": [
@@ -993,6 +1149,37 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/core/services/todo-http.service.spec.ts"
         }
       ]
+    },
+    {
+      "id": "subtask-rest-api",
+      "title": "Subtask REST API & Contracts",
+      "summary": "Nested REST endpoints under /api/todos/{todoId}/subtasks for listing, creating, updating, completing, and deleting subtasks.",
+      "items": [
+        "GET /api/todos/{todoId}/subtasks returns 200 OK with SubtaskListResponse (items, totalCount, completedCount, completionPercentage), or 400/404/500.",
+        "POST /api/todos/{todoId}/subtasks accepts CreateSubtaskRequest (required Title, 1-200 characters) and returns 201 Created with SubtaskItemDto (id, todoId, title, isCompleted).",
+        "PUT /api/todos/{todoId}/subtasks/{subtaskId} updates a subtask via UpdateSubtaskRequest.",
+        "PATCH /api/todos/{todoId}/subtasks/{subtaskId}/completion updates subtask completion state via UpdateSubtaskCompletionRequest.",
+        "DELETE /api/todos/{todoId}/subtasks/{subtaskId} deletes a subtask.",
+        "ApiErrorCodes.SubtaskNotFound (SUBTASK_NOT_FOUND) returns HTTP 404 with title 'Subtask item was not found.' when the target subtask does not exist."
+      ],
+      "refs": [
+        {
+          "label": "contracts/openapi.yaml",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/contracts/openapi.yaml"
+        },
+        {
+          "label": "contracts/README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/contracts/README.md"
+        },
+        {
+          "label": "contracts/todo-api.types.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/contracts/todo-api.types.ts"
+        },
+        {
+          "label": "backend/TodoApp.Api/Controllers/SubtasksController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Controllers/SubtasksController.cs"
+        }
+      ]
     }
   ],
   "data": [
@@ -1101,6 +1288,35 @@
         {
           "label": "frontend/src/app/core/models/todo.models.spec.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/91c91a17860480f50079e8218e8e0cf36687c484/frontend/src/app/core/models/todo.models.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "subtasks-table-schema",
+      "title": "Subtasks Database Schema",
+      "summary": "SQLite Subtasks table and EF Core entity configuration linking Subtask items to a parent Todo.",
+      "items": [
+        "Migration 20261213120000_AddSubtasks creates the Subtasks table with Id (INTEGER autoincrement PK), TodoId (INTEGER NOT NULL), Title (TEXT maxLength 200 NOT NULL), and IsCompleted (INTEGER NOT NULL).",
+        "An index is defined on Subtasks.TodoId and Todo exposes ICollection<Subtask> Subtasks.",
+        "TodoDbContext exposes DbSet<Subtask> Subtasks.",
+        "Deleting a Todo deletes its associated subtasks."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Entities/Subtask.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Entities/Subtask.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Entities/Todo.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Entities/Todo.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Persistence/TodoDbContext.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Persistence/TodoDbContext.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Persistence/Configurations/SubtaskConfiguration.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Persistence/Configurations/SubtaskConfiguration.cs"
         }
       ]
     }
