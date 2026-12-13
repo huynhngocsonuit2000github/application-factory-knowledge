@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 40,
+  "revision": 41,
   "visibility": "public",
-  "sourceCommit": "d3f4644ba6edd6f980506a2f679944ba20e08693",
+  "sourceCommit": "85971c5b50a80855206300ea2756b4d08bb9fe35",
   "modules": [
     {
       "id": "todoapp-api",
@@ -500,19 +500,18 @@
     {
       "id": "todo-read-service",
       "name": "Todo Read Service",
-      "description": "Updated TodoReadService.GetAllAsync deadline filtering logic and added controller test coverage verifying that deadline=hasDeadline excludes todos without deadlines.",
-      "evidence": "Merged PR #29",
+      "description": "Maps persisted Todo entities to TodoItemDto including the workflow Status field.",
+      "evidence": "Merged PR #30",
       "status": "source-documented",
-      "dependsOn": [],
+      "dependsOn": [
+        "todo-persistence",
+        "todo-contracts"
+      ],
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
           "path": "backend/TodoApp.Api/Services/TodoReadService.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/backend/TodoApp.Api/Services/TodoReadService.cs"
-        },
-        {
-          "path": "backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs"
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Services/TodoReadService.cs"
         }
       ]
     },
@@ -764,6 +763,221 @@
         {
           "path": "backend/TodoApp.Api/Persistence/PersistenceExtensions.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Persistence/PersistenceExtensions.cs"
+        }
+      ]
+    },
+    {
+      "id": "todo-completion-api",
+      "name": "Todo Completion & Status Service/Controller",
+      "description": "Owns PATCH /api/todos/{id}/completion and PATCH /api/todos/{id}/status endpoints and ITodoCompletionService synchronization between TodoStatus and IsCompleted.",
+      "evidence": "Merged PR #30",
+      "status": "source-documented",
+      "dependsOn": [
+        "todo-persistence",
+        "todo-contracts"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Controllers/TodoCompletionController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Controllers/TodoCompletionController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/ITodoCompletionService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Services/ITodoCompletionService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/TodoCompletionService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Services/TodoCompletionService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/TodoStatusEndpointsTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api.Tests/TodoStatusEndpointsTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "todo-create-api",
+      "name": "Todo Create Controller",
+      "description": "Owns POST /api/todos, including optional initial TodoStatus assignment and IsCompleted synchronization.",
+      "evidence": "Merged PR #30",
+      "status": "source-documented",
+      "dependsOn": [
+        "todo-persistence",
+        "todo-contracts"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Controllers/CreateTodoController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Controllers/CreateTodoController.cs"
+        }
+      ]
+    },
+    {
+      "id": "todo-update-api",
+      "name": "Todo Update Controller",
+      "description": "Owns PUT /api/todos/{id}, including optional TodoStatus update and IsCompleted synchronization.",
+      "evidence": "Merged PR #30",
+      "status": "source-documented",
+      "dependsOn": [
+        "todo-persistence",
+        "todo-contracts"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Controllers/UpdateTodoController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Controllers/UpdateTodoController.cs"
+        }
+      ]
+    },
+    {
+      "id": "todo-persistence",
+      "name": "Todo Persistence & Migrations",
+      "description": "Owns the Todo entity Status property, EF Core configuration and IX_Todos_Status index, and the 20261213121000_AddTodoStatus migration.",
+      "evidence": "Merged PR #30",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Entities/Todo.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Entities/Todo.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Persistence/Configurations/TodoConfiguration.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Persistence/Configurations/TodoConfiguration.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Persistence/Migrations/20261213121000_AddTodoStatus.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Persistence/Migrations/20261213121000_AddTodoStatus.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Persistence/Migrations/20261213121000_AddTodoStatus.Designer.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Persistence/Migrations/20261213121000_AddTodoStatus.Designer.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "todo-contracts",
+      "name": "Shared API & Contract Definitions",
+      "description": "Defines TodoStatus, UpdateTodoStatusRequest, and /api/todos/{id}/status route constants across C# DTOs, OpenAPI YAML, and TypeScript contract types.",
+      "evidence": "Merged PR #30",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Contracts/TodoContractConstants.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Contracts/TodoContractConstants.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/TodoDtos.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Contracts/TodoDtos.cs"
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/contracts/openapi.yaml"
+        },
+        {
+          "path": "contracts/todo-api.types.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/contracts/todo-api.types.ts"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/Contracts/TodoContractSerializationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api.Tests/Contracts/TodoContractSerializationTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "angular-shell",
+      "name": "Angular Shell Navigation & Routing",
+      "description": "Registers application routes and navigation items including /kanban.",
+      "evidence": "Merged PR #30",
+      "status": "source-documented",
+      "dependsOn": [
+        "kanban-shell"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/frontend/src/app/app.routes.ts"
+        },
+        {
+          "path": "frontend/src/app/core/layout/shell-navigation.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/frontend/src/app/core/layout/shell-navigation.ts"
+        },
+        {
+          "path": "frontend/src/app/app.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/frontend/src/app/app.component.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "angular-todo-models",
+      "name": "Angular Todo Models & Mock Service",
+      "description": "Re-exports TodoStatus and UpdateTodoStatusRequest contracts, exposes status on TodoItem, and provides mock API status behavior.",
+      "evidence": "Merged PR #30",
+      "status": "source-documented",
+      "dependsOn": [
+        "todo-contracts"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/core/contracts/todo-contracts.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/frontend/src/app/core/contracts/todo-contracts.ts"
+        },
+        {
+          "path": "frontend/src/app/core/models/todo.models.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/frontend/src/app/core/models/todo.models.ts"
+        },
+        {
+          "path": "frontend/src/app/core/models/todo.models.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/frontend/src/app/core/models/todo.models.spec.ts"
+        },
+        {
+          "path": "frontend/src/app/core/services/todo-mock.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/frontend/src/app/core/services/todo-mock.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "kanban-shell",
+      "name": "Kanban Shell Feature",
+      "description": "Standalone Angular page component at /kanban for viewing and moving tasks across To Do, In Progress, and Done columns.",
+      "evidence": "Merged PR #30",
+      "status": "source-documented",
+      "dependsOn": [
+        "angular-todo-models"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/features/kanban/pages/kanban-shell/kanban-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/frontend/src/app/features/kanban/pages/kanban-shell/kanban-shell.component.ts"
+        },
+        {
+          "path": "frontend/src/app/features/kanban/pages/kanban-shell/kanban-shell.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/frontend/src/app/features/kanban/pages/kanban-shell/kanban-shell.component.html"
+        },
+        {
+          "path": "frontend/src/app/features/kanban/pages/kanban-shell/kanban-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/frontend/src/app/features/kanban/pages/kanban-shell/kanban-shell.component.spec.ts"
         }
       ]
     }
@@ -1303,6 +1517,35 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Contracts/TodoQueryContracts.cs"
         }
       ]
+    },
+    {
+      "id": "todo-status-rest-contract",
+      "title": "Todo Workflow Status REST Contract",
+      "summary": "Adds PATCH /api/todos/{id}/status and TodoStatus workflow fields across backend DTOs, OpenAPI specification, and TypeScript contracts.",
+      "items": [
+        "PATCH /api/todos/{id}/status (operationId: updateTodoStatus) accepts UpdateTodoStatusRequest and returns TodoItemDto (200), ApiValidationErrorResponse (400), or ApiErrorResponse (404, 415).",
+        "TodoStatus enum defines Todo = 0 ('todo'), InProgress = 1 ('inProgress'), and Done = 2 ('done').",
+        "TodoItemDto includes Status (default TodoStatus.Todo), and CreateTodoRequest and UpdateTodoRequest support optional Status.",
+        "TODO_API_ROUTES.todoStatus(id) and TodoApiRoutes.TodoStatus(id) expose /api/todos/{id}/status."
+      ],
+      "refs": [
+        {
+          "label": "contracts/openapi.yaml",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/contracts/openapi.yaml"
+        },
+        {
+          "label": "contracts/todo-api.types.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/contracts/todo-api.types.ts"
+        },
+        {
+          "label": "backend/TodoApp.Api/Contracts/TodoContractConstants.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Contracts/TodoContractConstants.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Contracts/TodoDtos.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Contracts/TodoDtos.cs"
+        }
+      ]
     }
   ],
   "data": [
@@ -1469,6 +1712,34 @@
         {
           "label": "backend/TodoApp.Api/Entities/TodoTag.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Entities/TodoTag.cs"
+        }
+      ]
+    },
+    {
+      "id": "todos-status-column-migration",
+      "title": "Todos.Status Column & Migration",
+      "summary": "Adds a required indexed Status column to the Todos table and backfills existing rows from IsCompleted.",
+      "items": [
+        "Migration 20261213121000_AddTodoStatus adds non-nullable INTEGER column Status to Todos with defaultValue 0 (Todo).",
+        "Migration executes SQL 'UPDATE Todos SET Status = 2 WHERE IsCompleted = 1;' so completed Todos become Done (2) and incomplete Todos remain To Do (0).",
+        "TodoConfiguration marks Status as required and creates index IX_Todos_Status on Todos.Status."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Entities/Todo.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Entities/Todo.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Persistence/Configurations/TodoConfiguration.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Persistence/Configurations/TodoConfiguration.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Persistence/Migrations/20261213121000_AddTodoStatus.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Persistence/Migrations/20261213121000_AddTodoStatus.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs"
         }
       ]
     }

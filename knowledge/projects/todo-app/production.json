@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 40,
+  "revision": 41,
   "visibility": "public",
-  "sourceCommit": "d3f4644ba6edd6f980506a2f679944ba20e08693",
+  "sourceCommit": "85971c5b50a80855206300ea2756b4d08bb9fe35",
   "updatedAt": "2026-12-13T14:30:43Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/todo-app",
     "branch": "main",
-    "commit": "d3f4644ba6edd6f980506a2f679944ba20e08693",
-    "version": "sync-20261213-r37",
-    "status": "Merged implementation verified via PR #28; knowledge synchronized."
+    "commit": "85971c5b50a80855206300ea2756b4d08bb9fe35",
+    "version": "sync-20261213-r41",
+    "status": "Merged implementation verified via PR #30; knowledge synchronized."
   },
   "deployedVersion": {
     "mode": "docker-compose",
@@ -20,12 +20,12 @@
     "deployedAt": "2026-12-13T14:29:31.5190000+00:00",
     "applicationUrl": "http://127.0.0.1:49784/",
     "sourceCommitMatchesDeployed": true,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage"
   },
-  "sourceCommitMatchesDeployed": true,
-  "includesLatestMergedSource": true,
+  "sourceCommitMatchesDeployed": false,
+  "includesLatestMergedSource": false,
   "lastDeploymentOutcome": {
     "status": "Running",
     "mode": "docker-compose",
@@ -58,7 +58,7 @@
     ]
   },
   "implementedTickets": {
-    "count": 25,
+    "count": 26,
     "tickets": [
       "TODOAPP-1",
       "TODOAPP-10",
@@ -84,7 +84,8 @@
       "TODOAPP-7",
       "TODOAPP-8",
       "TODOAPP-9",
-      "TODOAPP-999"
+      "TODOAPP-999",
+      "TODOAPP-24"
     ]
   },
   "deployedTickets": {
@@ -117,7 +118,9 @@
       "TODOAPP-999"
     ]
   },
-  "implementedPendingDeployTickets": [],
+  "implementedPendingDeployTickets": [
+    "TODOAPP-24"
+  ],
   "environments": {
     "production": {
       "environment": "production",
