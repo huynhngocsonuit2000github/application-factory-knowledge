@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.1",
+  "projectId": "toeic-vocabulary",
+  "requirementId": "REQ-86df9376-b03a-4fb7-b967-891605708bce",
+  "version": 1,
+  "payloadHash": "d2da36c4f7e8f56d5831d80a26c7751668495e988f0323a9d52e7f9a47eb4911",
+  "revision": 1,
+  "observedAt": "2026-12-13T04:04:40Z",
+  "jiraProjectUrl": "https://huynhngocsonuit2000.atlassian.net/browse/TOEICVOC",
+  "tasks": [
+    {
+      "taskId": "TASK-001",
+      "issueKey": "TOEICVOC-1",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-002",
+      "issueKey": "TOEICVOC-2",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-011",
+      "issueKey": "TOEICVOC-3",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-012",
+      "issueKey": "TOEICVOC-4",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-013",
+      "issueKey": "TOEICVOC-5",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-014",
+      "issueKey": "TOEICVOC-6",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-015",
+      "issueKey": "TOEICVOC-7",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-016",
+      "issueKey": "TOEICVOC-8",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-017",
+      "issueKey": "TOEICVOC-9",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-018",
+      "issueKey": "TOEICVOC-10",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-004",
+      "issueKey": "TOEICVOC-11",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-005",
+      "issueKey": "TOEICVOC-12",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-007",
+      "issueKey": "TOEICVOC-13",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-009",
+      "issueKey": "TOEICVOC-14",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-010",
+      "issueKey": "TOEICVOC-15",
+      "status": "To Do"
+    }
+  ],
+  "links": [
+    {
+      "blocks": "TASK-001",
+      "blocked": "TASK-002"
+    },
+    {
+      "blocks": "TASK-002",
+      "blocked": "TASK-011"
+    },
+    {
+      "blocks": "TASK-011",
+      "blocked": "TASK-012"
+    },
+    {
+      "blocks": "TASK-011",
+      "blocked": "TASK-013"
+    },
+    {
+      "blocks": "TASK-011",
+      "blocked": "TASK-014"
+    },
+    {
+      "blocks": "TASK-014",
+      "blocked": "TASK-015"
+    },
+    {
+      "blocks": "TASK-015",
+      "blocked": "TASK-016"
+    },
+    {
+      "blocks": "TASK-011",
+      "blocked": "TASK-017"
+    },
+    {
+      "blocks": "TASK-014",
+      "blocked": "TASK-018"
+    },
+    {
+      "blocks": "TASK-017",
+      "blocked": "TASK-018"
+    },
+    {
+      "blocks": "TASK-001",
+      "blocked": "TASK-004"
+    },
+    {
+      "blocks": "TASK-004",
+      "blocked": "TASK-005"
+    },
+    {
+      "blocks": "TASK-012",
+      "blocked": "TASK-005"
+    },
+    {
+      "blocks": "TASK-013",
+      "blocked": "TASK-005"
+    },
+    {
+      "blocks": "TASK-004",
+      "blocked": "TASK-007"
+    },
+    {
+      "blocks": "TASK-013",
+      "blocked": "TASK-007"
+    },
+    {
+      "blocks": "TASK-015",
+      "blocked": "TASK-007"
+    },
+    {
+      "blocks": "TASK-018",
+      "blocked": "TASK-009"
+    },
+    {
+      "blocks": "TASK-016",
+      "blocked": "TASK-010"
+    }
+  ],
+  "provisioningState": "complete"
+}
