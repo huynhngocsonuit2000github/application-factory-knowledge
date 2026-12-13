@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 40,
+  "revision": 41,
   "visibility": "public",
-  "sourceCommit": "d3f4644ba6edd6f980506a2f679944ba20e08693",
+  "sourceCommit": "85971c5b50a80855206300ea2756b4d08bb9fe35",
   "quality": [
     {
       "id": "verification-coverage",
@@ -510,6 +510,36 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api.Tests/Contracts/TodoContractValidationTests.cs"
         }
       ]
+    },
+    {
+      "id": "todo-status-test-coverage",
+      "title": "Workflow Status Verification & Alignment Tests",
+      "summary": "Contract, serialization, EF Core migration, API integration, and frontend unit specs verify TodoStatus behavior.",
+      "items": [
+        "TodoStatusEndpointsTests covers PATCH /api/todos/{id}/status column transitions, IsCompleted synchronization, and statistics consistency.",
+        "ContractSpecificationAlignmentTests verifies /api/todos/{id}/status, UpdateTodoStatusRequest, and TodoStatus presence in contracts/openapi.yaml.",
+        "TodoPersistenceTests verifies migration 20261213121000_AddTodoStatus applies cleanly.",
+        "TodoContractSerializationTests disables Persistence:AutoMigrate when inspecting host MvcJsonOptions.",
+        "Frontend specs (app.component.spec.ts, todo.models.spec.ts, kanban-shell.component.spec.ts) verify navigation links, DTO status mapping/defaulting, and Kanban shell behavior."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api.Tests/TodoStatusEndpointsTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api.Tests/TodoStatusEndpointsTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Contracts/TodoContractSerializationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api.Tests/Contracts/TodoContractSerializationTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -615,6 +645,12 @@
       "Defer Configuration Lookups Inside Options and CORS Callbacks",
       "Moved AllowedOrigins and connection string resolution inside AddCors policy setup and PostConfigure<PersistenceOptions> callbacks in DependencyInjection and PersistenceExtensions.",
       "Documented"
+    ],
+    [
+      "D-30",
+      "Synchronize TodoStatus with IsCompleted across workflow and completion endpoints",
+      "Keep Todo.Status and Todo.IsCompleted synchronized whenever items are created, updated, completed/reopened, or transitioned via PATCH /api/todos/{id}/status so Kanban transitions, Todo List completion state, and aggregate statistics remain consistent without diverging.",
+      "Documented"
     ]
   ],
   "production": {
@@ -623,15 +659,15 @@
     "mode": "docker-compose",
     "version": "6b0709d00e214b49b0d797f86f08c785",
     "deployedCommitSha": "d3f4644ba6edd6f980506a2f679944ba20e08693",
-    "latestMergedCommit": "d3f4644ba6edd6f980506a2f679944ba20e08693",
-    "sourceCommitMatchesDeployed": true,
-    "includesLatestMergedSource": true,
+    "latestMergedCommit": "85971c5b50a80855206300ea2756b4d08bb9fe35",
+    "sourceCommitMatchesDeployed": false,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-13T14:29:31.5190000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-13T14:29:31.5190000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 25,
-    "implementedPendingDeployCount": 0,
+    "implementedPendingDeployCount": 1,
     "applicationUrl": "http://127.0.0.1:49784/",
     "snapshotPath": "docs/deployments/todo-app/latest.json",
     "productionPack": "knowledge/projects/todo-app/production.json"
