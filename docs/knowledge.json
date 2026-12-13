@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 31,
+  "revision": 32,
   "projects": [
     {
       "id": "factory",
@@ -3720,7 +3720,7 @@
         "revision": 31
       },
       "production": {
-        "updatedAt": "2026-12-13T12:18:26Z",
+        "updatedAt": "2026-12-13T12:25:38Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -3787,8 +3787,7 @@
             "TODOAPP-7",
             "TODOAPP-8",
             "TODOAPP-9",
-            "TODOAPP-999",
-            "TODOAPP-25"
+            "TODOAPP-999"
           ],
           "deployedTickets": [
             "TODOAPP-1",
@@ -3814,8 +3813,7 @@
             "TODOAPP-999"
           ],
           "implementedPendingDeployTickets": [
-            "TODOAPP-21",
-            "TODOAPP-25"
+            "TODOAPP-21"
           ]
         },
         "environments": {
@@ -5327,6 +5325,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 32,
+      "title": "todo-app: Production docker-compose Running (8b53c28a)",
+      "description": "Reconciled deployment snapshot for todo-app (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 21.",
+      "source": "8b53c28aaf2914b0f671e6e40032964bb49ff13d"
+    },
     {
       "revision": 31,
       "title": "PR #29: Calendar & Deadline Workspace (TODOAPP-25 / TASK-063)",
