@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 15,
+  "revision": 16,
   "visibility": "public",
-  "sourceCommit": "1d831d75516e788b9bd58aab792d642b3adf543b",
+  "sourceCommit": "e48167fa783450700b7a51d3aba49ebfb4eda308",
   "features": [
     {
       "id": "todo-read-apis",
@@ -97,6 +97,21 @@
         "Applies route ID validation via TodoValidationProblemFilter and returns 404 responses when applicable."
       ],
       "verification": "Verified via merged PR #10 (DeleteTodoControllerTests integration tests)"
+    },
+    {
+      "id": "angular-application-shell",
+      "name": "Angular Application Shell",
+      "description": "Responsive Angular 19 web application shell featuring a sticky header, skip-to-content accessibility link, desktop and mobile navigation between Todos (/todos) and Statistics (/statistics) views, light/dark theme toggling persisted in localStorage, and placeholder feature shell pages for upcoming task management and statistics integration.",
+      "status": "source-documented",
+      "moduleIds": [
+        "frontend"
+      ],
+      "rules": [
+        "Root path ('') and unknown wildcard routes ('**') redirect to '/todos'.",
+        "Primary shell navigation exposes '/todos' (Todos) and '/statistics' (Statistics) routes.",
+        "Theme preference ('light' or 'dark') is applied at app initialization and persisted in browser localStorage under the 'todoapp.theme' key."
+      ],
+      "verification": "Verified via merged PR #11 (Jasmine/Karma unit specs for AppComponent, ThemeService, TodosShellComponent, and StatisticsShellComponent, and acceptance criterion that the application builds and renders)."
     }
   ],
   "journeys": [
@@ -111,6 +126,34 @@
         {
           "label": "README.md",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/README.md"
+        }
+      ]
+    },
+    {
+      "id": "shell-routing-and-theme",
+      "title": "Shell Navigation, Feature Placeholders, and Theme Persistence",
+      "summary": "Defines client-side navigation between lazy-loaded placeholder shells and persistent light/dark theme switching.",
+      "items": [
+        "AppComponent provides a responsive shell with a skip-to-main-content link, brand link to '/todos', desktop navigation bar, mobile menu toggle with Escape key dismissal, and theme toggle control.",
+        "Routes lazy-load TodosShellComponent at '/todos' (displaying an empty Task List shell and 3 workspace capability slot items) and StatisticsShellComponent at '/statistics' (displaying 8 zeroed metric placeholder cards).",
+        "ThemeService initializes the active 'light' or 'dark' theme on startup via provideAppInitializer, toggles the document 'data-theme' attribute, and persists selection in localStorage."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.routes.ts"
+        },
+        {
+          "label": "frontend/src/app/app.config.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.config.ts"
+        },
+        {
+          "label": "frontend/src/app/app.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.component.ts"
+        },
+        {
+          "label": "frontend/src/app/app.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.component.html"
         }
       ]
     }

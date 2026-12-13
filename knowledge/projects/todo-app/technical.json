@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 15,
+  "revision": 16,
   "visibility": "public",
-  "sourceCommit": "1d831d75516e788b9bd58aab792d642b3adf543b",
+  "sourceCommit": "e48167fa783450700b7a51d3aba49ebfb4eda308",
   "modules": [
     {
       "id": "todoapp-api",
@@ -58,6 +58,43 @@
         {
           "path": "contracts/todo-api.types.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/contracts/todo-api.types.ts"
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "frontend",
+      "description": "Angular 19.2 standalone-component web application ('todo-app' / 'todo-app-frontend') providing the application bootstrap configuration (zone change detection, router, Fetch-backed HttpClient, and app initializer for ThemeService), lazy-loaded route shells (TodosShellComponent and StatisticsShellComponent), responsive layout navigation (SHELL_NAV_ITEMS), ThemeService, environment configurations (dev/prod), dev proxy rules for /api and /health, and re-exports of shared Todo API contracts.",
+      "evidence": "Merged PR #11",
+      "status": "source-documented",
+      "dependsOn": [
+        "contracts"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/angular.json",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/angular.json"
+        },
+        {
+          "path": "frontend/package.json",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/package.json"
+        },
+        {
+          "path": "frontend/proxy.conf.json",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/proxy.conf.json"
+        },
+        {
+          "path": "frontend/src/app/app.config.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.config.ts"
+        },
+        {
+          "path": "frontend/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.routes.ts"
+        },
+        {
+          "path": "frontend/src/app/app.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.component.ts"
         }
       ]
     }
@@ -309,6 +346,34 @@
         {
           "label": "backend/TodoApp.Api/Controllers/DeleteTodoController.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/1d831d75516e788b9bd58aab792d642b3adf543b/backend/TodoApp.Api/Controllers/DeleteTodoController.cs"
+        }
+      ]
+    },
+    {
+      "id": "frontend-contracts-and-proxy-setup",
+      "title": "Frontend Contract Bridge, Environment Flags, and Dev Proxy",
+      "summary": "Connects the Angular workspace to shared Todo API contract types and configures dev/prod API settings.",
+      "items": [
+        "core/contracts/todo-contracts.ts re-exports shared constants (API_ERROR_CODES, API_ERROR_TYPES, TODO_API_ROUTES, TODO_VALIDATION_LIMITS, computeTodoDeadlineStatus) and DTO/query/error types from '@contracts/todo-api.types'.",
+        "appConfig registers provideHttpClient(withFetch()) for future HTTP API integration.",
+        "proxy.conf.json forwards '/api' and '/health' during local development, while environment.ts sets useMockApi to true in development and environment.prod.ts sets useMockApi to false in production."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/core/contracts/todo-contracts.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/core/contracts/todo-contracts.ts"
+        },
+        {
+          "label": "frontend/src/app/app.config.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.config.ts"
+        },
+        {
+          "label": "frontend/proxy.conf.json",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/proxy.conf.json"
+        },
+        {
+          "label": "frontend/src/environments/environment.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/environments/environment.ts"
         }
       ]
     }

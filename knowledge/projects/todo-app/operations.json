@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 15,
+  "revision": 16,
   "visibility": "public",
-  "sourceCommit": "1d831d75516e788b9bd58aab792d642b3adf543b",
+  "sourceCommit": "e48167fa783450700b7a51d3aba49ebfb4eda308",
   "quality": [
     {
       "id": "verification-coverage",
@@ -180,6 +180,34 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/1d831d75516e788b9bd58aab792d642b3adf543b/backend/TodoApp.Api.Tests/Controllers/DeleteTodoControllerTests.cs"
         }
       ]
+    },
+    {
+      "id": "frontend-shell-unit-specs",
+      "title": "Angular Shell Unit Test Coverage",
+      "summary": "Jasmine/Karma unit tests covering shell landmarks, routing, theme resolution, and feature shell rendering.",
+      "items": [
+        "app.component.spec.ts verifies shell landmarks and navigation links with provideRouter(routes).",
+        "theme.service.spec.ts tests default light theme fallback, matchMedia handling, storage persistence, and document attribute updates.",
+        "todos-shell.component.spec.ts and statistics-shell.component.spec.ts verify page headings and expected placeholder slot/card counts (3 workspace slots and 8 stat cards)."
+      ],
+      "refs": [
+        {
+          "label": "frontend/package.json",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/package.json"
+        },
+        {
+          "label": "frontend/src/app/app.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.component.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/core/services/theme.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/core/services/theme.service.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -218,6 +246,24 @@
       "D-05",
       "Use Entity Framework Core 8.0 with SQLite and Startup Database Initialization",
       "Added Microsoft.EntityFrameworkCore.Sqlite and Microsoft.EntityFrameworkCore.Design (8.0.0) to TodoApp.Api, configured TodoDbContext with assembly-scanned TodoConfiguration, bound PersistenceOptions (defaulting DefaultConnection to Data Source=todoapp.db and AutoMigrate to true), provided TodoDbContextFactory for design-time migrations, and wired AddPersistence and InitializeDatabase into Program.cs.",
+      "Documented"
+    ],
+    [
+      "D-FE-01",
+      "Standalone Angular 19 Components with OnPush and Lazy Route Shells",
+      "Use Angular 19.2 standalone components with ChangeDetectionStrategy.OnPush, zone change detection with event coalescing, Fetch-enabled HttpClient, and lazy-loaded route components for '/todos' and '/statistics' to keep the initial bundle modular.",
+      "Documented"
+    ],
+    [
+      "D-FE-02",
+      "Signal-Backed ThemeService with LocalStorage Persistence",
+      "Manage light/dark themes through a root-injected ThemeService initialized via provideAppInitializer, exposing readonly signals and persisting preference under 'todoapp.theme' in localStorage.",
+      "Documented"
+    ],
+    [
+      "D-FE-03",
+      "Shared Contract Re-Export Facade and Proxy-Based API Routing",
+      "Re-export shared DTOs, validation limits, and route constants from '@contracts/todo-api.types' via a single frontend contract facade, and configure proxy.conf.json for '/api' and '/health' alongside environment flags (useMockApi true in dev, false in prod).",
       "Documented"
     ]
   ]
