@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 23,
+  "revision": 24,
   "projects": [
     {
       "id": "factory",
@@ -1423,7 +1423,7 @@
         ],
         [
           "Todo Statistics Panel UI",
-          "Standalone OnPush Angular component (TodoStatisticsPanelComponent / app-todo-statistics-panel) integrated into StatisticsShellComponent and backed by TODO_API_SERVICE to render loading, error alert, and 8 statistic metric cards (StatMetricCard) from TodoStatisticsDto, styled with CSS theme variables (--bg-surface for panel states and --status-danger-soft for .stats-error)."
+          "Standalone OnPush Angular component (TodoStatisticsPanelComponent / app-todo-statistics-panel) integrated into StatisticsShellComponent and TodosShellComponent (PR #19), bound in the Todos workspace via statistics(), statisticsLoading(), and statisticsError() to display global counts and refresh statistics after mutations alongside status, deadline, search, and filter data."
         ],
         [
           "Todo Create & Edit UI",
@@ -1483,6 +1483,11 @@
         [
           "Todo HTTP Service & API Binding",
           "Root-scoped Angular TodoHttpService implementing TodoApiService with HttpClient and RxJS error handling against ASP.NET Core Web API contracts, paired with environment-driven TODO_API_SERVICE token selection and HttpTestingController unit tests.",
+          "source-documented"
+        ],
+        [
+          "Todos Shell",
+          "Standalone Angular container component (TodosShellComponent) coordinating TodoQueryBarComponent, TodoListComponent, TodoFormComponent, and TodoStatisticsPanelComponent, binding statistics(), statisticsLoading(), and statisticsError() above the workspace grid.",
           "source-documented"
         ]
       ],
@@ -1565,9 +1570,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "10f6f63974897d45c841d553e22ecb21f587321f",
-        "version": "sync-20261213-r23",
-        "status": "Merged implementation verified via PR #18; knowledge synchronized."
+        "commit": "4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e",
+        "version": "sync-20261213-r24",
+        "status": "Merged implementation verified via PR #19; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -1741,6 +1746,25 @@
               {
                 "label": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.css",
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/1d747c3dfebb67b8b163e80f3cbe0c09be2c7965/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.css"
+              }
+            ]
+          },
+          {
+            "id": "todos-shell-statistics-display",
+            "title": "Todos Workspace Global Statistics Integration",
+            "summary": "TodosShellComponent embeds app-todo-statistics-panel above the workspace grid to display global statistics and refresh them after mutations.",
+            "items": [
+              "TodosShellComponent imports TodoStatisticsDto and registers TodoStatisticsPanelComponent in its standalone imports.",
+              "todos-shell.component.html binds [statistics]=\"statistics()\", [loading]=\"statisticsLoading()\", and [errorMessage]=\"statisticsError()\" on <app-todo-statistics-panel> above .workspace-grid."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts"
+              },
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
               }
             ]
           }
@@ -2596,6 +2620,20 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/app/core/services/todo-http.service.spec.ts"
               }
             ]
+          },
+          {
+            "id": "todos-shell-statistics-refresh-spec",
+            "title": "Todos Shell Statistics Refresh Spec",
+            "summary": "Added unit test coverage in todos-shell.component.spec.ts verifying initial global statistics rendering and refresh after mutations.",
+            "items": [
+              "Spec 'loads global statistics and refreshes them after mutations' asserts initial [data-stat-id=\"total\"] and [data-stat-id=\"completed\"] values, verifies total count updates after submitting a new todo, and exercises completion toggle actions."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -2855,6 +2893,29 @@
               "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/environments/environment.ts"
             }
           ]
+        },
+        {
+          "id": "todos-shell",
+          "name": "Todos Shell",
+          "description": "Standalone Angular container component (TodosShellComponent) coordinating TodoQueryBarComponent, TodoListComponent, TodoFormComponent, and TodoStatisticsPanelComponent, binding statistics(), statisticsLoading(), and statisticsError() above the workspace grid.",
+          "evidence": "Merged PR #19",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts"
+            },
+            {
+              "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
+            },
+            {
+              "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+            }
+          ]
         }
       ],
       "featureRecords": [
@@ -3024,16 +3085,19 @@
         {
           "id": "todo-statistics-panel-ui",
           "name": "Todo Statistics Panel UI",
-          "description": "Standalone OnPush Angular component (TodoStatisticsPanelComponent / app-todo-statistics-panel) integrated into StatisticsShellComponent and backed by TODO_API_SERVICE to render loading, error alert, and 8 statistic metric cards (StatMetricCard) from TodoStatisticsDto, styled with CSS theme variables (--bg-surface for panel states and --status-danger-soft for .stats-error).",
+          "description": "Standalone OnPush Angular component (TodoStatisticsPanelComponent / app-todo-statistics-panel) integrated into StatisticsShellComponent and TodosShellComponent (PR #19), bound in the Todos workspace via statistics(), statisticsLoading(), and statisticsError() to display global counts and refresh statistics after mutations alongside status, deadline, search, and filter data.",
           "status": "source-documented",
           "moduleIds": [
-            "frontend"
+            "frontend",
+            "todos-shell"
           ],
           "rules": [
             "Displays all 8 statistic cards with default '0' values when the statistics input is null.",
-            "Renders an error alert banner (role='alert') when errorMessage is present and a polite live status banner ('Loading statistics...') when loading is true."
+            "Renders an error alert banner (role='alert') when errorMessage is present and a polite live status banner ('Loading statistics...') when loading is true.",
+            "Status, deadline, search, filters, and statistic counts operate with real data.",
+            "Global statistics displayed in the Todos workspace refresh after mutations."
           ],
-          "verification": "Verified via merged PR #17"
+          "verification": "Verified via merged PR #19 (TODOAPP-19 / TASK-057) and TodosShellComponent unit test verifying initial total/completed counts and refresh after creating a todo and toggling completion."
         },
         {
           "id": "todo-create-edit-ui",
@@ -3079,11 +3143,11 @@
         "Todo App MVP"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T09:53:16Z",
-        "ticket": "TODOAPP-18",
-        "pullRequestNumber": 18,
-        "sourceCommit": "10f6f63974897d45c841d553e22ecb21f587321f",
-        "revision": 23
+        "syncedAt": "2026-12-13T09:54:26Z",
+        "ticket": "TODOAPP-19",
+        "pullRequestNumber": 19,
+        "sourceCommit": "4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e",
+        "revision": 24
       }
     }
   ],
@@ -4539,6 +4603,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 24,
+      "title": "PR #19: Integrate Status, Deadline, Search & Statistics",
+      "description": "Integrated TodoStatisticsPanelComponent into TodosShellComponent above the workspace grid using statistics(), statisticsLoading(), and statisticsError() bindings, and added unit test coverage verifying global statistics load and refresh after mutations.",
+      "source": "4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e"
+    },
     {
       "revision": 23,
       "title": "Integrate Todo CRUD HTTP APIs (PR #18)",
