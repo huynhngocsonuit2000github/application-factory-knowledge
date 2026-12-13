@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 19,
+  "revision": 20,
   "visibility": "public",
-  "sourceCommit": "59823d5063158e73dc66bd60532e06a3022f30cb",
+  "sourceCommit": "90184f937359abf624f713525693e75215933d17",
   "quality": [
     {
       "id": "verification-coverage",
@@ -268,6 +268,25 @@
         {
           "label": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.spec.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "todo-delete-completion-unit-specs",
+      "title": "Delete & Completion UI Unit Tests",
+      "summary": "Unit tests added to verify completion toggle and delete/cancel flows with mock service.",
+      "items": [
+        "todo-list.component.spec.ts adds tests covering toggleCompletion emission when 'Complete' or 'Reopen' is clicked and related UI action behavior.",
+        "todos-shell.component.spec.ts tests completing, reopening, cancelling delete, and deleting todos with the mock service."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
         }
       ]
     }
