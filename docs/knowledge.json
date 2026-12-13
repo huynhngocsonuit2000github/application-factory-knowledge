@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 9,
+  "revision": 10,
   "projects": [
     {
       "id": "factory",
@@ -1384,17 +1384,21 @@
         [
           "Todo Read APIs",
           "REST endpoints for reading persisted todo items via GET /api/todos (collection) and GET /api/todos/{id} (single item), backed by EF Core read queries against SQLite persistence."
+        ],
+        [
+          "Todo Create API",
+          "REST endpoint for creating and persisting new Todo items via POST /api/todos with title validation and an optional UTC deadline, backed by EF Core persistence."
         ]
       ],
       "modules": [
         [
           "TodoApp.Api",
-          "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup (including scoped ITodoReadService/TodoReadService registration in AddApplicationServices), exception handling and CORS middleware, health check endpoints, controller routing (including TodosController read endpoints GET /api/todos and GET /api/todos/{id}), shared REST API contracts, and EF Core 8.0 SQLite persistence.",
+          "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup (including scoped ITodoReadService/TodoReadService registration in AddApplicationServices), exception handling and CORS middleware, health check endpoints, controller routing (including TodosController read endpoints GET /api/todos and GET /api/todos/{id} and CreateTodoController write endpoint POST /api/todos with title validation and optional UTC deadline), shared REST API contracts, and EF Core 8.0 SQLite persistence.",
           "source-documented"
         ],
         [
           "TodoApp.Api.Tests",
-          "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, EF Core SQLite migration/persistence behavior, and todo read endpoint integration behavior via TodosReadControllerTests.",
+          "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, EF Core SQLite migration/persistence behavior, todo read endpoint integration behavior via TodosReadControllerTests, and POST /api/todos creation, persistence, and validation integration behavior via CreateTodoEndpointTests.",
           "source-documented"
         ],
         [
@@ -1446,9 +1450,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "009c46c754868f526dd3fadc8d38d17cbd85cded",
-        "version": "sync-20261213-r9",
-        "status": "Merged implementation verified via PR #4; knowledge synchronized."
+        "commit": "d75aebe25579e5126efc9e97ab51d214d6ed66ff",
+        "version": "sync-20261213-r10",
+        "status": "Merged implementation verified via PR #5; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -1579,6 +1583,22 @@
               {
                 "label": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+              }
+            ]
+          },
+          {
+            "id": "post-api-todos-endpoint",
+            "title": "POST /api/todos Create Todo Endpoint",
+            "summary": "CreateTodoController handles POST /api/todos requests to create and persist Todo items with title validation and an optional UTC deadline.",
+            "items": [
+              "Implemented in TodoApp.Api.Controllers.CreateTodoController decorated with [ApiController] and [Route(TodoApiRoutes.Todos)].",
+              "Constructor accepts TodoDbContext and TimeProvider with ArgumentNullException.ThrowIfNull guards.",
+              "Persists valid Todo items while rejecting empty titles and supporting an optional UTC deadline."
+            ],
+            "refs": [
+              {
+                "label": "backend/TodoApp.Api/Controllers/CreateTodoController.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d75aebe25579e5126efc9e97ab51d214d6ed66ff/backend/TodoApp.Api/Controllers/CreateTodoController.cs"
               }
             ]
           }
@@ -1753,6 +1773,21 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs"
               }
             ]
+          },
+          {
+            "id": "create-todo-endpoint-integration-tests",
+            "title": "Create Todo Endpoint Integration Tests",
+            "summary": "CreateTodoEndpointTests verifies POST /api/todos creation, persistence, and validation rules.",
+            "items": [
+              "Added xUnit integration test class TodoApp.Api.Tests.CreateTodoEndpointTests (+439 lines) using WebApplicationFactory, Microsoft.Data.Sqlite, and Microsoft.EntityFrameworkCore.",
+              "Uses TodoJsonOptions.CreateDefault() and a fixed UTC clock value (2026-12-13T10:15:30Z) to verify creation, persistence, and validation rules."
+            ],
+            "refs": [
+              {
+                "label": "backend/TodoApp.Api.Tests/CreateTodoEndpointTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d75aebe25579e5126efc9e97ab51d214d6ed66ff/backend/TodoApp.Api.Tests/CreateTodoEndpointTests.cs"
+              }
+            ]
           }
         ]
       },
@@ -1760,35 +1795,23 @@
         {
           "id": "todoapp-api",
           "name": "TodoApp.Api",
-          "description": "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup (including scoped ITodoReadService/TodoReadService registration in AddApplicationServices), exception handling and CORS middleware, health check endpoints, controller routing (including TodosController read endpoints GET /api/todos and GET /api/todos/{id}), shared REST API contracts, and EF Core 8.0 SQLite persistence.",
-          "evidence": "Merged PR #4",
+          "description": "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup (including scoped ITodoReadService/TodoReadService registration in AddApplicationServices), exception handling and CORS middleware, health check endpoints, controller routing (including TodosController read endpoints GET /api/todos and GET /api/todos/{id} and CreateTodoController write endpoint POST /api/todos with title validation and optional UTC deadline), shared REST API contracts, and EF Core 8.0 SQLite persistence.",
+          "evidence": "Merged PR #5 (commit d75aebe25579e5126efc9e97ab51d214d6ed66ff)",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api/Controllers/TodosController.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Controllers/TodosController.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api/Services/ITodoReadService.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Services/ITodoReadService.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api/Services/TodoReadService.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Services/TodoReadService.cs"
+              "path": "backend/TodoApp.Api/Controllers/CreateTodoController.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d75aebe25579e5126efc9e97ab51d214d6ed66ff/backend/TodoApp.Api/Controllers/CreateTodoController.cs"
             }
           ]
         },
         {
           "id": "todoapp-api-tests",
           "name": "TodoApp.Api.Tests",
-          "description": "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, EF Core SQLite migration/persistence behavior, and todo read endpoint integration behavior via TodosReadControllerTests.",
-          "evidence": "Merged PR #4",
+          "description": "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, EF Core SQLite migration/persistence behavior, todo read endpoint integration behavior via TodosReadControllerTests, and POST /api/todos creation, persistence, and validation integration behavior via CreateTodoEndpointTests.",
+          "evidence": "Merged PR #5 (commit d75aebe25579e5126efc9e97ab51d214d6ed66ff)",
           "status": "source-documented",
           "dependsOn": [
             "todoapp-api",
@@ -1797,8 +1820,8 @@
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs"
+              "path": "backend/TodoApp.Api.Tests/CreateTodoEndpointTests.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d75aebe25579e5126efc9e97ab51d214d6ed66ff/backend/TodoApp.Api.Tests/CreateTodoEndpointTests.cs"
             }
           ]
         },
@@ -1841,6 +1864,22 @@
             "GET /api/todos/{id} returns the matching persisted todo item or 404 when the ID is missing."
           ],
           "verification": "Verified via merged PR #4 (TodosReadControllerTests integration tests)"
+        },
+        {
+          "id": "todo-create-api",
+          "name": "Todo Create API",
+          "description": "REST endpoint for creating and persisting new Todo items via POST /api/todos with title validation and an optional UTC deadline, backed by EF Core persistence.",
+          "status": "source-documented",
+          "moduleIds": [
+            "todoapp-api",
+            "todoapp-api-tests"
+          ],
+          "rules": [
+            "Valid Todo items are persisted.",
+            "Empty titles are rejected by title validation.",
+            "Supports an optional UTC deadline."
+          ],
+          "verification": "Verified via merged PR #5 and CreateTodoEndpointTests integration tests"
         }
       ],
       "questions": [
@@ -1855,11 +1894,11 @@
         "Todo App MVP"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T08:45:53Z",
-        "ticket": "TODOAPP-4",
-        "pullRequestNumber": 4,
-        "sourceCommit": "009c46c754868f526dd3fadc8d38d17cbd85cded",
-        "revision": 9
+        "syncedAt": "2026-12-13T08:47:05Z",
+        "ticket": "TODOAPP-5",
+        "pullRequestNumber": 5,
+        "sourceCommit": "d75aebe25579e5126efc9e97ab51d214d6ed66ff",
+        "revision": 10
       }
     }
   ],
@@ -3315,6 +3354,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 10,
+      "title": "Implement Create Todo API (PR #5)",
+      "description": "Added CreateTodoController to handle POST /api/todos creation and persistence with title validation and an optional UTC deadline, accompanied by CreateTodoEndpointTests integration tests for TODOAPP-5 (TASK-012).",
+      "source": "d75aebe25579e5126efc9e97ab51d214d6ed66ff"
+    },
     {
       "revision": 9,
       "title": "Implement Todo Read APIs (PR #4)",
