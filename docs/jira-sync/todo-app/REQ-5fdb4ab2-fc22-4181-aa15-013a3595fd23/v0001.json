@@ -4,8 +4,8 @@
   "requirementId": "REQ-5fdb4ab2-fc22-4181-aa15-013a3595fd23",
   "version": 1,
   "payloadHash": "ed2bce41864c25ad4de86db35dd4b0ebf322f71c104bc7c0ae3473a826948d56",
-  "revision": 13,
-  "observedAt": "2026-12-13T08:54:46Z",
+  "revision": 14,
+  "observedAt": "2026-12-13T08:55:56Z",
   "jiraProjectUrl": "https://huynhngocsonuit2000.atlassian.net/browse/TODOAPP",
   "tasks": [
     {
@@ -97,7 +97,7 @@
       "issueKey": "TODOAPP-13",
       "status": "Done",
       "prUrl": "https://github.com/huynhngocsonuit2000github/todo-app/pull/13",
-      "mergeCommitSha": "8716db1bf917c57cd0259fb389ae74b3f66954f7"
+      "mergeCommitSha": "a967f9491f74fb22e03d44eb462efa7bb664412d"
     },
     {
       "taskId": "TASK-053",
