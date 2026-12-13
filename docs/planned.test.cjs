@@ -16,3 +16,6 @@ assert(ui.render(p,"flows").includes("Status Overview"));assert(ui.render(p,"roa
 const hostile={...p,name:'<script>alert(1)</script>',description:'<img onerror=alert(1)>'};const html=ui.render(hostile,"overview");assert(!html.includes("<script>"));assert(!html.includes("<img onerror"));assert(html.includes("&lt;script&gt;"));
 const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");assert(app.includes("AtlasPlanned.sections"));assert(app.includes("AtlasPlanned.render(p,section.id)"));
 console.log("PASS: 13 planned pages, compact management navigation, preserved Todo task graph evidence, escaped content and source evidence.");
+
+assert(ui.render({...p,linksError:true},"overview").includes("Onboarding unknown"));
+assert(ui.render({...p,links:{status:"onboarded"}},"overview").includes("Onboarded"));

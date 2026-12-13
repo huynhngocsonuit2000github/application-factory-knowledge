@@ -13,3 +13,6 @@ Use node scripts/list-projects.cjs main in a current local clone (fetch main fir
 
 ## Boundaries
 This is a derived inventory, not a new mutable registry. PROJECTS.json remains the registered source-snapshot registry for historical V2 and source knowledge. Do not add fake source pins, duplicate planned projects there, change approved envelopes, or enable execution. Onboarding metadata is optional and subject to public disclosure authorization. The public inventory cannot enumerate private/local-only projects. No requirement approval or runtime permission follows from discovery.
+
+## Atlas navigation grouping
+Atlas groups Registered source snapshots and Onboarded projects under Registered projects in the application selector. The Onboarded label remains visible until verified source knowledge is registered. Planned projects have no published onboarding metadata; Unknown is separate. Keep the four distinct evidence statuses in inventory reports. Classification automatically follows validated public metadata, not Jira completion, source link visibility or task counts. This is a presentation change only.

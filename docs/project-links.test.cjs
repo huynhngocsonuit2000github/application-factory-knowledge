@@ -4,4 +4,17 @@ const v={schemaVersion:"1.0",projectId:"synthetic-project",revision:1,status:"on
 assert.deepEqual(m.validate(v,v.projectId),v);assert(m.render({projectId:v.projectId,links:v}).includes(v.source.url));assert(m.render({projectId:v.projectId,links:{...v,source:null,jira:null}}).includes("Link not published"));
 for(const x of [{...v,executionEligible:true},{...v,token:"secret"},{...v,source:{...v.source,url:"https://github.com/example/example?token=secret"}},{...v,jira:{url:"https://internal.example.com/browse/DEMO"}},{...v,jira:{url:"javascript:alert(1)"}},{...v,revision:0},{...v,updatedAt:"2026-02-31T00:00:00Z"},{...v,source:{...v.source,branch:"../main"}}])assert.throws(()=>m.validate(x,v.projectId));
 assert.throws(()=>m.validate(v,"other-project"));
+const registered={id:"existing",projectId:"existing",name:"Existing source"};
+const onboarded={id:"planned-synthetic-project",projectId:v.projectId,name:"Expense",links:{...v,source:null}};
+const planned={id:"planned-todo",projectId:"todo",name:"Todo"};
+const unknown={id:"planned-unknown",projectId:"unknown",name:"Unknown",linksError:true};
+const selector=m.selector([registered],[onboarded,planned,unknown,{...planned,projectId:"existing",name:"Duplicate"},{...onboarded,name:"Duplicate intake"}]);
+assert.match(selector,/<optgroup label="Registered projects">.*Existing source.*Expense · Onboarded<\/option><\/optgroup>/);
+assert.match(selector,/<optgroup label="Planned projects"><option[^>]*>Todo · Planned<\/option><\/optgroup>/);
+assert.match(selector,/<optgroup label="Onboarding status unknown"><option[^>]*>Unknown · Unknown<\/option><\/optgroup>/);
+assert(!selector.includes("Duplicate"));assert(!selector.includes("Planned / onboarded"));
+assert.equal(m.intakeStatus({...onboarded,linksError:true}),"Unknown");
+assert.equal(m.intakeStatus(onboarded),"Onboarded");assert.equal(m.intakeStatus(planned),"Planned");
+assert(m.selector([], [{...planned,name:"<script>"}]).includes("&lt;script&gt;"));
+assert.equal(m.selector([],[]),"");
 (async()=>{assert.equal(await m.load(v.projectId,async()=>({status:404})),null);assert.deepEqual(await m.load(v.projectId,async(url,opt)=>{assert.equal(url,"project-links/synthetic-project.json");assert.equal(opt.credentials,"omit");return {ok:true,json:async()=>v}}),v);await assert.rejects(m.load(v.projectId,async()=>({status:403,ok:false})));console.log("PASS: public metadata shape, redaction, link restrictions, read-only display and failure handling")})().catch(e=>{console.error(e);process.exitCode=1});

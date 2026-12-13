@@ -17,6 +17,15 @@ const AtlasProjectLinks=(()=>{
  function render(p){const v=p.links;if(p.linksError)return '<div class="notice">Project link metadata unavailable. No onboarding status inferred.</div>';if(!v)return "";validate(v,p.projectId);
   return '<section class="detail-card project-links"><h2 id="project-links">Project connections</h2><p>Onboarding recorded by Factory Central · '+esc(v.updatedAt)+'</p><div class="record-grid">'+(v.source?'<article class="record-card"><h3>GitHub source repository</h3><a href="'+esc(v.source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(v.source.url)+' ↗</a><p>Branch: '+esc(v.source.branch)+'</p></article>':'<article class="record-card"><h3>GitHub source</h3><p>Link not published.</p></article>')+(v.jira?'<article class="record-card"><h3>Jira project</h3><a href="'+esc(v.jira.url)+'" target="_blank" rel="noopener noreferrer">Open Jira project ↗</a></article>':'<article class="record-card"><h3>Jira project</h3><p>Link not published.</p></article>')+'</div><p>Public metadata only. Source snapshot, Jira provisioning and execution authorization are separate.</p></section>';
  }
- return {validate,load,render};
+ // Group operational onboarding separately from source-snapshot availability.
+ function intakeStatus(p){if(p.linksError)return "Unknown";if(p.links?.status==="onboarded")return "Onboarded";return "Planned"}
+ function selector(registered,intake){
+  const seen=new Set(registered.map(p=>p.projectId)),unique=[];
+  for(const p of intake){if(!seen.has(p.projectId)){seen.add(p.projectId);unique.push(p)}}
+  const option=(p,suffix="")=>'<option value="'+esc(p.id)+'">'+esc(p.name)+esc(suffix)+'</option>';
+  const group=(label,options)=>options.length?'<optgroup label="'+label+'">'+options.join("")+'</optgroup>':"";
+  return group("Registered projects",[...registered.map(p=>option(p)),...unique.filter(p=>intakeStatus(p)==="Onboarded").map(p=>option(p," · Onboarded"))])+group("Planned projects",unique.filter(p=>intakeStatus(p)==="Planned").map(p=>option(p," · Planned")))+group("Onboarding status unknown",unique.filter(p=>intakeStatus(p)==="Unknown").map(p=>option(p," · Unknown")));
+ }
+ return {validate,load,render,intakeStatus,selector};
 })();
 if(typeof module!=="undefined")module.exports=AtlasProjectLinks;
