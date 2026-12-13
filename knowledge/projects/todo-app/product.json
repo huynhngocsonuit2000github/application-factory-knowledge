@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 13,
+  "revision": 14,
   "visibility": "public",
-  "sourceCommit": "30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89",
+  "sourceCommit": "33dfa158cff5861893bdd804dffa1b1b49b49719",
   "features": [
     {
       "id": "todo-read-apis",
       "name": "Todo Read APIs",
-      "description": "REST endpoints for reading persisted todo items via GET /api/todos (collection) and GET /api/todos/{id} (single item), backed by EF Core read queries against SQLite persistence.",
+      "description": "REST endpoints for reading persisted todo items via GET /api/todos (collection, extended with optional search and status filter query parameters via TodoQueryParameters) and GET /api/todos/{id} (single item), backed by EF Core AsNoTracking read queries against SQLite persistence.",
       "status": "source-documented",
       "moduleIds": [
         "todoapp-api",
@@ -16,9 +16,12 @@
       ],
       "rules": [
         "Persisted todo records returned by GET /api/todos are ordered by CreatedAt descending, then Id descending.",
-        "GET /api/todos/{id} returns the matching persisted todo item or 404 when the ID is missing."
+        "GET /api/todos/{id} returns the matching persisted todo item or 404 when the ID is missing.",
+        "GET /api/todos accepts optional [FromQuery] TodoQueryParameters for title search and status filtering, returning 200 OK (TodoListResponse) or 400 Bad Request (ValidationProblemDetails).",
+        "Search trims whitespace and matches titles case-insensitively when query.Search is non-whitespace.",
+        "Title search and status filtering work both independently and together."
       ],
-      "verification": "Verified via merged PR #4 (TodosReadControllerTests integration tests)"
+      "verification": "Verified via merged PR #9 (TodosReadControllerTests integration tests)"
     },
     {
       "id": "todo-create-api",

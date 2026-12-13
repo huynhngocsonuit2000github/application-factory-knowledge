@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 13,
+  "revision": 14,
   "projects": [
     {
       "id": "factory",
@@ -1383,7 +1383,7 @@
       "features": [
         [
           "Todo Read APIs",
-          "REST endpoints for reading persisted todo items via GET /api/todos (collection) and GET /api/todos/{id} (single item), backed by EF Core read queries against SQLite persistence."
+          "REST endpoints for reading persisted todo items via GET /api/todos (collection, extended with optional search and status filter query parameters via TodoQueryParameters) and GET /api/todos/{id} (single item), backed by EF Core AsNoTracking read queries against SQLite persistence."
         ],
         [
           "Todo Create API",
@@ -1405,12 +1405,12 @@
       "modules": [
         [
           "TodoApp.Api",
-          "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup (including scoped ITodoReadService/TodoReadService, ITodoCompletionService/TodoCompletionService, and ITodoStatisticsService/TodoStatisticsService registrations in AddApplicationServices), exception handling and CORS middleware, health check endpoints, controller routing (including TodosController read endpoints GET /api/todos and GET /api/todos/{id}, CreateTodoController write endpoint POST /api/todos, UpdateTodoController write endpoint PUT /api/todos/{id}, TodoCompletionController endpoint PATCH /api/todos/{id}/completion, and TodoStatisticsController endpoint GET /api/todos/statistics), shared REST API contracts, and EF Core 8.0 SQLite persistence.",
+          "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup (including scoped ITodoReadService/TodoReadService, ITodoCompletionService/TodoCompletionService, and ITodoStatisticsService/TodoStatisticsService registrations in AddApplicationServices), exception handling and CORS middleware, health check endpoints, controller routing (including TodosController read endpoints GET /api/todos with optional TodoQueryParameters search and status filtering and GET /api/todos/{id}, CreateTodoController write endpoint POST /api/todos, UpdateTodoController write endpoint PUT /api/todos/{id}, TodoCompletionController endpoint PATCH /api/todos/{id}/completion, and TodoStatisticsController endpoint GET /api/todos/statistics), shared REST API contracts, and EF Core 8.0 SQLite persistence.",
           "source-documented"
         ],
         [
           "TodoApp.Api.Tests",
-          "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, EF Core SQLite migration/persistence behavior, todo read endpoint integration behavior via TodosReadControllerTests, POST /api/todos creation, persistence, and validation integration behavior via CreateTodoEndpointTests, GET /api/todos/statistics integration behavior via TodoStatisticsControllerTests, PUT /api/todos/{id} metadata update, completion and creation timestamp preservation, validation, and 404 integration behavior via UpdateTodoControllerTests, and PATCH /api/todos/{id}/completion integration, DI resolution, and persistence behavior via TodoCompletionEndpointsTests.",
+          "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, EF Core SQLite migration/persistence behavior, todo read endpoint integration behavior (including GET /api/todos search and status filtering) via TodosReadControllerTests, POST /api/todos creation, persistence, and validation integration behavior via CreateTodoEndpointTests, GET /api/todos/statistics integration behavior via TodoStatisticsControllerTests, PUT /api/todos/{id} metadata update, completion and creation timestamp preservation, validation, and 404 integration behavior via UpdateTodoControllerTests, and PATCH /api/todos/{id}/completion integration, DI resolution, and persistence behavior via TodoCompletionEndpointsTests.",
           "source-documented"
         ],
         [
@@ -1462,9 +1462,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89",
-        "version": "sync-20261213-r13",
-        "status": "Merged implementation verified via PR #8; knowledge synchronized."
+        "commit": "33dfa158cff5861893bdd804dffa1b1b49b49719",
+        "version": "sync-20261213-r14",
+        "status": "Merged implementation verified via PR #9; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -1691,6 +1691,31 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
               }
             ]
+          },
+          {
+            "id": "todo-collection-search-filter-api",
+            "title": "GET /api/todos Search and Filter Query Support",
+            "summary": "Extends the todo collection read endpoint and service layer to accept optional search and status filter parameters.",
+            "items": [
+              "TodosController.GetAll now binds [FromQuery] TodoQueryParameters query, declares [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)], and passes query to ITodoReadService.GetAllAsync(query, cancellationToken).",
+              "ITodoReadService preserves GetAllAsync(CancellationToken) and adds GetAllAsync(TodoQueryParameters query, CancellationToken cancellationToken = default).",
+              "TodoReadService.GetAllAsync(CancellationToken) delegates to GetAllAsync(new TodoQueryParameters(), cancellationToken).",
+              "TodoReadService.GetAllAsync(TodoQueryParameters, CancellationToken) enforces ArgumentNullException.ThrowIfNull(query), starts from _dbContext.Todos.AsNoTracking(), and normalizes non-whitespace query.Search using Trim().ToLowerInvariant() for case-insensitive title search alongside status filtering."
+            ],
+            "refs": [
+              {
+                "label": "backend/TodoApp.Api/Controllers/TodosController.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/33dfa158cff5861893bdd804dffa1b1b49b49719/backend/TodoApp.Api/Controllers/TodosController.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Services/ITodoReadService.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/33dfa158cff5861893bdd804dffa1b1b49b49719/backend/TodoApp.Api/Services/ITodoReadService.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Services/TodoReadService.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/33dfa158cff5861893bdd804dffa1b1b49b49719/backend/TodoApp.Api/Services/TodoReadService.cs"
+              }
+            ]
           }
         ],
         "data": [
@@ -1907,6 +1932,20 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89/backend/TodoApp.Api.Tests/TodoCompletionEndpointsTests.cs"
               }
             ]
+          },
+          {
+            "id": "todo-read-search-filter-integration-tests",
+            "title": "GET /api/todos Search and Filter Integration Tests",
+            "summary": "Adds integration test coverage in TodosReadControllerTests for collection search and filtering.",
+            "items": [
+              "Added 131 lines of integration tests in TodosReadControllerTests, including GetAll_WithSearchQuery_FiltersByTitleCaseInsensitively."
+            ],
+            "refs": [
+              {
+                "label": "backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/33dfa158cff5861893bdd804dffa1b1b49b49719/backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs"
+              }
+            ]
           }
         ]
       },
@@ -1914,35 +1953,31 @@
         {
           "id": "todoapp-api",
           "name": "TodoApp.Api",
-          "description": "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup (including scoped ITodoReadService/TodoReadService, ITodoCompletionService/TodoCompletionService, and ITodoStatisticsService/TodoStatisticsService registrations in AddApplicationServices), exception handling and CORS middleware, health check endpoints, controller routing (including TodosController read endpoints GET /api/todos and GET /api/todos/{id}, CreateTodoController write endpoint POST /api/todos, UpdateTodoController write endpoint PUT /api/todos/{id}, TodoCompletionController endpoint PATCH /api/todos/{id}/completion, and TodoStatisticsController endpoint GET /api/todos/statistics), shared REST API contracts, and EF Core 8.0 SQLite persistence.",
-          "evidence": "Merged PR #8",
+          "description": "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup (including scoped ITodoReadService/TodoReadService, ITodoCompletionService/TodoCompletionService, and ITodoStatisticsService/TodoStatisticsService registrations in AddApplicationServices), exception handling and CORS middleware, health check endpoints, controller routing (including TodosController read endpoints GET /api/todos with optional TodoQueryParameters search and status filtering and GET /api/todos/{id}, CreateTodoController write endpoint POST /api/todos, UpdateTodoController write endpoint PUT /api/todos/{id}, TodoCompletionController endpoint PATCH /api/todos/{id}/completion, and TodoStatisticsController endpoint GET /api/todos/statistics), shared REST API contracts, and EF Core 8.0 SQLite persistence.",
+          "evidence": "Merged PR #9",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+              "path": "backend/TodoApp.Api/Controllers/TodosController.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/33dfa158cff5861893bdd804dffa1b1b49b49719/backend/TodoApp.Api/Controllers/TodosController.cs"
             },
             {
-              "path": "backend/TodoApp.Api/Controllers/TodoCompletionController.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89/backend/TodoApp.Api/Controllers/TodoCompletionController.cs"
+              "path": "backend/TodoApp.Api/Services/ITodoReadService.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/33dfa158cff5861893bdd804dffa1b1b49b49719/backend/TodoApp.Api/Services/ITodoReadService.cs"
             },
             {
-              "path": "backend/TodoApp.Api/Services/ITodoCompletionService.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89/backend/TodoApp.Api/Services/ITodoCompletionService.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api/Services/TodoCompletionService.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89/backend/TodoApp.Api/Services/TodoCompletionService.cs"
+              "path": "backend/TodoApp.Api/Services/TodoReadService.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/33dfa158cff5861893bdd804dffa1b1b49b49719/backend/TodoApp.Api/Services/TodoReadService.cs"
             }
           ]
         },
         {
           "id": "todoapp-api-tests",
           "name": "TodoApp.Api.Tests",
-          "description": "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, EF Core SQLite migration/persistence behavior, todo read endpoint integration behavior via TodosReadControllerTests, POST /api/todos creation, persistence, and validation integration behavior via CreateTodoEndpointTests, GET /api/todos/statistics integration behavior via TodoStatisticsControllerTests, PUT /api/todos/{id} metadata update, completion and creation timestamp preservation, validation, and 404 integration behavior via UpdateTodoControllerTests, and PATCH /api/todos/{id}/completion integration, DI resolution, and persistence behavior via TodoCompletionEndpointsTests.",
-          "evidence": "Merged PR #8",
+          "description": "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, EF Core SQLite migration/persistence behavior, todo read endpoint integration behavior (including GET /api/todos search and status filtering) via TodosReadControllerTests, POST /api/todos creation, persistence, and validation integration behavior via CreateTodoEndpointTests, GET /api/todos/statistics integration behavior via TodoStatisticsControllerTests, PUT /api/todos/{id} metadata update, completion and creation timestamp preservation, validation, and 404 integration behavior via UpdateTodoControllerTests, and PATCH /api/todos/{id}/completion integration, DI resolution, and persistence behavior via TodoCompletionEndpointsTests.",
+          "evidence": "Merged PR #9",
           "status": "source-documented",
           "dependsOn": [
             "todoapp-api",
@@ -1951,8 +1986,8 @@
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "backend/TodoApp.Api.Tests/TodoCompletionEndpointsTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89/backend/TodoApp.Api.Tests/TodoCompletionEndpointsTests.cs"
+              "path": "backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/33dfa158cff5861893bdd804dffa1b1b49b49719/backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs"
             }
           ]
         },
@@ -1984,7 +2019,7 @@
         {
           "id": "todo-read-apis",
           "name": "Todo Read APIs",
-          "description": "REST endpoints for reading persisted todo items via GET /api/todos (collection) and GET /api/todos/{id} (single item), backed by EF Core read queries against SQLite persistence.",
+          "description": "REST endpoints for reading persisted todo items via GET /api/todos (collection, extended with optional search and status filter query parameters via TodoQueryParameters) and GET /api/todos/{id} (single item), backed by EF Core AsNoTracking read queries against SQLite persistence.",
           "status": "source-documented",
           "moduleIds": [
             "todoapp-api",
@@ -1992,9 +2027,12 @@
           ],
           "rules": [
             "Persisted todo records returned by GET /api/todos are ordered by CreatedAt descending, then Id descending.",
-            "GET /api/todos/{id} returns the matching persisted todo item or 404 when the ID is missing."
+            "GET /api/todos/{id} returns the matching persisted todo item or 404 when the ID is missing.",
+            "GET /api/todos accepts optional [FromQuery] TodoQueryParameters for title search and status filtering, returning 200 OK (TodoListResponse) or 400 Bad Request (ValidationProblemDetails).",
+            "Search trims whitespace and matches titles case-insensitively when query.Search is non-whitespace.",
+            "Title search and status filtering work both independently and together."
           ],
-          "verification": "Verified via merged PR #4 (TodosReadControllerTests integration tests)"
+          "verification": "Verified via merged PR #9 (TodosReadControllerTests integration tests)"
         },
         {
           "id": "todo-create-api",
@@ -2069,11 +2107,11 @@
         "Todo App MVP"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T08:50:35Z",
-        "ticket": "TODOAPP-8",
-        "pullRequestNumber": 8,
-        "sourceCommit": "30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89",
-        "revision": 13
+        "syncedAt": "2026-12-13T08:51:42Z",
+        "ticket": "TODOAPP-9",
+        "pullRequestNumber": 9,
+        "sourceCommit": "33dfa158cff5861893bdd804dffa1b1b49b49719",
+        "revision": 14
       }
     }
   ],
@@ -3529,6 +3567,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 14,
+      "title": "Implement Search & Filter API on GET /api/todos (PR #9)",
+      "description": "Extended TodosController.GetAll, ITodoReadService, and TodoReadService to accept TodoQueryParameters for case-insensitive title search and status filtering working independently and together, backed by new integration tests in TodosReadControllerTests.",
+      "source": "33dfa158cff5861893bdd804dffa1b1b49b49719"
+    },
     {
       "revision": 13,
       "title": "Implement Todo Completion API (PR #8)",
