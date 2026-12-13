@@ -5,4 +5,9 @@ const v={schemaVersion:"1.0",projectId:r.projectId,requirementId:r.id,version:r.
 assert.equal(v.tasks.length,13);assert.equal(v.links.length,22);assert.equal(m.validate(v,r.projectId,r),v);
 for(const x of [{...v,payloadHash:"0".repeat(64)},{...v,tasks:v.tasks.slice(1)},{...v,links:v.links.slice(1)},{...v,links:v.links.map((l,i)=>i?l:{blocks:l.blocked,blocked:l.blocks})},{...v,tasks:v.tasks.map((t,i)=>i?t:{...t,issueKey:v.tasks[1].issueKey})},{...v,jiraProjectUrl:"javascript:alert(1)"},{...v,token:"secret"}])assert.throws(()=>m.validate(x,r.projectId,r));
 assert(m.render(v,r).includes("13 / 13"));assert(m.render(v,r).includes("DEMO-1"));assert(m.render(v,r).includes("22"));assert(m.render(null,r).includes("unknown"));assert(m.placeholder(r).includes(r.id));
-(async()=>{assert.equal(await m.load(r.projectId,r,async()=>({status:404})),null);assert.equal((await m.load(r.projectId,r,async()=>({ok:true,text:async()=>JSON.stringify(v)}))).tasks.length,13);console.log("PASS: exact 13-task mapping / 22 edges, reversed/partial/duplicate rejection and snapshot UI")})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{assert.equal(await m.load(r.projectId,r,async()=>({status:404})),null);assert.equal((await m.load(r.projectId,r,async()=>({ok:true,text:async()=>JSON.stringify(v)}))).tasks.length,13);
+const v12={...v,schemaVersion:"1.2",provisioningState:"complete",tasks:v.tasks.map((t,i)=>i?t:{...t,status:"Done",prUrl:"https://github.com/example/repo/pull/1",mergeCommitSha:"a".repeat(40)}),implementationProgress:{total:13,done:1,inProgress:0,todo:12,percent:8}};
+assert.equal(m.validate(v12,r.projectId,r).schemaVersion,"1.2");
+const v12Html=m.render(v12,r);assert(v12Html.includes("PR ↗"));assert(v12Html.includes("1/13 Done"));
+assert.throws(()=>m.validate({...v12,tasks:[{...v12.tasks[0],prUrl:"https://evil.example.com/1"},...v12.tasks.slice(1)]},r.projectId,r));
+console.log("PASS: exact 13-task mapping / 22 edges, reversed/partial/duplicate rejection, v1.2 PR links & snapshot UI")})().catch(e=>{console.error(e);process.exitCode=1});
