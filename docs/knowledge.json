@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 22,
+  "revision": 23,
   "projects": [
     {
       "id": "factory",
@@ -1428,6 +1428,10 @@
         [
           "Todo Create & Edit UI",
           "Reusable reactive Angular form component (TodoFormComponent) integrated into the sticky secondary panel of TodosShellComponent so users can create new tasks and edit existing mock todo records with title validation, description, and optional deadline."
+        ],
+        [
+          "Todo HTTP API Integration",
+          "Connects the Angular frontend to the ASP.NET Core Web API through TodoHttpService (an HttpClient implementation of TodoApiService) and switches TODO_API_SERVICE based on environment.useMockApi so changes persist and the list refreshes against real APIs while retaining TodoMockService when useMockApi is true."
         ]
       ],
       "modules": [
@@ -1474,6 +1478,11 @@
         [
           "Todos Feature UI",
           "Angular todos feature UI components and workspace shell page (TodoFormComponent, TodoListComponent, and TodosShellComponent) providing task listing, create/edit reactive forms with title validation and optional deadline handling, and integration with TODO_API_SERVICE / TodoMockService.",
+          "source-documented"
+        ],
+        [
+          "Todo HTTP Service & API Binding",
+          "Root-scoped Angular TodoHttpService implementing TodoApiService with HttpClient and RxJS error handling against ASP.NET Core Web API contracts, paired with environment-driven TODO_API_SERVICE token selection and HttpTestingController unit tests.",
           "source-documented"
         ]
       ],
@@ -1544,15 +1553,21 @@
           "Inject TODO_MOCK_CLOCK for Deterministic UTC Testing",
           "TodoMockService uses a TODO_MOCK_CLOCK InjectionToken so unit tests can control UTC timestamps deterministically.",
           "Documented"
+        ],
+        [
+          "D-18",
+          "Switch TODO_API_SERVICE via environment.useMockApi",
+          "Updated TODO_API_SERVICE to resolve TodoHttpService when environment.useMockApi is false and retain TodoMockService when true, enabling real CRUD API integration by default (useMockApi: false) without removing mock service support for unfinished operations.",
+          "Documented"
         ]
       ],
       "projectId": "todo-app",
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "1d747c3dfebb67b8b163e80f3cbe0c09be2c7965",
-        "version": "sync-20261213-r22",
-        "status": "Merged implementation verified via PR #17; knowledge synchronized."
+        "commit": "10f6f63974897d45c841d553e22ecb21f587321f",
+        "version": "sync-20261213-r23",
+        "status": "Merged implementation verified via PR #18; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -2133,6 +2148,30 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
               }
             ]
+          },
+          {
+            "id": "todo-http-api-client",
+            "title": "TodoHttpService & Environment Token Selection",
+            "summary": "Implements TodoApiService over Angular HttpClient and selects between HTTP and mock services via environment.useMockApi.",
+            "items": [
+              "TodoHttpService is decorated with @Injectable({ providedIn: 'root' }), implements TodoApiService, injects HttpClient, and imports RxJS catchError/throwError plus API route, DTO, request, and error contracts from todo.models.",
+              "TODO_API_SERVICE factory in todo-api.token.ts returns inject(TodoMockService) when environment.useMockApi is true and inject(TodoHttpService) when false.",
+              "frontend/src/environments/environment.ts updates useMockApi from true to false."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/core/services/todo-http.service.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/app/core/services/todo-http.service.ts"
+              },
+              {
+                "label": "frontend/src/app/core/services/todo-api.token.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/app/core/services/todo-api.token.ts"
+              },
+              {
+                "label": "frontend/src/environments/environment.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/environments/environment.ts"
+              }
+            ]
           }
         ],
         "data": [
@@ -2542,6 +2581,21 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/1d747c3dfebb67b8b163e80f3cbe0c09be2c7965/frontend/src/app/app.component.spec.ts"
               }
             ]
+          },
+          {
+            "id": "todo-http-service-tests",
+            "title": "TodoHttpService Unit Test Suite",
+            "summary": "Adds unit tests for TodoHttpService using Angular HTTP testing utilities.",
+            "items": [
+              "frontend/src/app/core/services/todo-http.service.spec.ts sets up TestBed with provideHttpClient(), provideHttpClientTesting(), and HttpTestingController.",
+              "References shared contract symbols from todo.models including TODO_API_ROUTES, TodoApiError, API_ERROR_CODES, API_ERROR_TYPES, TodoItemDto, TodoListResponse, and TodoStatisticsDto."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/core/services/todo-http.service.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/app/core/services/todo-http.service.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -2774,6 +2828,33 @@
               "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
             }
           ]
+        },
+        {
+          "id": "todo-http-service",
+          "name": "Todo HTTP Service & API Binding",
+          "description": "Root-scoped Angular TodoHttpService implementing TodoApiService with HttpClient and RxJS error handling against ASP.NET Core Web API contracts, paired with environment-driven TODO_API_SERVICE token selection and HttpTestingController unit tests.",
+          "evidence": "Merged PR #18 (commit 10f6f63974897d45c841d553e22ecb21f587321f)",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "frontend/src/app/core/services/todo-http.service.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/app/core/services/todo-http.service.ts"
+            },
+            {
+              "path": "frontend/src/app/core/services/todo-http.service.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/app/core/services/todo-http.service.spec.ts"
+            },
+            {
+              "path": "frontend/src/app/core/services/todo-api.token.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/app/core/services/todo-api.token.ts"
+            },
+            {
+              "path": "frontend/src/environments/environment.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/environments/environment.ts"
+            }
+          ]
         }
       ],
       "featureRecords": [
@@ -2969,6 +3050,21 @@
             "Users can create and edit mock todo records via TodosShellComponent backed by TODO_API_SERVICE."
           ],
           "verification": "Verified via merged PR #15 (TODOAPP-14 / TASK-053) and unit tests in todo-form.component.spec.ts and todos-shell.component.spec.ts"
+        },
+        {
+          "id": "todo-http-api-integration",
+          "name": "Todo HTTP API Integration",
+          "description": "Connects the Angular frontend to the ASP.NET Core Web API through TodoHttpService (an HttpClient implementation of TodoApiService) and switches TODO_API_SERVICE based on environment.useMockApi so changes persist and the list refreshes against real APIs while retaining TodoMockService when useMockApi is true.",
+          "status": "source-documented",
+          "moduleIds": [
+            "todo-http-service"
+          ],
+          "rules": [
+            "TODO_API_SERVICE injects TodoHttpService when environment.useMockApi is false and TodoMockService when environment.useMockApi is true.",
+            "environment.useMockApi defaults to false in frontend/src/environments/environment.ts.",
+            "Changes persist and the todo list refreshes correctly against the integrated APIs."
+          ],
+          "verification": "Verified via merged PR #18 (TODOAPP-18 / TASK-056) and HttpTestingController unit tests in frontend/src/app/core/services/todo-http.service.spec.ts."
         }
       ],
       "questions": [
@@ -2983,11 +3079,11 @@
         "Todo App MVP"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T09:51:59Z",
-        "ticket": "TODOAPP-17",
-        "pullRequestNumber": 17,
-        "sourceCommit": "1d747c3dfebb67b8b163e80f3cbe0c09be2c7965",
-        "revision": 22
+        "syncedAt": "2026-12-13T09:53:16Z",
+        "ticket": "TODOAPP-18",
+        "pullRequestNumber": 18,
+        "sourceCommit": "10f6f63974897d45c841d553e22ecb21f587321f",
+        "revision": 23
       }
     }
   ],
@@ -4443,6 +4539,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 23,
+      "title": "Integrate Todo CRUD HTTP APIs (PR #18)",
+      "description": "Added TodoHttpService and its HttpTestingController unit test suite, updated TODO_API_SERVICE to toggle between TodoHttpService and TodoMockService via environment.useMockApi, and switched environment.useMockApi to false.",
+      "source": "10f6f63974897d45c841d553e22ecb21f587321f"
+    },
     {
       "revision": 22,
       "title": "Implement Dark Mode CSS variables and reload persistence (PR #17)",

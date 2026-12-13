@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 22,
+  "revision": 23,
   "visibility": "public",
-  "sourceCommit": "1d747c3dfebb67b8b163e80f3cbe0c09be2c7965",
+  "sourceCommit": "10f6f63974897d45c841d553e22ecb21f587321f",
   "features": [
     {
       "id": "todo-read-apis",
@@ -197,6 +197,21 @@
         "Users can create and edit mock todo records via TodosShellComponent backed by TODO_API_SERVICE."
       ],
       "verification": "Verified via merged PR #15 (TODOAPP-14 / TASK-053) and unit tests in todo-form.component.spec.ts and todos-shell.component.spec.ts"
+    },
+    {
+      "id": "todo-http-api-integration",
+      "name": "Todo HTTP API Integration",
+      "description": "Connects the Angular frontend to the ASP.NET Core Web API through TodoHttpService (an HttpClient implementation of TodoApiService) and switches TODO_API_SERVICE based on environment.useMockApi so changes persist and the list refreshes against real APIs while retaining TodoMockService when useMockApi is true.",
+      "status": "source-documented",
+      "moduleIds": [
+        "todo-http-service"
+      ],
+      "rules": [
+        "TODO_API_SERVICE injects TodoHttpService when environment.useMockApi is false and TodoMockService when environment.useMockApi is true.",
+        "environment.useMockApi defaults to false in frontend/src/environments/environment.ts.",
+        "Changes persist and the todo list refreshes correctly against the integrated APIs."
+      ],
+      "verification": "Verified via merged PR #18 (TODOAPP-18 / TASK-056) and HttpTestingController unit tests in frontend/src/app/core/services/todo-http.service.spec.ts."
     }
   ],
   "journeys": [
