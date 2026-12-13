@@ -1,10 +1,26 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 8,
+  "revision": 9,
   "visibility": "public",
-  "sourceCommit": "2512abf61f933c2f1e569650b5272022076c78d3",
-  "features": [],
+  "sourceCommit": "009c46c754868f526dd3fadc8d38d17cbd85cded",
+  "features": [
+    {
+      "id": "todo-read-apis",
+      "name": "Todo Read APIs",
+      "description": "REST endpoints for reading persisted todo items via GET /api/todos (collection) and GET /api/todos/{id} (single item), backed by EF Core read queries against SQLite persistence.",
+      "status": "source-documented",
+      "moduleIds": [
+        "todoapp-api",
+        "todoapp-api-tests"
+      ],
+      "rules": [
+        "Persisted todo records returned by GET /api/todos are ordered by CreatedAt descending, then Id descending.",
+        "GET /api/todos/{id} returns the matching persisted todo item or 404 when the ID is missing."
+      ],
+      "verification": "Verified via merged PR #4 (TodosReadControllerTests integration tests)"
+    }
+  ],
   "journeys": [
     {
       "id": "core-flows",
