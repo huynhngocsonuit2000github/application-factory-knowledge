@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "toeic-vocabulary",
+  "revision": 1,
+  "status": "onboarded",
+  "updatedAt": "2026-12-13T04:00:16Z",
+  "source": {
+    "url": "https://github.com/huynhngocsonuit2000github/toeic-vocabulary",
+    "branch": "main"
+  },
+  "jira": {
+    "url": "https://huynhngocsonuit2000.atlassian.net/browse/TOEICVOC"
+  },
+  "executionEligible": false
+}
