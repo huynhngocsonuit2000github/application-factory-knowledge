@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 6,
+  "revision": 7,
   "visibility": "public",
-  "sourceCommit": "77ec312b2821a6018843cfd338efd5aa69ad86cd",
+  "sourceCommit": "6190ef1fb0c827d4ee0135a489dc788b11adaf57",
   "quality": [
     {
       "id": "verification-coverage",
@@ -47,6 +47,36 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api.Tests/DependencyInjectionTests.cs"
         }
       ]
+    },
+    {
+      "id": "api-contract-verification",
+      "title": "API Contract Verification Suite",
+      "summary": "Automated xUnit contract tests validating cross-artifact alignment, JSON wire format, DTO validation, deadline conventions, and RFC 7807 error payloads.",
+      "items": [
+        "ContractSpecificationAlignmentTests verifies that contracts/openapi.yaml, contracts/README.md, contracts/todo-api.types.ts, and C# contract definitions exist and stay aligned.",
+        "TodoContractSerializationTests tests JSON serialization and wire formatting using WebApplicationFactory<Program> and TodoJsonOptions.CreateDefault().",
+        "TodoContractValidationTests tests DataAnnotations and cross-field validation rules on Todo request and query DTOs.",
+        "TodoDeadlineConventionsTests tests UTC normalization, ISO-8601 parsing, deadline classification, and completion rate calculation rules.",
+        "TodoErrorContractTests verifies RFC 7807 ProblemDetails and ValidationProblemDetails error payload fields and factory helpers."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Contracts/TodoContractSerializationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/TodoContractSerializationTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Contracts/TodoContractValidationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/TodoContractValidationTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Contracts/TodoDeadlineConventionsTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/TodoDeadlineConventionsTests.cs"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -67,6 +97,18 @@
       "D-02",
       "Strongly Typed ApiOptions with Fail-Closed Empty Default CORS Origins",
       "Bound API and CORS settings to ApiOptions (\"Api\" section) with CorsSettings.AllowedOrigins defaulting to Array.Empty<string>() and blank-origin fail-closed handling verified in DependencyInjectionTests.",
+      "Documented"
+    ],
+    [
+      "D-03",
+      "Maintain Synchronized Multi-Artifact REST Contracts Across OpenAPI, TypeScript, and C#",
+      "Defined canonical Todo API contracts across contracts/openapi.yaml (OpenAPI 3.0.3), contracts/todo-api.types.ts, contracts/README.md, and backend/TodoApp.Api/Contracts/, enforced by ContractSpecificationAlignmentTests so backend and Angular frontend share identical routes, limits, error codes, and DTO shapes.",
+      "Documented"
+    ],
+    [
+      "D-04",
+      "Standardize CamelCase String-Enum JSON, UTC ISO-8601 Timestamps, and RFC 7807 ProblemDetails Errors",
+      "Centralized MVC JSON serialization in TodoJsonOptions.Configure, enforced explicit UTC/offset ISO-8601 timestamps via TodoDeadlineConventions and UtcDateTimeModelBinder, and standardized error responses on RFC 7807 application/problem+json with machine-readable ApiErrorCodes and ApiErrorTypes.",
       "Documented"
     ]
   ]

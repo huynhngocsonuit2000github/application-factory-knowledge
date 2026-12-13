@@ -1,71 +1,99 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 6,
+  "revision": 7,
   "visibility": "public",
-  "sourceCommit": "77ec312b2821a6018843cfd338efd5aa69ad86cd",
+  "sourceCommit": "6190ef1fb0c827d4ee0135a489dc788b11adaf57",
   "modules": [
     {
       "id": "todoapp-api",
       "name": "TodoApp.Api",
-      "description": "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup, exception handling and CORS middleware, health check endpoints, and controller routing.",
-      "evidence": "Merged PR #1",
+      "description": "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup, exception handling and CORS middleware, health check endpoints, controller routing, and shared REST API contracts (routes, validation constants, DTOs, query/sort enums, TodoJsonOptions, UTC DateTime model binding, deadline conventions, and RFC 7807 error contracts).",
+      "evidence": "Merged PR #2",
       "status": "source-documented",
       "dependsOn": [],
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
-          "path": "TodoApp.sln",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/TodoApp.sln"
-        },
-        {
-          "path": "backend/TodoApp.Api/TodoApp.Api.csproj",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/TodoApp.Api.csproj"
-        },
-        {
-          "path": "backend/TodoApp.Api/Program.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Program.cs"
-        },
-        {
-          "path": "backend/TodoApp.Api/Configuration/ApiOptions.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Configuration/ApiOptions.cs"
-        },
-        {
           "path": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
         },
         {
-          "path": "backend/TodoApp.Api/Configuration/WebApplicationExtensions.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Configuration/WebApplicationExtensions.cs"
+          "path": "backend/TodoApp.Api/Contracts/ApiErrorContracts.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/ApiErrorContracts.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/TodoContractConstants.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/TodoContractConstants.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/TodoDeadlineConventions.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/TodoDeadlineConventions.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/TodoDtos.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/TodoDtos.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/TodoJsonOptions.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/TodoJsonOptions.cs"
         }
       ]
     },
     {
       "id": "todoapp-api-tests",
       "name": "TodoApp.Api.Tests",
-      "description": "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, and CORS/dependency injection configuration.",
-      "evidence": "Merged PR #1",
+      "description": "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, and Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, and RFC 7807 error responses.",
+      "evidence": "Merged PR #2",
       "status": "source-documented",
       "dependsOn": [
-        "todoapp-api"
+        "todoapp-api",
+        "contracts"
       ],
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
-          "path": "TodoApp.sln",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/TodoApp.sln"
+          "path": "backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs"
         },
         {
-          "path": "backend/TodoApp.Api.Tests/TodoApp.Api.Tests.csproj",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api.Tests/TodoApp.Api.Tests.csproj"
+          "path": "backend/TodoApp.Api.Tests/Contracts/TodoContractSerializationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/TodoContractSerializationTests.cs"
         },
         {
-          "path": "backend/TodoApp.Api.Tests/ApiStartupTests.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api.Tests/ApiStartupTests.cs"
+          "path": "backend/TodoApp.Api.Tests/Contracts/TodoContractValidationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/TodoContractValidationTests.cs"
         },
         {
-          "path": "backend/TodoApp.Api.Tests/DependencyInjectionTests.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api.Tests/DependencyInjectionTests.cs"
+          "path": "backend/TodoApp.Api.Tests/Contracts/TodoDeadlineConventionsTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/TodoDeadlineConventionsTests.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/Contracts/TodoErrorContractTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/TodoErrorContractTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "contracts",
+      "name": "contracts",
+      "description": "Canonical shared REST API contract artifacts defining the OpenAPI 3.0.3 specification, framework-independent TypeScript interfaces/constants/route helpers for the Angular frontend and mock service, and contract documentation.",
+      "evidence": "Merged PR #2",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "contracts/README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/contracts/README.md"
+        },
+        {
+          "path": "contracts/openapi.yaml",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/contracts/openapi.yaml"
+        },
+        {
+          "path": "contracts/todo-api.types.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/contracts/todo-api.types.ts"
         }
       ]
     }
@@ -74,14 +102,31 @@
     {
       "id": "api-contracts",
       "title": "API & integration contracts",
-      "summary": "Public service and integration contracts captured from merged PRs.",
+      "summary": "Canonical REST API contracts shared between the ASP.NET Core backend and Angular frontend via OpenAPI 3.0.3, TypeScript types, and C# contract definitions.",
       "items": [
-        "Contracts update when API endpoints or payloads change in merged PRs."
+        "Contracts update when API endpoints or payloads change in merged PRs.",
+        "OpenAPI 3.0.3 specification (TodoApp REST API v1.0.0) in contracts/openapi.yaml and TypeScript mirror in contracts/todo-api.types.ts document the shared routes: /health, /api/health, /api/todos, /api/todos/{id}, /api/todos/{id}/completion, and /api/todos/statistics.",
+        "TodoApiRoutes and TODO_API_ROUTES expose matching route constants and path builders for todo-by-id and completion endpoints.",
+        "TodoItemDto defines the canonical Todo response shape (id, title, description, isCompleted, createdAt, deadline); CreateTodoRequest defines the POST /api/todos payload with DataAnnotations validation.",
+        "Shared validation limits enforce minId = 1, title length 1-200 characters (required non-empty on CreateTodoRequest), description max length 2000, and search max length 200.",
+        "TodoQueryContracts defines GET /api/todos query enums for completion filtering (TodoCompletionFilter: All, Active, Completed), deadline filtering (TodoDeadlineFilter: All, Overdue, DueToday, Upcoming, HasDeadline, None), and sorting (TodoSortField: CreatedAt, Deadline, Title, IsCompleted, plus sort direction)."
       ],
       "refs": [
         {
-          "label": "README.md",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/README.md"
+          "label": "contracts/README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/contracts/README.md"
+        },
+        {
+          "label": "contracts/openapi.yaml",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/contracts/openapi.yaml"
+        },
+        {
+          "label": "contracts/todo-api.types.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/contracts/todo-api.types.ts"
+        },
+        {
+          "label": "backend/TodoApp.Api/Contracts/TodoContractConstants.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/TodoContractConstants.cs"
         }
       ]
     },
@@ -111,6 +156,35 @@
         {
           "label": "backend/TodoApp.Api/Configuration/WebApplicationExtensions.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Configuration/WebApplicationExtensions.cs"
+        }
+      ]
+    },
+    {
+      "id": "api-serialization-and-error-contracts",
+      "title": "JSON Serialization, UTC Deadline Conventions, and RFC 7807 Error Contracts",
+      "summary": "Enforces camelCase JSON wire formatting, strict UTC ISO-8601 timestamp handling, deterministic deadline classification, and RFC 7807 ProblemDetails error payloads.",
+      "items": [
+        "AddApiConfiguration delegates MVC JSON configuration to TodoJsonOptions.Configure, enforcing camelCase property and dictionary key naming, case-insensitive property matching, camelCase string enums (no numeric enum values), and strict ISO-8601 UTC DateTime serialization.",
+        "Request timestamps (including query/route DateTime parameters bound via UtcDateTimeModelBinder) must be ISO-8601 strings with a 'Z' suffix or explicit ±HH:MM offset; timezone-naive strings are rejected with 400 Bad Request, and all response timestamps are normalized to UTC ('Z').",
+        "Deadline rules permit optional (null) or past deadlines, never classify completed todos as overdue, and categorize items via TodoDeadlineStatus (None, Completed, Overdue, DueToday, Upcoming).",
+        "Error responses use RFC 7807 application/problem+json (ApiErrorResponse / ValidationProblemDetails) with stable ApiErrorCodes (VALIDATION_ERROR, INVALID_REQUEST, TODO_NOT_FOUND, UNSUPPORTED_MEDIA_TYPE, INTERNAL_SERVER_ERROR) and canonical ApiErrorTypes URIs."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Contracts/TodoJsonOptions.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/TodoJsonOptions.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Contracts/TodoDeadlineConventions.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/TodoDeadlineConventions.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Contracts/UtcDateTimeModelBinder.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/UtcDateTimeModelBinder.cs"
         }
       ]
     }
