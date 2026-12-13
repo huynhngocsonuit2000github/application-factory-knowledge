@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 12,
+  "revision": 13,
   "visibility": "public",
-  "sourceCommit": "21fb2397c391b29da2c6fc3d74a019e0b8bebb55",
+  "sourceCommit": "30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89",
   "quality": [
     {
       "id": "verification-coverage",
@@ -134,6 +134,21 @@
         {
           "label": "backend/TodoApp.Api.Tests/TodoStatisticsControllerTests.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/70f794ca82232cc951ed994f9f3ba7e54de16c36/backend/TodoApp.Api.Tests/TodoStatisticsControllerTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "todo-completion-tests",
+      "title": "Todo Completion Integration and Persistence Tests",
+      "summary": "Integration and persistence tests for PATCH /api/todos/{id}/completion in TodoCompletionEndpointsTests.",
+      "items": [
+        "TodoCompletionEndpointsTests provides integration and persistence tests for PATCH /api/todos/{id}/completion.",
+        "Services_ResolveTodoCompletionService verifies dependency injection resolution of ITodoCompletionService."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api.Tests/TodoCompletionEndpointsTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/30d6d5d2d0ec2c473acbba1480fa4cee9eedaa89/backend/TodoApp.Api.Tests/TodoCompletionEndpointsTests.cs"
         }
       ]
     }
