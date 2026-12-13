@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 17,
+  "revision": 18,
   "visibility": "public",
-  "sourceCommit": "f33885c7b0488ebab9ddf1d41a4b9a0325390779",
+  "sourceCommit": "a967f9491f74fb22e03d44eb462efa7bb664412d",
   "features": [
     {
       "id": "todo-read-apis",
@@ -127,6 +127,21 @@
         "Timestamps are parsed and normalized as UTC ISO-8601 strings via parseIso8601Utc and normalizeToUtcIsoString, with TODO_MOCK_CLOCK supporting deterministic UTC testing."
       ],
       "verification": "Verified via merged PR #12 (TODOAPP-12 / TASK-030) including unit test suites todo.models.spec.ts and todo-mock.service.spec.ts."
+    },
+    {
+      "id": "todo-list-ui",
+      "name": "Todo List UI",
+      "description": "Standalone OnPush Angular component (TodoListComponent / app-todo-list) integrated into TodosShellComponent via TODO_API_SERVICE to display loaded todo records, total item count, error alert state, loading/empty states, completion indicators, and overdue visual indicators.",
+      "status": "source-documented",
+      "moduleIds": [
+        "todos-ui"
+      ],
+      "rules": [
+        "When loading() is true, TodoListComponent renders a polite status container displaying 'Loading todos…'; when not loading and items() is empty, it renders an empty state with configurable emptyTitle and emptyDescription.",
+        "Each todo item computes its TodoDeadlineStatus via computeTodoDeadlineStatus(item) and applies todo-item--overdue when status === 'overdue' and todo-item--completed / completion-indicator--done when item.isCompleted is true.",
+        "TodosShellComponent displays the totalCount() with singular/plural 'item'/'items' text and renders an alert block ('Could not load todos') when errorMessage() is present."
+      ],
+      "verification": "Verified via merged PR #13 (TODOAPP-13 / TASK-017) with unit tests in todo-list.component.spec.ts and todos-shell.component.spec.ts; records and overdue status display correctly."
     }
   ],
   "journeys": [
@@ -169,6 +184,34 @@
         {
           "label": "frontend/src/app/app.component.html",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.component.html"
+        }
+      ]
+    },
+    {
+      "id": "todo-list-rendering-and-states",
+      "title": "Todo List Rendering, Empty/Loading States, and Overdue Indicators",
+      "summary": "TodosShellComponent loads todo items via TODO_API_SERVICE and renders app-todo-list with item counts, error alerts, empty/loading states, completion styling, and overdue deadline indicators.",
+      "items": [
+        "TodoListComponent defines signal inputs items (TodoItemDto[]), loading (boolean), emptyTitle ('No todos yet'), and emptyDescription, using ChangeDetectionStrategy.OnPush and DatePipe.",
+        "List items render inside <ul class=\"todo-list\" aria-label=\"Todo items\"> tracked by item.id, binding todo-item--completed and todo-item--overdue classes from item.isCompleted and computeTodoDeadlineStatus(item).",
+        "TodosShellComponent replaces the static '0 items' and workspace placeholder with dynamic totalCount() display, an errorMessage() role=\"alert\" panel, and the app-todo-list component."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
+        },
+        {
+          "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
+        },
+        {
+          "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.css",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.css"
+        },
+        {
+          "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts"
         }
       ]
     }

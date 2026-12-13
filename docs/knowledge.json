@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 17,
+  "revision": 18,
   "projects": [
     {
       "id": "factory",
@@ -1412,6 +1412,10 @@
         [
           "Angular Todo Models & Mock Service",
           "Typed Angular models, contract re-exports, DTO/request mappers, validation and UTC date helpers, and an RxJS-backed TodoMockService provided via the root-scoped TODO_API_SERVICE InjectionToken so frontend components can consume a typed TodoApiService matching backend contracts."
+        ],
+        [
+          "Todo List UI",
+          "Standalone OnPush Angular component (TodoListComponent / app-todo-list) integrated into TodosShellComponent via TODO_API_SERVICE to display loaded todo records, total item count, error alert state, loading/empty states, completion indicators, and overdue visual indicators."
         ]
       ],
       "modules": [
@@ -1438,6 +1442,11 @@
         [
           "Todo Frontend Core (Models & Mock Service)",
           "Angular core models and data-access service layer providing typed Todo contracts/models, DTO-to-model mapping, query normalization, request/ID validation, error factories, the TODO_API_SERVICE InjectionToken, TodoMockService, TODO_MOCK_CLOCK, and Jasmine/TestBed unit tests.",
+          "source-documented"
+        ],
+        [
+          "Angular Todos Feature UI",
+          "Owns the TodoListComponent presentation component (loading, empty, completion, and overdue deadline styling/states) and its integration into the TodosShellComponent workspace page backed by TODO_API_SERVICE.",
           "source-documented"
         ]
       ],
@@ -1514,9 +1523,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "f33885c7b0488ebab9ddf1d41a4b9a0325390779",
-        "version": "sync-20261213-r17",
-        "status": "Merged implementation verified via PR #12; knowledge synchronized."
+        "commit": "a967f9491f74fb22e03d44eb462efa7bb664412d",
+        "version": "sync-20261213-r18",
+        "status": "Merged implementation verified via PR #13; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -1559,6 +1568,34 @@
               {
                 "label": "frontend/src/app/app.component.html",
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.component.html"
+              }
+            ]
+          },
+          {
+            "id": "todo-list-rendering-and-states",
+            "title": "Todo List Rendering, Empty/Loading States, and Overdue Indicators",
+            "summary": "TodosShellComponent loads todo items via TODO_API_SERVICE and renders app-todo-list with item counts, error alerts, empty/loading states, completion styling, and overdue deadline indicators.",
+            "items": [
+              "TodoListComponent defines signal inputs items (TodoItemDto[]), loading (boolean), emptyTitle ('No todos yet'), and emptyDescription, using ChangeDetectionStrategy.OnPush and DatePipe.",
+              "List items render inside <ul class=\"todo-list\" aria-label=\"Todo items\"> tracked by item.id, binding todo-item--completed and todo-item--overdue classes from item.isCompleted and computeTodoDeadlineStatus(item).",
+              "TodosShellComponent replaces the static '0 items' and workspace placeholder with dynamic totalCount() display, an errorMessage() role=\"alert\" panel, and the app-todo-list component."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
+              },
+              {
+                "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
+              },
+              {
+                "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.css",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.css"
+              },
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts"
               }
             ]
           }
@@ -2173,6 +2210,25 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/services/todo-mock.service.spec.ts"
               }
             ]
+          },
+          {
+            "id": "todo-list-ui-unit-tests",
+            "title": "Todo List and Shell Component Specs",
+            "summary": "Angular TestBed specs verify TodoListComponent empty-state rendering and TodosShellComponent integration with app-todo-list.",
+            "items": [
+              "todo-list.component.spec.ts verifies that an empty items array renders .empty-state with the default 'No todos yet' title.",
+              "todos-shell.component.spec.ts verifies the #todos-heading, 3 .slot-item slots, presence of app-todo-list, and rendered .todo-item elements."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts"
+              },
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -2300,6 +2356,41 @@
               "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/services/todo-mock.service.spec.ts"
             }
           ]
+        },
+        {
+          "id": "todos-ui",
+          "name": "Angular Todos Feature UI",
+          "description": "Owns the TodoListComponent presentation component (loading, empty, completion, and overdue deadline styling/states) and its integration into the TodosShellComponent workspace page backed by TODO_API_SERVICE.",
+          "evidence": "Merged PR #13",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
+            },
+            {
+              "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
+            },
+            {
+              "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.css",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.css"
+            },
+            {
+              "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts"
+            },
+            {
+              "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts"
+            },
+            {
+              "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
+            }
+          ]
         }
       ],
       "featureRecords": [
@@ -2425,6 +2516,21 @@
             "Timestamps are parsed and normalized as UTC ISO-8601 strings via parseIso8601Utc and normalizeToUtcIsoString, with TODO_MOCK_CLOCK supporting deterministic UTC testing."
           ],
           "verification": "Verified via merged PR #12 (TODOAPP-12 / TASK-030) including unit test suites todo.models.spec.ts and todo-mock.service.spec.ts."
+        },
+        {
+          "id": "todo-list-ui",
+          "name": "Todo List UI",
+          "description": "Standalone OnPush Angular component (TodoListComponent / app-todo-list) integrated into TodosShellComponent via TODO_API_SERVICE to display loaded todo records, total item count, error alert state, loading/empty states, completion indicators, and overdue visual indicators.",
+          "status": "source-documented",
+          "moduleIds": [
+            "todos-ui"
+          ],
+          "rules": [
+            "When loading() is true, TodoListComponent renders a polite status container displaying 'Loading todos…'; when not loading and items() is empty, it renders an empty state with configurable emptyTitle and emptyDescription.",
+            "Each todo item computes its TodoDeadlineStatus via computeTodoDeadlineStatus(item) and applies todo-item--overdue when status === 'overdue' and todo-item--completed / completion-indicator--done when item.isCompleted is true.",
+            "TodosShellComponent displays the totalCount() with singular/plural 'item'/'items' text and renders an alert block ('Could not load todos') when errorMessage() is present."
+          ],
+          "verification": "Verified via merged PR #13 (TODOAPP-13 / TASK-017) with unit tests in todo-list.component.spec.ts and todos-shell.component.spec.ts; records and overdue status display correctly."
         }
       ],
       "questions": [
@@ -2439,11 +2545,11 @@
         "Todo App MVP"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T08:55:23Z",
-        "ticket": "TODOAPP-12",
-        "pullRequestNumber": 12,
-        "sourceCommit": "f33885c7b0488ebab9ddf1d41a4b9a0325390779",
-        "revision": 17
+        "syncedAt": "2026-12-13T08:56:35Z",
+        "ticket": "TODOAPP-13",
+        "pullRequestNumber": 13,
+        "sourceCommit": "a967f9491f74fb22e03d44eb462efa7bb664412d",
+        "revision": 18
       }
     }
   ],
@@ -3899,6 +4005,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 18,
+      "title": "Implement Todo List UI (PR #13)",
+      "description": "Added TodoListComponent with loading, empty, completion, and overdue indicator states and integrated it into TodosShellComponent via TODO_API_SERVICE with unit tests.",
+      "source": "a967f9491f74fb22e03d44eb462efa7bb664412d"
+    },
     {
       "revision": 17,
       "title": "PR #12: Implement Angular Todo Models & Mock Service",

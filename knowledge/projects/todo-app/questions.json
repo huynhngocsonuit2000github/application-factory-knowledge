@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 17,
+  "revision": 18,
   "visibility": "public",
-  "sourceCommit": "f33885c7b0488ebab9ddf1d41a4b9a0325390779",
+  "sourceCommit": "a967f9491f74fb22e03d44eb462efa7bb664412d",
   "questions": [
     {
       "q": "What capabilities are currently implemented in Todo App?",
