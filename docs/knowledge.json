@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 19,
+  "revision": 20,
   "projects": [
     {
       "id": "factory",
@@ -1415,7 +1415,7 @@
         ],
         [
           "Todo List UI",
-          "Standalone OnPush Angular component (TodoListComponent / app-todo-list) integrated into TodosShellComponent via TODO_API_SERVICE to display loaded todo records, total item count, error alert state, loading/empty states, completion indicators, and overdue visual indicators."
+          "Standalone OnPush Angular component (TodoListComponent / app-todo-list) integrated into TodosShellComponent via TODO_API_SERVICE to display loaded todo records, total item count, loading/empty states, load and action error alert states, completion and overdue indicators, per-item completion toggle (Complete/Reopen), and inline delete confirmation/cancellation."
         ],
         [
           "Todo Search & Filter UI",
@@ -1460,6 +1460,11 @@
         [
           "Angular Frontend",
           "Angular web application features including TodoQueryBarComponent integrated into TodosShellComponent for todo search/filtering and TodoStatisticsPanelComponent integrated into StatisticsShellComponent with TODO_API_SERVICE data loading.",
+          "source-documented"
+        ],
+        [
+          "Frontend Todos Feature",
+          "Angular standalone components for the Todos feature (TodoListComponent and TodosShellComponent), now supporting per-item completion toggling, inline delete confirmation and cancellation, pending action state tracking, and action error alerts.",
           "source-documented"
         ]
       ],
@@ -1536,9 +1541,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "59823d5063158e73dc66bd60532e06a3022f30cb",
-        "version": "sync-20261213-r19",
-        "status": "Merged implementation verified via PR #14; knowledge synchronized."
+        "commit": "90184f937359abf624f713525693e75215933d17",
+        "version": "sync-20261213-r20",
+        "status": "Merged implementation verified via PR #16; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -1636,6 +1641,30 @@
               {
                 "label": "frontend/src/app/features/statistics/pages/statistics-shell/statistics-shell.component.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/pages/statistics-shell/statistics-shell.component.ts"
+              }
+            ]
+          },
+          {
+            "id": "todo-delete-and-completion-journey",
+            "title": "Todo Completion Toggle & Delete Confirmation UI",
+            "summary": "User-facing item actions rendered inside .todo-actions for completing, reopening, cancelling delete, and deleting todos.",
+            "items": [
+              "Clicking .action-btn--toggle invokes onToggleCompletion(item), emitting toggleCompletion and toggling button state between 'Complete' and 'Reopen'.",
+              "Inline delete confirmation (.delete-confirm) is displayed when confirmingDeleteId() === item.id, allowing the user to cancel or confirm deletion.",
+              "Added styling for .todo-actions, .delete-confirm, .delete-confirm-label, .action-btn, .action-btn:disabled, and .action-btn--toggle."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
+              },
+              {
+                "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.css",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.css"
+              },
+              {
+                "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
               }
             ]
           }
@@ -1985,6 +2014,34 @@
               {
                 "label": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.css",
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.css"
+              }
+            ]
+          },
+          {
+            "id": "todo-list-component-actions-io",
+            "title": "TodoListComponent & TodosShellComponent Action Bindings",
+            "summary": "Component inputs, outputs, signals, and template bindings added for completion toggle and delete confirmation.",
+            "items": [
+              "TodoListComponent adds pendingIds input (readonly number[]), toggleCompletion output (TodoItemDto), deleteTodo output (TodoItemDto), confirmingDeleteId signal (number | null), and isPending(id) helper.",
+              "TodosShellComponent binds [pendingIds]=\"pendingIds()\", (toggleCompletion)=\"onToggleCompletion($event)\", and (deleteTodo)=\"onDeleteTodo($event)\" on <app-todo-list>.",
+              "TodosShellComponent renders actionErrorMessage() inside a role=\"alert\" banner above the list when set."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
+              },
+              {
+                "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
+              },
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts"
+              },
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
               }
             ]
           }
@@ -2339,6 +2396,25 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.spec.ts"
               }
             ]
+          },
+          {
+            "id": "todo-delete-completion-unit-specs",
+            "title": "Delete & Completion UI Unit Tests",
+            "summary": "Unit tests added to verify completion toggle and delete/cancel flows with mock service.",
+            "items": [
+              "todo-list.component.spec.ts adds tests covering toggleCompletion emission when 'Complete' or 'Reopen' is clicked and related UI action behavior.",
+              "todos-shell.component.spec.ts tests completing, reopening, cancelling delete, and deleting todos with the mock service."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts"
+              },
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -2501,6 +2577,41 @@
               "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
             }
           ]
+        },
+        {
+          "id": "frontend-todos",
+          "name": "Frontend Todos Feature",
+          "description": "Angular standalone components for the Todos feature (TodoListComponent and TodosShellComponent), now supporting per-item completion toggling, inline delete confirmation and cancellation, pending action state tracking, and action error alerts.",
+          "evidence": "Merged PR #16",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.css",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.css"
+            },
+            {
+              "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
+            },
+            {
+              "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts"
+            },
+            {
+              "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
+            },
+            {
+              "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
+            },
+            {
+              "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+            }
+          ]
         }
       ],
       "featureRecords": [
@@ -2630,17 +2741,23 @@
         {
           "id": "todo-list-ui",
           "name": "Todo List UI",
-          "description": "Standalone OnPush Angular component (TodoListComponent / app-todo-list) integrated into TodosShellComponent via TODO_API_SERVICE to display loaded todo records, total item count, error alert state, loading/empty states, completion indicators, and overdue visual indicators.",
+          "description": "Standalone OnPush Angular component (TodoListComponent / app-todo-list) integrated into TodosShellComponent via TODO_API_SERVICE to display loaded todo records, total item count, loading/empty states, load and action error alert states, completion and overdue indicators, per-item completion toggle (Complete/Reopen), and inline delete confirmation/cancellation.",
           "status": "source-documented",
           "moduleIds": [
-            "todos-ui"
+            "todos-ui",
+            "frontend-todos"
           ],
           "rules": [
             "When loading() is true, TodoListComponent renders a polite status container displaying 'Loading todos…'; when not loading and items() is empty, it renders an empty state with configurable emptyTitle and emptyDescription.",
             "Each todo item computes its TodoDeadlineStatus via computeTodoDeadlineStatus(item) and applies todo-item--overdue when status === 'overdue' and todo-item--completed / completion-indicator--done when item.isCompleted is true.",
-            "TodosShellComponent displays the totalCount() with singular/plural 'item'/'items' text and renders an alert block ('Could not load todos') when errorMessage() is present."
+            "TodosShellComponent displays the totalCount() with singular/plural 'item'/'items' text and renders an alert block ('Could not load todos') when errorMessage() is present.",
+            "Each todo item renders a completion toggle button labeled 'Complete' when incomplete or 'Reopen' when completed, with aria-pressed set to item.isCompleted and an accessible aria-label.",
+            "Delete confirmation is tracked inline per item via confirmingDeleteId, supporting both cancellation and confirmed deletion.",
+            "Action buttons are disabled when an item's id is in pendingIds (checked via isPending(item.id)).",
+            "Action errors in TodosShellComponent are rendered in a role=\"alert\" container using actionErrorMessage().",
+            "Delete, cancel, complete, and reopen behaviors work with the mock service."
           ],
-          "verification": "Verified via merged PR #13 (TODOAPP-13 / TASK-017) with unit tests in todo-list.component.spec.ts and todos-shell.component.spec.ts; records and overdue status display correctly."
+          "verification": "Verified via merged PR #16 unit specs in todo-list.component.spec.ts and todos-shell.component.spec.ts with mock service"
         },
         {
           "id": "todo-search-filter-ui",
@@ -2684,11 +2801,11 @@
         "Todo App MVP"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T08:58:02Z",
-        "ticket": "TODOAPP-16",
-        "pullRequestNumber": 14,
-        "sourceCommit": "59823d5063158e73dc66bd60532e06a3022f30cb",
-        "revision": 19
+        "syncedAt": "2026-12-13T09:17:51Z",
+        "ticket": "TODOAPP-15",
+        "pullRequestNumber": 16,
+        "sourceCommit": "90184f937359abf624f713525693e75215933d17",
+        "revision": 20
       }
     }
   ],
@@ -4144,6 +4261,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 20,
+      "title": "Implement Delete & Completion UI (PR #16)",
+      "description": "Added completion toggle (Complete/Reopen), inline delete confirmation and cancellation, pending item disabling, and action error alerts to TodoListComponent and TodosShellComponent, verified with mock service tests.",
+      "source": "90184f937359abf624f713525693e75215933d17"
+    },
     {
       "revision": 19,
       "title": "Implement Search, Filter & Statistics UI (PR #14)",

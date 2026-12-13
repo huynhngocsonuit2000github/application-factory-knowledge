@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 19,
+  "revision": 20,
   "visibility": "public",
-  "sourceCommit": "59823d5063158e73dc66bd60532e06a3022f30cb",
+  "sourceCommit": "90184f937359abf624f713525693e75215933d17",
   "modules": [
     {
       "id": "todoapp-api",
@@ -161,6 +161,41 @@
         {
           "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
+        }
+      ]
+    },
+    {
+      "id": "frontend-todos",
+      "name": "Frontend Todos Feature",
+      "description": "Angular standalone components for the Todos feature (TodoListComponent and TodosShellComponent), now supporting per-item completion toggling, inline delete confirmation and cancellation, pending action state tracking, and action error alerts.",
+      "evidence": "Merged PR #16",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.css",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.css"
+        },
+        {
+          "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
+        },
+        {
+          "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts"
+        },
+        {
+          "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
+        },
+        {
+          "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
+        },
+        {
+          "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
         }
       ]
     }
@@ -510,6 +545,34 @@
         {
           "label": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.css",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.css"
+        }
+      ]
+    },
+    {
+      "id": "todo-list-component-actions-io",
+      "title": "TodoListComponent & TodosShellComponent Action Bindings",
+      "summary": "Component inputs, outputs, signals, and template bindings added for completion toggle and delete confirmation.",
+      "items": [
+        "TodoListComponent adds pendingIds input (readonly number[]), toggleCompletion output (TodoItemDto), deleteTodo output (TodoItemDto), confirmingDeleteId signal (number | null), and isPending(id) helper.",
+        "TodosShellComponent binds [pendingIds]=\"pendingIds()\", (toggleCompletion)=\"onToggleCompletion($event)\", and (deleteTodo)=\"onDeleteTodo($event)\" on <app-todo-list>.",
+        "TodosShellComponent renders actionErrorMessage() inside a role=\"alert\" banner above the list when set."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
+        },
+        {
+          "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
+        },
+        {
+          "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts"
+        },
+        {
+          "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/90184f937359abf624f713525693e75215933d17/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
         }
       ]
     }

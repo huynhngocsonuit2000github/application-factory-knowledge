@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 19,
+  "revision": 20,
   "visibility": "public",
-  "sourceCommit": "59823d5063158e73dc66bd60532e06a3022f30cb",
+  "sourceCommit": "90184f937359abf624f713525693e75215933d17",
   "diagrams": [
     {
       "id": "todo-app-architecture",
