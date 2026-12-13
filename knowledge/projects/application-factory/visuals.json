@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectId": "application-factory",
-  "revision": 5,
+  "revision": 6,
   "visibility": "public",
   "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
   "diagrams": [
@@ -21,7 +21,7 @@
         {
           "id": "chat",
           "label": "ChatGPT",
-          "sub": "Discuss · analyze",
+          "sub": "Discuss \u00B7 analyze",
           "x": 60,
           "y": 120,
           "kind": "experience"
@@ -29,7 +29,7 @@
         {
           "id": "portal",
           "label": "Docs portal",
-          "sub": "Browse · search",
+          "sub": "Browse \u00B7 search",
           "x": 630,
           "y": 120,
           "kind": "experience"
@@ -45,7 +45,7 @@
         {
           "id": "handler",
           "label": "Requirement handler",
-          "sub": "Validate · materialize",
+          "sub": "Validate \u00B7 materialize",
           "x": 350,
           "y": 230,
           "kind": "service"
@@ -61,7 +61,7 @@
         {
           "id": "worker",
           "label": "Execution workers",
-          "sub": "Implement · test",
+          "sub": "Implement \u00B7 test",
           "x": 60,
           "y": 340,
           "kind": "service"
@@ -69,7 +69,7 @@
         {
           "id": "source",
           "label": "Source repository",
-          "sub": "Review · merge",
+          "sub": "Review \u00B7 merge",
           "x": 350,
           "y": 340,
           "kind": "delivery"
@@ -141,7 +141,7 @@
     },
     {
       "id": "factory-containers",
-      "title": "Factory · container boundaries",
+      "title": "Factory \u00B7 container boundaries",
       "summary": "Proposed C4-style container view. No local service has been verified end to end.",
       "nodes": [
         {
@@ -281,7 +281,7 @@
         {
           "id": "draft",
           "label": "Draft",
-          "sub": "Discuss & refine",
+          "sub": "Discuss \u0026 refine",
           "x": 30,
           "y": 35,
           "kind": "experience"
@@ -297,7 +297,7 @@
         {
           "id": "validate",
           "label": "Validated",
-          "sub": "Schema · freshness",
+          "sub": "Schema \u00B7 freshness",
           "x": 530,
           "y": 35,
           "kind": "service"
@@ -313,7 +313,7 @@
         {
           "id": "queue",
           "label": "Provisioned",
-          "sub": "Tickets & links",
+          "sub": "Tickets \u0026 links",
           "x": 280,
           "y": 145,
           "kind": "service"
@@ -329,7 +329,7 @@
         {
           "id": "review",
           "label": "In review",
-          "sub": "PR & test evidence",
+          "sub": "PR \u0026 test evidence",
           "x": 30,
           "y": 265,
           "kind": "delivery"
@@ -345,7 +345,7 @@
         {
           "id": "fresh",
           "label": "Knowledge updated",
-          "sub": "Revision + provenance",
+          "sub": "Revision \u002B provenance",
           "x": 530,
           "y": 265,
           "kind": "knowledge"
@@ -405,7 +405,7 @@
         {
           "id": "private",
           "label": "Canonical knowledge",
-          "sub": "Public-safe · versioned",
+          "sub": "Public-safe \u00B7 versioned",
           "x": 45,
           "y": 45,
           "kind": "knowledge"
@@ -437,7 +437,7 @@
         {
           "id": "check",
           "label": "Validation",
-          "sub": "Schema · links · diagrams",
+          "sub": "Schema \u00B7 links \u00B7 diagrams",
           "x": 605,
           "y": 180,
           "kind": "service"
@@ -445,7 +445,7 @@
         {
           "id": "build",
           "label": "Static build",
-          "sub": "Search · visual pages",
+          "sub": "Search \u00B7 visual pages",
           "x": 325,
           "y": 305,
           "kind": "service"

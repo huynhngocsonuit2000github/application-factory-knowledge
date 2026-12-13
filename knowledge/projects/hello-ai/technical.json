@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "projectId": "hello-ai",
+  "revision": 6,
+  "visibility": "public",
+  "sourceCommit": "3a6edfb8d78f14bb5e14f3544acfb287df8e75f7",
+  "modules": [],
+  "interfaces": [
+    {
+      "id": "api-contracts",
+      "title": "API \u0026 integration contracts",
+      "summary": "Public service and integration contracts captured from merged PRs.",
+      "items": [
+        "Contracts update when API endpoints or payloads change in merged PRs."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/hello-ai/blob/3a6edfb8d78f14bb5e14f3544acfb287df8e75f7/README.md"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "id": "data-persistence",
+      "title": "Database schema \u0026 state",
+      "summary": "Persistent entities and state management.",
+      "items": [
+        "Entity schema updates when migrations or models merge."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/hello-ai/blob/3a6edfb8d78f14bb5e14f3544acfb287df8e75f7/README.md"
+        }
+      ]
+    }
+  ]
+}

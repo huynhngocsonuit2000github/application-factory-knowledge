@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "projectId": "entertainment",
-  "revision": 5,
+  "revision": 6,
   "visibility": "public",
   "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
   "diagrams": [
     {
       "id": "media",
-      "title": "Entertainment · six-layer browser architecture",
-      "summary": "Logical layers: Presentation, Application, Business Logic, Data Provider, Persistence and External Integration. Layers 1–5 run in the browser (bundled catalogs are static assets); layer 6 is external. No application backend or server database. Experimental Meta/TikTok playback unverified. Delivery is shown separately in release-flow.",
+      "title": "Entertainment \u00B7 six-layer browser architecture",
+      "summary": "Logical layers: Presentation, Application, Business Logic, Data Provider, Persistence and External Integration. Layers 1\u20135 run in the browser (bundled catalogs are static assets); layer 6 is external. No application backend or server database. Experimental Meta/TikTok playback unverified. Delivery is shown separately in release-flow.",
       "nodes": [
         {
           "id": "viewer",
@@ -259,7 +259,7 @@
     },
     {
       "id": "discovery",
-      "title": "Discovery & recommendation flow",
+      "title": "Discovery \u0026 recommendation flow",
       "summary": "Guest path and optional Live path; local signals and provider fallback.",
       "nodes": [
         {
@@ -518,7 +518,7 @@
         {
           "id": "gate",
           "label": "TikTok validation",
-          "sub": "Origin + source",
+          "sub": "Origin \u002B source",
           "x": 30,
           "y": 145,
           "kind": "service"

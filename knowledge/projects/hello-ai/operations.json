@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "projectId": "hello-ai",
+  "revision": 6,
+  "visibility": "public",
+  "sourceCommit": "3a6edfb8d78f14bb5e14f3544acfb287df8e75f7",
+  "quality": [
+    {
+      "id": "verification-coverage",
+      "title": "Quality \u0026 test verification",
+      "summary": "Automated tests and review verification across merged PRs.",
+      "items": [
+        "Each feature PR undergoes automated checks and AI review before merge."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/hello-ai/blob/3a6edfb8d78f14bb5e14f3544acfb287df8e75f7/README.md"
+        }
+      ]
+    }
+  ],
+  "roadmap": [
+    [
+      "M1",
+      "Core feature implementation",
+      "In progress via merged PR feedback"
+    ]
+  ],
+  "decisions": [
+    [
+      "D-01",
+      "Incremental PR-grounded knowledge",
+      "Only merged code changes update canonical product and technical knowledge.",
+      "Documented"
+    ]
+  ]
+}

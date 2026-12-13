@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "projectId": "hello-ai",
+  "routeId": "hello-ai",
+  "revision": 6,
+  "visibility": "public",
+  "executionEnabled": false,
+  "source": {
+    "repository": "huynhngocsonuit2000github/hello-ai",
+    "branch": "main",
+    "commit": "3a6edfb8d78f14bb5e14f3544acfb287df8e75f7",
+    "version": "sync-20261213-r6",
+    "status": "Merged implementation verified via PR #1; knowledge synchronized."
+  },
+  "topics": [
+    {
+      "id": "product",
+      "path": "knowledge/projects/hello-ai/product.json"
+    },
+    {
+      "id": "technical",
+      "path": "knowledge/projects/hello-ai/technical.json"
+    },
+    {
+      "id": "operations",
+      "path": "knowledge/projects/hello-ai/operations.json"
+    },
+    {
+      "id": "visuals",
+      "path": "knowledge/projects/hello-ai/visuals.json"
+    },
+    {
+      "id": "questions",
+      "path": "knowledge/projects/hello-ai/questions.json"
+    }
+  ]
+}

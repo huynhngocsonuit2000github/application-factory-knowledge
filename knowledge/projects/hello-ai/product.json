@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "projectId": "hello-ai",
+  "revision": 6,
+  "visibility": "public",
+  "sourceCommit": "3a6edfb8d78f14bb5e14f3544acfb287df8e75f7",
+  "features": [],
+  "journeys": [
+    {
+      "id": "core-flows",
+      "title": "Core user flows",
+      "summary": "hello-ai implementation knowledge projection.",
+      "items": [
+        "Capabilities are added incrementally as approved tickets merge."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/hello-ai/blob/3a6edfb8d78f14bb5e14f3544acfb287df8e75f7/README.md"
+        }
+      ]
+    }
+  ]
+}
