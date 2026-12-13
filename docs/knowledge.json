@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 6,
+  "revision": 5,
   "projects": [
     {
       "id": "factory",
       "name": "Application Factory",
       "icon": "layers",
       "tag": "Platform architecture",
-      "state": "Architecture design \u00B7 Portal live",
+      "state": "Architecture design · Portal live",
       "description": "Human-led product and technical workflow: ChatGPT discusses and approves feature-level requirements, public GitHub stores reviewed knowledge and immutable public-safe requirements, Atlas renders documentation, and Factory Central is planned to provision Jira and coordinate local execution.",
       "stack": [
         "GitHub",
@@ -48,7 +48,7 @@
           "A proposed boundary between task orchestration and implementation."
         ],
         [
-          "Evidence \u0026 freshness",
+          "Evidence & freshness",
           "Pin source revisions, distinguish proposed architecture from merged implementation, and detect knowledge drift."
         ],
         [
@@ -65,7 +65,7 @@
         [
           "Knowledge repository",
           "Canonical versioned context and publication boundary",
-          "Public knowledge \u002B V2 contract; execution disabled"
+          "Public knowledge + V2 contract; execution disabled"
         ],
         [
           "Atlas",
@@ -115,12 +115,12 @@
           "Portal deployed; V2 expansion"
         ],
         [
-          "P3\u2013P5",
+          "P3–P5",
           "Handler, Jira, orchestration integration",
           "Factory Central Requirement Sync, Jira and execution integration pending"
         ],
         [
-          "P6\u2013P9",
+          "P6–P9",
           "Synchronization, pilot, E2E and multi-project",
           "Pending"
         ]
@@ -172,7 +172,7 @@
             "title": "Owner discussion",
             "summary": "Ask questions or propose changes without dispatching work.",
             "items": [
-              "Resolve project identity \u2192 read latest approved knowledge \u2192 answer with sources and evidence status.",
+              "Resolve project identity → read latest approved knowledge → answer with sources and evidence status.",
               "For a change: compare options, scope and impact, identify unknowns, propose large end-to-end feature tasks and tests.",
               "User approves exact final plan before any executable requirement is published. Documentation edits do not authorize implementation."
             ],
@@ -186,9 +186,9 @@
             "summary": "Boundaries are design contracts, not deployed APIs.",
             "items": [
               "GitHub: pinned knowledge reads; canonical create-only approved requirement via trusted merged PR; readback verification.",
-              "Factory Central \u2192 Jira: one ticket per large feature, local durable correlation, dependency links, non-executable review state.",
-              "Orchestrator \u2192 Runner: authorized task, selected worker and isolated workspace; collect result and PR evidence.",
-              "Synchronizer: merged source SHA \u2192 validated knowledge revision; public export through reviewed allowlist."
+              "Factory Central → Jira: one ticket per large feature, local durable correlation, dependency links, non-executable review state.",
+              "Orchestrator → Runner: authorized task, selected worker and isolated workspace; collect result and PR evidence.",
+              "Synchronizer: merged source SHA → validated knowledge revision; public export through reviewed allowlist."
             ],
             "refs": []
           }
@@ -210,7 +210,7 @@
             "title": "Proposed requirement state",
             "summary": "V2 approval, trusted publication, provisioning and delivery are separate.",
             "items": [
-              "Draft \u2192 exact hash-bound chat approval \u2192 immutable trusted merged PR \u2192 local validation \u2192 Jira feature tickets \u2192 manual Jira review.",
+              "Draft → exact hash-bound chat approval → immutable trusted merged PR → local validation → Jira feature tickets → manual Jira review.",
               "Track rejected, retry-pending and reconcile-required states locally; avoid blind retries after ambiguous writes.",
               "Execution status belongs to task system; merged evidence updates knowledge, not merely an opened PR."
             ],
@@ -220,7 +220,7 @@
         "quality": [
           {
             "id": "gates",
-            "title": "Validation \u0026 reliability",
+            "title": "Validation & reliability",
             "summary": "Proposed execution gates.",
             "items": [
               "Validate schema, pinned source/knowledge, exact payload hash, publication provenance, local mapping, unique feature IDs and acyclic dependencies.",
@@ -462,7 +462,7 @@
         },
         {
           "id": "evidence-freshness",
-          "name": "Evidence \u0026 freshness",
+          "name": "Evidence & freshness",
           "description": "Pin source revisions, distinguish proposed architecture from merged implementation, and detect knowledge drift.",
           "status": "design-or-partial",
           "moduleIds": [
@@ -518,7 +518,7 @@
       "name": "Entertainment",
       "icon": "play",
       "tag": "Source-grounded application",
-      "state": "V12 \u00B7 Source reviewed",
+      "state": "V12 · Source reviewed",
       "description": "Frontend-only Vietnamese-first video discovery, playback and personal library. Guest YouTube catalog by default; opt-in live discovery and experimental external providers.",
       "stack": [
         "React 19",
@@ -539,7 +539,7 @@
       ],
       "features": [
         [
-          "Guest Home \u0026 Explore",
+          "Guest Home & Explore",
           "Local curated discovery, category, collection and language filters, stable pagination, shuffle and refresh."
         ],
         [
@@ -555,7 +555,7 @@
           "Dedicated curated vertical feed, navigation keys and gestures outside iframe, independent import/export."
         ],
         [
-          "Manual \u0026 Random Feed",
+          "Manual & Random Feed",
           "Supported YouTube URLs; sample up to ten videos from the active Guest catalog."
         ],
         [
@@ -567,72 +567,72 @@
           "Browser-local signals, interests, exposure diversity, Not interested, reset independent of library."
         ],
         [
-          "Live discovery \u00B7 opt-in",
+          "Live discovery · opt-in",
           "YouTube Data API v3 with restricted key, explicit search, cancellation, cache, Guest fallback."
         ],
         [
-          "Facebook \u00B7 experimental",
+          "Facebook · experimental",
           "Opt-in browser flag; separate catalogs, links, favorites and history; guest playback unverified."
         ],
         [
-          "TikTok \u00B7 experimental",
+          "TikTok · experimental",
           "Build flag default off; separate queue, catalog and message validation; zero verified default videos."
         ]
       ],
       "modules": [
         [
-          "Application shell \u0026 routes",
-          "src/app.tsx \u00B7 src/routes.ts \u2014 hash routing, navigation and active playback queue",
+          "Application shell & routes",
+          "src/app.tsx · src/routes.ts — hash routing, navigation and active playback queue",
           "Source reviewed"
         ],
         [
           "Discovery UI",
-          "src/browse-ui.tsx \u00B7 src/discovery.tsx \u2014 cards, filters, pagination observer",
+          "src/browse-ui.tsx · src/discovery.tsx — cards, filters, pagination observer",
           "Source documented"
         ],
         [
           "Guest provider",
-          "src/catalog.ts \u00B7 src/discovery-data.ts \u2014 manifest, validation, filter and queue helpers",
+          "src/catalog.ts · src/discovery-data.ts — manifest, validation, filter and queue helpers",
           "Source documented"
         ],
         [
           "Recommendation engine",
-          "src/recommendation-data.ts \u00B7 src/recommendation-settings.tsx \u2014 local ranking, interests and feedback",
+          "src/recommendation-data.ts · src/recommendation-settings.tsx — local ranking, interests and feedback",
           "Source documented"
         ],
         [
           "YouTube live provider",
-          "src/youtube-data.ts \u2014 Data API requests, enrichment, region checks, caching",
+          "src/youtube-data.ts — Data API requests, enrichment, region checks, caching",
           "Source documented"
         ],
         [
-          "Watch \u0026 player",
-          "src/watch.tsx \u00B7 src/player.tsx \u2014 iframe lifecycle, queue and controls",
+          "Watch & player",
+          "src/watch.tsx · src/player.tsx — iframe lifecycle, queue and controls",
           "Runtime unverified"
         ],
         [
-          "Feed \u0026 URL parser",
-          "src/feed.tsx \u00B7 src/feed-data.ts \u00B7 src/youtube.ts \u2014 legacy feed, Shorts and URL validation",
+          "Feed & URL parser",
+          "src/feed.tsx · src/feed-data.ts · src/youtube.ts — legacy feed, Shorts and URL validation",
           "Source documented"
         ],
         [
           "Personal library",
-          "src/library-data.ts \u00B7 src/library-pages.tsx \u2014 validated storage, favorites, playlists and preferences",
+          "src/library-data.ts · src/library-pages.tsx — validated storage, favorites, playlists and preferences",
           "Source reviewed"
         ],
         [
           "Facebook provider",
-          "src/facebook/ \u00B7 src/experimental.tsx \u2014 independent routing, catalog and native embed",
+          "src/facebook/ · src/experimental.tsx — independent routing, catalog and native embed",
           "Experimental"
         ],
         [
           "TikTok provider",
-          "src/tiktok*.tsx \u00B7 src/tiktok-data.ts \u2014 opt-in routes, iframe protocol and storage",
+          "src/tiktok*.tsx · src/tiktok-data.ts — opt-in routes, iframe protocol and storage",
           "Experimental"
         ],
         [
-          "Delivery \u0026 tests",
-          "public/ \u00B7 .github/workflows/ \u00B7 tests/ \u2014 bundled data, CI and deploy",
+          "Delivery & tests",
+          "public/ · .github/workflows/ · tests/ — bundled data, CI and deploy",
           "Run results not checked"
         ]
       ],
@@ -710,7 +710,7 @@
             "title": "Discover and watch",
             "summary": "Guest path requires no account or API key.",
             "items": [
-              "Open Home \u2192 browse ranked local catalog \u2192 apply category, collection or language filters \u2192 select video \u2192 Watch \u2192 navigate queue.",
+              "Open Home → browse ranked local catalog → apply category, collection or language filters → select video → Watch → navigate queue.",
               "Submit search explicitly; use recent queries and sorting. Refresh recomputes ranking; Shuffle changes seeded ordering.",
               "If playback unavailable, Retry or Open on YouTube; browser autoplay may need user input."
             ],
@@ -812,7 +812,7 @@
             "title": "Provider iframe integration",
             "summary": "External platforms control actual media visibility.",
             "items": [
-              "YouTube: official iframe \u002B API loader; handle readiness, playback, completion and unavailable errors.",
+              "YouTube: official iframe + API loader; handle readiness, playback, completion and unavailable errors.",
               "Facebook: Meta video.php and post.php iframe; observable frame load and timeout do not reveal cross-origin playback or login state.",
               "TikTok: single-video player/v1/{id}; validate exact origin and iframe source; supported messages drive state; 12-second timeout."
             ],
@@ -838,11 +838,11 @@
             "title": "Browser data model",
             "summary": "No server database or server authentication in documented architecture.",
             "items": [
-              "entertainment:library:v1 \u2014 history, favorites, playlists, searches, preferences; validated import replaces library.",
-              "entertainment:recommendations:v1 \u2014 interests, recent impressions, category counts and hidden IDs; reset independently.",
-              "entertainment:imported:feed and entertainment:imported:shorts \u2014 independent catalog overrides; legacy keys retained.",
-              "entertainment:experimental:facebook and entertainment:facebook:library:v1 \u2014 provider opt-in, imported links, favorites and opened history.",
-              "entertainment:tiktok:v1 \u2014 provider catalog override, favorites, history and recommendation signals."
+              "entertainment:library:v1 — history, favorites, playlists, searches, preferences; validated import replaces library.",
+              "entertainment:recommendations:v1 — interests, recent impressions, category counts and hidden IDs; reset independently.",
+              "entertainment:imported:feed and entertainment:imported:shorts — independent catalog overrides; legacy keys retained.",
+              "entertainment:experimental:facebook and entertainment:facebook:library:v1 — provider opt-in, imported links, favorites and opened history.",
+              "entertainment:tiktok:v1 — provider catalog override, favorites, history and recommendation signals."
             ],
             "refs": [
               {
@@ -903,7 +903,7 @@
         "quality": [
           {
             "id": "build",
-            "title": "Build \u0026 release",
+            "title": "Build & release",
             "summary": "Node 24, npm and Vite production base path.",
             "items": [
               "npm ci; npm run typecheck; npm run lint; npm test; npm run build; npm run test:production.",
@@ -971,8 +971,8 @@
       "moduleRecords": [
         {
           "id": "shell",
-          "name": "Application shell \u0026 routes",
-          "description": "src/app.tsx \u00B7 src/routes.ts \u2014 hash routing, navigation and active playback queue",
+          "name": "Application shell & routes",
+          "description": "src/app.tsx · src/routes.ts — hash routing, navigation and active playback queue",
           "evidence": "Source reviewed",
           "status": "source-documented",
           "dependsOn": [],
@@ -991,7 +991,7 @@
         {
           "id": "discovery-ui",
           "name": "Discovery UI",
-          "description": "src/browse-ui.tsx \u00B7 src/discovery.tsx \u2014 cards, filters, pagination observer",
+          "description": "src/browse-ui.tsx · src/discovery.tsx — cards, filters, pagination observer",
           "evidence": "Source documented",
           "status": "source-documented",
           "dependsOn": [
@@ -1015,7 +1015,7 @@
         {
           "id": "guest-catalog",
           "name": "Guest provider",
-          "description": "src/catalog.ts \u00B7 src/discovery-data.ts \u2014 manifest, validation, filter and queue helpers",
+          "description": "src/catalog.ts · src/discovery-data.ts — manifest, validation, filter and queue helpers",
           "evidence": "Source documented",
           "status": "source-documented",
           "dependsOn": [],
@@ -1034,7 +1034,7 @@
         {
           "id": "recommendations",
           "name": "Recommendation engine",
-          "description": "src/recommendation-data.ts \u00B7 src/recommendation-settings.tsx \u2014 local ranking, interests and feedback",
+          "description": "src/recommendation-data.ts · src/recommendation-settings.tsx — local ranking, interests and feedback",
           "evidence": "Source documented",
           "status": "source-documented",
           "dependsOn": [
@@ -1056,7 +1056,7 @@
         {
           "id": "youtube-data",
           "name": "YouTube live provider",
-          "description": "src/youtube-data.ts \u2014 Data API requests, enrichment, region checks, caching",
+          "description": "src/youtube-data.ts — Data API requests, enrichment, region checks, caching",
           "evidence": "Source documented",
           "status": "source-documented",
           "dependsOn": [],
@@ -1070,8 +1070,8 @@
         },
         {
           "id": "watch-player",
-          "name": "Watch \u0026 player",
-          "description": "src/watch.tsx \u00B7 src/player.tsx \u2014 iframe lifecycle, queue and controls",
+          "name": "Watch & player",
+          "description": "src/watch.tsx · src/player.tsx — iframe lifecycle, queue and controls",
           "evidence": "Runtime unverified",
           "status": "runtime-unverified",
           "dependsOn": [
@@ -1092,8 +1092,8 @@
         },
         {
           "id": "feed-parser",
-          "name": "Feed \u0026 URL parser",
-          "description": "src/feed.tsx \u00B7 src/feed-data.ts \u00B7 src/youtube.ts \u2014 legacy feed, Shorts and URL validation",
+          "name": "Feed & URL parser",
+          "description": "src/feed.tsx · src/feed-data.ts · src/youtube.ts — legacy feed, Shorts and URL validation",
           "evidence": "Source documented",
           "status": "source-documented",
           "dependsOn": [],
@@ -1116,7 +1116,7 @@
         {
           "id": "library",
           "name": "Personal library",
-          "description": "src/library-data.ts \u00B7 src/library-pages.tsx \u2014 validated storage, favorites, playlists and preferences",
+          "description": "src/library-data.ts · src/library-pages.tsx — validated storage, favorites, playlists and preferences",
           "evidence": "Source reviewed",
           "status": "source-documented",
           "dependsOn": [],
@@ -1135,7 +1135,7 @@
         {
           "id": "facebook",
           "name": "Facebook provider",
-          "description": "src/facebook/ \u00B7 src/experimental.tsx \u2014 independent routing, catalog and native embed",
+          "description": "src/facebook/ · src/experimental.tsx — independent routing, catalog and native embed",
           "evidence": "Experimental",
           "status": "experimental",
           "dependsOn": [
@@ -1156,7 +1156,7 @@
         {
           "id": "tiktok",
           "name": "TikTok provider",
-          "description": "src/tiktok*.tsx \u00B7 src/tiktok-data.ts \u2014 opt-in routes, iframe protocol and storage",
+          "description": "src/tiktok*.tsx · src/tiktok-data.ts — opt-in routes, iframe protocol and storage",
           "evidence": "Experimental",
           "status": "experimental",
           "dependsOn": [
@@ -1177,8 +1177,8 @@
         },
         {
           "id": "delivery",
-          "name": "Delivery \u0026 tests",
-          "description": "public/ \u00B7 .github/workflows/ \u00B7 tests/ \u2014 bundled data, CI and deploy",
+          "name": "Delivery & tests",
+          "description": "public/ · .github/workflows/ · tests/ — bundled data, CI and deploy",
           "evidence": "Run results not checked",
           "status": "runtime-unverified",
           "dependsOn": [],
@@ -1198,7 +1198,7 @@
       "featureRecords": [
         {
           "id": "guest-discovery",
-          "name": "Guest Home \u0026 Explore",
+          "name": "Guest Home & Explore",
           "description": "Local curated discovery, category, collection and language filters, stable pagination, shuffle and refresh.",
           "status": "source-documented",
           "moduleIds": [
@@ -1260,7 +1260,7 @@
         },
         {
           "id": "manual-feed",
-          "name": "Manual \u0026 Random Feed",
+          "name": "Manual & Random Feed",
           "description": "Supported YouTube URLs; sample up to ten videos from the active Guest catalog.",
           "status": "source-documented",
           "moduleIds": [
@@ -1304,7 +1304,7 @@
         },
         {
           "id": "live-discovery",
-          "name": "Live discovery \u00B7 opt-in",
+          "name": "Live discovery · opt-in",
           "description": "YouTube Data API v3 with restricted key, explicit search, cancellation, cache, Guest fallback.",
           "status": "opt-in",
           "moduleIds": [
@@ -1319,7 +1319,7 @@
         },
         {
           "id": "facebook",
-          "name": "Facebook \u00B7 experimental",
+          "name": "Facebook · experimental",
           "description": "Opt-in browser flag; separate catalogs, links, favorites and history; guest playback unverified.",
           "status": "experimental",
           "moduleIds": [
@@ -1333,7 +1333,7 @@
         },
         {
           "id": "tiktok",
-          "name": "TikTok \u00B7 experimental",
+          "name": "TikTok · experimental",
           "description": "Build flag default off; separate queue, catalog and message validation; zero verified default videos.",
           "status": "experimental",
           "moduleIds": [
@@ -1364,131 +1364,6 @@
         }
       ],
       "contextPath": "knowledge/projects/entertainment/INDEX.json"
-    },
-    {
-      "id": "hello-ai",
-      "name": "hello-ai",
-      "icon": "layers",
-      "tag": "Application knowledge",
-      "state": "Active development \u00B7 Knowledge synced from merged PRs",
-      "description": "hello-ai implementation knowledge projection.",
-      "stack": [
-        "GitHub",
-        "Jira",
-        "Factory Central"
-      ],
-      "diagramIds": [
-        "hello-ai-architecture"
-      ],
-      "features": [],
-      "modules": [],
-      "roadmap": [
-        [
-          "M1",
-          "Core feature implementation",
-          "In progress via merged PR feedback"
-        ]
-      ],
-      "decisions": [
-        [
-          "D-01",
-          "Incremental PR-grounded knowledge",
-          "Only merged code changes update canonical product and technical knowledge.",
-          "Documented"
-        ]
-      ],
-      "projectId": "hello-ai",
-      "source": {
-        "repository": "huynhngocsonuit2000github/hello-ai",
-        "branch": "main",
-        "commit": "3a6edfb8d78f14bb5e14f3544acfb287df8e75f7",
-        "version": "sync-20261213-r6",
-        "status": "Merged implementation verified via PR #1; knowledge synchronized."
-      },
-      "details": {
-        "journeys": [
-          {
-            "id": "core-flows",
-            "title": "Core user flows",
-            "summary": "hello-ai implementation knowledge projection.",
-            "items": [
-              "Capabilities are added incrementally as approved tickets merge."
-            ],
-            "refs": [
-              {
-                "label": "README.md",
-                "url": "https://github.com/huynhngocsonuit2000github/hello-ai/blob/3a6edfb8d78f14bb5e14f3544acfb287df8e75f7/README.md"
-              }
-            ]
-          }
-        ],
-        "interfaces": [
-          {
-            "id": "api-contracts",
-            "title": "API \u0026 integration contracts",
-            "summary": "Public service and integration contracts captured from merged PRs.",
-            "items": [
-              "Contracts update when API endpoints or payloads change in merged PRs."
-            ],
-            "refs": [
-              {
-                "label": "README.md",
-                "url": "https://github.com/huynhngocsonuit2000github/hello-ai/blob/3a6edfb8d78f14bb5e14f3544acfb287df8e75f7/README.md"
-              }
-            ]
-          }
-        ],
-        "data": [
-          {
-            "id": "data-persistence",
-            "title": "Database schema \u0026 state",
-            "summary": "Persistent entities and state management.",
-            "items": [
-              "Entity schema updates when migrations or models merge."
-            ],
-            "refs": [
-              {
-                "label": "README.md",
-                "url": "https://github.com/huynhngocsonuit2000github/hello-ai/blob/3a6edfb8d78f14bb5e14f3544acfb287df8e75f7/README.md"
-              }
-            ]
-          }
-        ],
-        "quality": [
-          {
-            "id": "verification-coverage",
-            "title": "Quality \u0026 test verification",
-            "summary": "Automated tests and review verification across merged PRs.",
-            "items": [
-              "Each feature PR undergoes automated checks and AI review before merge."
-            ],
-            "refs": [
-              {
-                "label": "README.md",
-                "url": "https://github.com/huynhngocsonuit2000github/hello-ai/blob/3a6edfb8d78f14bb5e14f3544acfb287df8e75f7/README.md"
-              }
-            ]
-          }
-        ]
-      },
-      "moduleRecords": [],
-      "featureRecords": [],
-      "questions": [
-        {
-          "q": "What capabilities are currently implemented in hello-ai?",
-          "answer": "Inspect product.json and Management Status Overview for verified merged features vs pending proposals.",
-          "section": "product"
-        }
-      ],
-      "contextPath": "knowledge/projects/hello-ai/INDEX.json",
-      "upcomingFeatures": [],
-      "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T08:38:59Z",
-        "ticket": "HWT-1",
-        "pullRequestNumber": 1,
-        "sourceCommit": "3a6edfb8d78f14bb5e14f3544acfb287df8e75f7",
-        "revision": 6
-      }
     }
   ],
   "diagrams": [
@@ -1508,7 +1383,7 @@
         {
           "id": "chat",
           "label": "ChatGPT",
-          "sub": "Discuss \u00B7 analyze",
+          "sub": "Discuss · analyze",
           "x": 60,
           "y": 120,
           "kind": "experience"
@@ -1516,7 +1391,7 @@
         {
           "id": "portal",
           "label": "Docs portal",
-          "sub": "Browse \u00B7 search",
+          "sub": "Browse · search",
           "x": 630,
           "y": 120,
           "kind": "experience"
@@ -1532,7 +1407,7 @@
         {
           "id": "handler",
           "label": "Requirement handler",
-          "sub": "Validate \u00B7 materialize",
+          "sub": "Validate · materialize",
           "x": 350,
           "y": 230,
           "kind": "service"
@@ -1548,7 +1423,7 @@
         {
           "id": "worker",
           "label": "Execution workers",
-          "sub": "Implement \u00B7 test",
+          "sub": "Implement · test",
           "x": 60,
           "y": 340,
           "kind": "service"
@@ -1556,7 +1431,7 @@
         {
           "id": "source",
           "label": "Source repository",
-          "sub": "Review \u00B7 merge",
+          "sub": "Review · merge",
           "x": 350,
           "y": 340,
           "kind": "delivery"
@@ -1634,7 +1509,7 @@
         {
           "id": "draft",
           "label": "Draft",
-          "sub": "Discuss \u0026 refine",
+          "sub": "Discuss & refine",
           "x": 30,
           "y": 35,
           "kind": "experience"
@@ -1650,7 +1525,7 @@
         {
           "id": "validate",
           "label": "Validated",
-          "sub": "Schema \u00B7 freshness",
+          "sub": "Schema · freshness",
           "x": 530,
           "y": 35,
           "kind": "service"
@@ -1666,7 +1541,7 @@
         {
           "id": "queue",
           "label": "Provisioned",
-          "sub": "Tickets \u0026 links",
+          "sub": "Tickets & links",
           "x": 280,
           "y": 145,
           "kind": "service"
@@ -1682,7 +1557,7 @@
         {
           "id": "review",
           "label": "In review",
-          "sub": "PR \u0026 test evidence",
+          "sub": "PR & test evidence",
           "x": 30,
           "y": 265,
           "kind": "delivery"
@@ -1698,7 +1573,7 @@
         {
           "id": "fresh",
           "label": "Knowledge updated",
-          "sub": "Revision \u002B provenance",
+          "sub": "Revision + provenance",
           "x": 530,
           "y": 265,
           "kind": "knowledge"
@@ -1758,7 +1633,7 @@
         {
           "id": "private",
           "label": "Canonical knowledge",
-          "sub": "Public-safe \u00B7 versioned",
+          "sub": "Public-safe · versioned",
           "x": 45,
           "y": 45,
           "kind": "knowledge"
@@ -1790,7 +1665,7 @@
         {
           "id": "check",
           "label": "Validation",
-          "sub": "Schema \u00B7 links \u00B7 diagrams",
+          "sub": "Schema · links · diagrams",
           "x": 605,
           "y": 180,
           "kind": "service"
@@ -1798,7 +1673,7 @@
         {
           "id": "build",
           "label": "Static build",
-          "sub": "Search \u00B7 visual pages",
+          "sub": "Search · visual pages",
           "x": 325,
           "y": 305,
           "kind": "service"
@@ -1850,7 +1725,7 @@
     },
     {
       "id": "factory-containers",
-      "title": "Factory \u00B7 container boundaries",
+      "title": "Factory · container boundaries",
       "summary": "Proposed C4-style container view. No local service has been verified end to end.",
       "nodes": [
         {
@@ -1984,8 +1859,8 @@
     },
     {
       "id": "media",
-      "title": "Entertainment \u00B7 six-layer browser architecture",
-      "summary": "Logical layers: Presentation, Application, Business Logic, Data Provider, Persistence and External Integration. Layers 1\u20135 run in the browser (bundled catalogs are static assets); layer 6 is external. No application backend or server database. Experimental Meta/TikTok playback unverified. Delivery is shown separately in release-flow.",
+      "title": "Entertainment · six-layer browser architecture",
+      "summary": "Logical layers: Presentation, Application, Business Logic, Data Provider, Persistence and External Integration. Layers 1–5 run in the browser (bundled catalogs are static assets); layer 6 is external. No application backend or server database. Experimental Meta/TikTok playback unverified. Delivery is shown separately in release-flow.",
       "nodes": [
         {
           "id": "viewer",
@@ -2236,7 +2111,7 @@
     },
     {
       "id": "discovery",
-      "title": "Discovery \u0026 recommendation flow",
+      "title": "Discovery & recommendation flow",
       "summary": "Guest path and optional Live path; local signals and provider fallback.",
       "nodes": [
         {
@@ -2495,7 +2370,7 @@
         {
           "id": "gate",
           "label": "TikTok validation",
-          "sub": "Origin \u002B source",
+          "sub": "Origin + source",
           "x": 30,
           "y": 145,
           "kind": "service"
@@ -2812,52 +2687,6 @@
       "width": 940,
       "height": 255,
       "type": "Delivery flow"
-    },
-    {
-      "id": "hello-ai-architecture",
-      "title": "hello-ai architecture",
-      "type": "System",
-      "summary": "High-level product and technical architecture updated from merged implementation PRs.",
-      "width": 960,
-      "height": 300,
-      "nodes": [
-        {
-          "id": "client",
-          "label": "Frontend UI",
-          "sub": "User flows \u0026 views",
-          "kind": "experience",
-          "x": 40,
-          "y": 110
-        },
-        {
-          "id": "api",
-          "label": "Application API",
-          "sub": "REST endpoints \u0026 validation",
-          "kind": "service",
-          "x": 360,
-          "y": 110
-        },
-        {
-          "id": "data",
-          "label": "Persistence Store",
-          "sub": "Domain entities \u0026 DB",
-          "kind": "knowledge",
-          "x": 680,
-          "y": 110
-        }
-      ],
-      "edges": [
-        {
-          "from": "client",
-          "to": "api",
-          "label": "HTTP/JSON"
-        },
-        {
-          "from": "api",
-          "to": "data",
-          "label": "ORM / SQL"
-        }
-      ]
     }
   ],
   "sections": [
@@ -2873,12 +2702,12 @@
     },
     {
       "id": "product",
-      "label": "Product \u0026 features",
+      "label": "Product & features",
       "group": "Product"
     },
     {
       "id": "journeys",
-      "label": "User journeys \u0026 rules",
+      "label": "User journeys & rules",
       "group": "Product"
     },
     {
@@ -2888,7 +2717,7 @@
     },
     {
       "id": "flows",
-      "label": "Flows \u0026 diagrams",
+      "label": "Flows & diagrams",
       "group": "Technical"
     },
     {
@@ -2898,17 +2727,17 @@
     },
     {
       "id": "interfaces",
-      "label": "API \u0026 integrations",
+      "label": "API & integrations",
       "group": "Technical"
     },
     {
       "id": "data",
-      "label": "Data \u0026 state",
+      "label": "Data & state",
       "group": "Technical"
     },
     {
       "id": "quality",
-      "label": "Quality \u0026 operations",
+      "label": "Quality & operations",
       "group": "Technical"
     },
     {
@@ -2943,12 +2772,6 @@
     }
   ],
   "history": [
-    {
-      "revision": 6,
-      "title": "PR #1 (HWT-1)",
-      "description": "Merged PR #1 for HWT-1 (merge commit 3a6edfb8d78f14bb5e14f3544acfb287df8e75f7). No merged git diff files were provided, so no feature, module, interface, or decision changes are claimed.",
-      "source": "3a6edfb8d78f14bb5e14f3544acfb287df8e75f7"
-    },
     {
       "revision": 5,
       "title": "Public-safe V2 feature requirement contract",

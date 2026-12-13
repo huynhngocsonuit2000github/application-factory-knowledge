@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectId": "application-factory",
-  "revision": 6,
+  "revision": 5,
   "visibility": "public",
   "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
   "modules": [
@@ -141,9 +141,9 @@
       "summary": "Boundaries are design contracts, not deployed APIs.",
       "items": [
         "GitHub: pinned knowledge reads; canonical create-only approved requirement via trusted merged PR; readback verification.",
-        "Factory Central \u2192 Jira: one ticket per large feature, local durable correlation, dependency links, non-executable review state.",
-        "Orchestrator \u2192 Runner: authorized task, selected worker and isolated workspace; collect result and PR evidence.",
-        "Synchronizer: merged source SHA \u2192 validated knowledge revision; public export through reviewed allowlist."
+        "Factory Central → Jira: one ticket per large feature, local durable correlation, dependency links, non-executable review state.",
+        "Orchestrator → Runner: authorized task, selected worker and isolated workspace; collect result and PR evidence.",
+        "Synchronizer: merged source SHA → validated knowledge revision; public export through reviewed allowlist."
       ],
       "refs": []
     }
@@ -165,7 +165,7 @@
       "title": "Proposed requirement state",
       "summary": "V2 approval, trusted publication, provisioning and delivery are separate.",
       "items": [
-        "Draft \u2192 exact hash-bound chat approval \u2192 immutable trusted merged PR \u2192 local validation \u2192 Jira feature tickets \u2192 manual Jira review.",
+        "Draft → exact hash-bound chat approval → immutable trusted merged PR → local validation → Jira feature tickets → manual Jira review.",
         "Track rejected, retry-pending and reconcile-required states locally; avoid blind retries after ambiguous writes.",
         "Execution status belongs to task system; merged evidence updates knowledge, not merely an opened PR."
       ],
