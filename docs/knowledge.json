@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 7,
+  "revision": 8,
   "projects": [
     {
       "id": "factory",
@@ -1384,12 +1384,12 @@
       "modules": [
         [
           "TodoApp.Api",
-          "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup, exception handling and CORS middleware, health check endpoints, controller routing, and shared REST API contracts (routes, validation constants, DTOs, query/sort enums, TodoJsonOptions, UTC DateTime model binding, deadline conventions, and RFC 7807 error contracts).",
+          "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup, exception handling and CORS middleware, health check endpoints, controller routing, shared REST API contracts (routes, validation constants, DTOs, query/sort enums, TodoJsonOptions, UTC DateTime model binding, deadline conventions, and RFC 7807 error contracts), and EF Core 8.0 SQLite persistence (Todo entity, TodoConfiguration, TodoDbContext, TodoDbContextFactory, PersistenceOptions, PersistenceExtensions, SqliteConnectionHelper, and initial migration 20261213072000_InitialCreate).",
           "source-documented"
         ],
         [
           "TodoApp.Api.Tests",
-          "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, and Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, and RFC 7807 error responses.",
+          "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, and EF Core SQLite migration, schema, and persistence behavior via TodoPersistenceTests.",
           "source-documented"
         ],
         [
@@ -1429,15 +1429,21 @@
           "Standardize CamelCase String-Enum JSON, UTC ISO-8601 Timestamps, and RFC 7807 ProblemDetails Errors",
           "Centralized MVC JSON serialization in TodoJsonOptions.Configure, enforced explicit UTC/offset ISO-8601 timestamps via TodoDeadlineConventions and UtcDateTimeModelBinder, and standardized error responses on RFC 7807 application/problem+json with machine-readable ApiErrorCodes and ApiErrorTypes.",
           "Documented"
+        ],
+        [
+          "D-05",
+          "Use Entity Framework Core 8.0 with SQLite and Startup Database Initialization",
+          "Added Microsoft.EntityFrameworkCore.Sqlite and Microsoft.EntityFrameworkCore.Design (8.0.0) to TodoApp.Api, configured TodoDbContext with assembly-scanned TodoConfiguration, bound PersistenceOptions (defaulting DefaultConnection to Data Source=todoapp.db and AutoMigrate to true), provided TodoDbContextFactory for design-time migrations, and wired AddPersistence and InitializeDatabase into Program.cs.",
+          "Documented"
         ]
       ],
       "projectId": "todo-app",
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "6190ef1fb0c827d4ee0135a489dc788b11adaf57",
-        "version": "sync-20261213-r7",
-        "status": "Merged implementation verified via PR #2; knowledge synchronized."
+        "commit": "2512abf61f933c2f1e569650b5272022076c78d3",
+        "version": "sync-20261213-r8",
+        "status": "Merged implementation verified via PR #3; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -1561,6 +1567,37 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/README.md"
               }
             ]
+          },
+          {
+            "id": "sqlite-todo-persistence",
+            "title": "SQLite persistence and Todo schema",
+            "summary": "Entity Framework Core 8.0 SQLite persistence layer for TodoApp.Api defining the Todo entity, Todos table configuration, initial migration, options binding, and startup initialization.",
+            "items": [
+              "Todo entity (TodoApp.Api.Entities.Todo) defines Id (int), Title (string, default empty), Description (string, default empty), IsCompleted (bool), CreatedAt (DateTime), and Deadline (DateTime?).",
+              "TodoConfiguration maps Todo to the Todos table with auto-generated primary key Id, required Title (TitleMaxLength = 200), and required Description (DescriptionMaxLength = 2000).",
+              "TodoDbContext exposes DbSet<Todo> Todos and applies IEntityTypeConfiguration<Todo> definitions from the TodoApp.Api assembly; TodoDbContextFactory implements IDesignTimeDbContextFactory<TodoDbContext> for EF Core tooling.",
+              "Initial migration 20261213072000_InitialCreate and TodoDbContextModelSnapshot target EF Core 8.0.0 and create the Todos table in SQLite (with autoincrement Id, TEXT Title/Description, INTEGER IsCompleted, and CreatedAt mapped in the model snapshot).",
+              "PersistenceOptions configures ConnectionStrings:DefaultConnection (default Data Source=todoapp.db) and Persistence:AutoMigrate (default true) in appsettings.json; SqliteConnectionHelper.EnsureDatabaseDirectoryExists creates parent directories for file-backed SQLite connections while skipping in-memory or URI-based connections.",
+              "Program.cs registers AddPersistence(builder.Configuration) and calls app.InitializeDatabase() before app.UseApiConfiguration()."
+            ],
+            "refs": [
+              {
+                "label": "backend/TodoApp.Api/Entities/Todo.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/Entities/Todo.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Persistence/Configurations/TodoConfiguration.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/Persistence/Configurations/TodoConfiguration.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Persistence/TodoDbContext.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/Persistence/TodoDbContext.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Persistence/TodoDbContextFactory.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/Persistence/TodoDbContextFactory.cs"
+              }
+            ]
           }
         ],
         "quality": [
@@ -1636,6 +1673,21 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/TodoDeadlineConventionsTests.cs"
               }
             ]
+          },
+          {
+            "id": "sqlite-persistence-tests",
+            "title": "SQLite migration and persistence tests",
+            "summary": "xUnit test suite verifying EF Core initial migration, schema metadata, and SQLite persistence for TodoDbContext.",
+            "items": [
+              "TodoPersistenceTests verifies migration 20261213072000_InitialCreate, relational schema metadata, and SQLite persistence for TodoDbContext.",
+              "Covers TODOAPP-2 / TASK-027 acceptance criterion: database initializes and retains records."
+            ],
+            "refs": [
+              {
+                "label": "backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
+              }
+            ]
           }
         ]
       },
@@ -1643,43 +1695,43 @@
         {
           "id": "todoapp-api",
           "name": "TodoApp.Api",
-          "description": "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup, exception handling and CORS middleware, health check endpoints, controller routing, and shared REST API contracts (routes, validation constants, DTOs, query/sort enums, TodoJsonOptions, UTC DateTime model binding, deadline conventions, and RFC 7807 error contracts).",
-          "evidence": "Merged PR #2",
+          "description": "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup, exception handling and CORS middleware, health check endpoints, controller routing, shared REST API contracts (routes, validation constants, DTOs, query/sort enums, TodoJsonOptions, UTC DateTime model binding, deadline conventions, and RFC 7807 error contracts), and EF Core 8.0 SQLite persistence (Todo entity, TodoConfiguration, TodoDbContext, TodoDbContextFactory, PersistenceOptions, PersistenceExtensions, SqliteConnectionHelper, and initial migration 20261213072000_InitialCreate).",
+          "evidence": "Merged PR #3",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+              "path": "backend/TodoApp.Api/TodoApp.Api.csproj",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/TodoApp.Api.csproj"
             },
             {
-              "path": "backend/TodoApp.Api/Contracts/ApiErrorContracts.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/ApiErrorContracts.cs"
+              "path": "backend/TodoApp.Api/Program.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/Program.cs"
             },
             {
-              "path": "backend/TodoApp.Api/Contracts/TodoContractConstants.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/TodoContractConstants.cs"
+              "path": "backend/TodoApp.Api/appsettings.json",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/appsettings.json"
             },
             {
-              "path": "backend/TodoApp.Api/Contracts/TodoDeadlineConventions.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/TodoDeadlineConventions.cs"
+              "path": "backend/TodoApp.Api/Entities/Todo.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/Entities/Todo.cs"
             },
             {
-              "path": "backend/TodoApp.Api/Contracts/TodoDtos.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/TodoDtos.cs"
+              "path": "backend/TodoApp.Api/Persistence/TodoDbContext.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/Persistence/TodoDbContext.cs"
             },
             {
-              "path": "backend/TodoApp.Api/Contracts/TodoJsonOptions.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/TodoJsonOptions.cs"
+              "path": "backend/TodoApp.Api/Persistence/TodoDbContextFactory.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/Persistence/TodoDbContextFactory.cs"
             }
           ]
         },
         {
           "id": "todoapp-api-tests",
           "name": "TodoApp.Api.Tests",
-          "description": "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, and Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, and RFC 7807 error responses.",
-          "evidence": "Merged PR #2",
+          "description": "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, and EF Core SQLite migration, schema, and persistence behavior via TodoPersistenceTests.",
+          "evidence": "Merged PR #3",
           "status": "source-documented",
           "dependsOn": [
             "todoapp-api",
@@ -1688,24 +1740,8 @@
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api.Tests/Contracts/TodoContractSerializationTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/TodoContractSerializationTests.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api.Tests/Contracts/TodoContractValidationTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/TodoContractValidationTests.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api.Tests/Contracts/TodoDeadlineConventionsTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/TodoDeadlineConventionsTests.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api.Tests/Contracts/TodoErrorContractTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/TodoErrorContractTests.cs"
+              "path": "backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
             }
           ]
         },
@@ -1746,11 +1782,11 @@
         "Todo App MVP"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T08:43:19Z",
-        "ticket": "TODOAPP-3",
-        "pullRequestNumber": 2,
-        "sourceCommit": "6190ef1fb0c827d4ee0135a489dc788b11adaf57",
-        "revision": 7
+        "syncedAt": "2026-12-13T08:44:38Z",
+        "ticket": "TODOAPP-2",
+        "pullRequestNumber": 3,
+        "sourceCommit": "2512abf61f933c2f1e569650b5272022076c78d3",
+        "revision": 8
       }
     }
   ],
@@ -3206,6 +3242,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 8,
+      "title": "Configure EF Core & SQLite persistence (PR #3)",
+      "description": "Implemented the Todo entity, TodoConfiguration, TodoDbContext, PersistenceOptions/Extensions, SqliteConnectionHelper, TodoDbContextFactory, initial migration 20261213072000_InitialCreate, startup initialization in Program.cs, and TodoPersistenceTests so the SQLite database initializes and retains records.",
+      "source": "2512abf61f933c2f1e569650b5272022076c78d3"
+    },
     {
       "revision": 7,
       "title": "PR #2: Define Todo API Contracts",
