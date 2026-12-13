@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 33,
+  "revision": 34,
   "projects": [
     {
       "id": "factory",
@@ -4034,7 +4034,7 @@
         "revision": 33
       },
       "production": {
-        "updatedAt": "2026-12-13T12:25:38Z",
+        "updatedAt": "2026-12-13T12:28:15Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -4094,6 +4094,7 @@
             "TODOAPP-2",
             "TODOAPP-20",
             "TODOAPP-21",
+            "TODOAPP-25",
             "TODOAPP-3",
             "TODOAPP-4",
             "TODOAPP-5",
@@ -4101,8 +4102,7 @@
             "TODOAPP-7",
             "TODOAPP-8",
             "TODOAPP-9",
-            "TODOAPP-999",
-            "TODOAPP-23"
+            "TODOAPP-999"
           ],
           "deployedTickets": [
             "TODOAPP-1",
@@ -4129,7 +4129,7 @@
           ],
           "implementedPendingDeployTickets": [
             "TODOAPP-21",
-            "TODOAPP-23"
+            "TODOAPP-25"
           ]
         },
         "environments": {
@@ -5641,6 +5641,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 34,
+      "title": "todo-app: Production docker-compose Running (8b53c28a)",
+      "description": "Reconciled deployment snapshot for todo-app (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 21.",
+      "source": "8b53c28aaf2914b0f671e6e40032964bb49ff13d"
+    },
     {
       "revision": 33,
       "title": "Subtask Management (PR #26)",
