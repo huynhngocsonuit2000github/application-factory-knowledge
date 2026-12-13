@@ -7,7 +7,7 @@ async function run(){
  const result=await v.load(mock),project=result.projects[0],r=project.latest[0];
  assert.equal(project.id,"planned-personal-expense-tracker");assert.equal(project.name,"Personal Expense Tracker");assert.equal(r.tasks.length,13);assert.equal(r.waves.length,6);assert.equal(r.modules.length,20);assert(r.url.includes(commit));assert.equal(v.group([r,{...r,version:2}])[0].latest[0].version,2);
  const [e]=v.rows([entry]);assert.throws(()=>v.summarize({...fixture,executionEligible:true},e,commit));assert.throws(()=>v.summarize({...fixture,status:"draft"},e,commit));assert.throws(()=>v.summarize({...fixture,sourceCommit:commit},e,commit));assert.throws(()=>v.summarize({...fixture,tasks:fixture.tasks.map((t,i)=>i===0?{...t,dependsOn:[t.id]}:t)},e,commit));await assert.rejects(v.load(async()=>({ok:false,status:403})),/403/);
- const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");assert(app.includes("AtlasGreenfield.load()"));assert(app.includes("plannedPage(project)"));assert(app.includes("optgroup label=\"Planned projects\""));assert(fs.readFileSync(path.join(__dirname,"index.html"),"utf8").includes('src="greenfield.js?'));
+ const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");assert(app.includes("AtlasGreenfield.load()"));assert(app.includes("plannedPage(project)"));assert(app.includes("AtlasProjectLinks.selector(model.projects,plannedProjects)"));assert(fs.readFileSync(path.join(__dirname,"index.html"),"utf8").includes('src="greenfield.js?'));
  console.log("PASS: published greenfield discovery, project grouping, 13 tickets, six DAG waves, versions, read-only boundary and failure handling");
 }
 run().catch(e=>{console.error(e);process.exitCode=1});
