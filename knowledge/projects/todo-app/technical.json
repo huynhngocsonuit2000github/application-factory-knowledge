@@ -1,30 +1,42 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 10,
+  "revision": 11,
   "visibility": "public",
-  "sourceCommit": "d75aebe25579e5126efc9e97ab51d214d6ed66ff",
+  "sourceCommit": "70f794ca82232cc951ed994f9f3ba7e54de16c36",
   "modules": [
     {
       "id": "todoapp-api",
       "name": "TodoApp.Api",
-      "description": "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup (including scoped ITodoReadService/TodoReadService registration in AddApplicationServices), exception handling and CORS middleware, health check endpoints, controller routing (including TodosController read endpoints GET /api/todos and GET /api/todos/{id} and CreateTodoController write endpoint POST /api/todos with title validation and optional UTC deadline), shared REST API contracts, and EF Core 8.0 SQLite persistence.",
-      "evidence": "Merged PR #5 (commit d75aebe25579e5126efc9e97ab51d214d6ed66ff)",
+      "description": "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup (including scoped ITodoReadService/TodoReadService and ITodoStatisticsService/TodoStatisticsService registrations in AddApplicationServices), exception handling and CORS middleware, health check endpoints, controller routing (including TodosController read endpoints GET /api/todos and GET /api/todos/{id}, CreateTodoController write endpoint POST /api/todos, and TodoStatisticsController endpoint GET /api/todos/statistics), shared REST API contracts, and EF Core 8.0 SQLite persistence.",
+      "evidence": "Merged PR #6",
       "status": "source-documented",
       "dependsOn": [],
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
-          "path": "backend/TodoApp.Api/Controllers/CreateTodoController.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d75aebe25579e5126efc9e97ab51d214d6ed66ff/backend/TodoApp.Api/Controllers/CreateTodoController.cs"
+          "path": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/70f794ca82232cc951ed994f9f3ba7e54de16c36/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Controllers/TodoStatisticsController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/70f794ca82232cc951ed994f9f3ba7e54de16c36/backend/TodoApp.Api/Controllers/TodoStatisticsController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/ITodoStatisticsService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/70f794ca82232cc951ed994f9f3ba7e54de16c36/backend/TodoApp.Api/Services/ITodoStatisticsService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/TodoStatisticsService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/70f794ca82232cc951ed994f9f3ba7e54de16c36/backend/TodoApp.Api/Services/TodoStatisticsService.cs"
         }
       ]
     },
     {
       "id": "todoapp-api-tests",
       "name": "TodoApp.Api.Tests",
-      "description": "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, EF Core SQLite migration/persistence behavior, todo read endpoint integration behavior via TodosReadControllerTests, and POST /api/todos creation, persistence, and validation integration behavior via CreateTodoEndpointTests.",
-      "evidence": "Merged PR #5 (commit d75aebe25579e5126efc9e97ab51d214d6ed66ff)",
+      "description": "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, EF Core SQLite migration/persistence behavior, todo read endpoint integration behavior via TodosReadControllerTests, POST /api/todos creation, persistence, and validation integration behavior via CreateTodoEndpointTests, and GET /api/todos/statistics integration behavior via TodoStatisticsControllerTests.",
+      "evidence": "Merged PR #6",
       "status": "source-documented",
       "dependsOn": [
         "todoapp-api",
@@ -33,8 +45,8 @@
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
-          "path": "backend/TodoApp.Api.Tests/CreateTodoEndpointTests.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d75aebe25579e5126efc9e97ab51d214d6ed66ff/backend/TodoApp.Api.Tests/CreateTodoEndpointTests.cs"
+          "path": "backend/TodoApp.Api.Tests/TodoStatisticsControllerTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/70f794ca82232cc951ed994f9f3ba7e54de16c36/backend/TodoApp.Api.Tests/TodoStatisticsControllerTests.cs"
         }
       ]
     },
@@ -190,6 +202,35 @@
         {
           "label": "backend/TodoApp.Api/Controllers/CreateTodoController.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d75aebe25579e5126efc9e97ab51d214d6ed66ff/backend/TodoApp.Api/Controllers/CreateTodoController.cs"
+        }
+      ]
+    },
+    {
+      "id": "todo-statistics-endpoint",
+      "title": "Todo Statistics Endpoint (GET /api/todos/statistics)",
+      "summary": "Exposes aggregate todo statistics over HTTP GET via TodoStatisticsController and ITodoStatisticsService.",
+      "items": [
+        "TodoStatisticsController maps [HttpGet] at route api/todos/statistics and produces TodoStatisticsDto with HTTP 200 OK.",
+        "ITodoStatisticsService defines GetStatisticsAsync(CancellationToken) to compute global total, completed, remaining (active), and deadline-based counts for persisted todos.",
+        "TodoStatisticsService implements ITodoStatisticsService using TodoDbContext and TimeProvider.",
+        "AddApplicationServices registers ITodoStatisticsService as scoped to TodoStatisticsService."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Controllers/TodoStatisticsController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/70f794ca82232cc951ed994f9f3ba7e54de16c36/backend/TodoApp.Api/Controllers/TodoStatisticsController.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Services/ITodoStatisticsService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/70f794ca82232cc951ed994f9f3ba7e54de16c36/backend/TodoApp.Api/Services/ITodoStatisticsService.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Services/TodoStatisticsService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/70f794ca82232cc951ed994f9f3ba7e54de16c36/backend/TodoApp.Api/Services/TodoStatisticsService.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/70f794ca82232cc951ed994f9f3ba7e54de16c36/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
         }
       ]
     }
