@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 10,
+  "revision": 11,
   "visibility": "public",
-  "sourceCommit": "d75aebe25579e5126efc9e97ab51d214d6ed66ff",
+  "sourceCommit": "70f794ca82232cc951ed994f9f3ba7e54de16c36",
   "features": [
     {
       "id": "todo-read-apis",
@@ -35,6 +35,20 @@
         "Supports an optional UTC deadline."
       ],
       "verification": "Verified via merged PR #5 and CreateTodoEndpointTests integration tests"
+    },
+    {
+      "id": "todo-statistics-api",
+      "name": "Todo Statistics API",
+      "description": "REST endpoint for retrieving aggregate statistics for persisted todo items via GET /api/todos/statistics, returning global total, completed, remaining, and deadline-based counts as TodoStatisticsDto backed by EF Core persistence.",
+      "status": "source-documented",
+      "moduleIds": [
+        "todoapp-api",
+        "todoapp-api-tests"
+      ],
+      "rules": [
+        "Counts match persisted records."
+      ],
+      "verification": "Verified via merged PR #6 (TODOAPP-10 / TASK-016) and TodoStatisticsControllerTests."
     }
   ],
   "journeys": [
