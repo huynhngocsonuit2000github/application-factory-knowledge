@@ -2,13 +2,13 @@
   "schemaVersion": "1.0",
   "projectId": "todo-app",
   "environment": "production",
-  "generatedAt": "2026-12-13T12:47:43Z",
+  "generatedAt": "2026-12-13T14:19:35Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/todo-app",
     "branch": "main",
-    "commit": "5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced",
-    "version": "sync-20261213-r33",
-    "status": "Merged implementation verified via PR #26; knowledge synchronized."
+    "commit": "d3f4644ba6edd6f980506a2f679944ba20e08693",
+    "version": "sync-20261213-r37",
+    "status": "Merged implementation verified via PR #28; knowledge synchronized."
   },
   "deployedVersion": {
     "mode": "docker-compose",
@@ -18,12 +18,12 @@
     "deployedAt": "2026-12-13T12:45:21.5090000+00:00",
     "applicationUrl": "http://127.0.0.1:49784/",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage"
   },
   "sourceCommitMatchesDeployed": false,
-  "includesLatestMergedSource": true,
+  "includesLatestMergedSource": false,
   "lastDeploymentOutcome": {
     "status": "Running",
     "mode": "docker-compose",
