@@ -1,27 +1,29 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 30,
+  "revision": 31,
   "visibility": "public",
-  "sourceCommit": "91c91a17860480f50079e8218e8e0cf36687c484",
+  "sourceCommit": "0985e669a8582154b2a2a2680c63f6910e7a61dd",
   "features": [
     {
       "id": "todo-read-apis",
       "name": "Todo Read APIs",
-      "description": "REST endpoints for reading persisted todo items via GET /api/todos (collection, extended with optional search and status filter query parameters via TodoQueryParameters) and GET /api/todos/{id} (single item), backed by EF Core AsNoTracking read queries against SQLite persistence.",
+      "description": "Updated TodoReadService.GetAllAsync deadline filtering so calendar and read queries support excluding todos without deadlines (deadline=hasDeadline) and filtering by UTC deadlineFrom/deadlineTo bounds.",
       "status": "source-documented",
       "moduleIds": [
         "todoapp-api",
-        "todoapp-api-tests"
+        "todoapp-api-tests",
+        "todo-read-service"
       ],
       "rules": [
         "Persisted todo records returned by GET /api/todos are ordered by CreatedAt descending, then Id descending.",
         "GET /api/todos/{id} returns the matching persisted todo item or 404 when the ID is missing.",
         "GET /api/todos accepts optional [FromQuery] TodoQueryParameters for title search and status filtering, returning 200 OK (TodoListResponse) or 400 Bad Request (ValidationProblemDetails).",
         "Search trims whitespace and matches titles case-insensitively when query.Search is non-whitespace.",
-        "Title search and status filtering work both independently and together."
+        "Title search and status filtering work both independently and together.",
+        "Queries with deadline=hasDeadline exclude todo items where Deadline is null."
       ],
-      "verification": "Verified via merged PR #9 (TodosReadControllerTests integration tests)"
+      "verification": "Verified via merged PR #29 (TodoReadService.cs, TodosReadControllerTests.cs, todo-http.service.spec.ts)"
     },
     {
       "id": "todo-create-api",
@@ -101,18 +103,20 @@
     {
       "id": "angular-application-shell",
       "name": "Angular Application Shell",
-      "description": "Responsive Angular 19 web application shell featuring a sticky header, skip-to-content accessibility link, desktop and mobile navigation between Todos (/todos) and Statistics (/statistics) views, light/dark theme toggling persisted in localStorage, pre-bootstrap inline theme initialization in index.html reading the 'todoapp.theme' localStorage key with '(prefers-color-scheme: dark)' fallback so light and dark modes survive reload, and placeholder feature shell pages for upcoming task management and statistics integration.",
+      "description": "Updated shell routing and navigation configuration to register the lazy-loaded /calendar route (CalendarShellComponent, title 'Calendar | TodoApp') and add the Calendar entry to SHELL_NAV_ITEMS alongside Todos (/todos) and Statistics (/statistics).",
       "status": "source-documented",
       "moduleIds": [
-        "frontend"
+        "frontend",
+        "angular-application-shell"
       ],
       "rules": [
         "Root path ('') and unknown wildcard routes ('**') redirect to '/todos'.",
         "Primary shell navigation exposes '/todos' (Todos) and '/statistics' (Statistics) routes.",
         "Theme preference ('light' or 'dark') is applied at app initialization and persisted in browser localStorage under the 'todoapp.theme' key.",
-        "Light and dark modes survive reload via 'todoapp.theme' localStorage resolution with prefers-color-scheme fallback before application render."
+        "Light and dark modes survive reload via 'todoapp.theme' localStorage resolution with prefers-color-scheme fallback before application render.",
+        "Desktop and top-level navigation exposes Todos, Calendar, and Statistics routes."
       ],
-      "verification": "Verified via merged PR #17 and unit tests in frontend/src/app/app.component.spec.ts and frontend/src/app/core/services/theme.service.spec.ts"
+      "verification": "Verified via merged PR #29 (app.routes.ts, shell-navigation.ts, app.component.spec.ts)"
     },
     {
       "id": "angular-todo-models-mock-service",
@@ -234,6 +238,25 @@
         "Filtering and sorting work with existing filters."
       ],
       "verification": "Merged PR #27 @ 91c91a178604"
+    },
+    {
+      "id": "calendar-deadline-workspace",
+      "name": "Calendar & Deadline Workspace",
+      "description": "Weekly and monthly calendar workspace at /calendar (CalendarShellComponent and CalendarGridComponent) for inspecting and managing task deadlines in local time. Displays scheduled tasks grouped by local date, excludes todos without deadlines, and supports creating and editing tasks via TodoFormComponent with defaultDeadline prefill so mutations update the calendar and list.",
+      "status": "source-documented",
+      "moduleIds": [
+        "calendar-workspace",
+        "angular-application-shell",
+        "todo-form-ui",
+        "todo-read-service"
+      ],
+      "rules": [
+        "Week and month views display deadline dates aligned to the user's local timezone.",
+        "Todos without deadlines are excluded from the calendar workspace and when querying with deadline=hasDeadline.",
+        "Date boundaries respect local timezone when grouping todos into LocalDateKey (YYYY-MM-DD) cells and computing UTC deadlineFrom/deadlineTo query bounds.",
+        "Creating and editing tasks updates the calendar and list, and TodoFormComponent prefills its deadline control from defaultDeadline in create mode before converting to UTC on submit."
+      ],
+      "verification": "Verified via merged PR #29 (0985e669a8582154b2a2a2680c63f6910e7a61dd) and acceptance criteria for TODOAPP-25 / TASK-063"
     }
   ],
   "journeys": [
@@ -452,6 +475,34 @@
         {
           "label": "frontend/src/app/core/services/todo-http.service.spec.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/91c91a17860480f50079e8218e8e0cf36687c484/frontend/src/app/core/services/todo-http.service.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "calendar-deadline-scheduling-journey",
+      "title": "Calendar & Deadline Workspace Journey",
+      "summary": "Users navigate to /calendar to view deadlines across weekly and monthly grids, switch periods, inspect a selected local date, and create or edit scheduled tasks.",
+      "items": [
+        "CalendarGridComponent renders 7-column week or month grids (MONTH_VIEW_MAX_VISIBLE_TODOS = 3, WEEKDAY_SHORT_LABELS Sun-Sat) with outside-month, today, and selected day states.",
+        "Selecting a day and creating a task passes defaultDeadline to TodoFormComponent, prefilling the deadline input in local time and converting it to UTC on submit.",
+        "Creating and editing tasks updates the calendar grid and scheduled list."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/features/calendar/pages/calendar-shell/calendar-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/features/calendar/pages/calendar-shell/calendar-shell.component.ts"
+        },
+        {
+          "label": "frontend/src/app/features/calendar/pages/calendar-shell/calendar-shell.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/features/calendar/pages/calendar-shell/calendar-shell.component.html"
+        },
+        {
+          "label": "frontend/src/app/features/calendar/components/calendar-grid/calendar-grid.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/features/calendar/components/calendar-grid/calendar-grid.component.ts"
+        },
+        {
+          "label": "frontend/src/app/features/todos/components/todo-form/todo-form.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/features/todos/components/todo-form/todo-form.component.ts"
         }
       ]
     }

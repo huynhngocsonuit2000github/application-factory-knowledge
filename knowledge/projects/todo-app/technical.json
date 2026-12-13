@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 30,
+  "revision": 31,
   "visibility": "public",
-  "sourceCommit": "91c91a17860480f50079e8218e8e0cf36687c484",
+  "sourceCommit": "0985e669a8582154b2a2a2680c63f6910e7a61dd",
   "modules": [
     {
       "id": "todoapp-api",
@@ -420,6 +420,99 @@
         {
           "path": "frontend/src/app/features/todos/components/todo-form/todo-form.component.html",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/91c91a17860480f50079e8218e8e0cf36687c484/frontend/src/app/features/todos/components/todo-form/todo-form.component.html"
+        }
+      ]
+    },
+    {
+      "id": "calendar-workspace",
+      "name": "Calendar Feature Workspace",
+      "description": "Owns CalendarShellComponent, CalendarGridComponent (app-calendar-grid), and calendar-date.utils.ts for local-timezone week/month range generation, UTC query bound calculation, local-date grouping of todos, period navigation, and inline create/edit integration via TodoFormComponent.",
+      "evidence": "Merged PR #29",
+      "status": "source-documented",
+      "dependsOn": [
+        "todo-form-ui",
+        "todo-read-service"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/features/calendar/pages/calendar-shell/calendar-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/features/calendar/pages/calendar-shell/calendar-shell.component.ts"
+        },
+        {
+          "path": "frontend/src/app/features/calendar/pages/calendar-shell/calendar-shell.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/features/calendar/pages/calendar-shell/calendar-shell.component.html"
+        },
+        {
+          "path": "frontend/src/app/features/calendar/pages/calendar-shell/calendar-shell.component.css",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/features/calendar/pages/calendar-shell/calendar-shell.component.css"
+        },
+        {
+          "path": "frontend/src/app/features/calendar/components/calendar-grid/calendar-grid.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/features/calendar/components/calendar-grid/calendar-grid.component.ts"
+        },
+        {
+          "path": "frontend/src/app/features/calendar/components/calendar-grid/calendar-grid.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/features/calendar/components/calendar-grid/calendar-grid.component.html"
+        },
+        {
+          "path": "frontend/src/app/features/calendar/components/calendar-grid/calendar-grid.component.css",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/features/calendar/components/calendar-grid/calendar-grid.component.css"
+        }
+      ]
+    },
+    {
+      "id": "angular-application-shell",
+      "name": "Angular Application Shell Routing & Navigation",
+      "description": "Registers the lazy-loaded /calendar route for CalendarShellComponent and adds the Calendar navigation item to SHELL_NAV_ITEMS.",
+      "evidence": "Merged PR #29",
+      "status": "source-documented",
+      "dependsOn": [
+        "calendar-workspace"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/app.routes.ts"
+        },
+        {
+          "path": "frontend/src/app/core/layout/shell-navigation.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/core/layout/shell-navigation.ts"
+        }
+      ]
+    },
+    {
+      "id": "todo-form-ui",
+      "name": "Todo Form Component",
+      "description": "Extended TodoFormComponent with an optional defaultDeadline input (Date | IsoUtcDateTimeString | null) that prefills the deadline datetime-local control in create mode (when todo is null) while preserving pristine state when untouched.",
+      "evidence": "Merged PR #29",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/features/todos/components/todo-form/todo-form.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/features/todos/components/todo-form/todo-form.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "todo-read-service",
+      "name": "Todo Read Service",
+      "description": "Updated TodoReadService.GetAllAsync deadline filtering logic and added controller test coverage verifying that deadline=hasDeadline excludes todos without deadlines.",
+      "evidence": "Merged PR #29",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Services/TodoReadService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/backend/TodoApp.Api/Services/TodoReadService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs"
         }
       ]
     }
@@ -875,6 +968,29 @@
         {
           "label": "backend/TodoApp.Api.Tests/TodoCompletionEndpointsTests.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/91c91a17860480f50079e8218e8e0cf36687c484/backend/TodoApp.Api.Tests/TodoCompletionEndpointsTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "calendar-todo-query-contract",
+      "title": "Calendar Deadline Query Parameters",
+      "summary": "Calendar read queries request scheduled todos from GET /api/todos using deadline=hasDeadline with UTC deadlineFrom/deadlineTo bounds and deadline sorting.",
+      "items": [
+        "Frontend calendar fetches pass deadline='hasDeadline', deadlineFrom and deadlineTo ISO UTC timestamps, status='all', sortBy='deadline', and sortDirection='asc' via TodoHttpService.listTodos.",
+        "Backend GetAll_WithDeadlineHasDeadline_ExcludesTodosWithoutDeadlines verifies that todos with null deadlines are excluded when querying with deadline=hasDeadline."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Services/TodoReadService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/backend/TodoApp.Api/Services/TodoReadService.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs"
+        },
+        {
+          "label": "frontend/src/app/core/services/todo-http.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0985e669a8582154b2a2a2680c63f6910e7a61dd/frontend/src/app/core/services/todo-http.service.spec.ts"
         }
       ]
     }
