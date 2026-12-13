@@ -1,11 +1,11 @@
 {
-  "schemaVersion": "1.1",
+  "schemaVersion": "1.2",
   "projectId": "personal-expense-tracker",
   "requirementId": "REQ-2e6527c7-d070-4312-957c-92e150e61439",
   "version": 1,
   "payloadHash": "a8a6a997671e9a4fe579677a79ca25f4e057cf9f7fd670a7658bde696c4b1536",
-  "revision": 1,
-  "observedAt": "2026-12-13T02:34:37Z",
+  "revision": 2,
+  "observedAt": "2026-12-13T12:06:08Z",
   "jiraProjectUrl": "https://huynhngocsonuit2000.atlassian.net/browse/PERSONAL",
   "tasks": [
     {
@@ -164,5 +164,12 @@
       "blocked": "TASK-019"
     }
   ],
-  "provisioningState": "complete"
+  "provisioningState": "complete",
+  "implementationProgress": {
+    "total": 13,
+    "done": 0,
+    "inProgress": 0,
+    "todo": 13,
+    "percent": 0
+  }
 }
