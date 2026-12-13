@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 36,
+  "revision": 37,
   "visibility": "public",
-  "sourceCommit": "5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced",
+  "sourceCommit": "d3f4644ba6edd6f980506a2f679944ba20e08693",
   "modules": [
     {
       "id": "todoapp-api",
@@ -669,6 +669,103 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/frontend/src/app/features/todos/components/subtask-checklist/subtask-checklist.component.css"
         }
       ]
+    },
+    {
+      "id": "categories-and-tags-api",
+      "name": "Categories & Tags API",
+      "description": "Owns CRUD endpoints for /api/categories and /api/tags, CategoryDto/CreateCategoryRequest/TagDto contracts, route constants, category/tag/conflict error codes, and controller tests.",
+      "evidence": "Merged PR #28",
+      "status": "source-documented",
+      "dependsOn": [
+        "todo-persistence-and-migrations"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Controllers/CategoriesController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Controllers/CategoriesController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Controllers/TagsController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Controllers/TagsController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/TodoContractConstants.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Contracts/TodoContractConstants.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/TodoDtos.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Contracts/TodoDtos.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/ApiErrorContracts.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Contracts/ApiErrorContracts.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "todo-api-contracts-and-mutations",
+      "name": "Todo API Contracts & Mutations",
+      "description": "Owns TodoQueryParameters category/tag filter validation and CreateTodoController/UpdateTodoController category existence validation and TodoTags loading.",
+      "evidence": "Merged PR #28",
+      "status": "source-documented",
+      "dependsOn": [
+        "todo-persistence-and-migrations"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Contracts/TodoQueryContracts.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Contracts/TodoQueryContracts.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Controllers/CreateTodoController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Controllers/CreateTodoController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Controllers/UpdateTodoController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Controllers/UpdateTodoController.cs"
+        }
+      ]
+    },
+    {
+      "id": "todo-persistence-and-migrations",
+      "name": "Todo Persistence & Migrations",
+      "description": "Owns Category, Tag, TodoTag, and updated Todo entities, EF Core table/relationship configurations, TodoDbContext DbSets, AddCategoriesAndTags migration, deferred configuration binding, and migration tests.",
+      "evidence": "Merged PR #28",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Entities/Category.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Entities/Category.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Entities/Tag.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Entities/Tag.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Entities/Todo.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Entities/Todo.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Entities/TodoTag.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Entities/TodoTag.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Persistence/TodoDbContext.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Persistence/TodoDbContext.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Persistence/PersistenceExtensions.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Persistence/PersistenceExtensions.cs"
+        }
+      ]
     }
   ],
   "interfaces": [
@@ -1176,6 +1273,36 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/contracts/README.md"
         }
       ]
+    },
+    {
+      "id": "categories-tags-api-contracts",
+      "title": "Categories, Tags & Todo Query/Mutation Contracts",
+      "summary": "Defines REST routes, DTO validation, error codes, and Todo query/mutation category and tag integration.",
+      "items": [
+        "TodoApiRoutes exposes /api/categories, /api/categories/{id}, /api/tags, and /api/tags/{id}, served by CategoriesController and TagsController with TodoValidationProblemFilter.",
+        "ApiErrorCodes adds CATEGORY_NOT_FOUND, TAG_NOT_FOUND, and CONFLICT alongside corresponding ApiErrorTypes entries.",
+        "CategoryDto exposes Id, Name, and Color; CreateCategoryRequest enforces Name (1-100 characters) and Color.",
+        "TodoQueryParameters adds optional CategoryId and TagId properties validated as positive integers (>= MinId).",
+        "CreateTodoController and UpdateTodoController validate supplied CategoryId values against Categories and return BadRequest with ApiValidationErrorResponse when missing."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Contracts/TodoContractConstants.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Contracts/TodoContractConstants.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Contracts/ApiErrorContracts.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Contracts/ApiErrorContracts.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Contracts/TodoDtos.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Contracts/TodoDtos.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Contracts/TodoQueryContracts.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Contracts/TodoQueryContracts.cs"
+        }
+      ]
     }
   ],
   "data": [
@@ -1312,6 +1439,36 @@
         {
           "label": "backend/TodoApp.Api/Persistence/TodoDbContext.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/backend/TodoApp.Api/Persistence/TodoDbContext.cs"
+        }
+      ]
+    },
+    {
+      "id": "categories-tags-persistence-schema",
+      "title": "Categories, Tags & TodoTags Relational Schema",
+      "summary": "Extends TodoDbContext and relational configurations with Categories, Tags, TodoTags, and nullable Todos.CategoryId via migration 20261213120500_AddCategoriesAndTags.",
+      "items": [
+        "Categories table maps Category (Id auto-generated key, Name required max length 100 with unique index, Color required max length 20, entity default #3b82f6).",
+        "Tags table maps Tag (Id auto-generated key, Name required max length 100, Color required max length 20, entity default #10b981).",
+        "TodoTags join table maps TodoTag with composite primary key { TodoId, TagId } and cascade delete on Todo.",
+        "Todos adds nullable indexed CategoryId foreign key referencing Categories with DeleteBehavior.SetNull so deleting a category preserves associated Todos.",
+        "Migration 20261213120500_AddCategoriesAndTags and TodoDbContextModelSnapshot apply these schema additions to SQLite."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Entities/Category.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Entities/Category.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Entities/Tag.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Entities/Tag.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Entities/Todo.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Entities/Todo.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Entities/TodoTag.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api/Entities/TodoTag.cs"
         }
       ]
     }
