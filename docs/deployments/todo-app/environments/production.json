@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "todo-app",
+  "environment": "production",
+  "generatedAt": "2026-12-13T11:28:35Z",
+  "latestMergedSource": {
+    "repository": "huynhngocsonuit2000github/todo-app",
+    "branch": "main",
+    "commit": "420ea6b6ea50f90ec75bfe81bb02d13b963d6eef",
+    "version": "sync-20261213-r26",
+    "status": "Merged implementation verified via PR #23; knowledge synchronized."
+  },
+  "deployedVersion": {
+    "mode": "docker-compose",
+    "environment": "production",
+    "version": "bf4df77a648e4623a6f8ead2c6e53055",
+    "deployedCommitSha": "8b53c28aaf2914b0f671e6e40032964bb49ff13d",
+    "deployedAt": "2026-12-13T10:58:41.8900000+00:00",
+    "applicationUrl": "http://127.0.0.1:49784/",
+    "sourceCommitMatchesDeployed": false,
+    "includesLatestMergedSource": true,
+    "architecture": "Docker Compose application with an isolated project network",
+    "infrastructure": "Local Docker host and project-managed storage"
+  },
+  "sourceCommitMatchesDeployed": false,
+  "includesLatestMergedSource": true,
+  "lastDeploymentOutcome": {
+    "status": "Running",
+    "mode": "docker-compose",
+    "environment": "production",
+    "version": "bf4df77a648e4623a6f8ead2c6e53055",
+    "deployedCommitSha": "8b53c28aaf2914b0f671e6e40032964bb49ff13d",
+    "timestamp": "2026-12-13T10:58:41.8900000+00:00",
+    "architecture": "Docker Compose application with an isolated project network",
+    "infrastructure": "Local Docker host and project-managed storage",
+    "applicationUrl": "http://127.0.0.1:49784/",
+    "recordPath": "docs/deployments/todo-app/docker-compose/1797159380464-bf4df77a648e4623a6f8ead2c6e53055.json",
+    "pullRequestNumber": 69
+  },
+  "observedRuntimeHealth": {
+    "status": "Healthy",
+    "lastObservedAt": "2026-12-13T10:58:41.8900000+00:00",
+    "isLiveCheck": false,
+    "summary": "Historical verification observed at 2026-12-13T10:58:41.8900000+00:00 during docker-compose deployment (Healthy). Static public knowledge does not continuously poll live runtime health.",
+    "services": [
+      {
+        "name": "backend",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "name": "frontend",
+        "state": "running",
+        "health": "healthy"
+      }
+    ]
+  },
+  "features": {
+    "implementedTickets": [
+      "TODOAPP-1",
+      "TODOAPP-10",
+      "TODOAPP-11",
+      "TODOAPP-12",
+      "TODOAPP-13",
+      "TODOAPP-14",
+      "TODOAPP-15",
+      "TODOAPP-16",
+      "TODOAPP-17",
+      "TODOAPP-18",
+      "TODOAPP-19",
+      "TODOAPP-2",
+      "TODOAPP-20",
+      "TODOAPP-3",
+      "TODOAPP-4",
+      "TODOAPP-5",
+      "TODOAPP-6",
+      "TODOAPP-7",
+      "TODOAPP-8",
+      "TODOAPP-9",
+      "TODOAPP-999"
+    ],
+    "deployedTickets": [
+      "TODOAPP-1",
+      "TODOAPP-10",
+      "TODOAPP-11",
+      "TODOAPP-12",
+      "TODOAPP-13",
+      "TODOAPP-14",
+      "TODOAPP-15",
+      "TODOAPP-16",
+      "TODOAPP-17",
+      "TODOAPP-18",
+      "TODOAPP-19",
+      "TODOAPP-2",
+      "TODOAPP-20",
+      "TODOAPP-3",
+      "TODOAPP-4",
+      "TODOAPP-5",
+      "TODOAPP-6",
+      "TODOAPP-7",
+      "TODOAPP-8",
+      "TODOAPP-9",
+      "TODOAPP-999"
+    ],
+    "implementedPendingDeployTickets": []
+  },
+  "recentRecords": [
+    {
+      "mode": "docker-compose",
+      "environment": "production",
+      "status": "Running",
+      "version": "bf4df77a648e4623a6f8ead2c6e53055",
+      "deployedCommitSha": "8b53c28aaf2914b0f671e6e40032964bb49ff13d",
+      "timestamp": "2026-12-13T10:58:41.8900000+00:00",
+      "runtimeHealthStatus": "Healthy",
+      "recordPath": "docs/deployments/todo-app/docker-compose/1797159380464-bf4df77a648e4623a6f8ead2c6e53055.json"
+    },
+    {
+      "mode": "docker-compose",
+      "environment": "production",
+      "status": "Failed",
+      "version": "499bb36ae7de4f00a1879aa937938ef0",
+      "deployedCommitSha": null,
+      "timestamp": "2026-12-13T10:56:20.4690000+00:00",
+      "runtimeHealthStatus": "Incomplete",
+      "recordPath": "docs/deployments/todo-app/docker-compose/1797159262104-499bb36ae7de4f00a1879aa937938ef0.json"
+    },
+    {
+      "mode": "docker-compose",
+      "environment": "production",
+      "status": "Failed",
+      "version": "a92a4c5fb8ae4e4782dac5ba631b8f5c",
+      "deployedCommitSha": null,
+      "timestamp": "2026-12-13T10:00:06.0710000+00:00",
+      "runtimeHealthStatus": "Incomplete",
+      "recordPath": "docs/deployments/todo-app/docker-compose/1797155928872-a92a4c5fb8ae4e4782dac5ba631b8f5c.json"
+    }
+  ]
+}
