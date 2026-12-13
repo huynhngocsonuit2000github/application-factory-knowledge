@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 18,
+  "revision": 19,
   "visibility": "public",
-  "sourceCommit": "a967f9491f74fb22e03d44eb462efa7bb664412d",
+  "sourceCommit": "59823d5063158e73dc66bd60532e06a3022f30cb",
   "quality": [
     {
       "id": "verification-coverage",
@@ -244,6 +244,30 @@
         {
           "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "search-filter-statistics-ui-tests",
+      "title": "Search, Filter & Statistics UI Component Specs",
+      "summary": "Angular TestBed unit specs covering parameter emission, list filtering/resetting, and zero-default statistic card rendering.",
+      "items": [
+        "todo-query-bar.component.spec.ts verifies queryChange emits updated search parameters on #todo-search-input input.",
+        "todos-shell.component.spec.ts verifies app-todo-query-bar presence and todo item updates when filtering via .status-btn and resetting.",
+        "todo-statistics-panel.component.spec.ts verifies all 8 statistic cards render with default '0' values when statistics is null."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/features/todos/components/todo-query-bar/todo-query-bar.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/todos/components/todo-query-bar/todo-query-bar.component.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.spec.ts"
         }
       ]
     }
