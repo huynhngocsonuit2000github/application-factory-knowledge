@@ -4,8 +4,8 @@
   "requirementId": "REQ-03375c08-7dcb-4f81-9742-6490fcd25050",
   "version": 1,
   "payloadHash": "41c24d850b52c097e8fd71b4d8575b21c6f8f4cab96d59f9f08738613d0c56c8",
-  "revision": 4,
-  "observedAt": "2026-12-13T14:18:15Z",
+  "revision": 5,
+  "observedAt": "2026-12-13T14:20:14Z",
   "jiraProjectUrl": "https://huynhngocsonuit2000.atlassian.net/browse/TODOAPP",
   "tasks": [
     {
@@ -32,7 +32,7 @@
     {
       "taskId": "TASK-062",
       "issueKey": "TODOAPP-24",
-      "status": "To Do"
+      "status": "In Progress"
     },
     {
       "taskId": "TASK-063",
@@ -56,8 +56,8 @@
   "implementationProgress": {
     "total": 5,
     "done": 4,
-    "inProgress": 0,
-    "todo": 1,
+    "inProgress": 1,
+    "todo": 0,
     "percent": 80
   }
 }
