@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 25,
+  "revision": 26,
   "projects": [
     {
       "id": "factory",
@@ -1564,15 +1564,21 @@
           "Switch TODO_API_SERVICE via environment.useMockApi",
           "Updated TODO_API_SERVICE to resolve TodoHttpService when environment.useMockApi is false and retain TodoMockService when true, enabling real CRUD API integration by default (useMockApi: false) without removing mock service support for unfinished operations.",
           "Documented"
+        ],
+        [
+          "D-23",
+          "Isolate AppEnvironment Interface in environment.model.ts",
+          "Defined AppEnvironment in frontend/src/environments/environment.model.ts and re-exported it with export type from both environment.ts and environment.prod.ts so production builds do not require environment.prod.ts to import from ./environment.",
+          "Documented"
         ]
       ],
       "projectId": "todo-app",
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "ff1207b8418055d8a2883b1bb834d35ab312664d",
-        "version": "sync-20261213-r25",
-        "status": "Merged implementation verified via PR #20; knowledge synchronized."
+        "commit": "420ea6b6ea50f90ec75bfe81bb02d13b963d6eef",
+        "version": "sync-20261213-r26",
+        "status": "Merged implementation verified via PR #23; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -2652,6 +2658,36 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/ff1207b8418055d8a2883b1bb834d35ab312664d/README.md"
               }
             ]
+          },
+          {
+            "id": "angular-frontend-production-build-and-test-fixes",
+            "title": "Angular Frontend Production Build & Test Provider Fixes",
+            "summary": "Resolved Angular TypeScript build and test configuration issues across environment typing, component imports, TestBed providers, and npm lockfile tracking in PR #23.",
+            "items": [
+              "Extracted the AppEnvironment interface (production: boolean, apiBaseUrl: string, useMockApi: boolean) into frontend/src/environments/environment.model.ts and updated environment.ts and environment.prod.ts to import and re-export AppEnvironment as a type.",
+              "Fixed relative import paths in StatisticsShellComponent for TodoStatisticsDto and TODO_API_SERVICE to reference ../../../../core/.",
+              "Updated TodosShellComponent to import TodoItem via import type and added TodoDeadlineStatus to the type-only import list from ../../../../core/models/todo.models.",
+              "Added { provide: TODO_API_SERVICE, useExisting: TodoMockService } to TestBed.configureTestingModule providers in app.component.spec.ts, todo-mock.service.spec.ts, statistics-shell.component.spec.ts, and todos-shell.component.spec.ts.",
+              "Added frontend/package-lock.json to lock Angular frontend package dependencies."
+            ],
+            "refs": [
+              {
+                "label": "frontend/package-lock.json",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/420ea6b6ea50f90ec75bfe81bb02d13b963d6eef/frontend/package-lock.json"
+              },
+              {
+                "label": "frontend/src/app/app.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/420ea6b6ea50f90ec75bfe81bb02d13b963d6eef/frontend/src/app/app.component.spec.ts"
+              },
+              {
+                "label": "frontend/src/app/core/services/todo-mock.service.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/420ea6b6ea50f90ec75bfe81bb02d13b963d6eef/frontend/src/app/core/services/todo-mock.service.spec.ts"
+              },
+              {
+                "label": "frontend/src/app/features/statistics/pages/statistics-shell/statistics-shell.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/420ea6b6ea50f90ec75bfe81bb02d13b963d6eef/frontend/src/app/features/statistics/pages/statistics-shell/statistics-shell.component.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -3159,11 +3195,11 @@
       "contextPath": "knowledge/projects/todo-app/INDEX.json",
       "upcomingFeatures": [],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T09:55:16Z",
-        "ticket": "TODOAPP-20",
-        "pullRequestNumber": 20,
-        "sourceCommit": "ff1207b8418055d8a2883b1bb834d35ab312664d",
-        "revision": 25
+        "syncedAt": "2026-12-13T10:54:48Z",
+        "ticket": "TODOAPP-999",
+        "pullRequestNumber": 23,
+        "sourceCommit": "420ea6b6ea50f90ec75bfe81bb02d13b963d6eef",
+        "revision": 26
       }
     }
   ],
@@ -4619,6 +4655,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 26,
+      "title": "PR #23 (TODOAPP-999): Fix Angular frontend production TypeScript build errors",
+      "description": "Extracted AppEnvironment into environment.model.ts, corrected TypeScript imports in StatisticsShellComponent and TodosShellComponent, configured TODO_API_SERVICE mock providers in component/service specs, and added frontend/package-lock.json.",
+      "source": "420ea6b6ea50f90ec75bfe81bb02d13b963d6eef"
+    },
     {
       "revision": 25,
       "title": "End-to-End Validation & Documentation (PR #20)",
