@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 37,
+  "revision": 38,
   "projects": [
     {
       "id": "factory",
@@ -4278,7 +4278,7 @@
         "revision": 37
       },
       "production": {
-        "updatedAt": "2026-12-13T12:47:43Z",
+        "updatedAt": "2026-12-13T14:19:35Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -4347,8 +4347,7 @@
             "TODOAPP-7",
             "TODOAPP-8",
             "TODOAPP-9",
-            "TODOAPP-999",
-            "TODOAPP-22"
+            "TODOAPP-999"
           ],
           "deployedTickets": [
             "TODOAPP-1",
@@ -4376,9 +4375,7 @@
             "TODOAPP-9",
             "TODOAPP-999"
           ],
-          "implementedPendingDeployTickets": [
-            "TODOAPP-22"
-          ]
+          "implementedPendingDeployTickets": []
         },
         "environments": {
           "production": {
@@ -5909,6 +5906,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 38,
+      "title": "todo-app: Production docker-compose Running (0985e669)",
+      "description": "Reconciled deployment snapshot for todo-app (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 24.",
+      "source": "0985e669a8582154b2a2a2680c63f6910e7a61dd"
+    },
     {
       "revision": 37,
       "title": "Categories & Tags Management (PR #28)",
