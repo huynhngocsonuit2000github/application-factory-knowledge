@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 9,
+  "revision": 10,
   "visibility": "public",
-  "sourceCommit": "009c46c754868f526dd3fadc8d38d17cbd85cded",
+  "sourceCommit": "d75aebe25579e5126efc9e97ab51d214d6ed66ff",
   "quality": [
     {
       "id": "verification-coverage",
@@ -105,6 +105,21 @@
         {
           "label": "backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "create-todo-endpoint-integration-tests",
+      "title": "Create Todo Endpoint Integration Tests",
+      "summary": "CreateTodoEndpointTests verifies POST /api/todos creation, persistence, and validation rules.",
+      "items": [
+        "Added xUnit integration test class TodoApp.Api.Tests.CreateTodoEndpointTests (+439 lines) using WebApplicationFactory, Microsoft.Data.Sqlite, and Microsoft.EntityFrameworkCore.",
+        "Uses TodoJsonOptions.CreateDefault() and a fixed UTC clock value (2026-12-13T10:15:30Z) to verify creation, persistence, and validation rules."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api.Tests/CreateTodoEndpointTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d75aebe25579e5126efc9e97ab51d214d6ed66ff/backend/TodoApp.Api.Tests/CreateTodoEndpointTests.cs"
         }
       ]
     }
