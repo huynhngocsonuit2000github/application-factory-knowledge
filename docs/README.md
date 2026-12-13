@@ -37,3 +37,6 @@ Management shows verified-by-Central snapshots from docs/jira-sync/ with observa
 
 ## Compact Management
 Shared four-page Management for registered and planned projects: Status Overview, Upcoming Features, Approved Requirements and Approval History. Status derives from published Jira 1.0/1.1 observations; no snapshot is unknown. Latest versions drive active counts, all versions appear in history. Task graphs and detail remain in immutable JSON and AI context. No change to product/technical evidence or execution.
+
+## Application selector lifecycle
+The Registered projects group includes source-snapshot registry entries and intake projects with validated public onboarding metadata (labeled Onboarded). Confirmed absent metadata stays Planned; failed or invalid metadata is shown as Unknown. The existing Factory Central metadata sync automatically moves projects between groups on refresh. Keep stable route IDs and intake documents; onboarding does not imply a verified source snapshot, implementation or execution permission. No registry edits or requirement republication are needed.
