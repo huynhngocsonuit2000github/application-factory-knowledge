@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 17,
+  "revision": 18,
   "visibility": "public",
-  "sourceCommit": "f33885c7b0488ebab9ddf1d41a4b9a0325390779",
+  "sourceCommit": "a967f9491f74fb22e03d44eb462efa7bb664412d",
   "modules": [
     {
       "id": "todoapp-api",
@@ -126,6 +126,41 @@
         {
           "path": "frontend/src/app/core/services/todo-mock.service.spec.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/services/todo-mock.service.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "todos-ui",
+      "name": "Angular Todos Feature UI",
+      "description": "Owns the TodoListComponent presentation component (loading, empty, completion, and overdue deadline styling/states) and its integration into the TodosShellComponent workspace page backed by TODO_API_SERVICE.",
+      "evidence": "Merged PR #13",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.ts"
+        },
+        {
+          "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
+        },
+        {
+          "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.css",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.css"
+        },
+        {
+          "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts"
+        },
+        {
+          "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts"
+        },
+        {
+          "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
         }
       ]
     }

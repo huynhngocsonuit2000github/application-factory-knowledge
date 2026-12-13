@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 17,
+  "revision": 18,
   "visibility": "public",
-  "sourceCommit": "f33885c7b0488ebab9ddf1d41a4b9a0325390779",
+  "sourceCommit": "a967f9491f74fb22e03d44eb462efa7bb664412d",
   "quality": [
     {
       "id": "verification-coverage",
@@ -225,6 +225,25 @@
         {
           "label": "frontend/src/app/core/services/todo-mock.service.spec.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/services/todo-mock.service.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "todo-list-ui-unit-tests",
+      "title": "Todo List and Shell Component Specs",
+      "summary": "Angular TestBed specs verify TodoListComponent empty-state rendering and TodosShellComponent integration with app-todo-list.",
+      "items": [
+        "todo-list.component.spec.ts verifies that an empty items array renders .empty-state with the default 'No todos yet' title.",
+        "todos-shell.component.spec.ts verifies the #todos-heading, 3 .slot-item slots, presence of app-todo-list, and rendered .todo-item elements."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/components/todo-list/todo-list.component.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
         }
       ]
     }
