@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 23,
+  "revision": 24,
   "visibility": "public",
-  "sourceCommit": "10f6f63974897d45c841d553e22ecb21f587321f",
+  "sourceCommit": "4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e",
   "modules": [
     {
       "id": "todoapp-api",
@@ -258,6 +258,29 @@
         {
           "path": "frontend/src/environments/environment.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/environments/environment.ts"
+        }
+      ]
+    },
+    {
+      "id": "todos-shell",
+      "name": "Todos Shell",
+      "description": "Standalone Angular container component (TodosShellComponent) coordinating TodoQueryBarComponent, TodoListComponent, TodoFormComponent, and TodoStatisticsPanelComponent, binding statistics(), statisticsLoading(), and statisticsError() above the workspace grid.",
+      "evidence": "Merged PR #19",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts"
+        },
+        {
+          "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
+        },
+        {
+          "path": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/4b4c2a8552c3d3b1b8e1c8f6d025a08eb19ebb6e/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
         }
       ]
     }
