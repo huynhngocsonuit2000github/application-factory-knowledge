@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 18,
+  "revision": 19,
   "projects": [
     {
       "id": "factory",
@@ -1416,6 +1416,14 @@
         [
           "Todo List UI",
           "Standalone OnPush Angular component (TodoListComponent / app-todo-list) integrated into TodosShellComponent via TODO_API_SERVICE to display loaded todo records, total item count, error alert state, loading/empty states, completion indicators, and overdue visual indicators."
+        ],
+        [
+          "Todo Search & Filter UI",
+          "Standalone OnPush Angular component (TodoQueryBarComponent / app-todo-query-bar) integrated into TodosShellComponent to provide search input and completion/deadline filter and sort controls that emit TodoQueryParameters via queryChange and support resetting via resetQuery."
+        ],
+        [
+          "Todo Statistics Panel UI",
+          "Standalone OnPush Angular component (TodoStatisticsPanelComponent / app-todo-statistics-panel) integrated into StatisticsShellComponent and backed by TODO_API_SERVICE to render loading, error alert, and 8 statistic metric cards (StatMetricCard) from TodoStatisticsDto."
         ]
       ],
       "modules": [
@@ -1447,6 +1455,11 @@
         [
           "Angular Todos Feature UI",
           "Owns the TodoListComponent presentation component (loading, empty, completion, and overdue deadline styling/states) and its integration into the TodosShellComponent workspace page backed by TODO_API_SERVICE.",
+          "source-documented"
+        ],
+        [
+          "Angular Frontend",
+          "Angular web application features including TodoQueryBarComponent integrated into TodosShellComponent for todo search/filtering and TodoStatisticsPanelComponent integrated into StatisticsShellComponent with TODO_API_SERVICE data loading.",
           "source-documented"
         ]
       ],
@@ -1523,9 +1536,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "a967f9491f74fb22e03d44eb462efa7bb664412d",
-        "version": "sync-20261213-r18",
-        "status": "Merged implementation verified via PR #13; knowledge synchronized."
+        "commit": "59823d5063158e73dc66bd60532e06a3022f30cb",
+        "version": "sync-20261213-r19",
+        "status": "Merged implementation verified via PR #14; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -1596,6 +1609,33 @@
               {
                 "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts"
+              }
+            ]
+          },
+          {
+            "id": "shell-query-and-statistics-integration",
+            "title": "Shell Integration for Query Bar and Statistics Panel",
+            "summary": "TodosShellComponent and StatisticsShellComponent wire the new UI components to query state and TODO_API_SERVICE.",
+            "items": [
+              "TodosShellComponent embeds app-todo-query-bar above the todo list, binding query() and totalCount() and handling onQueryChange($event) and onResetQuery().",
+              "StatisticsShellComponent replaces placeholder cards with app-todo-statistics-panel and injects TODO_API_SERVICE with DestroyRef/takeUntilDestroyed() to populate statistics(), loading(), and errorMessage()."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.ts"
+              },
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.html"
+              },
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.css",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.css"
+              },
+              {
+                "label": "frontend/src/app/features/statistics/pages/statistics-shell/statistics-shell.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/pages/statistics-shell/statistics-shell.component.ts"
               }
             ]
           }
@@ -1899,6 +1939,52 @@
               {
                 "label": "frontend/src/app/core/services/todo-mock.service.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/services/todo-mock.service.ts"
+              }
+            ]
+          },
+          {
+            "id": "todo-query-bar-interface",
+            "title": "TodoQueryBarComponent Interface",
+            "summary": "Standalone OnPush query bar component binding NormalizedTodoQuery and totalCount inputs and emitting TodoQueryParameters changes and reset events.",
+            "items": [
+              "Accepts query and totalCount inputs and emits queryChange (TodoQueryParameters) and resetQuery outputs.",
+              "Provides search input (#todo-search-input, type='search'), completion status button group (TODO_COMPLETION_FILTERS), deadline filter options (TODO_DEADLINE_FILTERS), and sort controls (TODO_SORT_FIELDS, SORT_DIRECTIONS)."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/todos/components/todo-query-bar/todo-query-bar.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/todos/components/todo-query-bar/todo-query-bar.component.ts"
+              },
+              {
+                "label": "frontend/src/app/features/todos/components/todo-query-bar/todo-query-bar.component.html",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/todos/components/todo-query-bar/todo-query-bar.component.html"
+              },
+              {
+                "label": "frontend/src/app/features/todos/components/todo-query-bar/todo-query-bar.component.css",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/todos/components/todo-query-bar/todo-query-bar.component.css"
+              }
+            ]
+          },
+          {
+            "id": "todo-statistics-panel-interface",
+            "title": "TodoStatisticsPanelComponent Interface",
+            "summary": "Standalone OnPush statistics panel component rendering 8 StatMetricCard items and accessible loading/error states.",
+            "items": [
+              "Exposes signal inputs statistics (TodoStatisticsDto | null), loading (boolean), and errorMessage (string | null).",
+              "Computes 8 StatMetricCard entries (id, label, value, tone: 'neutral' | 'accent' | 'success' | 'warning' | 'danger') rendered in a responsive CSS grid with data-stat-id and data-tone attributes."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.ts"
+              },
+              {
+                "label": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.html",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.html"
+              },
+              {
+                "label": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.css",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.css"
               }
             ]
           }
@@ -2229,6 +2315,30 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a967f9491f74fb22e03d44eb462efa7bb664412d/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
               }
             ]
+          },
+          {
+            "id": "search-filter-statistics-ui-tests",
+            "title": "Search, Filter & Statistics UI Component Specs",
+            "summary": "Angular TestBed unit specs covering parameter emission, list filtering/resetting, and zero-default statistic card rendering.",
+            "items": [
+              "todo-query-bar.component.spec.ts verifies queryChange emits updated search parameters on #todo-search-input input.",
+              "todos-shell.component.spec.ts verifies app-todo-query-bar presence and todo item updates when filtering via .status-btn and resetting.",
+              "todo-statistics-panel.component.spec.ts verifies all 8 statistic cards render with default '0' values when statistics is null."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/features/todos/components/todo-query-bar/todo-query-bar.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/todos/components/todo-query-bar/todo-query-bar.component.spec.ts"
+              },
+              {
+                "label": "frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
+              },
+              {
+                "label": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -2292,8 +2402,8 @@
         {
           "id": "frontend",
           "name": "frontend",
-          "description": "Angular 19.2 standalone-component web application ('todo-app' / 'todo-app-frontend') providing the application bootstrap configuration (zone change detection, router, Fetch-backed HttpClient, and app initializer for ThemeService), lazy-loaded route shells (TodosShellComponent and StatisticsShellComponent), responsive layout navigation (SHELL_NAV_ITEMS), ThemeService, environment configurations (dev/prod), dev proxy rules for /api and /health, and re-exports of shared Todo API contracts.",
-          "evidence": "Merged PR #11",
+          "description": "Angular web application features including TodoQueryBarComponent integrated into TodosShellComponent for todo search/filtering and TodoStatisticsPanelComponent integrated into StatisticsShellComponent with TODO_API_SERVICE data loading.",
+          "evidence": "Merged PR #14",
           "status": "source-documented",
           "dependsOn": [
             "contracts"
@@ -2301,28 +2411,28 @@
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "frontend/angular.json",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/angular.json"
+              "path": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.ts"
             },
             {
-              "path": "frontend/package.json",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/package.json"
+              "path": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.html",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.html"
             },
             {
-              "path": "frontend/proxy.conf.json",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/proxy.conf.json"
+              "path": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.css",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.css"
             },
             {
-              "path": "frontend/src/app/app.config.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.config.ts"
+              "path": "frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/components/todo-statistics-panel/todo-statistics-panel.component.spec.ts"
             },
             {
-              "path": "frontend/src/app/app.routes.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.routes.ts"
+              "path": "frontend/src/app/features/statistics/pages/statistics-shell/statistics-shell.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/pages/statistics-shell/statistics-shell.component.ts"
             },
             {
-              "path": "frontend/src/app/app.component.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.component.ts"
+              "path": "frontend/src/app/features/statistics/pages/statistics-shell/statistics-shell.component.html",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/59823d5063158e73dc66bd60532e06a3022f30cb/frontend/src/app/features/statistics/pages/statistics-shell/statistics-shell.component.html"
             }
           ]
         },
@@ -2531,6 +2641,35 @@
             "TodosShellComponent displays the totalCount() with singular/plural 'item'/'items' text and renders an alert block ('Could not load todos') when errorMessage() is present."
           ],
           "verification": "Verified via merged PR #13 (TODOAPP-13 / TASK-017) with unit tests in todo-list.component.spec.ts and todos-shell.component.spec.ts; records and overdue status display correctly."
+        },
+        {
+          "id": "todo-search-filter-ui",
+          "name": "Todo Search & Filter UI",
+          "description": "Standalone OnPush Angular component (TodoQueryBarComponent / app-todo-query-bar) integrated into TodosShellComponent to provide search input and completion/deadline filter and sort controls that emit TodoQueryParameters via queryChange and support resetting via resetQuery.",
+          "status": "source-documented",
+          "moduleIds": [
+            "frontend"
+          ],
+          "rules": [
+            "Completion status filters map to all ('All'), active ('Active'), and completed ('Completed') with aria-pressed state tracking.",
+            "Deadline filters map to all ('All Deadlines'), overdue ('Overdue'), dueToday ('Due Today'), upcoming ('Upcoming'), hasDeadline ('Has Deadline'), and none ('No Deadline').",
+            "Controls emit updated TodoQueryParameters via queryChange and notify parent shells to reset via resetQuery."
+          ],
+          "verification": "Verified via merged PR #14 unit specs in todo-query-bar.component.spec.ts and todos-shell.component.spec.ts"
+        },
+        {
+          "id": "todo-statistics-panel-ui",
+          "name": "Todo Statistics Panel UI",
+          "description": "Standalone OnPush Angular component (TodoStatisticsPanelComponent / app-todo-statistics-panel) integrated into StatisticsShellComponent and backed by TODO_API_SERVICE to render loading, error alert, and 8 statistic metric cards (StatMetricCard) from TodoStatisticsDto.",
+          "status": "source-documented",
+          "moduleIds": [
+            "frontend"
+          ],
+          "rules": [
+            "Displays all 8 statistic cards with default '0' values when the statistics input is null.",
+            "Renders an error alert banner (role='alert') when errorMessage is present and a polite live status banner ('Loading statistics...') when loading is true."
+          ],
+          "verification": "Verified via merged PR #14 unit specs in todo-statistics-panel.component.spec.ts"
         }
       ],
       "questions": [
@@ -2545,11 +2684,11 @@
         "Todo App MVP"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T08:56:35Z",
-        "ticket": "TODOAPP-13",
-        "pullRequestNumber": 13,
-        "sourceCommit": "a967f9491f74fb22e03d44eb462efa7bb664412d",
-        "revision": 18
+        "syncedAt": "2026-12-13T08:58:02Z",
+        "ticket": "TODOAPP-16",
+        "pullRequestNumber": 14,
+        "sourceCommit": "59823d5063158e73dc66bd60532e06a3022f30cb",
+        "revision": 19
       }
     }
   ],
@@ -4005,6 +4144,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 19,
+      "title": "Implement Search, Filter & Statistics UI (PR #14)",
+      "description": "Added TodoQueryBarComponent to TodosShellComponent for search, completion/deadline filtering, and sorting, and replaced placeholder cards in StatisticsShellComponent with TodoStatisticsPanelComponent backed by TODO_API_SERVICE.",
+      "source": "59823d5063158e73dc66bd60532e06a3022f30cb"
+    },
     {
       "revision": 18,
       "title": "Implement Todo List UI (PR #13)",
