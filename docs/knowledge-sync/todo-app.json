@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "todo-app",
+  "revision": 6,
+  "updatedAt": "2026-12-13T08:41:55Z",
+  "lastKnowledgeSyncAt": "2026-12-13T08:41:55Z",
+  "knowledgeCommitSha": null,
+  "knowledgeRevision": 6,
+  "pagesStatus": "repo_published_pending_pages",
+  "pagesVerifiedAt": null,
+  "publicSourcePublished": true,
+  "proposals": [
+    {
+      "requirementId": "REQ-5fdb4ab2-fc22-4181-aa15-013a3595fd23",
+      "version": 1,
+      "title": "Todo App MVP",
+      "approvedAt": "Synced",
+      "approvalStatus": "Approved v1",
+      "jiraCreated": 20,
+      "jiraTotal": 20,
+      "implementedCount": 14,
+      "knowledgeSyncedCount": 1,
+      "implementationStatus": "In Progress",
+      "knowledgeSyncStatus": "Partial",
+      "overallStatus": "In Progress",
+      "lastSyncedAt": "2026-12-13T08:41:32Z",
+      "lastCommitSha": null,
+      "lastError": null
+    }
+  ],
+  "upcomingFeatures": [
+    "Todo App MVP"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "projectId": "todo-app",
+  "revision": 6,
+  "visibility": "public",
+  "sourceCommit": "77ec312b2821a6018843cfd338efd5aa69ad86cd",
+  "questions": [
+    {
+      "q": "What capabilities are currently implemented in Todo App?",
+      "answer": "Inspect product.json and Management Status Overview for verified merged features vs pending proposals.",
+      "section": "product"
+    }
+  ]
+}

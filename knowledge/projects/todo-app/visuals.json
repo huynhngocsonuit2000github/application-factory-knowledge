@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "projectId": "todo-app",
+  "revision": 6,
+  "visibility": "public",
+  "sourceCommit": "77ec312b2821a6018843cfd338efd5aa69ad86cd",
+  "diagrams": [
+    {
+      "id": "todo-app-architecture",
+      "title": "Todo App architecture",
+      "type": "System",
+      "summary": "High-level product and technical architecture updated from merged implementation PRs.",
+      "width": 960,
+      "height": 300,
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Frontend UI",
+          "sub": "User flows & views",
+          "kind": "experience",
+          "x": 40,
+          "y": 110
+        },
+        {
+          "id": "api",
+          "label": "Application API",
+          "sub": "REST endpoints & validation",
+          "kind": "service",
+          "x": 360,
+          "y": 110
+        },
+        {
+          "id": "data",
+          "label": "Persistence Store",
+          "sub": "Domain entities & DB",
+          "kind": "knowledge",
+          "x": 680,
+          "y": 110
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "api",
+          "label": "HTTP/JSON"
+        },
+        {
+          "from": "api",
+          "to": "data",
+          "label": "ORM / SQL"
+        }
+      ]
+    }
+  ]
+}

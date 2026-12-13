@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "projectId": "todo-app",
+  "revision": 6,
+  "visibility": "public",
+  "sourceCommit": "77ec312b2821a6018843cfd338efd5aa69ad86cd",
+  "quality": [
+    {
+      "id": "verification-coverage",
+      "title": "Quality & test verification",
+      "summary": "Automated tests and review verification across merged PRs.",
+      "items": [
+        "Each feature PR undergoes automated checks and AI review before merge."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/README.md"
+        }
+      ]
+    },
+    {
+      "id": "api-startup-and-di-tests",
+      "title": "Startup Integration and Dependency Injection Unit Tests",
+      "summary": "Automated xUnit tests validating host bootstrap, health check responses, and fail-closed CORS configuration.",
+      "items": [
+        "TodoApp.Api.Tests targets net8.0 using Microsoft.AspNetCore.Mvc.Testing (8.0.0), Microsoft.NET.Test.Sdk (17.8.0), and xunit (2.5.3).",
+        "ApiStartupTests uses IClassFixture<WebApplicationFactory<Program>> (enabled by public partial class Program in Program.cs) and includes GetHealth_ReturnsHealthyPlainText.",
+        "DependencyInjectionTests includes CorsSettings_DefaultsToEmptyAllowedOrigins and AddApiConfiguration_WithBlankOrigins_FailsClosed.",
+        "Approved acceptance criteria verify that the API builds and starts successfully."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Program.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Program.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/TodoApp.Api.Tests.csproj",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api.Tests/TodoApp.Api.Tests.csproj"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/ApiStartupTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api.Tests/ApiStartupTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/DependencyInjectionTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api.Tests/DependencyInjectionTests.cs"
+        }
+      ]
+    }
+  ],
+  "roadmap": [
+    [
+      "M1",
+      "Core feature implementation",
+      "In progress via merged PR feedback"
+    ]
+  ],
+  "decisions": [
+    [
+      "D-01",
+      "Use .NET 8 ASP.NET Core Web API with Extension-Based Configuration",
+      "Structured TodoApp.Api on net8.0 with AddApiConfiguration, AddApplicationServices, and UseApiConfiguration extension methods plus a public partial Program class to support WebApplicationFactory integration testing.",
+      "Documented"
+    ],
+    [
+      "D-02",
+      "Strongly Typed ApiOptions with Fail-Closed Empty Default CORS Origins",
+      "Bound API and CORS settings to ApiOptions (\"Api\" section) with CorsSettings.AllowedOrigins defaulting to Array.Empty<string>() and blank-origin fail-closed handling verified in DependencyInjectionTests.",
+      "Documented"
+    ]
+  ]
+}
