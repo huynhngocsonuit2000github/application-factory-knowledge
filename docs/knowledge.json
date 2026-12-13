@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 16,
+  "revision": 17,
   "projects": [
     {
       "id": "factory",
@@ -1408,6 +1408,10 @@
         [
           "Angular Application Shell",
           "Responsive Angular 19 web application shell featuring a sticky header, skip-to-content accessibility link, desktop and mobile navigation between Todos (/todos) and Statistics (/statistics) views, light/dark theme toggling persisted in localStorage, and placeholder feature shell pages for upcoming task management and statistics integration."
+        ],
+        [
+          "Angular Todo Models & Mock Service",
+          "Typed Angular models, contract re-exports, DTO/request mappers, validation and UTC date helpers, and an RxJS-backed TodoMockService provided via the root-scoped TODO_API_SERVICE InjectionToken so frontend components can consume a typed TodoApiService matching backend contracts."
         ]
       ],
       "modules": [
@@ -1429,6 +1433,11 @@
         [
           "frontend",
           "Angular 19.2 standalone-component web application ('todo-app' / 'todo-app-frontend') providing the application bootstrap configuration (zone change detection, router, Fetch-backed HttpClient, and app initializer for ThemeService), lazy-loaded route shells (TodosShellComponent and StatisticsShellComponent), responsive layout navigation (SHELL_NAV_ITEMS), ThemeService, environment configurations (dev/prod), dev proxy rules for /api and /health, and re-exports of shared Todo API contracts.",
+          "source-documented"
+        ],
+        [
+          "Todo Frontend Core (Models & Mock Service)",
+          "Angular core models and data-access service layer providing typed Todo contracts/models, DTO-to-model mapping, query normalization, request/ID validation, error factories, the TODO_API_SERVICE InjectionToken, TodoMockService, TODO_MOCK_CLOCK, and Jasmine/TestBed unit tests.",
           "source-documented"
         ]
       ],
@@ -1487,15 +1496,27 @@
           "Shared Contract Re-Export Facade and Proxy-Based API Routing",
           "Re-export shared DTOs, validation limits, and route constants from '@contracts/todo-api.types' via a single frontend contract facade, and configure proxy.conf.json for '/api' and '/health' alongside environment flags (useMockApi true in dev, false in prod).",
           "Documented"
+        ],
+        [
+          "D-TODO-API-TOKEN",
+          "Abstract Todo Data Access Behind TODO_API_SERVICE InjectionToken",
+          "Components inject TODO_API_SERVICE (typed as TodoApiService), which defaults via a root-scoped factory to TodoMockService so components can use the typed mock service now and later swap to an HTTP client implementation without changing component injection contracts.",
+          "Documented"
+        ],
+        [
+          "D-TODO-MOCK-CLOCK",
+          "Inject TODO_MOCK_CLOCK for Deterministic UTC Testing",
+          "TodoMockService uses a TODO_MOCK_CLOCK InjectionToken so unit tests can control UTC timestamps deterministically.",
+          "Documented"
         ]
       ],
       "projectId": "todo-app",
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "e48167fa783450700b7a51d3aba49ebfb4eda308",
-        "version": "sync-20261213-r16",
-        "status": "Merged implementation verified via PR #11; knowledge synchronized."
+        "commit": "f33885c7b0488ebab9ddf1d41a4b9a0325390779",
+        "version": "sync-20261213-r17",
+        "status": "Merged implementation verified via PR #12; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -1819,6 +1840,30 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/environments/environment.ts"
               }
             ]
+          },
+          {
+            "id": "angular-todo-api-service-token",
+            "title": "TODO_API_SERVICE Token & TodoApiService Contract",
+            "summary": "Defines the root-provided TODO_API_SERVICE InjectionToken<TodoApiService> and TodoMockService implementation for Angular components.",
+            "items": [
+              "TODO_API_SERVICE is an Angular InjectionToken<TodoApiService> configured with providedIn: 'root' and factory () => inject(TodoMockService).",
+              "todo.models.ts defines TodoApiService using RxJS Observable and re-exports contract types and constants (API_ERROR_CODES, API_ERROR_TYPES, TODO_API_ROUTES, TODO_VALIDATION_LIMITS, computeTodoDeadlineStatus) from ../contracts/todo-contracts.",
+              "TodoMockService implements TodoApiService using Angular signals, RxJS (Observable, defer, of, throwError), and TODO_MOCK_CLOCK for deterministic UTC time in tests."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/core/models/todo.models.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/models/todo.models.ts"
+              },
+              {
+                "label": "frontend/src/app/core/services/todo-api.token.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/services/todo-api.token.ts"
+              },
+              {
+                "label": "frontend/src/app/core/services/todo-mock.service.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/services/todo-mock.service.ts"
+              }
+            ]
           }
         ],
         "data": [
@@ -1884,6 +1929,23 @@
               {
                 "label": "backend/TodoApp.Api/Services/TodoReadService.cs",
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Services/TodoReadService.cs"
+              }
+            ]
+          },
+          {
+            "id": "angular-todo-models-validation-mapping",
+            "title": "Frontend Todo Models, Mapping & Validation Helpers",
+            "summary": "Provides typed model mapping, UTC date parsing/normalization, query defaults, statistics calculation, request validation, and API error helpers in todo.models.ts.",
+            "items": [
+              "UTC date handling: parseIso8601Utc and normalizeToUtcIsoString parse UTC Z and explicit timezone offset timestamps into UTC Dates and ISO strings.",
+              "Model and request mapping: mapTodoDtoToModel, mapTodoModelToDto, toCreateTodoRequest, and toUpdateTodoRequest.",
+              "Query and statistics helpers: DEFAULT_TODO_QUERY, normalizeTodoQuery, computeTodoCompletionRate, and computeTodoDeadlineStatus.",
+              "Validation and error responses: validateTodoId, validateTodoQueryParameters, validateCreateTodoRequest, validateUpdateTodoRequest, validateUpdateTodoCompletionRequest, TodoApiError, createTodoNotFoundErrorResponse, createValidationErrorResponse, and isApiValidationErrorResponse."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/core/models/todo.models.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/models/todo.models.ts"
               }
             ]
           }
@@ -2092,6 +2154,25 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
               }
             ]
+          },
+          {
+            "id": "angular-todo-models-mock-service-tests",
+            "title": "Unit Tests for Todo Models & Mock Service",
+            "summary": "Adds dedicated unit test suites verifying model utilities, validation, token injection, and mock service behavior.",
+            "items": [
+              "frontend/src/app/core/models/todo.models.spec.ts (+248 lines) tests UTC parsing/normalization, query normalization, mapping, validation functions, and error helpers.",
+              "frontend/src/app/core/services/todo-mock.service.spec.ts (+391 lines) tests TodoMockService, TODO_API_SERVICE injection in an Angular TestBed component using inject and signal, and TODO_MOCK_CLOCK."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/core/models/todo.models.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/models/todo.models.spec.ts"
+              },
+              {
+                "label": "frontend/src/app/core/services/todo-mock.service.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/services/todo-mock.service.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -2186,6 +2267,37 @@
             {
               "path": "frontend/src/app/app.component.ts",
               "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/app.component.ts"
+            }
+          ]
+        },
+        {
+          "id": "todo-frontend-core",
+          "name": "Todo Frontend Core (Models & Mock Service)",
+          "description": "Angular core models and data-access service layer providing typed Todo contracts/models, DTO-to-model mapping, query normalization, request/ID validation, error factories, the TODO_API_SERVICE InjectionToken, TodoMockService, TODO_MOCK_CLOCK, and Jasmine/TestBed unit tests.",
+          "evidence": "Merged PR #12",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "frontend/src/app/core/models/todo.models.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/models/todo.models.ts"
+            },
+            {
+              "path": "frontend/src/app/core/models/todo.models.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/models/todo.models.spec.ts"
+            },
+            {
+              "path": "frontend/src/app/core/services/todo-api.token.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/services/todo-api.token.ts"
+            },
+            {
+              "path": "frontend/src/app/core/services/todo-mock.service.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/services/todo-mock.service.ts"
+            },
+            {
+              "path": "frontend/src/app/core/services/todo-mock.service.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/services/todo-mock.service.spec.ts"
             }
           ]
         }
@@ -2298,6 +2410,21 @@
             "Theme preference ('light' or 'dark') is applied at app initialization and persisted in browser localStorage under the 'todoapp.theme' key."
           ],
           "verification": "Verified via merged PR #11 (Jasmine/Karma unit specs for AppComponent, ThemeService, TodosShellComponent, and StatisticsShellComponent, and acceptance criterion that the application builds and renders)."
+        },
+        {
+          "id": "angular-todo-models-mock-service",
+          "name": "Angular Todo Models & Mock Service",
+          "description": "Typed Angular models, contract re-exports, DTO/request mappers, validation and UTC date helpers, and an RxJS-backed TodoMockService provided via the root-scoped TODO_API_SERVICE InjectionToken so frontend components can consume a typed TodoApiService matching backend contracts.",
+          "status": "source-documented",
+          "moduleIds": [
+            "todo-frontend-core"
+          ],
+          "rules": [
+            "Todo models and TodoMockService align with shared backend contracts in frontend/src/app/core/contracts/todo-contracts (including API_ERROR_CODES, API_ERROR_TYPES, TODO_API_ROUTES, TODO_VALIDATION_LIMITS, TodoItemDto, TodoListResponse, TodoQueryParameters, TodoStatisticsDto, CreateTodoRequest, UpdateTodoRequest, UpdateTodoCompletionRequest, and HealthStatusResponse).",
+            "Components inject TODO_API_SERVICE (typed as TodoApiService), which defaults to TodoMockService until switched to an HTTP client implementation.",
+            "Timestamps are parsed and normalized as UTC ISO-8601 strings via parseIso8601Utc and normalizeToUtcIsoString, with TODO_MOCK_CLOCK supporting deterministic UTC testing."
+          ],
+          "verification": "Verified via merged PR #12 (TODOAPP-12 / TASK-030) including unit test suites todo.models.spec.ts and todo-mock.service.spec.ts."
         }
       ],
       "questions": [
@@ -2312,11 +2439,11 @@
         "Todo App MVP"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T08:54:11Z",
-        "ticket": "TODOAPP-11",
-        "pullRequestNumber": 11,
-        "sourceCommit": "e48167fa783450700b7a51d3aba49ebfb4eda308",
-        "revision": 16
+        "syncedAt": "2026-12-13T08:55:23Z",
+        "ticket": "TODOAPP-12",
+        "pullRequestNumber": 12,
+        "sourceCommit": "f33885c7b0488ebab9ddf1d41a4b9a0325390779",
+        "revision": 17
       }
     }
   ],
@@ -3772,6 +3899,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 17,
+      "title": "PR #12: Implement Angular Todo Models & Mock Service",
+      "description": "Merged TODOAPP-12 (TASK-030) adding typed Angular Todo models, contract re-exports, mappers, validators, the TODO_API_SERVICE token, TodoMockService with TODO_MOCK_CLOCK, and unit test suites.",
+      "source": "f33885c7b0488ebab9ddf1d41a4b9a0325390779"
+    },
     {
       "revision": 16,
       "title": "Initialize Angular Application Shell (PR #11)",

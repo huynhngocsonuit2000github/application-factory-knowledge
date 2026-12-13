@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 16,
+  "revision": 17,
   "visibility": "public",
-  "sourceCommit": "e48167fa783450700b7a51d3aba49ebfb4eda308",
+  "sourceCommit": "f33885c7b0488ebab9ddf1d41a4b9a0325390779",
   "quality": [
     {
       "id": "verification-coverage",
@@ -208,6 +208,25 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/e48167fa783450700b7a51d3aba49ebfb4eda308/frontend/src/app/features/todos/pages/todos-shell/todos-shell.component.spec.ts"
         }
       ]
+    },
+    {
+      "id": "angular-todo-models-mock-service-tests",
+      "title": "Unit Tests for Todo Models & Mock Service",
+      "summary": "Adds dedicated unit test suites verifying model utilities, validation, token injection, and mock service behavior.",
+      "items": [
+        "frontend/src/app/core/models/todo.models.spec.ts (+248 lines) tests UTC parsing/normalization, query normalization, mapping, validation functions, and error helpers.",
+        "frontend/src/app/core/services/todo-mock.service.spec.ts (+391 lines) tests TodoMockService, TODO_API_SERVICE injection in an Angular TestBed component using inject and signal, and TODO_MOCK_CLOCK."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/core/models/todo.models.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/models/todo.models.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/core/services/todo-mock.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f33885c7b0488ebab9ddf1d41a4b9a0325390779/frontend/src/app/core/services/todo-mock.service.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -264,6 +283,18 @@
       "D-FE-03",
       "Shared Contract Re-Export Facade and Proxy-Based API Routing",
       "Re-export shared DTOs, validation limits, and route constants from '@contracts/todo-api.types' via a single frontend contract facade, and configure proxy.conf.json for '/api' and '/health' alongside environment flags (useMockApi true in dev, false in prod).",
+      "Documented"
+    ],
+    [
+      "D-TODO-API-TOKEN",
+      "Abstract Todo Data Access Behind TODO_API_SERVICE InjectionToken",
+      "Components inject TODO_API_SERVICE (typed as TodoApiService), which defaults via a root-scoped factory to TodoMockService so components can use the typed mock service now and later swap to an HTTP client implementation without changing component injection contracts.",
+      "Documented"
+    ],
+    [
+      "D-TODO-MOCK-CLOCK",
+      "Inject TODO_MOCK_CLOCK for Deterministic UTC Testing",
+      "TodoMockService uses a TODO_MOCK_CLOCK InjectionToken so unit tests can control UTC timestamps deterministically.",
       "Documented"
     ]
   ]
