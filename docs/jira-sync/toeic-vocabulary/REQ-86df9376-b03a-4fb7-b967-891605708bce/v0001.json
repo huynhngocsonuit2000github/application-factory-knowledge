@@ -1,11 +1,11 @@
 {
-  "schemaVersion": "1.1",
+  "schemaVersion": "1.2",
   "projectId": "toeic-vocabulary",
   "requirementId": "REQ-86df9376-b03a-4fb7-b967-891605708bce",
   "version": 1,
   "payloadHash": "d2da36c4f7e8f56d5831d80a26c7751668495e988f0323a9d52e7f9a47eb4911",
-  "revision": 1,
-  "observedAt": "2026-12-13T04:04:40Z",
+  "revision": 2,
+  "observedAt": "2026-12-13T13:37:46Z",
   "jiraProjectUrl": "https://huynhngocsonuit2000.atlassian.net/browse/TOEICVOC",
   "tasks": [
     {
@@ -162,5 +162,12 @@
       "blocked": "TASK-010"
     }
   ],
-  "provisioningState": "complete"
+  "provisioningState": "complete",
+  "implementationProgress": {
+    "total": 15,
+    "done": 0,
+    "inProgress": 0,
+    "todo": 15,
+    "percent": 0
+  }
 }
