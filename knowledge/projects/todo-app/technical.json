@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 22,
+  "revision": 23,
   "visibility": "public",
-  "sourceCommit": "1d747c3dfebb67b8b163e80f3cbe0c09be2c7965",
+  "sourceCommit": "10f6f63974897d45c841d553e22ecb21f587321f",
   "modules": [
     {
       "id": "todoapp-api",
@@ -231,6 +231,33 @@
         {
           "path": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
+        }
+      ]
+    },
+    {
+      "id": "todo-http-service",
+      "name": "Todo HTTP Service & API Binding",
+      "description": "Root-scoped Angular TodoHttpService implementing TodoApiService with HttpClient and RxJS error handling against ASP.NET Core Web API contracts, paired with environment-driven TODO_API_SERVICE token selection and HttpTestingController unit tests.",
+      "evidence": "Merged PR #18 (commit 10f6f63974897d45c841d553e22ecb21f587321f)",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/core/services/todo-http.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/app/core/services/todo-http.service.ts"
+        },
+        {
+          "path": "frontend/src/app/core/services/todo-http.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/app/core/services/todo-http.service.spec.ts"
+        },
+        {
+          "path": "frontend/src/app/core/services/todo-api.token.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/app/core/services/todo-api.token.ts"
+        },
+        {
+          "path": "frontend/src/environments/environment.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/environments/environment.ts"
         }
       ]
     }
@@ -636,6 +663,30 @@
         {
           "label": "frontend/src/app/features/todos/components/todo-list/todo-list.component.html",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/128ec503c3565b462255ca377e2730881a58a2ca/frontend/src/app/features/todos/components/todo-list/todo-list.component.html"
+        }
+      ]
+    },
+    {
+      "id": "todo-http-api-client",
+      "title": "TodoHttpService & Environment Token Selection",
+      "summary": "Implements TodoApiService over Angular HttpClient and selects between HTTP and mock services via environment.useMockApi.",
+      "items": [
+        "TodoHttpService is decorated with @Injectable({ providedIn: 'root' }), implements TodoApiService, injects HttpClient, and imports RxJS catchError/throwError plus API route, DTO, request, and error contracts from todo.models.",
+        "TODO_API_SERVICE factory in todo-api.token.ts returns inject(TodoMockService) when environment.useMockApi is true and inject(TodoHttpService) when false.",
+        "frontend/src/environments/environment.ts updates useMockApi from true to false."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/core/services/todo-http.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/app/core/services/todo-http.service.ts"
+        },
+        {
+          "label": "frontend/src/app/core/services/todo-api.token.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/app/core/services/todo-api.token.ts"
+        },
+        {
+          "label": "frontend/src/environments/environment.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/10f6f63974897d45c841d553e22ecb21f587321f/frontend/src/environments/environment.ts"
         }
       ]
     }
