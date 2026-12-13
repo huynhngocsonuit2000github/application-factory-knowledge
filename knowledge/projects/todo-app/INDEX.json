@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "projectId": "todo-app",
+  "routeId": "todo-app",
+  "revision": 6,
+  "visibility": "public",
+  "executionEnabled": false,
+  "source": {
+    "repository": "huynhngocsonuit2000github/todo-app",
+    "branch": "main",
+    "commit": "77ec312b2821a6018843cfd338efd5aa69ad86cd",
+    "version": "sync-20261213-r6",
+    "status": "Merged implementation verified via PR #1; knowledge synchronized."
+  },
+  "topics": [
+    {
+      "id": "product",
+      "path": "knowledge/projects/todo-app/product.json"
+    },
+    {
+      "id": "technical",
+      "path": "knowledge/projects/todo-app/technical.json"
+    },
+    {
+      "id": "operations",
+      "path": "knowledge/projects/todo-app/operations.json"
+    },
+    {
+      "id": "visuals",
+      "path": "knowledge/projects/todo-app/visuals.json"
+    },
+    {
+      "id": "questions",
+      "path": "knowledge/projects/todo-app/questions.json"
+    }
+  ]
+}

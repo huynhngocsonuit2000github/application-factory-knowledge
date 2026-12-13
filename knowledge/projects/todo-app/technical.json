@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "projectId": "todo-app",
+  "revision": 6,
+  "visibility": "public",
+  "sourceCommit": "77ec312b2821a6018843cfd338efd5aa69ad86cd",
+  "modules": [
+    {
+      "id": "todoapp-api",
+      "name": "TodoApp.Api",
+      "description": "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup, exception handling and CORS middleware, health check endpoints, and controller routing.",
+      "evidence": "Merged PR #1",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "TodoApp.sln",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/TodoApp.sln"
+        },
+        {
+          "path": "backend/TodoApp.Api/TodoApp.Api.csproj",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/TodoApp.Api.csproj"
+        },
+        {
+          "path": "backend/TodoApp.Api/Program.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Program.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Configuration/ApiOptions.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Configuration/ApiOptions.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Configuration/WebApplicationExtensions.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Configuration/WebApplicationExtensions.cs"
+        }
+      ]
+    },
+    {
+      "id": "todoapp-api-tests",
+      "name": "TodoApp.Api.Tests",
+      "description": "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, and CORS/dependency injection configuration.",
+      "evidence": "Merged PR #1",
+      "status": "source-documented",
+      "dependsOn": [
+        "todoapp-api"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "TodoApp.sln",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/TodoApp.sln"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/TodoApp.Api.Tests.csproj",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api.Tests/TodoApp.Api.Tests.csproj"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/ApiStartupTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api.Tests/ApiStartupTests.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/DependencyInjectionTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api.Tests/DependencyInjectionTests.cs"
+        }
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "api-contracts",
+      "title": "API & integration contracts",
+      "summary": "Public service and integration contracts captured from merged PRs.",
+      "items": [
+        "Contracts update when API endpoints or payloads change in merged PRs."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/README.md"
+        }
+      ]
+    },
+    {
+      "id": "api-health-and-cors-surface",
+      "title": "API Host Pipeline, Health Endpoints, and CORS Configuration",
+      "summary": "Configures the ASP.NET Core HTTP pipeline, health endpoints, and frontend CORS policy for TodoApp.Api.",
+      "items": [
+        "UseApiConfiguration registers UseExceptionHandler(), UseCors(ApiOptions.CorsPolicyName), MapHealthChecks(\"/health\"), and MapControllers().",
+        "HealthController ([ApiController], [Route(\"api/[controller]\")]) injects TimeProvider and IOptions<ApiOptions> and exposes an HTTP GET action returning ActionResult<HealthStatusResponse> (200 OK).",
+        "ApiOptions binds to the \"Api\" configuration section with ApplicationName defaulting to \"TodoApp.Api\" and CorsSettings.AllowedOrigins defaulting to an empty array.",
+        "appsettings.json configures Api:Cors:AllowedOrigins with \"http://localhost:4200\" for frontend development."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Program.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Program.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Configuration/ApiOptions.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Configuration/ApiOptions.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Configuration/WebApplicationExtensions.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/backend/TodoApp.Api/Configuration/WebApplicationExtensions.cs"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "id": "data-persistence",
+      "title": "Database schema & state",
+      "summary": "Persistent entities and state management.",
+      "items": [
+        "Entity schema updates when migrations or models merge."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/README.md"
+        }
+      ]
+    }
+  ]
+}

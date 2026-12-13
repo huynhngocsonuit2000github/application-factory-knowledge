@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "projectId": "todo-app",
+  "revision": 6,
+  "visibility": "public",
+  "sourceCommit": "77ec312b2821a6018843cfd338efd5aa69ad86cd",
+  "features": [],
+  "journeys": [
+    {
+      "id": "core-flows",
+      "title": "Core user flows",
+      "summary": "Build a simple, responsive personal web application for managing tasks with persistent storage.",
+      "items": [
+        "Capabilities are added incrementally as approved tickets merge."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/77ec312b2821a6018843cfd338efd5aa69ad86cd/README.md"
+        }
+      ]
+    }
+  ]
+}
