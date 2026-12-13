@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "entertainment",
   "routeId": "media",
-  "revision": 26,
+  "revision": 27,
   "visibility": "public",
   "executionEnabled": false,
   "source": {
@@ -11,6 +11,25 @@
     "commit": "f038b2586aca66d112b553afc0acf744a784544a",
     "version": "12.0.0",
     "status": "Merged source and repository documents reviewed; production playback not independently verified."
+  },
+  "productionSummary": {
+    "status": "Not Deployed",
+    "environment": null,
+    "mode": null,
+    "version": null,
+    "deployedCommitSha": null,
+    "latestMergedCommit": "f038b2586aca66d112b553afc0acf744a784544a",
+    "sourceCommitMatchesDeployed": false,
+    "includesLatestMergedSource": false,
+    "lastDeploymentAt": null,
+    "lastObservedRuntimeHealth": "Not Deployed",
+    "lastObservedAt": null,
+    "isLiveCheck": false,
+    "deployedFeaturesCount": 0,
+    "implementedPendingDeployCount": 0,
+    "applicationUrl": null,
+    "snapshotPath": null,
+    "productionPack": "knowledge/projects/entertainment/production.json"
   },
   "topics": [
     {
@@ -24,6 +43,10 @@
     {
       "id": "operations",
       "path": "knowledge/projects/entertainment/operations.json"
+    },
+    {
+      "id": "production",
+      "path": "knowledge/projects/entertainment/production.json"
     },
     {
       "id": "visuals",

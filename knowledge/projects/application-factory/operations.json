@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectId": "application-factory",
-  "revision": 26,
+  "revision": 27,
   "visibility": "public",
   "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
   "quality": [
@@ -92,5 +92,24 @@
       "Public GitHub retains reviewed requirements; exact chat approval and independently verified merged-PR provenance; activation local only.",
       "Contract implemented; integration pending"
     ]
-  ]
+  ],
+  "production": {
+    "status": "Not Deployed",
+    "environment": null,
+    "mode": null,
+    "version": null,
+    "deployedCommitSha": null,
+    "latestMergedCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
+    "sourceCommitMatchesDeployed": false,
+    "includesLatestMergedSource": false,
+    "lastDeploymentAt": null,
+    "lastObservedRuntimeHealth": "Not Deployed",
+    "lastObservedAt": null,
+    "isLiveCheck": false,
+    "deployedFeaturesCount": 0,
+    "implementedPendingDeployCount": 0,
+    "applicationUrl": null,
+    "snapshotPath": null,
+    "productionPack": "knowledge/projects/application-factory/production.json"
+  }
 }

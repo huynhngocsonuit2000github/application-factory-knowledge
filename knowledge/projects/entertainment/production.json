@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "projectId": "entertainment",
+  "revision": 27,
+  "visibility": "public",
+  "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
+  "latestMergedSource": {
+    "repository": "huynhngocsonuit2000github/entertainment",
+    "branch": "main",
+    "commit": "f038b2586aca66d112b553afc0acf744a784544a",
+    "version": "12.0.0",
+    "status": "Merged source and repository documents reviewed; production playback not independently verified."
+  },
+  "deployedVersion": null,
+  "sourceCommitMatchesDeployed": false,
+  "includesLatestMergedSource": false,
+  "lastDeploymentOutcome": {
+    "status": "Not Deployed",
+    "mode": null,
+    "environment": null,
+    "version": null,
+    "deployedCommitSha": null,
+    "timestamp": null,
+    "architecture": null,
+    "infrastructure": null,
+    "applicationUrl": null,
+    "recordPath": null
+  },
+  "observedRuntimeHealth": {
+    "status": "Not Deployed",
+    "lastObservedAt": null,
+    "isLiveCheck": false,
+    "summary": "No deployment verification has been recorded in public knowledge.",
+    "services": []
+  },
+  "implementedTickets": {
+    "count": 0,
+    "tickets": []
+  },
+  "deployedTickets": {
+    "count": 0,
+    "tickets": []
+  },
+  "implementedPendingDeployTickets": [],
+  "environments": {},
+  "recentRecords": [],
+  "snapshotPath": null,
+  "productionPack": "knowledge/projects/entertainment/production.json"
+}
