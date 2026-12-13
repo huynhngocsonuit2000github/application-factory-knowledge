@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "projectId": "entertainment",
-  "revision": 5,
+  "revision": 6,
   "visibility": "public",
   "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
   "modules": [
     {
       "id": "shell",
-      "name": "Application shell & routes",
-      "description": "src/app.tsx · src/routes.ts — hash routing, navigation and active playback queue",
+      "name": "Application shell \u0026 routes",
+      "description": "src/app.tsx \u00B7 src/routes.ts \u2014 hash routing, navigation and active playback queue",
       "evidence": "Source reviewed",
       "status": "source-documented",
       "dependsOn": [],
@@ -27,7 +27,7 @@
     {
       "id": "discovery-ui",
       "name": "Discovery UI",
-      "description": "src/browse-ui.tsx · src/discovery.tsx — cards, filters, pagination observer",
+      "description": "src/browse-ui.tsx \u00B7 src/discovery.tsx \u2014 cards, filters, pagination observer",
       "evidence": "Source documented",
       "status": "source-documented",
       "dependsOn": [
@@ -51,7 +51,7 @@
     {
       "id": "guest-catalog",
       "name": "Guest provider",
-      "description": "src/catalog.ts · src/discovery-data.ts — manifest, validation, filter and queue helpers",
+      "description": "src/catalog.ts \u00B7 src/discovery-data.ts \u2014 manifest, validation, filter and queue helpers",
       "evidence": "Source documented",
       "status": "source-documented",
       "dependsOn": [],
@@ -70,7 +70,7 @@
     {
       "id": "recommendations",
       "name": "Recommendation engine",
-      "description": "src/recommendation-data.ts · src/recommendation-settings.tsx — local ranking, interests and feedback",
+      "description": "src/recommendation-data.ts \u00B7 src/recommendation-settings.tsx \u2014 local ranking, interests and feedback",
       "evidence": "Source documented",
       "status": "source-documented",
       "dependsOn": [
@@ -92,7 +92,7 @@
     {
       "id": "youtube-data",
       "name": "YouTube live provider",
-      "description": "src/youtube-data.ts — Data API requests, enrichment, region checks, caching",
+      "description": "src/youtube-data.ts \u2014 Data API requests, enrichment, region checks, caching",
       "evidence": "Source documented",
       "status": "source-documented",
       "dependsOn": [],
@@ -106,8 +106,8 @@
     },
     {
       "id": "watch-player",
-      "name": "Watch & player",
-      "description": "src/watch.tsx · src/player.tsx — iframe lifecycle, queue and controls",
+      "name": "Watch \u0026 player",
+      "description": "src/watch.tsx \u00B7 src/player.tsx \u2014 iframe lifecycle, queue and controls",
       "evidence": "Runtime unverified",
       "status": "runtime-unverified",
       "dependsOn": [
@@ -128,8 +128,8 @@
     },
     {
       "id": "feed-parser",
-      "name": "Feed & URL parser",
-      "description": "src/feed.tsx · src/feed-data.ts · src/youtube.ts — legacy feed, Shorts and URL validation",
+      "name": "Feed \u0026 URL parser",
+      "description": "src/feed.tsx \u00B7 src/feed-data.ts \u00B7 src/youtube.ts \u2014 legacy feed, Shorts and URL validation",
       "evidence": "Source documented",
       "status": "source-documented",
       "dependsOn": [],
@@ -152,7 +152,7 @@
     {
       "id": "library",
       "name": "Personal library",
-      "description": "src/library-data.ts · src/library-pages.tsx — validated storage, favorites, playlists and preferences",
+      "description": "src/library-data.ts \u00B7 src/library-pages.tsx \u2014 validated storage, favorites, playlists and preferences",
       "evidence": "Source reviewed",
       "status": "source-documented",
       "dependsOn": [],
@@ -171,7 +171,7 @@
     {
       "id": "facebook",
       "name": "Facebook provider",
-      "description": "src/facebook/ · src/experimental.tsx — independent routing, catalog and native embed",
+      "description": "src/facebook/ \u00B7 src/experimental.tsx \u2014 independent routing, catalog and native embed",
       "evidence": "Experimental",
       "status": "experimental",
       "dependsOn": [
@@ -192,7 +192,7 @@
     {
       "id": "tiktok",
       "name": "TikTok provider",
-      "description": "src/tiktok*.tsx · src/tiktok-data.ts — opt-in routes, iframe protocol and storage",
+      "description": "src/tiktok*.tsx \u00B7 src/tiktok-data.ts \u2014 opt-in routes, iframe protocol and storage",
       "evidence": "Experimental",
       "status": "experimental",
       "dependsOn": [
@@ -213,8 +213,8 @@
     },
     {
       "id": "delivery",
-      "name": "Delivery & tests",
-      "description": "public/ · .github/workflows/ · tests/ — bundled data, CI and deploy",
+      "name": "Delivery \u0026 tests",
+      "description": "public/ \u00B7 .github/workflows/ \u00B7 tests/ \u2014 bundled data, CI and deploy",
       "evidence": "Run results not checked",
       "status": "runtime-unverified",
       "dependsOn": [],
@@ -277,7 +277,7 @@
       "title": "Provider iframe integration",
       "summary": "External platforms control actual media visibility.",
       "items": [
-        "YouTube: official iframe + API loader; handle readiness, playback, completion and unavailable errors.",
+        "YouTube: official iframe \u002B API loader; handle readiness, playback, completion and unavailable errors.",
         "Facebook: Meta video.php and post.php iframe; observable frame load and timeout do not reveal cross-origin playback or login state.",
         "TikTok: single-video player/v1/{id}; validate exact origin and iframe source; supported messages drive state; 12-second timeout."
       ],
@@ -303,11 +303,11 @@
       "title": "Browser data model",
       "summary": "No server database or server authentication in documented architecture.",
       "items": [
-        "entertainment:library:v1 — history, favorites, playlists, searches, preferences; validated import replaces library.",
-        "entertainment:recommendations:v1 — interests, recent impressions, category counts and hidden IDs; reset independently.",
-        "entertainment:imported:feed and entertainment:imported:shorts — independent catalog overrides; legacy keys retained.",
-        "entertainment:experimental:facebook and entertainment:facebook:library:v1 — provider opt-in, imported links, favorites and opened history.",
-        "entertainment:tiktok:v1 — provider catalog override, favorites, history and recommendation signals."
+        "entertainment:library:v1 \u2014 history, favorites, playlists, searches, preferences; validated import replaces library.",
+        "entertainment:recommendations:v1 \u2014 interests, recent impressions, category counts and hidden IDs; reset independently.",
+        "entertainment:imported:feed and entertainment:imported:shorts \u2014 independent catalog overrides; legacy keys retained.",
+        "entertainment:experimental:facebook and entertainment:facebook:library:v1 \u2014 provider opt-in, imported links, favorites and opened history.",
+        "entertainment:tiktok:v1 \u2014 provider catalog override, favorites, history and recommendation signals."
       ],
       "refs": [
         {

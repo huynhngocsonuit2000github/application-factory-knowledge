@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectId": "entertainment",
-  "revision": 5,
+  "revision": 6,
   "visibility": "public",
   "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
   "features": [
     {
       "id": "guest-discovery",
-      "name": "Guest Home & Explore",
+      "name": "Guest Home \u0026 Explore",
       "description": "Local curated discovery, category, collection and language filters, stable pagination, shuffle and refresh.",
       "status": "source-documented",
       "moduleIds": [
@@ -69,7 +69,7 @@
     },
     {
       "id": "manual-feed",
-      "name": "Manual & Random Feed",
+      "name": "Manual \u0026 Random Feed",
       "description": "Supported YouTube URLs; sample up to ten videos from the active Guest catalog.",
       "status": "source-documented",
       "moduleIds": [
@@ -113,7 +113,7 @@
     },
     {
       "id": "live-discovery",
-      "name": "Live discovery · opt-in",
+      "name": "Live discovery \u00B7 opt-in",
       "description": "YouTube Data API v3 with restricted key, explicit search, cancellation, cache, Guest fallback.",
       "status": "opt-in",
       "moduleIds": [
@@ -128,7 +128,7 @@
     },
     {
       "id": "facebook",
-      "name": "Facebook · experimental",
+      "name": "Facebook \u00B7 experimental",
       "description": "Opt-in browser flag; separate catalogs, links, favorites and history; guest playback unverified.",
       "status": "experimental",
       "moduleIds": [
@@ -142,7 +142,7 @@
     },
     {
       "id": "tiktok",
-      "name": "TikTok · experimental",
+      "name": "TikTok \u00B7 experimental",
       "description": "Build flag default off; separate queue, catalog and message validation; zero verified default videos.",
       "status": "experimental",
       "moduleIds": [
@@ -161,7 +161,7 @@
       "title": "Discover and watch",
       "summary": "Guest path requires no account or API key.",
       "items": [
-        "Open Home → browse ranked local catalog → apply category, collection or language filters → select video → Watch → navigate queue.",
+        "Open Home \u2192 browse ranked local catalog \u2192 apply category, collection or language filters \u2192 select video \u2192 Watch \u2192 navigate queue.",
         "Submit search explicitly; use recent queries and sorting. Refresh recomputes ranking; Shuffle changes seeded ordering.",
         "If playback unavailable, Retry or Open on YouTube; browser autoplay may need user input."
       ],
