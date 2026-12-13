@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 8,
+  "revision": 9,
   "projects": [
     {
       "id": "factory",
@@ -1380,16 +1380,21 @@
       "diagramIds": [
         "todo-app-architecture"
       ],
-      "features": [],
+      "features": [
+        [
+          "Todo Read APIs",
+          "REST endpoints for reading persisted todo items via GET /api/todos (collection) and GET /api/todos/{id} (single item), backed by EF Core read queries against SQLite persistence."
+        ]
+      ],
       "modules": [
         [
           "TodoApp.Api",
-          "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup, exception handling and CORS middleware, health check endpoints, controller routing, shared REST API contracts (routes, validation constants, DTOs, query/sort enums, TodoJsonOptions, UTC DateTime model binding, deadline conventions, and RFC 7807 error contracts), and EF Core 8.0 SQLite persistence (Todo entity, TodoConfiguration, TodoDbContext, TodoDbContextFactory, PersistenceOptions, PersistenceExtensions, SqliteConnectionHelper, and initial migration 20261213072000_InitialCreate).",
+          "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup (including scoped ITodoReadService/TodoReadService registration in AddApplicationServices), exception handling and CORS middleware, health check endpoints, controller routing (including TodosController read endpoints GET /api/todos and GET /api/todos/{id}), shared REST API contracts, and EF Core 8.0 SQLite persistence.",
           "source-documented"
         ],
         [
           "TodoApp.Api.Tests",
-          "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, and EF Core SQLite migration, schema, and persistence behavior via TodoPersistenceTests.",
+          "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, EF Core SQLite migration/persistence behavior, and todo read endpoint integration behavior via TodosReadControllerTests.",
           "source-documented"
         ],
         [
@@ -1441,9 +1446,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "2512abf61f933c2f1e569650b5272022076c78d3",
-        "version": "sync-20261213-r8",
-        "status": "Merged implementation verified via PR #3; knowledge synchronized."
+        "commit": "009c46c754868f526dd3fadc8d38d17cbd85cded",
+        "version": "sync-20261213-r9",
+        "status": "Merged implementation verified via PR #4; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -1551,6 +1556,31 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api/Contracts/UtcDateTimeModelBinder.cs"
               }
             ]
+          },
+          {
+            "id": "todos-read-endpoints",
+            "title": "Todo Read REST Endpoints",
+            "summary": "TodosController exposes read-only REST endpoints under api/todos delegating to ITodoReadService.",
+            "items": [
+              "TodosController is decorated with [ApiController] and [Route(\"api/todos\")].",
+              "GET /api/todos (TodosController.GetAll) produces HTTP 200 OK with TodoListResponse via ITodoReadService.GetAllAsync.",
+              "GET /api/todos/{id} returns a persisted todo item or 404 when the requested ID is missing.",
+              "ITodoReadService is registered as a scoped service implemented by TodoReadService in DependencyInjection.AddApplicationServices."
+            ],
+            "refs": [
+              {
+                "label": "backend/TodoApp.Api/Controllers/TodosController.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Controllers/TodosController.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Services/ITodoReadService.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Services/ITodoReadService.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+              }
+            ]
           }
         ],
         "data": [
@@ -1596,6 +1626,26 @@
               {
                 "label": "backend/TodoApp.Api/Persistence/TodoDbContextFactory.cs",
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/Persistence/TodoDbContextFactory.cs"
+              }
+            ]
+          },
+          {
+            "id": "todo-read-query-service",
+            "title": "Todo Read Query Service",
+            "summary": "TodoReadService implements ITodoReadService using Entity Framework Core no-tracking queries against TodoDbContext.Todos.",
+            "items": [
+              "ITodoReadService.GetAllAsync retrieves all persisted todo items as TodoListResponse.",
+              "TodoReadService.GetAllAsync queries TodoDbContext.Todos with AsNoTracking() ordered by CreatedAt descending, then Id descending.",
+              "ITodoReadService.GetByIdAsync retrieves a single TodoItemDto by int id, or null if not found."
+            ],
+            "refs": [
+              {
+                "label": "backend/TodoApp.Api/Services/ITodoReadService.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Services/ITodoReadService.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Services/TodoReadService.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Services/TodoReadService.cs"
               }
             ]
           }
@@ -1688,6 +1738,21 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
               }
             ]
+          },
+          {
+            "id": "todos-read-integration-tests",
+            "title": "Todo Read API Integration Tests",
+            "summary": "TodosReadControllerTests provides xUnit integration coverage for GET /api/todos and GET /api/todos/{id}.",
+            "items": [
+              "Exercises GET /api/todos and GET /api/todos/{id} using WebApplicationFactory and Microsoft.Data.Sqlite.",
+              "Verifies persisted todo records are returned and missing IDs return 404."
+            ],
+            "refs": [
+              {
+                "label": "backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs"
+              }
+            ]
           }
         ]
       },
@@ -1695,43 +1760,35 @@
         {
           "id": "todoapp-api",
           "name": "TodoApp.Api",
-          "description": "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup, exception handling and CORS middleware, health check endpoints, controller routing, shared REST API contracts (routes, validation constants, DTOs, query/sort enums, TodoJsonOptions, UTC DateTime model binding, deadline conventions, and RFC 7807 error contracts), and EF Core 8.0 SQLite persistence (Todo entity, TodoConfiguration, TodoDbContext, TodoDbContextFactory, PersistenceOptions, PersistenceExtensions, SqliteConnectionHelper, and initial migration 20261213072000_InitialCreate).",
-          "evidence": "Merged PR #3",
+          "description": "ASP.NET Core 8.0 Web API host providing strongly typed ApiOptions configuration, dependency injection setup (including scoped ITodoReadService/TodoReadService registration in AddApplicationServices), exception handling and CORS middleware, health check endpoints, controller routing (including TodosController read endpoints GET /api/todos and GET /api/todos/{id}), shared REST API contracts, and EF Core 8.0 SQLite persistence.",
+          "evidence": "Merged PR #4",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "backend/TodoApp.Api/TodoApp.Api.csproj",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/TodoApp.Api.csproj"
+              "path": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
             },
             {
-              "path": "backend/TodoApp.Api/Program.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/Program.cs"
+              "path": "backend/TodoApp.Api/Controllers/TodosController.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Controllers/TodosController.cs"
             },
             {
-              "path": "backend/TodoApp.Api/appsettings.json",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/appsettings.json"
+              "path": "backend/TodoApp.Api/Services/ITodoReadService.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Services/ITodoReadService.cs"
             },
             {
-              "path": "backend/TodoApp.Api/Entities/Todo.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/Entities/Todo.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api/Persistence/TodoDbContext.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/Persistence/TodoDbContext.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api/Persistence/TodoDbContextFactory.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api/Persistence/TodoDbContextFactory.cs"
+              "path": "backend/TodoApp.Api/Services/TodoReadService.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api/Services/TodoReadService.cs"
             }
           ]
         },
         {
           "id": "todoapp-api-tests",
           "name": "TodoApp.Api.Tests",
-          "description": "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, and EF Core SQLite migration, schema, and persistence behavior via TodoPersistenceTests.",
-          "evidence": "Merged PR #3",
+          "description": "xUnit test project verifying API host startup via WebApplicationFactory<Program>, health endpoints, options binding, CORS/dependency injection configuration, Todo API contract alignment, JSON serialization, request/query validation, UTC deadline conventions, RFC 7807 error responses, EF Core SQLite migration/persistence behavior, and todo read endpoint integration behavior via TodosReadControllerTests.",
+          "evidence": "Merged PR #4",
           "status": "source-documented",
           "dependsOn": [
             "todoapp-api",
@@ -1740,8 +1797,8 @@
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
+              "path": "backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/009c46c754868f526dd3fadc8d38d17cbd85cded/backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs"
             }
           ]
         },
@@ -1769,7 +1826,23 @@
           ]
         }
       ],
-      "featureRecords": [],
+      "featureRecords": [
+        {
+          "id": "todo-read-apis",
+          "name": "Todo Read APIs",
+          "description": "REST endpoints for reading persisted todo items via GET /api/todos (collection) and GET /api/todos/{id} (single item), backed by EF Core read queries against SQLite persistence.",
+          "status": "source-documented",
+          "moduleIds": [
+            "todoapp-api",
+            "todoapp-api-tests"
+          ],
+          "rules": [
+            "Persisted todo records returned by GET /api/todos are ordered by CreatedAt descending, then Id descending.",
+            "GET /api/todos/{id} returns the matching persisted todo item or 404 when the ID is missing."
+          ],
+          "verification": "Verified via merged PR #4 (TodosReadControllerTests integration tests)"
+        }
+      ],
       "questions": [
         {
           "q": "What capabilities are currently implemented in Todo App?",
@@ -1782,11 +1855,11 @@
         "Todo App MVP"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-13T08:44:38Z",
-        "ticket": "TODOAPP-2",
-        "pullRequestNumber": 3,
-        "sourceCommit": "2512abf61f933c2f1e569650b5272022076c78d3",
-        "revision": 8
+        "syncedAt": "2026-12-13T08:45:53Z",
+        "ticket": "TODOAPP-4",
+        "pullRequestNumber": 4,
+        "sourceCommit": "009c46c754868f526dd3fadc8d38d17cbd85cded",
+        "revision": 9
       }
     }
   ],
@@ -3242,6 +3315,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 9,
+      "title": "Implement Todo Read APIs (PR #4)",
+      "description": "Added GET /api/todos and GET /api/todos/{id} endpoints in TodosController backed by scoped ITodoReadService/TodoReadService EF Core queries and TodosReadControllerTests integration tests (TODOAPP-4 / TASK-051).",
+      "source": "009c46c754868f526dd3fadc8d38d17cbd85cded"
+    },
     {
       "revision": 8,
       "title": "Configure EF Core & SQLite persistence (PR #3)",
