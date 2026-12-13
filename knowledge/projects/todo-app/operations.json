@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 7,
+  "revision": 8,
   "visibility": "public",
-  "sourceCommit": "6190ef1fb0c827d4ee0135a489dc788b11adaf57",
+  "sourceCommit": "2512abf61f933c2f1e569650b5272022076c78d3",
   "quality": [
     {
       "id": "verification-coverage",
@@ -77,6 +77,21 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/6190ef1fb0c827d4ee0135a489dc788b11adaf57/backend/TodoApp.Api.Tests/Contracts/TodoDeadlineConventionsTests.cs"
         }
       ]
+    },
+    {
+      "id": "sqlite-persistence-tests",
+      "title": "SQLite migration and persistence tests",
+      "summary": "xUnit test suite verifying EF Core initial migration, schema metadata, and SQLite persistence for TodoDbContext.",
+      "items": [
+        "TodoPersistenceTests verifies migration 20261213072000_InitialCreate, relational schema metadata, and SQLite persistence for TodoDbContext.",
+        "Covers TODOAPP-2 / TASK-027 acceptance criterion: database initializes and retains records."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/2512abf61f933c2f1e569650b5272022076c78d3/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -109,6 +124,12 @@
       "D-04",
       "Standardize CamelCase String-Enum JSON, UTC ISO-8601 Timestamps, and RFC 7807 ProblemDetails Errors",
       "Centralized MVC JSON serialization in TodoJsonOptions.Configure, enforced explicit UTC/offset ISO-8601 timestamps via TodoDeadlineConventions and UtcDateTimeModelBinder, and standardized error responses on RFC 7807 application/problem+json with machine-readable ApiErrorCodes and ApiErrorTypes.",
+      "Documented"
+    ],
+    [
+      "D-05",
+      "Use Entity Framework Core 8.0 with SQLite and Startup Database Initialization",
+      "Added Microsoft.EntityFrameworkCore.Sqlite and Microsoft.EntityFrameworkCore.Design (8.0.0) to TodoApp.Api, configured TodoDbContext with assembly-scanned TodoConfiguration, bound PersistenceOptions (defaulting DefaultConnection to Data Source=todoapp.db and AutoMigrate to true), provided TodoDbContextFactory for design-time migrations, and wired AddPersistence and InitializeDatabase into Program.cs.",
       "Documented"
     ]
   ]
