@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 26,
+  "revision": 27,
   "projects": [
     {
       "id": "factory",
@@ -4634,6 +4634,11 @@
       "group": "Management"
     },
     {
+      "id": "production",
+      "label": "Production overview",
+      "group": "Management"
+    },
+    {
       "id": "decisions",
       "label": "Decision records",
       "group": "Management"
@@ -4655,6 +4660,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 27,
+      "title": "Integrate production deployment knowledge & context packs",
+      "description": "Added per-project production.json context packs, production summary fields in INDEX.json, PROJECTS.json and operations.json, consolidated latest/environment deployment snapshots, dual development+production retrieval rules in AI discovery docs, and the Atlas Production overview.",
+      "source": "420ea6b6ea50f90ec75bfe81bb02d13b963d6eef"
+    },
     {
       "revision": 26,
       "title": "PR #23 (TODOAPP-999): Fix Angular frontend production TypeScript build errors",
@@ -4815,11 +4826,11 @@
   "protocol": [
     {
       "title": "Read",
-      "description": "Resolve the canonical project ID; read current registry, knowledge revision, source commit and relevant sections. Verify source HEAD if the question depends on current behavior."
+      "description": "Resolve the canonical project ID; read current registry, knowledge revision, source commit and relevant sections. For project status questions, retrieve both development and production knowledge (INDEX.json, operations.json, production.json). Verify source HEAD if the question depends on current behavior."
     },
     {
       "title": "Discuss",
-      "description": "Answer product and technical questions using cited evidence; label implementation, design, experimental, unknown and runtime verification separately."
+      "description": "Answer product, technical, and status questions using cited evidence; explicitly separate latest merged source, deployed commit, implemented vs deployed tickets, and historically observed runtime health (isLiveCheck: false; never claim current live health solely from historical deployment success)."
     },
     {
       "title": "Propose",
