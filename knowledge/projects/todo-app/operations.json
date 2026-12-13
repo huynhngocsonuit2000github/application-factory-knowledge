@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 36,
+  "revision": 37,
   "visibility": "public",
-  "sourceCommit": "5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced",
+  "sourceCommit": "d3f4644ba6edd6f980506a2f679944ba20e08693",
   "quality": [
     {
       "id": "verification-coverage",
@@ -486,6 +486,30 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced/frontend/src/app/core/services/todo-mock.service.spec.ts"
         }
       ]
+    },
+    {
+      "id": "categories-tags-verification",
+      "title": "Categories, Tags & Migration Test Coverage",
+      "summary": "Adds controller and migration test coverage and tightens ModelState error assertions in contract validation tests.",
+      "items": [
+        "CategoriesAndTagsControllerTests adds 266 lines of controller tests using an in-memory SQLite TodoDbContext.",
+        "TodoPersistenceTests verifies migration 20261213120500_AddCategoriesAndTags is applied cleanly with zero pending migrations.",
+        "TodoContractValidationTests updates UtcDateTimeModelBinder assertions to check ModelState.ErrorCount == 0."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Contracts/TodoContractValidationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/d3f4644ba6edd6f980506a2f679944ba20e08693/backend/TodoApp.Api.Tests/Contracts/TodoContractValidationTests.cs"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -573,6 +597,24 @@
       "Local-Timezone Date Keys and UTC Range Query Conversion",
       "calendar-date.utils.ts computes LocalDateKey (YYYY-MM-DD) in the user's local timezone (or an explicit UTC offset in minutes) rather than slicing UTC ISO strings, and translates local calendar boundaries into UTC deadlineFrom/deadlineTo bounds when querying GET /api/todos.",
       "Documented"
+    ],
+    [
+      "D-28-1",
+      "SetNull Foreign Key for Todo.CategoryId",
+      "Configured Todo.CategoryId as an optional foreign key with DeleteBehavior.SetNull so deleting a category clears the assignment without deleting associated Todo items.",
+      "Documented"
+    ],
+    [
+      "D-28-2",
+      "Explicit TodoTag Join Entity for Many-to-Many Tag Assignments",
+      "Modeled Todo-to-Tag relationships through a dedicated TodoTag join entity and TodoTags table with composite key { TodoId, TagId }.",
+      "Documented"
+    ],
+    [
+      "D-28-3",
+      "Defer Configuration Lookups Inside Options and CORS Callbacks",
+      "Moved AllowedOrigins and connection string resolution inside AddCors policy setup and PostConfigure<PersistenceOptions> callbacks in DependencyInjection and PersistenceExtensions.",
+      "Documented"
     ]
   ],
   "production": {
@@ -581,15 +623,15 @@
     "mode": "docker-compose",
     "version": "ced30d8d65d94b2aaad0c22e90446cdf",
     "deployedCommitSha": "0985e669a8582154b2a2a2680c63f6910e7a61dd",
-    "latestMergedCommit": "5103b5edfbc0fd33fa59d5c1fcaaf851ca6bbced",
+    "latestMergedCommit": "d3f4644ba6edd6f980506a2f679944ba20e08693",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-13T12:45:21.5090000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-13T12:45:21.5090000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 24,
-    "implementedPendingDeployCount": 0,
+    "implementedPendingDeployCount": 1,
     "applicationUrl": "http://127.0.0.1:49784/",
     "snapshotPath": "docs/deployments/todo-app/latest.json",
     "productionPack": "knowledge/projects/todo-app/production.json"
