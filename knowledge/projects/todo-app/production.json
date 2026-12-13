@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 29,
+  "revision": 30,
   "visibility": "public",
   "sourceCommit": "91c91a17860480f50079e8218e8e0cf36687c484",
-  "updatedAt": "2026-12-13T11:28:35Z",
+  "updatedAt": "2026-12-13T12:18:26Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/todo-app",
     "branch": "main",
@@ -73,6 +73,7 @@
       "TODOAPP-19",
       "TODOAPP-2",
       "TODOAPP-20",
+      "TODOAPP-21",
       "TODOAPP-3",
       "TODOAPP-4",
       "TODOAPP-5",
@@ -80,8 +81,7 @@
       "TODOAPP-7",
       "TODOAPP-8",
       "TODOAPP-9",
-      "TODOAPP-999",
-      "TODOAPP-21"
+      "TODOAPP-999"
     ]
   },
   "deployedTickets": {

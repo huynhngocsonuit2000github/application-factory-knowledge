@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
   "projectId": "todo-app",
-  "updatedAt": "2026-12-13T11:28:35Z",
+  "updatedAt": "2026-12-13T12:18:26Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/todo-app",
     "branch": "main",
-    "commit": "420ea6b6ea50f90ec75bfe81bb02d13b963d6eef",
-    "version": "sync-20261213-r26",
-    "status": "Merged implementation verified via PR #23; knowledge synchronized."
+    "commit": "91c91a17860480f50079e8218e8e0cf36687c484",
+    "version": "sync-20261213-r29",
+    "status": "Merged implementation verified via PR #27; knowledge synchronized."
   },
   "deployedVersion": {
     "mode": "docker-compose",
@@ -17,12 +17,12 @@
     "deployedAt": "2026-12-13T10:58:41.8900000+00:00",
     "applicationUrl": "http://127.0.0.1:49784/",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage"
   },
   "sourceCommitMatchesDeployed": false,
-  "includesLatestMergedSource": true,
+  "includesLatestMergedSource": false,
   "lastDeploymentOutcome": {
     "status": "Running",
     "mode": "docker-compose",
@@ -69,6 +69,7 @@
       "TODOAPP-19",
       "TODOAPP-2",
       "TODOAPP-20",
+      "TODOAPP-21",
       "TODOAPP-3",
       "TODOAPP-4",
       "TODOAPP-5",
@@ -101,7 +102,9 @@
       "TODOAPP-9",
       "TODOAPP-999"
     ],
-    "implementedPendingDeployTickets": []
+    "implementedPendingDeployTickets": [
+      "TODOAPP-21"
+    ]
   },
   "environments": {
     "production": {
