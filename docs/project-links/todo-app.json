@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "todo-app",
+  "revision": 1,
+  "status": "onboarded",
+  "updatedAt": "2026-12-13T02:55:51Z",
+  "source": {
+    "url": "https://github.com/huynhngocsonuit2000github/todo-app",
+    "branch": "main"
+  },
+  "jira": {
+    "url": "https://huynhngocsonuit2000.atlassian.net/browse/TODOAPP"
+  },
+  "executionEligible": false
+}
