@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 43,
+  "revision": 44,
   "visibility": "public",
-  "sourceCommit": "85971c5b50a80855206300ea2756b4d08bb9fe35",
+  "sourceCommit": "bcb4c16b02509efa24d9d4e716a86803320903f7",
   "features": [
     {
       "id": "todo-read-apis",
@@ -339,6 +339,26 @@
         "Statistics remain consistent after workflow status transitions."
       ],
       "verification": "Verified via merged PR #30 (TodoStatusEndpointsTests, TodoPersistenceTests, ContractSpecificationAlignmentTests, todo.models.spec.ts, app.component.spec.ts, and kanban-shell.component.spec.ts)"
+    },
+    {
+      "id": "task-064",
+      "name": "AUTH-001 — Authentication & Session Management",
+      "description": "Review fixes for [TASK-064] AUTH-001 — Authentication & Session Management (Files: backend/TodoApp.Api.Tests/ApiStartupTests.cs, backend/TodoApp.Api.Tests/AuthIntegrationTests.cs, backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs, backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs, backend/TodoApp.Api.Tests/Controllers/DeleteTodoControllerTests.cs)",
+      "status": "source-documented",
+      "moduleIds": [
+        "automated-tests",
+        "core-application",
+        "backend-api",
+        "data-persistence",
+        "frontend-ui"
+      ],
+      "rules": [
+        "Valid accounts can register and log in; invalid credentials and duplicate accounts are rejected safely.",
+        "Remember Me restores a session only within its permitted lifetime; refresh rotates tokens and logout revokes the refresh session.",
+        "Unauthenticated users cannot enter protected workspace routes; expired or invalid tokens are rejected.",
+        "Auth endpoints are rate limited and do not leak credentials or tokens."
+      ],
+      "verification": "Merged PR #31 @ bcb4c16b0250"
     }
   ],
   "journeys": [
@@ -638,6 +658,32 @@
         {
           "label": "frontend/src/app/features/kanban/pages/kanban-shell/kanban-shell.component.html",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/frontend/src/app/features/kanban/pages/kanban-shell/kanban-shell.component.html"
+        }
+      ]
+    },
+    {
+      "id": "ux-task-064",
+      "title": "AUTH-001 — Authentication & Session Management UI flow",
+      "summary": "Review fixes for [TASK-064] AUTH-001 — Authentication & Session Management",
+      "items": [
+        "UI components updated: frontend/src/app/app.component.css, frontend/src/app/app.component.html, frontend/src/app/app.component.spec.ts, frontend/src/app/app.component.ts, frontend/src/app/app.config.ts, frontend/src/app/app.routes.ts (PR #31)."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/app.component.css",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/frontend/src/app/app.component.css"
+        },
+        {
+          "label": "frontend/src/app/app.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/frontend/src/app/app.component.html"
+        },
+        {
+          "label": "frontend/src/app/app.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/frontend/src/app/app.component.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/app.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/frontend/src/app/app.component.ts"
         }
       ]
     }
