@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 45,
+  "revision": 46,
   "visibility": "public",
   "sourceCommit": "bcb4c16b02509efa24d9d4e716a86803320903f7",
   "quality": [
@@ -693,7 +693,7 @@
     "lastObservedAt": "2026-12-13T14:47:31.9140000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 26,
-    "implementedPendingDeployCount": 0,
+    "implementedPendingDeployCount": 1,
     "applicationUrl": "http://127.0.0.1:49784/",
     "snapshotPath": "docs/deployments/todo-app/latest.json",
     "productionPack": "knowledge/projects/todo-app/production.json"

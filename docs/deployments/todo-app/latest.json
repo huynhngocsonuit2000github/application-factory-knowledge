@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "projectId": "todo-app",
-  "updatedAt": "2026-12-15T14:35:53Z",
+  "updatedAt": "2026-12-15T14:37:00Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/todo-app",
     "branch": "main",
@@ -74,6 +74,7 @@
       "TODOAPP-23",
       "TODOAPP-24",
       "TODOAPP-25",
+      "TODOAPP-26",
       "TODOAPP-3",
       "TODOAPP-4",
       "TODOAPP-5",
@@ -111,7 +112,9 @@
       "TODOAPP-9",
       "TODOAPP-999"
     ],
-    "implementedPendingDeployTickets": []
+    "implementedPendingDeployTickets": [
+      "TODOAPP-26"
+    ]
   },
   "environments": {
     "production": {
