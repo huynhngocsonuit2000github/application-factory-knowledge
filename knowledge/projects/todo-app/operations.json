@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 43,
+  "revision": 44,
   "visibility": "public",
-  "sourceCommit": "85971c5b50a80855206300ea2756b4d08bb9fe35",
+  "sourceCommit": "bcb4c16b02509efa24d9d4e716a86803320903f7",
   "quality": [
     {
       "id": "verification-coverage",
@@ -540,6 +540,32 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
         }
       ]
+    },
+    {
+      "id": "quality-task-064",
+      "title": "AUTH-001 — Authentication & Session Management automated tests",
+      "summary": "Tests merged in PR #31.",
+      "items": [
+        "Verified tests added/updated in backend/TodoApp.Api.Tests/ApiStartupTests.cs, backend/TodoApp.Api.Tests/AuthIntegrationTests.cs, backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs, backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs, backend/TodoApp.Api.Tests/Controllers/DeleteTodoControllerTests.cs, backend/TodoApp.Api.Tests/Controllers/TodosReadControllerTests.cs."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api.Tests/ApiStartupTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api.Tests/ApiStartupTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/AuthIntegrationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api.Tests/AuthIntegrationTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -659,15 +685,15 @@
     "mode": "docker-compose",
     "version": "9e247e01b1a74e03b412e680572f5bec",
     "deployedCommitSha": "85971c5b50a80855206300ea2756b4d08bb9fe35",
-    "latestMergedCommit": "85971c5b50a80855206300ea2756b4d08bb9fe35",
-    "sourceCommitMatchesDeployed": true,
-    "includesLatestMergedSource": true,
+    "latestMergedCommit": "bcb4c16b02509efa24d9d4e716a86803320903f7",
+    "sourceCommitMatchesDeployed": false,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-13T14:47:31.9140000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-13T14:47:31.9140000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 26,
-    "implementedPendingDeployCount": 0,
+    "implementedPendingDeployCount": 1,
     "applicationUrl": "http://127.0.0.1:49784/",
     "snapshotPath": "docs/deployments/todo-app/latest.json",
     "productionPack": "knowledge/projects/todo-app/production.json"
