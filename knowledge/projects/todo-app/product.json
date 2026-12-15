@@ -1,20 +1,22 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 46,
+  "revision": 47,
   "visibility": "public",
-  "sourceCommit": "bcb4c16b02509efa24d9d4e716a86803320903f7",
+  "sourceCommit": "9b35e94d7eea294a35269551dcf6c06e2bea39d4",
   "features": [
     {
       "id": "todo-read-apis",
       "name": "Todo Read APIs",
-      "description": "Updated TodoQueryParameters with optional CategoryId and TagId query parameters constrained to positive integers (>= MinId) for filtering Todos by assigned category or tag.",
+      "description": "Updated TodosController.GetAll to require an authenticated user via TryGetAuthenticatedUserId (returning 401 Unauthorized ApiErrorResponse when unauthenticated) and scope persisted todo queries and filters to items owned by the authenticated user.",
       "status": "source-documented",
       "moduleIds": [
         "todoapp-api",
         "todoapp-api-tests",
         "todo-read-service",
-        "todo-api-contracts-and-mutations"
+        "todo-api-contracts-and-mutations",
+        "workspace-api-controllers",
+        "auth-claims-helper"
       ],
       "rules": [
         "Persisted todo records returned by GET /api/todos are ordered by CreatedAt descending, then Id descending.",
@@ -23,14 +25,16 @@
         "Search trims whitespace and matches titles case-insensitively when query.Search is non-whitespace.",
         "Title search and status filtering work both independently and together.",
         "Queries with deadline=hasDeadline exclude todo items where Deadline is null.",
-        "CategoryId and TagId query filters must be positive integers when supplied."
+        "CategoryId and TagId query filters must be positive integers when supplied.",
+        "User A cannot view or infer User B todo items through read APIs or filters.",
+        "Unauthenticated requests to workspace read APIs are rejected with 401 Unauthorized."
       ],
-      "verification": "Verified via merged PR #28"
+      "verification": "Verified via PR #33 merged diff, TodosReadControllerTests, and WorkspaceIsolationIntegrationTests"
     },
     {
       "id": "todo-create-api",
       "name": "Todo Create API",
-      "description": "Updated POST /api/todos in CreateTodoController to accept optional TodoStatus on CreateTodoRequest (defaulting to Todo) and initialize IsCompleted from status == TodoStatus.Done.",
+      "description": "Updated POST /api/todos in CreateTodoController.CreateAsync to require an authenticated user via TryGetAuthenticatedUserId and scope created todo items to the authenticated owner.",
       "status": "source-documented",
       "moduleIds": [
         "todoapp-api",
@@ -38,85 +42,100 @@
         "todo-api-contracts-and-mutations",
         "todo-persistence-and-migrations",
         "todo-create-api",
-        "todo-contracts"
+        "todo-contracts",
+        "workspace-api-controllers",
+        "auth-claims-helper"
       ],
       "rules": [
         "Valid Todo items are persisted.",
         "Empty titles are rejected by title validation.",
         "Supports an optional UTC deadline.",
         "When CategoryId is provided on Todo creation, it must reference an existing record in Categories.",
-        "Created Todos default to TodoStatus.Todo when status is omitted and set IsCompleted to true when created with TodoStatus.Done."
+        "Created Todos default to TodoStatus.Todo when status is omitted and set IsCompleted to true when created with TodoStatus.Done.",
+        "Todo creation requires an authenticated owner and rejects unauthenticated requests."
       ],
-      "verification": "Verified via merged PR #30"
+      "verification": "Verified via PR #33 merged diff and WorkspaceIsolationIntegrationTests"
     },
     {
       "id": "todo-statistics-api",
       "name": "Todo Statistics API",
-      "description": "REST endpoint for retrieving aggregate statistics for persisted todo items via GET /api/todos/statistics, returning global total, completed, remaining, and deadline-based counts as TodoStatisticsDto backed by EF Core persistence.",
+      "description": "Updated GET /api/todos/statistics in TodoStatisticsController to require an authenticated user (returning 401 Unauthorized ApiErrorResponse when unauthenticated) and return owner-scoped total, completed, remaining, and deadline-based counts.",
       "status": "source-documented",
       "moduleIds": [
         "todoapp-api",
-        "todoapp-api-tests"
+        "todoapp-api-tests",
+        "workspace-api-controllers",
+        "auth-claims-helper"
       ],
       "rules": [
-        "Counts match persisted records."
+        "Counts match persisted records.",
+        "Statistics reflect only the signed-in user's tasks; User A cannot infer User B counts through statistics."
       ],
-      "verification": "Verified via merged PR #6 (TODOAPP-10 / TASK-016) and TodoStatisticsControllerTests."
+      "verification": "Verified via PR #33 merged diff, TodoStatisticsControllerTests, and WorkspaceIsolationIntegrationTests"
     },
     {
       "id": "todo-update-api",
       "name": "Todo Update API",
-      "description": "Updated PUT /api/todos/{id} in UpdateTodoController to optionally apply TodoStatus when supplied on UpdateTodoRequest and synchronize IsCompleted to status == TodoStatus.Done.",
+      "description": "Updated PUT /api/todos/{id} in UpdateTodoController.Update to require an authenticated user via TryGetAuthenticatedUserId and restrict target todo lookup by both id and UserId.",
       "status": "source-documented",
       "moduleIds": [
         "todoapp-api",
         "todo-api-contracts-and-mutations",
         "todo-persistence-and-migrations",
         "todo-update-api",
-        "todo-contracts"
+        "todo-contracts",
+        "workspace-api-controllers",
+        "auth-claims-helper"
       ],
       "rules": [
         "PUT /api/todos/{id} updates a Todo item's editable metadata (Title, Description, and Deadline).",
         "PUT /api/todos/{id} preserves the Todo item's completion status and creation timestamp.",
         "When CategoryId is provided on Todo update, it must reference an existing record in Categories or a validation error on categoryId is returned.",
-        "When UpdateTodoRequest includes Status, PUT /api/todos/{id} updates Status and sets IsCompleted = (Status == TodoStatus.Done)."
+        "When UpdateTodoRequest includes Status, PUT /api/todos/{id} updates Status and sets IsCompleted = (Status == TodoStatus.Done).",
+        "User A cannot modify or link User B todos via update endpoints."
       ],
-      "verification": "Verified via merged PR #30"
+      "verification": "Verified via PR #33 merged diff, UpdateTodoControllerTests, and WorkspaceIsolationIntegrationTests"
     },
     {
       "id": "todo-completion-api",
       "name": "Todo Completion API",
-      "description": "Extended TodoCompletionController and ITodoCompletionService with PATCH /api/todos/{id}/status to set TodoStatus (todo, inProgress, done) and synchronize IsCompleted, while updating PATCH /api/todos/{id}/completion so completion updates synchronize Status (setting Done when completed, and reverting Done to To Do when reopened).",
+      "description": "Updated PATCH /api/todos/{id}/completion in TodoCompletionController.UpdateCompletion to require an authenticated user via TryGetAuthenticatedUserId and pass the authenticated userId to ITodoCompletionService.UpdateCompletionAsync.",
       "status": "source-documented",
       "moduleIds": [
         "todoapp-api",
         "todoapp-api-tests",
         "todo-completion-api",
-        "todo-contracts"
+        "todo-contracts",
+        "workspace-api-controllers",
+        "auth-claims-helper"
       ],
       "rules": [
         "Complete and reopen operations persist via EF Core (TodoDbContext).",
         "Explicitly sets isCompleted on the specified todo item without modifying other fields.",
         "ITodoCompletionService.UpdateCompletionAsync returns null when id is less than TodoContractConstants.MinId or no matching todo exists.",
         "Setting Status to Done sets IsCompleted to true; setting Status to Todo or InProgress sets IsCompleted to false.",
-        "Setting IsCompleted to true via PATCH /api/todos/{id}/completion sets Status to Done; setting IsCompleted to false resets Status from Done to To Do while preserving non-Done statuses."
+        "Setting IsCompleted to true via PATCH /api/todos/{id}/completion sets Status to Done; setting IsCompleted to false resets Status from Done to To Do while preserving non-Done statuses.",
+        "User A cannot complete or reopen User B todos."
       ],
-      "verification": "Verified via merged PR #30 (TodoStatusEndpointsTests)"
+      "verification": "Verified via PR #33 merged diff, TodoCompletionEndpointsTests, and WorkspaceIsolationIntegrationTests"
     },
     {
       "id": "todo-delete-api",
       "name": "Todo Delete API",
-      "description": "REST endpoint for permanently deleting an existing Todo item via DELETE /api/todos/{id}, backed by EF Core TodoDbContext persistence so deleted records no longer exist.",
+      "description": "Updated DELETE /api/todos/{id} in DeleteTodoController.Delete to require an authenticated user via TryGetAuthenticatedUserId and restrict deletion lookup to items matching both id and UserId.",
       "status": "source-documented",
       "moduleIds": [
         "todoapp-api",
-        "todoapp-api-tests"
+        "todoapp-api-tests",
+        "workspace-api-controllers",
+        "auth-claims-helper"
       ],
       "rules": [
         "Permanently deletes an existing Todo item identified by route ID so deleted records no longer exist.",
-        "Applies route ID validation via TodoValidationProblemFilter and returns 404 responses when applicable."
+        "Applies route ID validation via TodoValidationProblemFilter and returns 404 responses when applicable.",
+        "User A cannot delete User B todos."
       ],
-      "verification": "Verified via merged PR #10 (DeleteTodoControllerTests integration tests)"
+      "verification": "Verified via PR #33 merged diff, DeleteTodoControllerTests, and WorkspaceIsolationIntegrationTests"
     },
     {
       "id": "angular-application-shell",
@@ -359,6 +378,25 @@
         "Auth endpoints are rate limited and do not leak credentials or tokens."
       ],
       "verification": "Merged PR #31 @ bcb4c16b0250"
+    },
+    {
+      "id": "private-workspace-and-data-migration",
+      "name": "Private Workspace & Data Migration",
+      "description": "Scoped all workspace entities (Todos, Categories, Tags) to an authenticated ApplicationUser via UserId foreign keys, enforced parent ownership for Subtasks and TodoTags, required authentication across CategoriesController, TagsController, and SubtasksController, and added migration 20261215140000_AddWorkspaceOwnership to retain pre-ownership SQLite data linked only to an explicitly designated owner.",
+      "status": "source-documented",
+      "moduleIds": [
+        "auth-claims-helper",
+        "workspace-api-controllers",
+        "workspace-domain-entities",
+        "workspace-ownership-migration-and-tests"
+      ],
+      "rules": [
+        "User A cannot view, modify, delete, complete, link, or infer User B data through any API, filter, relation, statistics, or workspace view.",
+        "New accounts start with empty private workspaces; List, Kanban, Calendar, and Statistics reflect only the signed-in user.",
+        "Existing pre-ownership SQLite data is retained intact and linked only to an explicitly designated owner without exposing data to other users.",
+        "Logout or account switching does not reveal previous user state; unauthenticated workspace APIs reject access."
+      ],
+      "verification": "Verified via PR #33 merged diff, WorkspaceIsolationIntegrationTests, and WorkspaceOwnershipMigrationTests"
     }
   ],
   "journeys": [
@@ -684,6 +722,27 @@
         {
           "label": "frontend/src/app/app.component.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/frontend/src/app/app.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "private-workspace-isolation-and-session-boundaries",
+      "title": "Private Workspace Isolation & Session Boundaries",
+      "summary": "Each authenticated account operates in an isolated private workspace across views, relations, and session transitions.",
+      "items": [
+        "New accounts start with empty private workspaces.",
+        "List, Kanban, Calendar, and Statistics consistently reflect only the signed-in user.",
+        "User A cannot view, modify, delete, complete, link, or infer User B data through any API, filter, relation, statistics, or workspace view.",
+        "Logout or account switching does not reveal previous user state, and unauthenticated workspace APIs reject access."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/README.md"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/WorkspaceIsolationIntegrationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api.Tests/WorkspaceIsolationIntegrationTests.cs"
         }
       ]
     }

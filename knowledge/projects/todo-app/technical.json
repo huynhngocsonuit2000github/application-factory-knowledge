@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 46,
+  "revision": 47,
   "visibility": "public",
-  "sourceCommit": "bcb4c16b02509efa24d9d4e716a86803320903f7",
+  "sourceCommit": "9b35e94d7eea294a35269551dcf6c06e2bea39d4",
   "modules": [
     {
       "id": "todoapp-api",
@@ -996,6 +996,120 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/85971c5b50a80855206300ea2756b4d08bb9fe35/frontend/src/app/features/kanban/pages/kanban-shell/kanban-shell.component.spec.ts"
         }
       ]
+    },
+    {
+      "id": "auth-claims-helper",
+      "name": "ClaimsPrincipalExtensions",
+      "description": "Extracts the authenticated user's ID from validated claims (requiring Identity.IsAuthenticated == true and reading ClaimTypes.NameIdentifier with fallback to JwtRegisteredClaimNames.Sub) and provides ControllerBase.TryGetAuthenticatedUserId.",
+      "evidence": "Merged PR #33",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Configuration/ClaimsPrincipalExtensions.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Configuration/ClaimsPrincipalExtensions.cs"
+        }
+      ]
+    },
+    {
+      "id": "workspace-api-controllers",
+      "name": "Owner-Scoped Workspace Controllers",
+      "description": "Enforces authenticated user ownership checks via TryGetAuthenticatedUserId and UserId scoping across TodosController, CreateTodoController, UpdateTodoController, DeleteTodoController, TodoCompletionController, TodoStatisticsController, CategoriesController, TagsController, and SubtasksController.",
+      "evidence": "Merged PR #33",
+      "status": "source-documented",
+      "dependsOn": [
+        "auth-claims-helper",
+        "workspace-domain-entities"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Controllers/TodosController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Controllers/TodosController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Controllers/CreateTodoController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Controllers/CreateTodoController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Controllers/UpdateTodoController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Controllers/UpdateTodoController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Controllers/DeleteTodoController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Controllers/DeleteTodoController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Controllers/TodoCompletionController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Controllers/TodoCompletionController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Controllers/TodoStatisticsController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Controllers/TodoStatisticsController.cs"
+        }
+      ]
+    },
+    {
+      "id": "workspace-domain-entities",
+      "name": "Workspace Ownership Entities",
+      "description": "Defines ownership relationships on ApplicationUser (Todos, Categories, Tags collections) and UserId/User navigation properties on workspace entities including Category.",
+      "evidence": "Merged PR #33",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Entities/ApplicationUser.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Entities/ApplicationUser.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Entities/Category.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Entities/Category.cs"
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/README.md"
+        }
+      ]
+    },
+    {
+      "id": "workspace-ownership-migration-and-tests",
+      "name": "Workspace Ownership Migration & Isolation Tests",
+      "description": "Documents and verifies pre-ownership SQLite migration (20261215140000_AddWorkspaceOwnership) with fail-closed safety, backup, and rollback/recovery tests alongside two-user end-to-end workspace isolation and owner-scoped controller/persistence tests.",
+      "evidence": "Merged PR #33",
+      "status": "source-documented",
+      "dependsOn": [
+        "workspace-api-controllers",
+        "workspace-domain-entities"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/README.md"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/WorkspaceIsolationIntegrationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api.Tests/WorkspaceIsolationIntegrationTests.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/Persistence/WorkspaceOwnershipMigrationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api.Tests/Persistence/WorkspaceOwnershipMigrationTests.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/TestAuthHelper.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api.Tests/TestAuthHelper.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs"
+        }
+      ]
     }
   ],
   "interfaces": [
@@ -1588,6 +1702,35 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api.Tests/Controllers/UpdateTodoControllerTests.cs"
         }
       ]
+    },
+    {
+      "id": "owner-scoped-workspace-apis",
+      "title": "Owner-Scoped Workspace APIs",
+      "summary": "All workspace REST controllers derive the authenticated user ID from validated claims and reject unauthenticated access.",
+      "items": [
+        "ClaimsPrincipalExtensions.TryGetAuthenticatedUserId validates authenticated user identity and resolves UserId from ClaimTypes.NameIdentifier or JwtRegisteredClaimNames.Sub.",
+        "TodosController, CreateTodoController, UpdateTodoController, DeleteTodoController, TodoCompletionController, TodoStatisticsController, CategoriesController, TagsController, and SubtasksController all guard actions with TryGetAuthenticatedUserId.",
+        "TodosController and TodoStatisticsController explicitly document 401 Unauthorized ApiErrorResponse responses; CategoriesController and TagsController filter queries with Where(entity => entity.UserId == userId).",
+        "SubtasksController passes the authenticated userId into ISubtaskService operations, and UpdateTodoController and DeleteTodoController filter todo lookups by both Id and UserId."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Configuration/ClaimsPrincipalExtensions.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Configuration/ClaimsPrincipalExtensions.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Controllers/TodosController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Controllers/TodosController.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Controllers/CreateTodoController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Controllers/CreateTodoController.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Controllers/UpdateTodoController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Controllers/UpdateTodoController.cs"
+        }
+      ]
     }
   ],
   "data": [
@@ -1808,6 +1951,35 @@
         {
           "label": "backend/TodoApp.Api/Persistence/TodoDbContext.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Persistence/TodoDbContext.cs"
+        }
+      ]
+    },
+    {
+      "id": "workspace-ownership-schema-and-migration",
+      "title": "Workspace Ownership Schema & Legacy SQLite Migration",
+      "summary": "Workspace entities are foreign-keyed to ApplicationUser, with migration 20261215140000_AddWorkspaceOwnership preserving legacy SQLite rows under explicit owner assignment.",
+      "items": [
+        "ApplicationUser defines navigation collections for Todos, Categories, and Tags.",
+        "Todos, Categories, and Tags are owned by an authenticated ApplicationUser via a UserId foreign key, and Subtasks and TodoTags enforce parent ownership.",
+        "TodoPersistenceTests verifies application of migration 20261215140000_AddWorkspaceOwnership.",
+        "WorkspaceOwnershipMigrationTests verifies migration, fail-closed safety, backup, and rollback/recovery when migrating legacy pre-ownership SQLite data to an explicitly designated verified owner."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/README.md"
+        },
+        {
+          "label": "backend/TodoApp.Api/Entities/ApplicationUser.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Entities/ApplicationUser.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Entities/Category.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Entities/Category.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
         }
       ]
     }
