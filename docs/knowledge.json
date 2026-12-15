@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 50,
+  "revision": 51,
   "projects": [
     {
       "id": "factory",
@@ -5342,7 +5342,7 @@
         "revision": 50
       },
       "production": {
-        "updatedAt": "2026-12-15T14:55:23Z",
+        "updatedAt": "2026-12-15T15:10:50Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -5408,6 +5408,7 @@
             "TODOAPP-25",
             "TODOAPP-26",
             "TODOAPP-27",
+            "TODOAPP-28",
             "TODOAPP-3",
             "TODOAPP-4",
             "TODOAPP-5",
@@ -5415,8 +5416,7 @@
             "TODOAPP-7",
             "TODOAPP-8",
             "TODOAPP-9",
-            "TODOAPP-999",
-            "TODOAPP-28"
+            "TODOAPP-999"
           ],
           "deployedTickets": [
             "TODOAPP-1",
@@ -7001,6 +7001,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 51,
+      "title": "todo-app: Production docker-compose Running (85971c5b)",
+      "description": "Reconciled deployment snapshot for todo-app (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 26.",
+      "source": "85971c5b50a80855206300ea2756b4d08bb9fe35"
+    },
     {
       "revision": 50,
       "title": "PR #32: User Profile & Account Security (AUTH-003)",
