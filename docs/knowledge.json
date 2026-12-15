@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 44,
+  "revision": 45,
   "projects": [
     {
       "id": "factory",
@@ -4835,7 +4835,7 @@
         "revision": 44
       },
       "production": {
-        "updatedAt": "2026-12-13T14:48:38Z",
+        "updatedAt": "2026-12-15T14:35:53Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -4843,7 +4843,7 @@
           "deployedCommitSha": "85971c5b50a80855206300ea2756b4d08bb9fe35",
           "deployedAt": "2026-12-13T14:47:31.9140000+00:00",
           "applicationUrl": "http://127.0.0.1:49784/",
-          "sourceCommitMatchesDeployed": true,
+          "sourceCommitMatchesDeployed": false,
           "includesLatestMergedSource": false,
           "architecture": "Docker Compose application with an isolated project network",
           "infrastructure": "Local Docker host and project-managed storage"
@@ -4906,8 +4906,7 @@
             "TODOAPP-7",
             "TODOAPP-8",
             "TODOAPP-9",
-            "TODOAPP-999",
-            "TODOAPP-26"
+            "TODOAPP-999"
           ],
           "deployedTickets": [
             "TODOAPP-1",
@@ -4937,9 +4936,7 @@
             "TODOAPP-9",
             "TODOAPP-999"
           ],
-          "implementedPendingDeployTickets": [
-            "TODOAPP-26"
-          ]
+          "implementedPendingDeployTickets": []
         },
         "environments": {
           "production": {
@@ -6490,6 +6487,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 45,
+      "title": "todo-app: Production docker-compose Running (85971c5b)",
+      "description": "Reconciled deployment snapshot for todo-app (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 26.",
+      "source": "85971c5b50a80855206300ea2756b4d08bb9fe35"
+    },
     {
       "revision": 44,
       "title": "Todo App: AUTH-001 — Authentication & Session Management",

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 44,
+  "revision": 45,
   "visibility": "public",
   "sourceCommit": "bcb4c16b02509efa24d9d4e716a86803320903f7",
-  "updatedAt": "2026-12-13T14:48:38Z",
+  "updatedAt": "2026-12-15T14:35:53Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/todo-app",
     "branch": "main",
@@ -19,7 +19,7 @@
     "deployedCommitSha": "85971c5b50a80855206300ea2756b4d08bb9fe35",
     "deployedAt": "2026-12-13T14:47:31.9140000+00:00",
     "applicationUrl": "http://127.0.0.1:49784/",
-    "sourceCommitMatchesDeployed": true,
+    "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage"
@@ -58,7 +58,7 @@
     ]
   },
   "implementedTickets": {
-    "count": 27,
+    "count": 26,
     "tickets": [
       "TODOAPP-1",
       "TODOAPP-10",
@@ -85,8 +85,7 @@
       "TODOAPP-7",
       "TODOAPP-8",
       "TODOAPP-9",
-      "TODOAPP-999",
-      "TODOAPP-26"
+      "TODOAPP-999"
     ]
   },
   "deployedTickets": {
@@ -120,9 +119,7 @@
       "TODOAPP-999"
     ]
   },
-  "implementedPendingDeployTickets": [
-    "TODOAPP-26"
-  ],
+  "implementedPendingDeployTickets": [],
   "environments": {
     "production": {
       "environment": "production",

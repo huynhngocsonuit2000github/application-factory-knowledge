@@ -9,7 +9,7 @@
       "source": "huynhngocsonuit2000github/application-factory-knowledge",
       "branch": "main",
       "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
-      "knowledgeRevision": 44,
+      "knowledgeRevision": 45,
       "projection": "docs/knowledge.json",
       "executionEnabled": false,
       "contextIndex": "knowledge/projects/application-factory/INDEX.json"
@@ -20,7 +20,7 @@
       "source": "huynhngocsonuit2000github/entertainment",
       "branch": "main",
       "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
-      "knowledgeRevision": 44,
+      "knowledgeRevision": 45,
       "projection": "docs/knowledge.json",
       "executionEnabled": false,
       "contextIndex": "knowledge/projects/entertainment/INDEX.json"
@@ -31,7 +31,7 @@
       "source": "huynhngocsonuit2000github/todo-app",
       "branch": "main",
       "sourceCommit": "bcb4c16b02509efa24d9d4e716a86803320903f7",
-      "knowledgeRevision": 44,
+      "knowledgeRevision": 45,
       "projection": "docs/knowledge.json",
       "executionEnabled": false,
       "contextIndex": "knowledge/projects/todo-app/INDEX.json",
@@ -49,7 +49,7 @@
         "lastObservedAt": "2026-12-13T14:47:31.9140000+00:00",
         "isLiveCheck": false,
         "deployedFeaturesCount": 26,
-        "implementedPendingDeployCount": 1,
+        "implementedPendingDeployCount": 0,
         "applicationUrl": "http://127.0.0.1:49784/",
         "snapshotPath": "docs/deployments/todo-app/latest.json",
         "productionPack": "knowledge/projects/todo-app/production.json"
