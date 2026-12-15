@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 49,
+  "revision": 50,
   "visibility": "public",
-  "sourceCommit": "9b35e94d7eea294a35269551dcf6c06e2bea39d4",
+  "sourceCommit": "8da4445afdb1f23139933a86710c11cda94e7b06",
   "modules": [
     {
       "id": "todoapp-api",
@@ -1110,6 +1110,98 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs"
         }
       ]
+    },
+    {
+      "id": "account-api",
+      "name": "Account Management API",
+      "description": "Owns authenticated personal profile retrieval/updates and password-change endpoints (/api/account/me, /api/account/profile, /api/account/change-password) via [Authorize] AccountController and scoped IAccountService / AccountService backed by ASP.NET Core Identity UserManager<ApplicationUser>, TodoDbContext, and IAuthService.",
+      "evidence": "Merged PR #32",
+      "status": "source-documented",
+      "dependsOn": [
+        "auth-session-security",
+        "shared-api-contracts"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Controllers/AccountController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Controllers/AccountController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/IAccountService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Services/IAccountService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/AccountService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Services/AccountService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+        }
+      ]
+    },
+    {
+      "id": "auth-session-security",
+      "name": "Auth Session & Cookie Security",
+      "description": "Provides shared refresh and CSRF cookie handling via AuthCookieHelper across auth and account endpoints, defines SecurityStampClaimType (\"security_stamp\") in AuthService, and adds RevokeAllUserSessionsAsync and IssueSessionAsync to IAuthService / AuthService.",
+      "evidence": "Merged PR #32",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Controllers/AuthCookieHelper.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Controllers/AuthCookieHelper.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Controllers/AuthController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Controllers/AuthController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/IAuthService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Services/IAuthService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/AuthService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Services/AuthService.cs"
+        }
+      ]
+    },
+    {
+      "id": "shared-api-contracts",
+      "name": "Account & Profile API Contracts",
+      "description": "Defines OpenAPI Account tag endpoints and schemas, backend AuthDtos and TodoApiRoutes/TodoContractConstants limits, TypeScript contract types and frontend re-exports, Settings nav description update in SHELL_NAV_ITEMS, and authInterceptor protected URL scoping tests for /api/account/*.",
+      "evidence": "Merged PR #32",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "contracts/openapi.yaml",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/contracts/openapi.yaml"
+        },
+        {
+          "path": "contracts/todo-api.types.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/contracts/todo-api.types.ts"
+        },
+        {
+          "path": "contracts/README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/contracts/README.md"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/AuthDtos.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Contracts/AuthDtos.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/TodoContractConstants.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Contracts/TodoContractConstants.cs"
+        },
+        {
+          "path": "frontend/src/app/core/contracts/todo-contracts.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/frontend/src/app/core/contracts/todo-contracts.ts"
+        }
+      ]
     }
   ],
   "interfaces": [
@@ -1731,6 +1823,35 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api/Controllers/UpdateTodoController.cs"
         }
       ]
+    },
+    {
+      "id": "account-api-and-contracts",
+      "title": "Account Profile & Password Security Endpoints and Contracts",
+      "summary": "Authenticated REST endpoints, DTOs, OpenAPI definitions, and frontend contract/interceptor alignment for personal account management.",
+      "items": [
+        "Added [Authorize] AccountController under /api/account exposing GET /api/account/me (operationId getAccountProfile), PUT /api/account/profile, and POST /api/account/change-password.",
+        "Added AccountProfileDto (Id, Email, DisplayName, PhoneNumber, CreatedAtUtc, ActiveSessionCount), UpdateProfileRequest (DisplayName, Email, PhoneNumber), ChangePasswordRequest, and ChangePasswordResponse in backend contracts, OpenAPI, TypeScript contracts, and frontend todo-contracts re-exports.",
+        "Added validation constants DisplayNameMaxLength (100) and PhoneNumberMaxLength (32) in TodoContractConstants and TODO_VALIDATION_LIMITS.",
+        "Updated auth.interceptor.spec.ts to verify isProtectedApiUrl scopes the Authorization header to /api/account/me, /api/account/profile, and /api/account/change-password, and updated the Settings item description in SHELL_NAV_ITEMS."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Controllers/AccountController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Controllers/AccountController.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Contracts/AuthDtos.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Contracts/AuthDtos.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Contracts/TodoContractConstants.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Contracts/TodoContractConstants.cs"
+        },
+        {
+          "label": "contracts/openapi.yaml",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/contracts/openapi.yaml"
+        }
+      ]
     }
   ],
   "data": [
@@ -1980,6 +2101,33 @@
         {
           "label": "backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "user-profile-persistence-schema",
+      "title": "ApplicationUser DisplayName Schema & Migration",
+      "summary": "Extends ApplicationUser and AspNetUsers persistence with a required DisplayName column.",
+      "items": [
+        "Added DisplayName property (default string.Empty) to ApplicationUser and configured it in ApplicationUserConfiguration as required with MaxLength(100).",
+        "Added EF Core migration 20261215150000_AddUserProfileFields (and updated TodoDbContextModelSnapshot) adding non-nullable TEXT column DisplayName (maxLength: 100, defaultValue: \"\") to AspNetUsers."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Entities/ApplicationUser.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Entities/ApplicationUser.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Persistence/Configurations/ApplicationUserConfiguration.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Persistence/Configurations/ApplicationUserConfiguration.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Persistence/Migrations/20261215150000_AddUserProfileFields.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Persistence/Migrations/20261215150000_AddUserProfileFields.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Persistence/Migrations/20261215150000_AddUserProfileFields.Designer.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Persistence/Migrations/20261215150000_AddUserProfileFields.Designer.cs"
         }
       ]
     }

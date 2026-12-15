@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 49,
+  "revision": 50,
   "visibility": "public",
-  "sourceCommit": "9b35e94d7eea294a35269551dcf6c06e2bea39d4",
+  "sourceCommit": "8da4445afdb1f23139933a86710c11cda94e7b06",
   "features": [
     {
       "id": "todo-read-apis",
@@ -397,6 +397,24 @@
         "Logout or account switching does not reveal previous user state; unauthenticated workspace APIs reject access."
       ],
       "verification": "Verified via PR #33 merged diff, WorkspaceIsolationIntegrationTests, and WorkspaceOwnershipMigrationTests"
+    },
+    {
+      "id": "user-profile-account-security",
+      "name": "User Profile & Account Security",
+      "description": "Provides authenticated personal account profile viewing and updating (GET /api/account/me, PUT /api/account/profile) and password changes (POST /api/account/change-password) with current credential validation and revocation of prior sessions, along with shared OpenAPI/TypeScript contracts, protected-URL interceptor test coverage, and updated Settings navigation metadata.",
+      "status": "source-documented",
+      "moduleIds": [
+        "account-api",
+        "auth-session-security",
+        "shared-api-contracts"
+      ],
+      "rules": [
+        "Authenticated users can view and update only their own profile.",
+        "Password changes require valid current credentials; the old password cannot be used after a successful change and previous sessions are revoked.",
+        "Anonymous and cross-account requests to /api/account/* endpoints are rejected without leaking account data.",
+        "DisplayName is required with a maximum length of 100 characters and PhoneNumber has a maximum length of 32 characters."
+      ],
+      "verification": "Verified via merged PR #32 (AccountIntegrationTests, ContractSpecificationAlignmentTests, TodoPersistenceTests, and auth.interceptor.spec.ts)."
     }
   ],
   "journeys": [
