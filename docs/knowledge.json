@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 47,
+  "revision": 48,
   "projects": [
     {
       "id": "factory",
@@ -5119,7 +5119,7 @@
         "revision": 47
       },
       "production": {
-        "updatedAt": "2026-12-15T14:37:00Z",
+        "updatedAt": "2026-12-15T14:54:18Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -5191,8 +5191,7 @@
             "TODOAPP-7",
             "TODOAPP-8",
             "TODOAPP-9",
-            "TODOAPP-999",
-            "TODOAPP-27"
+            "TODOAPP-999"
           ],
           "deployedTickets": [
             "TODOAPP-1",
@@ -5223,8 +5222,7 @@
             "TODOAPP-999"
           ],
           "implementedPendingDeployTickets": [
-            "TODOAPP-26",
-            "TODOAPP-27"
+            "TODOAPP-26"
           ]
         },
         "environments": {
@@ -6776,6 +6774,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 48,
+      "title": "todo-app: Production docker-compose Running (85971c5b)",
+      "description": "Reconciled deployment snapshot for todo-app (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 26.",
+      "source": "85971c5b50a80855206300ea2756b4d08bb9fe35"
+    },
     {
       "revision": 47,
       "title": "PR #33: Private Workspace & Legacy SQLite Data Migration",
