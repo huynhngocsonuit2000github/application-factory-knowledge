@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0",
   "projectId": "todo-app",
-  "revision": 47,
-  "updatedAt": "2026-12-15T14:53:50Z",
-  "lastKnowledgeSyncAt": "2026-12-15T14:53:50Z",
+  "revision": 50,
+  "updatedAt": "2026-12-15T15:09:51Z",
+  "lastKnowledgeSyncAt": "2026-12-15T15:09:51Z",
   "knowledgeCommitSha": null,
-  "knowledgeRevision": 47,
+  "knowledgeRevision": 50,
   "pagesStatus": "repo_published_pending_pages",
   "pagesVerifiedAt": null,
   "publicSourcePublished": true,
@@ -52,17 +52,15 @@
       "approvalStatus": "Approved v1",
       "jiraCreated": 3,
       "jiraTotal": 3,
-      "implementedCount": 2,
-      "knowledgeSyncedCount": 2,
-      "implementationStatus": "In Progress",
-      "knowledgeSyncStatus": "Partial",
-      "overallStatus": "In Progress",
-      "lastSyncedAt": "2026-12-15T14:35:50.1662870+00:00",
-      "lastCommitSha": "674d5161fbd9e33bfa7de6c489338170c09ecd5c",
+      "implementedCount": 3,
+      "knowledgeSyncedCount": 3,
+      "implementationStatus": "Implemented",
+      "knowledgeSyncStatus": "Synced",
+      "overallStatus": "Completed",
+      "lastSyncedAt": "2026-12-15T14:54:15.1709275+00:00",
+      "lastCommitSha": "c079b7fb17574c022d6d12ae1d2a111169f4c9ef",
       "lastError": null
     }
   ],
-  "upcomingFeatures": [
-    "Todo App V3 — Authentication & User Management"
-  ]
+  "upcomingFeatures": []
 }

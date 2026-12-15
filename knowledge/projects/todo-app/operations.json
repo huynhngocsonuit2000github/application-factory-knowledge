@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 49,
+  "revision": 50,
   "visibility": "public",
-  "sourceCommit": "9b35e94d7eea294a35269551dcf6c06e2bea39d4",
+  "sourceCommit": "8da4445afdb1f23139933a86710c11cda94e7b06",
   "quality": [
     {
       "id": "verification-coverage",
@@ -595,6 +595,34 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
         }
       ]
+    },
+    {
+      "id": "account-security-and-contract-tests",
+      "title": "Account Integration, Migration, and Contract Tests",
+      "summary": "Covers end-to-end account behavior, schema migration history, legacy user seeding compatibility, and OpenAPI/TypeScript contract alignment.",
+      "items": [
+        "Added AccountIntegrationTests covering /api/account/* profile retrieval, profile validation and update, cross-account isolation, password change validation, old-password rejection, and prior session revocation.",
+        "Updated ContractSpecificationAlignmentTests to assert OpenAPI and TypeScript contracts include /api/account/me, /api/account/profile, /api/account/change-password, and AccountProfileDto, UpdateProfileRequest, ChangePasswordRequest, and ChangePasswordResponse.",
+        "Updated TodoPersistenceTests to verify migration 20261215150000_AddUserProfileFields applies cleanly, and updated TestAuthHelper.SeedUserAsync to handle legacy AspNetUsers schemas without a DisplayName column."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api.Tests/AccountIntegrationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api.Tests/AccountIntegrationTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api.Tests/Persistence/TodoPersistenceTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/TestAuthHelper.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api.Tests/TestAuthHelper.cs"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -706,6 +734,18 @@
       "Synchronize TodoStatus with IsCompleted across workflow and completion endpoints",
       "Keep Todo.Status and Todo.IsCompleted synchronized whenever items are created, updated, completed/reopened, or transitioned via PATCH /api/todos/{id}/status so Kanban transitions, Todo List completion state, and aggregate statistics remain consistent without diverging.",
       "Documented"
+    ],
+    [
+      "D-PR32-01",
+      "Extract Shared AuthCookieHelper for Auth and Account Endpoints",
+      "Moved refresh and CSRF cookie assignment/clearing logic out of AuthController into internal static AuthCookieHelper so both AuthController and AccountController share consistent cookie behavior.",
+      "Documented"
+    ],
+    [
+      "D-PR32-02",
+      "Add Security Stamp Claim and Session Revocation/Re-issuance on IAuthService",
+      "Added SecurityStampClaimType (\"security_stamp\") and IAuthService.RevokeAllUserSessionsAsync / IssueSessionAsync so AccountService can revoke all active refresh-token sessions and issue a fresh session when a user changes their password.",
+      "Documented"
     ]
   ],
   "production": {
@@ -714,7 +754,7 @@
     "mode": "docker-compose",
     "version": "9e247e01b1a74e03b412e680572f5bec",
     "deployedCommitSha": "85971c5b50a80855206300ea2756b4d08bb9fe35",
-    "latestMergedCommit": "9b35e94d7eea294a35269551dcf6c06e2bea39d4",
+    "latestMergedCommit": "8da4445afdb1f23139933a86710c11cda94e7b06",
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-13T14:47:31.9140000+00:00",
@@ -722,7 +762,7 @@
     "lastObservedAt": "2026-12-13T14:47:31.9140000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 26,
-    "implementedPendingDeployCount": 2,
+    "implementedPendingDeployCount": 3,
     "applicationUrl": "http://127.0.0.1:49784/",
     "snapshotPath": "docs/deployments/todo-app/latest.json",
     "productionPack": "knowledge/projects/todo-app/production.json"
