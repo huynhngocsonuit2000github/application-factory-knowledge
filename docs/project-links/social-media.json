@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "social-media",
+  "revision": 1,
+  "status": "onboarded",
+  "updatedAt": "2026-12-16T14:28:00Z",
+  "source": {
+    "url": "https://github.com/huynhngocsonuit2000github/social-media-ai",
+    "branch": "main"
+  },
+  "jira": {
+    "url": "https://huynhngocsonuit2000.atlassian.net/browse/SOCIALMEAI"
+  },
+  "executionEligible": false
+}
