@@ -4,8 +4,8 @@
   "requirementId": "REQ-d0c9aa56-6f52-44f9-9d08-4005f529526c",
   "version": 1,
   "payloadHash": "524e3c98321792bbd8a1f074b9cfcea225b540aacc63a035164ef37ede1cab97",
-  "revision": 3,
-  "observedAt": "2026-12-17T15:22:03Z",
+  "revision": 4,
+  "observedAt": "2026-12-17T15:28:53Z",
   "jiraProjectUrl": "https://huynhngocsonuit2000.atlassian.net/browse/TODOAPP",
   "tasks": [
     {
@@ -18,7 +18,9 @@
     {
       "taskId": "TASK-068",
       "issueKey": "TODOAPP-30",
-      "status": "In Progress"
+      "status": "Done",
+      "prUrl": "https://github.com/huynhngocsonuit2000github/todo-app/pull/37",
+      "mergeCommitSha": "a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b"
     },
     {
       "taskId": "TASK-069",
@@ -79,9 +81,9 @@
   "provisioningState": "complete",
   "implementationProgress": {
     "total": 7,
-    "done": 1,
-    "inProgress": 1,
+    "done": 2,
+    "inProgress": 0,
     "todo": 5,
-    "percent": 14
+    "percent": 29
   }
 }
