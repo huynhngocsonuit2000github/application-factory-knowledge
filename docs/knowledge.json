@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 64,
+  "revision": 65,
   "projects": [
     {
       "id": "factory",
@@ -5945,7 +5945,7 @@
         "revision": 64
       },
       "production": {
-        "updatedAt": "2026-12-17T15:44:30Z",
+        "updatedAt": "2026-12-17T16:07:15Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -6015,6 +6015,7 @@
             "TODOAPP-29",
             "TODOAPP-3",
             "TODOAPP-30",
+            "TODOAPP-31",
             "TODOAPP-34",
             "TODOAPP-4",
             "TODOAPP-5",
@@ -6022,8 +6023,7 @@
             "TODOAPP-7",
             "TODOAPP-8",
             "TODOAPP-9",
-            "TODOAPP-999",
-            "TODOAPP-31"
+            "TODOAPP-999"
           ],
           "deployedTickets": [
             "TODOAPP-1",
@@ -6059,8 +6059,8 @@
           "implementedPendingDeployTickets": [
             "TODOAPP-29",
             "TODOAPP-30",
-            "TODOAPP-34",
-            "TODOAPP-31"
+            "TODOAPP-31",
+            "TODOAPP-34"
           ]
         },
         "environments": {
@@ -8090,6 +8090,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 65,
+      "title": "todo-app: Production docker-compose Running (a386bd63)",
+      "description": "Reconciled deployment snapshot for todo-app (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 29.",
+      "source": "a386bd63d4c940bbb3ed8868dcd571a1874d6814"
+    },
     {
       "revision": 64,
       "title": "Todo App: Backlog & Sprint Management",
