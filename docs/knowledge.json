@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 56,
+  "revision": 57,
   "projects": [
     {
       "id": "factory",
@@ -5628,7 +5628,7 @@
         "revision": 56
       },
       "production": {
-        "updatedAt": "2026-12-15T16:52:57Z",
+        "updatedAt": "2026-12-17T15:19:27Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -5702,8 +5702,7 @@
             "TODOAPP-7",
             "TODOAPP-8",
             "TODOAPP-9",
-            "TODOAPP-999",
-            "TODOAPP-29"
+            "TODOAPP-999"
           ],
           "deployedTickets": [
             "TODOAPP-1",
@@ -5736,9 +5735,7 @@
             "TODOAPP-9",
             "TODOAPP-999"
           ],
-          "implementedPendingDeployTickets": [
-            "TODOAPP-29"
-          ]
+          "implementedPendingDeployTickets": []
         },
         "environments": {
           "production": {
@@ -7767,6 +7764,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 57,
+      "title": "todo-app: Production docker-compose Running (a386bd63)",
+      "description": "Reconciled deployment snapshot for todo-app (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 29.",
+      "source": "a386bd63d4c940bbb3ed8868dcd571a1874d6814"
+    },
     {
       "revision": 56,
       "title": "PR #36: Project Management & Member Authorization",
