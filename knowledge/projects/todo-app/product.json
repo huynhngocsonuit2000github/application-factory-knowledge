@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 66,
+  "revision": 67,
   "visibility": "public",
-  "sourceCommit": "9de36d0548e8bac3eaf93f2c783a09888179dc96",
+  "sourceCommit": "374b7998d1dc33686608ec7257c0e2a79dc6b387",
   "features": [
     {
       "id": "todo-read-apis",
@@ -491,6 +491,25 @@
         "Invalid transitions, cross-project movement and unauthorized actions fail without partial writes."
       ],
       "verification": "Merged PR #39 @ 9de36d0548e8"
+    },
+    {
+      "id": "task-071",
+      "name": "Issue Collaboration & Activity History",
+      "description": "[TASK-071] Issue Collaboration & Activity History (Files: backend/TodoApp.Api.Tests/IssueCollaborationIntegrationTests.cs, backend/TodoApp.Api/Configuration/DependencyInjection.cs, backend/TodoApp.Api/Contracts/IssueDtos.cs, backend/TodoApp.Api/Controllers/IssueCommentsController.cs, backend/TodoApp.Api/Entities/Issue.cs)",
+      "status": "source-documented",
+      "moduleIds": [
+        "automated-tests",
+        "core-application",
+        "backend-api",
+        "data-persistence",
+        "frontend-ui"
+      ],
+      "rules": [
+        "Members can discuss issues and mention eligible project members; viewers can only read authorized discussions.",
+        "Activity history accurately shows committed issue changes with actor and time; users cannot alter history.",
+        "Cross-project mentions, comment tampering and unauthorized history access are rejected."
+      ],
+      "verification": "Merged PR #40 @ 374b7998d1dc"
     }
   ],
   "journeys": [
@@ -939,6 +958,32 @@
         {
           "label": "frontend/src/app/features/projects/pages/project-backlog-shell/project-backlog-shell.component.spec.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9de36d0548e8bac3eaf93f2c783a09888179dc96/frontend/src/app/features/projects/pages/project-backlog-shell/project-backlog-shell.component.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "ux-task-071",
+      "title": "Issue Collaboration & Activity History UI flow",
+      "summary": "[TASK-071] Issue Collaboration & Activity History",
+      "items": [
+        "UI components updated: frontend/src/app/core/models/issue.models.ts, frontend/src/app/core/services/issue.service.ts, frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts, frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts (PR #40)."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/core/models/issue.models.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/374b7998d1dc33686608ec7257c0e2a79dc6b387/frontend/src/app/core/models/issue.models.ts"
+        },
+        {
+          "label": "frontend/src/app/core/services/issue.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/374b7998d1dc33686608ec7257c0e2a79dc6b387/frontend/src/app/core/services/issue.service.ts"
+        },
+        {
+          "label": "frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/374b7998d1dc33686608ec7257c0e2a79dc6b387/frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/374b7998d1dc33686608ec7257c0e2a79dc6b387/frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts"
         }
       ]
     }
