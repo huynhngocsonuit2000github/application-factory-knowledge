@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 68,
+  "revision": 69,
   "projects": [
     {
       "id": "factory",
@@ -6056,7 +6056,7 @@
         "revision": 67
       },
       "production": {
-        "updatedAt": "2026-12-17T16:29:58Z",
+        "updatedAt": "2026-12-17T16:30:42Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -6127,6 +6127,7 @@
             "TODOAPP-3",
             "TODOAPP-30",
             "TODOAPP-31",
+            "TODOAPP-33",
             "TODOAPP-34",
             "TODOAPP-4",
             "TODOAPP-5",
@@ -6171,6 +6172,7 @@
           "implementedPendingDeployTickets": [
             "TODOAPP-30",
             "TODOAPP-31",
+            "TODOAPP-33",
             "TODOAPP-34"
           ]
         },
@@ -8201,6 +8203,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 69,
+      "title": "todo-app: Production docker-compose Running (f9485086)",
+      "description": "Reconciled deployment snapshot for todo-app (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 30.",
+      "source": "f94850869f1a74037b2a7702273639a6cdb59df9"
+    },
     {
       "revision": 68,
       "title": "todo-app: Production docker-compose Running (f9485086)",
