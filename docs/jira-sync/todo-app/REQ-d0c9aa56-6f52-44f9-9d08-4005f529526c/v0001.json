@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.2",
+  "projectId": "todo-app",
+  "requirementId": "REQ-d0c9aa56-6f52-44f9-9d08-4005f529526c",
+  "version": 1,
+  "payloadHash": "524e3c98321792bbd8a1f074b9cfcea225b540aacc63a035164ef37ede1cab97",
+  "revision": 1,
+  "observedAt": "2026-12-17T13:53:58Z",
+  "jiraProjectUrl": "https://huynhngocsonuit2000.atlassian.net/browse/TODOAPP",
+  "tasks": [
+    {
+      "taskId": "TASK-067",
+      "issueKey": "TODOAPP-29",
+      "status": "In Progress"
+    },
+    {
+      "taskId": "TASK-068",
+      "issueKey": "TODOAPP-30",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-069",
+      "issueKey": "TODOAPP-31",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-070",
+      "issueKey": "TODOAPP-32",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-071",
+      "issueKey": "TODOAPP-33",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-072",
+      "issueKey": "TODOAPP-34",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-073",
+      "issueKey": "TODOAPP-35",
+      "status": "To Do"
+    }
+  ],
+  "links": [
+    {
+      "blocks": "TASK-067",
+      "blocked": "TASK-068"
+    },
+    {
+      "blocks": "TASK-068",
+      "blocked": "TASK-069"
+    },
+    {
+      "blocks": "TASK-069",
+      "blocked": "TASK-070"
+    },
+    {
+      "blocks": "TASK-068",
+      "blocked": "TASK-071"
+    },
+    {
+      "blocks": "TASK-068",
+      "blocked": "TASK-072"
+    },
+    {
+      "blocks": "TASK-069",
+      "blocked": "TASK-073"
+    },
+    {
+      "blocks": "TASK-070",
+      "blocked": "TASK-073"
+    }
+  ],
+  "provisioningState": "complete",
+  "implementationProgress": {
+    "total": 7,
+    "done": 0,
+    "inProgress": 1,
+    "todo": 6,
+    "percent": 0
+  }
+}
