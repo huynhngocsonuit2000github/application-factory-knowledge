@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 55,
+  "revision": 56,
   "visibility": "public",
-  "sourceCommit": "8da4445afdb1f23139933a86710c11cda94e7b06",
+  "sourceCommit": "f94850869f1a74037b2a7702273639a6cdb59df9",
   "quality": [
     {
       "id": "verification-coverage",
@@ -623,6 +623,29 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api.Tests/TestAuthHelper.cs"
         }
       ]
+    },
+    {
+      "id": "project-authorization-and-integration-tests",
+      "title": "Project Authorization & Integration Verification",
+      "summary": "Automated backend integration tests and frontend unit tests covering workspace lifecycle and membership authorization.",
+      "items": [
+        "ProjectManagementIntegrationTests verifies project workspaces, membership management, role-based authorization, archive/restore lifecycle, and denial of cross-project and removed-member access against SQLite.",
+        "ProjectsShellComponent spec and AppComponent spec cover the Projects workspace UI and updated shell navigation links."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api.Tests/ProjectManagementIntegrationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api.Tests/ProjectManagementIntegrationTests.cs"
+        },
+        {
+          "label": "frontend/src/app/features/projects/pages/projects-shell/projects-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/features/projects/pages/projects-shell/projects-shell.component.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/app.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/app.component.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -746,6 +769,12 @@
       "Add Security Stamp Claim and Session Revocation/Re-issuance on IAuthService",
       "Added SecurityStampClaimType (\"security_stamp\") and IAuthService.RevokeAllUserSessionsAsync / IssueSessionAsync so AccountService can revoke all active refresh-token sessions and issue a fresh session when a user changes their password.",
       "Documented"
+    ],
+    [
+      "D-36",
+      "Centralized Server-Side Project Authorization & Operation Result Pattern",
+      "Encapsulated project membership lookup and role hierarchy checks in a scoped IProjectAuthorizationService (ProjectAuthorizationService) using AsNoTracking queries against ProjectMembers, paired with ProjectOperationResult<T> (Success, NotFound, Forbidden, Conflict, ValidationError) in IProjectService to enforce authorization consistently across endpoints.",
+      "Documented"
     ]
   ],
   "production": {
@@ -754,15 +783,15 @@
     "mode": "docker-compose",
     "version": "d2e13fea1a724725b42d31daecd5ea75",
     "deployedCommitSha": "a386bd63d4c940bbb3ed8868dcd571a1874d6814",
-    "latestMergedCommit": "8da4445afdb1f23139933a86710c11cda94e7b06",
+    "latestMergedCommit": "f94850869f1a74037b2a7702273639a6cdb59df9",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-15T16:51:31.6080000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-15T16:51:31.6080000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 29,
-    "implementedPendingDeployCount": 0,
+    "implementedPendingDeployCount": 1,
     "applicationUrl": "http://127.0.0.1:49784/",
     "snapshotPath": "docs/deployments/todo-app/latest.json",
     "productionPack": "knowledge/projects/todo-app/production.json"
