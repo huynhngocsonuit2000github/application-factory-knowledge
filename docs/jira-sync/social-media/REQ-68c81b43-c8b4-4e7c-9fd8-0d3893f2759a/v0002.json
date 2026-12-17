@@ -4,21 +4,21 @@
   "requirementId": "REQ-68c81b43-c8b4-4e7c-9fd8-0d3893f2759a",
   "version": 2,
   "payloadHash": "e097e1b8b99beaa442d774c571f340f8abc68b438be7eae677592baf7046abdb",
-  "revision": 2,
-  "observedAt": "2026-12-17T14:39:09Z",
+  "revision": 3,
+  "observedAt": "2026-12-17T14:39:20Z",
   "jiraProjectUrl": "https://huynhngocsonuit2000.atlassian.net/browse/SOCIALMEAI",
   "tasks": [
     {
       "taskId": "TASK-001",
       "issueKey": "SOCIALMEAI-1",
-      "status": "In Progress",
+      "status": "Done",
       "prUrl": "https://github.com/huynhngocsonuit2000github/social-media-ai/pull/1",
       "mergeCommitSha": "447b470b8f72a601d369a38dd507e278a68b8a04"
     },
     {
       "taskId": "TASK-002",
       "issueKey": "SOCIALMEAI-2",
-      "status": "To Do"
+      "status": "In Progress"
     },
     {
       "taskId": "TASK-003",
@@ -57,9 +57,9 @@
   "provisioningState": "complete",
   "implementationProgress": {
     "total": 5,
-    "done": 0,
+    "done": 1,
     "inProgress": 1,
-    "todo": 4,
-    "percent": 0
+    "todo": 3,
+    "percent": 20
   }
 }
