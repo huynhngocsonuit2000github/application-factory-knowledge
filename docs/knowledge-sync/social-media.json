@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "social-media",
+  "revision": 55,
+  "updatedAt": "2026-12-17T14:39:34Z",
+  "lastKnowledgeSyncAt": "2026-12-17T14:39:34Z",
+  "knowledgeCommitSha": null,
+  "knowledgeRevision": 55,
+  "pagesStatus": "repo_published_pending_pages",
+  "pagesVerifiedAt": null,
+  "publicSourcePublished": true,
+  "proposals": [
+    {
+      "requirementId": "REQ-68c81b43-c8b4-4e7c-9fd8-0d3893f2759a",
+      "version": 2,
+      "title": "Social Media V2 - Basic Microservices from Scratch",
+      "approvedAt": "Synced",
+      "approvalStatus": "Approved v2",
+      "jiraCreated": 5,
+      "jiraTotal": 5,
+      "implementedCount": 1,
+      "knowledgeSyncedCount": 1,
+      "implementationStatus": "In Progress",
+      "knowledgeSyncStatus": "Partial",
+      "overallStatus": "In Progress",
+      "lastSyncedAt": "2026-12-17T14:39:29Z",
+      "lastCommitSha": null,
+      "lastError": null
+    }
+  ],
+  "upcomingFeatures": [
+    "Social Media V2 - Basic Microservices from Scratch"
+  ]
+}

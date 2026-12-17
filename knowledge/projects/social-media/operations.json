@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "projectId": "social-media",
+  "revision": 55,
+  "visibility": "public",
+  "sourceCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
+  "quality": [
+    {
+      "id": "verification-coverage",
+      "title": "Quality & test verification",
+      "summary": "Automated tests and review verification across merged PRs.",
+      "items": [
+        "Each feature PR undergoes automated checks and AI review before merge."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/README.md"
+        }
+      ]
+    },
+    {
+      "id": "quality-task-001",
+      "title": "Microservices Foundation automated tests",
+      "summary": "Tests merged in PR #1.",
+      "items": [
+        "Verified tests added/updated in scripts/smoke-test.sh, tests/Foundation.Tests/Foundation.Tests.csproj, tests/Foundation.Tests/GatewayRoutingTests.cs, tests/Foundation.Tests/IdentityServiceSmokeTests.cs, tests/Foundation.Tests/ServiceContractTests.cs, tests/Foundation.Tests/SocialServiceSmokeTests.cs."
+      ],
+      "refs": [
+        {
+          "label": "scripts/smoke-test.sh",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/scripts/smoke-test.sh"
+        },
+        {
+          "label": "tests/Foundation.Tests/Foundation.Tests.csproj",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/Foundation.Tests.csproj"
+        },
+        {
+          "label": "tests/Foundation.Tests/GatewayRoutingTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/GatewayRoutingTests.cs"
+        },
+        {
+          "label": "tests/Foundation.Tests/IdentityServiceSmokeTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/IdentityServiceSmokeTests.cs"
+        }
+      ]
+    }
+  ],
+  "roadmap": [
+    [
+      "M1",
+      "Core feature implementation",
+      "In progress via merged PR feedback"
+    ]
+  ],
+  "decisions": [
+    [
+      "D-01",
+      "Incremental PR-grounded knowledge",
+      "Only merged code changes update canonical product and technical knowledge.",
+      "Documented"
+    ]
+  ],
+  "production": {
+    "status": "Not Deployed",
+    "environment": null,
+    "mode": null,
+    "version": null,
+    "deployedCommitSha": null,
+    "latestMergedCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
+    "sourceCommitMatchesDeployed": false,
+    "includesLatestMergedSource": false,
+    "lastDeploymentAt": null,
+    "lastObservedRuntimeHealth": "Not Deployed",
+    "lastObservedAt": null,
+    "isLiveCheck": false,
+    "deployedFeaturesCount": 0,
+    "implementedPendingDeployCount": 0,
+    "applicationUrl": null,
+    "snapshotPath": null,
+    "productionPack": "knowledge/projects/social-media/production.json"
+  }
+}

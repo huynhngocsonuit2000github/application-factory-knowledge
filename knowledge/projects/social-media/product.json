@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "projectId": "social-media",
+  "revision": 55,
+  "visibility": "public",
+  "sourceCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
+  "features": [
+    {
+      "id": "task-001",
+      "name": "Microservices Foundation",
+      "description": "Review fixes for [TASK-001] Microservices Foundation (Files: .dockerignore, .env.example, .gitignore, README.md, SocialMedia.sln)",
+      "status": "source-documented",
+      "moduleIds": [
+        "core-application",
+        "automated-tests",
+        "data-persistence",
+        "frontend-ui"
+      ],
+      "rules": [
+        "All backend projects and Angular application build successfully from a clean checkout.",
+        "Services start independently.",
+        "Gateway routes correctly.",
+        "Each service connects to its own database."
+      ],
+      "verification": "Merged PR #1 @ 447b470b8f72"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "core-flows",
+      "title": "Core user flows",
+      "summary": "Deliver a simple working social network using two independently runnable business services, starting from an empty or README-only repository with no implemented application baseline.",
+      "items": [
+        "Capabilities are added incrementally as approved tickets merge."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/README.md"
+        }
+      ]
+    },
+    {
+      "id": "ux-task-001",
+      "title": "Microservices Foundation UI flow",
+      "summary": "Review fixes for [TASK-001] Microservices Foundation",
+      "items": [
+        "UI components updated: web-client/src/app/app.config.ts, web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts, web-client/src/app/app.spec.ts, web-client/src/app/app.ts (PR #1)."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.config.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.config.ts"
+        },
+        {
+          "label": "web-client/src/app/app.css",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.css"
+        },
+        {
+          "label": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.html"
+        },
+        {
+          "label": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.routes.ts"
+        }
+      ]
+    }
+  ]
+}
