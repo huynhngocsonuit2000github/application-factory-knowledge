@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "projectId": "social-media",
+  "revision": 55,
+  "visibility": "public",
+  "sourceCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
+  "modules": [
+    {
+      "id": "core-application",
+      "name": "Application Core",
+      "description": "Handles application core (.dockerignore, .env.example, .gitignore, README.md).",
+      "evidence": "Verified from merged PR #1 (447b470b)",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": ".dockerignore",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/.dockerignore"
+        },
+        {
+          "path": ".env.example",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/.env.example"
+        },
+        {
+          "path": ".gitignore",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/.gitignore"
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/README.md"
+        },
+        {
+          "path": "SocialMedia.sln",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/SocialMedia.sln"
+        }
+      ]
+    },
+    {
+      "id": "automated-tests",
+      "name": "Automated Tests",
+      "description": "Handles automated tests (scripts/smoke-test.sh, tests/Foundation.Tests/Foundation.Tests.csproj, tests/Foundation.Tests/GatewayRoutingTests.cs, tests/Foundation.Tests/IdentityServiceSmokeTests.cs).",
+      "evidence": "Verified from merged PR #1 (447b470b)",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "scripts/smoke-test.sh",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/scripts/smoke-test.sh"
+        },
+        {
+          "path": "tests/Foundation.Tests/Foundation.Tests.csproj",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/Foundation.Tests.csproj"
+        },
+        {
+          "path": "tests/Foundation.Tests/GatewayRoutingTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/GatewayRoutingTests.cs"
+        },
+        {
+          "path": "tests/Foundation.Tests/IdentityServiceSmokeTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/IdentityServiceSmokeTests.cs"
+        },
+        {
+          "path": "tests/Foundation.Tests/ServiceContractTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/ServiceContractTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "data-persistence",
+      "name": "Persistence & Data Model",
+      "description": "Handles persistence & data model (src/IdentityService/Data/IdentityDbContext.cs, src/IdentityService/Dockerfile, src/IdentityService/Health/IdentityDatabaseHealthCheck.cs, src/IdentityService/IdentityService.csproj).",
+      "evidence": "Verified from merged PR #1 (447b470b)",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "src/IdentityService/Data/IdentityDbContext.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/IdentityService/Data/IdentityDbContext.cs"
+        },
+        {
+          "path": "src/IdentityService/Dockerfile",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/IdentityService/Dockerfile"
+        },
+        {
+          "path": "src/IdentityService/Health/IdentityDatabaseHealthCheck.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/IdentityService/Health/IdentityDatabaseHealthCheck.cs"
+        },
+        {
+          "path": "src/IdentityService/IdentityService.csproj",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/IdentityService/IdentityService.csproj"
+        },
+        {
+          "path": "src/IdentityService/Options/JwtOptions.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/IdentityService/Options/JwtOptions.cs"
+        }
+      ]
+    },
+    {
+      "id": "frontend-ui",
+      "name": "Frontend UI",
+      "description": "Handles frontend ui (web-client/src/app/app.config.ts, web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts).",
+      "evidence": "Verified from merged PR #1 (447b470b)",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "web-client/src/app/app.config.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.config.ts"
+        },
+        {
+          "path": "web-client/src/app/app.css",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.css"
+        },
+        {
+          "path": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.html"
+        },
+        {
+          "path": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.routes.ts"
+        },
+        {
+          "path": "web-client/src/app/app.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.ts"
+        }
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "api-contracts",
+      "title": "API & integration contracts",
+      "summary": "Public service and integration contracts captured from merged PRs.",
+      "items": [
+        "Contracts update when API endpoints or payloads change in merged PRs."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/README.md"
+        }
+      ]
+    },
+    {
+      "id": "api-task-001",
+      "title": "Microservices Foundation endpoints & contracts",
+      "summary": "Review fixes for [TASK-001] Microservices Foundation",
+      "items": [
+        "Microservices Foundation: modified src/ApiGateway/Program.cs, src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs, src/IdentityService/Data/IdentityDbContext.cs, src/IdentityService/Dockerfile, src/IdentityService/Health/IdentityDatabaseHealthCheck.cs, src/IdentityService/IdentityService.csproj (PR #1)."
+      ],
+      "refs": [
+        {
+          "label": "src/ApiGateway/Program.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/ApiGateway/Program.cs"
+        },
+        {
+          "label": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+        },
+        {
+          "label": "src/IdentityService/Data/IdentityDbContext.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/IdentityService/Data/IdentityDbContext.cs"
+        },
+        {
+          "label": "src/IdentityService/Dockerfile",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/IdentityService/Dockerfile"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "id": "data-persistence",
+      "title": "Database schema & state",
+      "summary": "Persistent entities and state management.",
+      "items": [
+        "Entity schema updates when migrations or models merge."
+      ],
+      "refs": [
+        {
+          "label": "README.md",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/README.md"
+        }
+      ]
+    },
+    {
+      "id": "data-task-001",
+      "title": "Microservices Foundation persistence & schema",
+      "summary": "Database models or state persistence updated via PR #1.",
+      "items": [
+        "Microservices Foundation: updated src/IdentityService/Data/IdentityDbContext.cs, src/IdentityService/Dockerfile, src/IdentityService/Health/IdentityDatabaseHealthCheck.cs, src/IdentityService/IdentityService.csproj, src/IdentityService/Options/JwtOptions.cs, src/IdentityService/Program.cs (PR #1)."
+      ],
+      "refs": [
+        {
+          "label": "src/IdentityService/Data/IdentityDbContext.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/IdentityService/Data/IdentityDbContext.cs"
+        },
+        {
+          "label": "src/IdentityService/Dockerfile",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/IdentityService/Dockerfile"
+        },
+        {
+          "label": "src/IdentityService/Health/IdentityDatabaseHealthCheck.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/IdentityService/Health/IdentityDatabaseHealthCheck.cs"
+        },
+        {
+          "label": "src/IdentityService/IdentityService.csproj",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/IdentityService/IdentityService.csproj"
+        }
+      ]
+    }
+  ]
+}

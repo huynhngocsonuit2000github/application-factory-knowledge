@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "projectId": "social-media",
+  "routeId": "social-media",
+  "revision": 55,
+  "visibility": "public",
+  "executionEnabled": false,
+  "source": {
+    "repository": "huynhngocsonuit2000github/social-media-ai",
+    "branch": "main",
+    "commit": "447b470b8f72a601d369a38dd507e278a68b8a04",
+    "version": "sync-20261217-r55",
+    "status": "Merged implementation verified via PR #1; knowledge synchronized."
+  },
+  "productionSummary": {
+    "status": "Not Deployed",
+    "environment": null,
+    "mode": null,
+    "version": null,
+    "deployedCommitSha": null,
+    "latestMergedCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
+    "sourceCommitMatchesDeployed": false,
+    "includesLatestMergedSource": false,
+    "lastDeploymentAt": null,
+    "lastObservedRuntimeHealth": "Not Deployed",
+    "lastObservedAt": null,
+    "isLiveCheck": false,
+    "deployedFeaturesCount": 0,
+    "implementedPendingDeployCount": 0,
+    "applicationUrl": null,
+    "snapshotPath": null,
+    "productionPack": "knowledge/projects/social-media/production.json"
+  },
+  "topics": [
+    {
+      "id": "product",
+      "path": "knowledge/projects/social-media/product.json"
+    },
+    {
+      "id": "technical",
+      "path": "knowledge/projects/social-media/technical.json"
+    },
+    {
+      "id": "operations",
+      "path": "knowledge/projects/social-media/operations.json"
+    },
+    {
+      "id": "production",
+      "path": "knowledge/projects/social-media/production.json"
+    },
+    {
+      "id": "visuals",
+      "path": "knowledge/projects/social-media/visuals.json"
+    },
+    {
+      "id": "questions",
+      "path": "knowledge/projects/social-media/questions.json"
+    }
+  ]
+}
