@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "projectId": "todo-app",
   "routeId": "todo-app",
-  "revision": 60,
+  "revision": 61,
   "visibility": "public",
   "executionEnabled": false,
   "source": {
     "repository": "huynhngocsonuit2000github/todo-app",
     "branch": "main",
-    "commit": "a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b",
-    "version": "sync-20261217-r59",
-    "status": "Merged implementation verified via PR #37; knowledge synchronized."
+    "commit": "0c95c075efe4b417d51c4f8e4cfdf785a6dbf728",
+    "version": "sync-20261217-r61",
+    "status": "Merged implementation verified via PR #38; knowledge synchronized."
   },
   "productionSummary": {
     "status": "Running",
@@ -18,7 +18,7 @@
     "mode": "docker-compose",
     "version": "d2e13fea1a724725b42d31daecd5ea75",
     "deployedCommitSha": "a386bd63d4c940bbb3ed8868dcd571a1874d6814",
-    "latestMergedCommit": "a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b",
+    "latestMergedCommit": "0c95c075efe4b417d51c4f8e4cfdf785a6dbf728",
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-15T16:51:31.6080000+00:00",
@@ -26,7 +26,7 @@
     "lastObservedAt": "2026-12-15T16:51:31.6080000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 29,
-    "implementedPendingDeployCount": 2,
+    "implementedPendingDeployCount": 3,
     "applicationUrl": "http://127.0.0.1:49784/",
     "snapshotPath": "docs/deployments/todo-app/latest.json",
     "productionPack": "knowledge/projects/todo-app/production.json"

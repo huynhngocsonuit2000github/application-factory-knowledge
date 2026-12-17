@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 60,
+  "revision": 61,
   "visibility": "public",
-  "sourceCommit": "a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b",
+  "sourceCommit": "0c95c075efe4b417d51c4f8e4cfdf785a6dbf728",
   "features": [
     {
       "id": "todo-read-apis",
@@ -453,6 +453,25 @@
         "Project issues never appear in or alter personal Todo data."
       ],
       "verification": "Merged PR #37 @ a725fcdd3c3c"
+    },
+    {
+      "id": "task-072",
+      "name": "Issue Links & Dependencies",
+      "description": "[TASK-072] Issue Links & Dependencies (Files: backend/TodoApp.Api.Tests/IssueLinksIntegrationTests.cs, backend/TodoApp.Api/Configuration/DependencyInjection.cs, backend/TodoApp.Api/Contracts/IssueDtos.cs, backend/TodoApp.Api/Controllers/IssueLinksController.cs, backend/TodoApp.Api/Entities/IssueLink.cs)",
+      "status": "source-documented",
+      "moduleIds": [
+        "automated-tests",
+        "core-application",
+        "backend-api",
+        "data-persistence",
+        "frontend-ui"
+      ],
+      "rules": [
+        "Authorized members can manage supported links and see correct inverse relationships and blocker indicators.",
+        "Self-links, duplicate relations, blocking cycles and cross-project links are rejected; viewer/non-member writes fail.",
+        "Completing a blocker updates its indicator without changing unrelated issue status."
+      ],
+      "verification": "Merged PR #38 @ 0c95c075efe4"
     }
   ],
   "journeys": [
@@ -849,6 +868,32 @@
         {
           "label": "frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "ux-task-072",
+      "title": "Issue Links & Dependencies UI flow",
+      "summary": "[TASK-072] Issue Links & Dependencies",
+      "items": [
+        "UI components updated: frontend/src/app/core/models/issue.models.ts, frontend/src/app/core/services/issue.service.ts, frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts, frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts (PR #38)."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/core/models/issue.models.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0c95c075efe4b417d51c4f8e4cfdf785a6dbf728/frontend/src/app/core/models/issue.models.ts"
+        },
+        {
+          "label": "frontend/src/app/core/services/issue.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0c95c075efe4b417d51c4f8e4cfdf785a6dbf728/frontend/src/app/core/services/issue.service.ts"
+        },
+        {
+          "label": "frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0c95c075efe4b417d51c4f8e4cfdf785a6dbf728/frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/0c95c075efe4b417d51c4f8e4cfdf785a6dbf728/frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts"
         }
       ]
     }
