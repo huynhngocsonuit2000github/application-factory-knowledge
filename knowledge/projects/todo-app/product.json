@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 55,
+  "revision": 56,
   "visibility": "public",
-  "sourceCommit": "8da4445afdb1f23139933a86710c11cda94e7b06",
+  "sourceCommit": "f94850869f1a74037b2a7702273639a6cdb59df9",
   "features": [
     {
       "id": "todo-read-apis",
@@ -415,6 +415,25 @@
         "DisplayName is required with a maximum length of 100 characters and PhoneNumber has a maximum length of 32 characters."
       ],
       "verification": "Verified via merged PR #32 (AccountIntegrationTests, ContractSpecificationAlignmentTests, TodoPersistenceTests, and auth.interceptor.spec.ts)."
+    },
+    {
+      "id": "project-workspaces-and-membership",
+      "name": "Project Workspaces & Member Authorization",
+      "description": "Enables authenticated users to create, view, edit, and archive/restore private project workspaces and manage project-local members with role-based access control (Owner, Admin, Member, Viewer), while keeping existing personal Todos and their ownership unchanged.",
+      "status": "source-documented",
+      "moduleIds": [
+        "projects-api",
+        "project-authorization",
+        "projects-persistence",
+        "projects-frontend"
+      ],
+      "rules": [
+        "Users can create, view, edit, and archive authorized projects and manage members according to role.",
+        "Non-members and removed members cannot read or mutate project resources.",
+        "Viewer role cannot perform write mutations; role escalation and owner removal are disallowed.",
+        "Existing personal Todos and their ownership remain unchanged."
+      ],
+      "verification": "Verified via merged PR #36 (ProjectManagementIntegrationTests, ProjectsShellComponent specs, and app.component.spec.ts)."
     }
   ],
   "journeys": [
@@ -761,6 +780,30 @@
         {
           "label": "backend/TodoApp.Api.Tests/WorkspaceIsolationIntegrationTests.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/9b35e94d7eea294a35269551dcf6c06e2bea39d4/backend/TodoApp.Api.Tests/WorkspaceIsolationIntegrationTests.cs"
+        }
+      ]
+    },
+    {
+      "id": "projects-shell-navigation-and-workspace",
+      "title": "Projects Navigation & Workspace Journey",
+      "summary": "Authenticated Angular shell route and standalone workspace component for managing private projects and members.",
+      "items": [
+        "Registered lazy-loaded /projects route with title 'Projects | TodoApp' protected by authGuard in app.routes.ts.",
+        "Added 'Projects' entry to SHELL_NAV_ITEMS between Todos and Kanban (verified order: Todos, Projects, Kanban, Calendar, Statistics, Settings).",
+        "ProjectsShellComponent (app-projects-shell) renders the Projects workspace with an archived-projects toggle and ProjectService integration."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/app.routes.ts"
+        },
+        {
+          "label": "frontend/src/app/core/layout/shell-navigation.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/core/layout/shell-navigation.ts"
+        },
+        {
+          "label": "frontend/src/app/features/projects/pages/projects-shell/projects-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/features/projects/pages/projects-shell/projects-shell.component.ts"
         }
       ]
     }

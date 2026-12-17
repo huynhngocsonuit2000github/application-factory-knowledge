@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 55,
+  "revision": 56,
   "visibility": "public",
-  "sourceCommit": "8da4445afdb1f23139933a86710c11cda94e7b06",
+  "sourceCommit": "f94850869f1a74037b2a7702273639a6cdb59df9",
   "modules": [
     {
       "id": "todoapp-api",
@@ -1202,6 +1202,137 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/frontend/src/app/core/contracts/todo-contracts.ts"
         }
       ]
+    },
+    {
+      "id": "projects-api",
+      "name": "Projects API & Application Service",
+      "description": "Provides authenticated REST endpoints under /api/projects (ProjectsController), project and member DTO contracts (ProjectDtos), and ProjectService lifecycle/membership operations returning ProjectOperationResult<T>.",
+      "evidence": "Merged PR #36",
+      "status": "source-documented",
+      "dependsOn": [
+        "project-authorization",
+        "projects-persistence"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Controllers/ProjectsController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Controllers/ProjectsController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/ProjectDtos.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Contracts/ProjectDtos.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/IProjectService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Services/IProjectService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/ProjectService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Services/ProjectService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+        }
+      ]
+    },
+    {
+      "id": "project-authorization",
+      "name": "Project Authorization Service",
+      "description": "Resolves project-local membership and status (ProjectAccessContext) from the database and enforces role-based access rules across settings and member mutations via IProjectAuthorizationService.",
+      "evidence": "Merged PR #36",
+      "status": "source-documented",
+      "dependsOn": [
+        "projects-persistence"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Services/IProjectAuthorizationService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Services/IProjectAuthorizationService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/ProjectAuthorizationService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Services/ProjectAuthorizationService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Entities/ProjectRole.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Entities/ProjectRole.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+        }
+      ]
+    },
+    {
+      "id": "projects-persistence",
+      "name": "Projects & Members Persistence",
+      "description": "Defines Project, ProjectMember, ProjectRole, and ProjectStatus domain entities, EF Core entity configurations (Projects and ProjectMembers tables), TodoDbContext sets, and the AddProjectsAndMembers SQLite migration.",
+      "evidence": "Merged PR #36",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Entities/Project.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Entities/Project.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Entities/ProjectMember.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Entities/ProjectMember.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Entities/ProjectRole.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Entities/ProjectRole.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Entities/ProjectStatus.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Entities/ProjectStatus.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Persistence/Configurations/ProjectConfiguration.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Persistence/Configurations/ProjectConfiguration.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Persistence/Configurations/ProjectMemberConfiguration.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Persistence/Configurations/ProjectMemberConfiguration.cs"
+        }
+      ]
+    },
+    {
+      "id": "projects-frontend",
+      "name": "Angular Projects Feature & Navigation",
+      "description": "Adds TypeScript project/member contracts, root-provided ProjectService HTTP client targeting /api/projects, authGuard-protected lazy route /projects, the Projects entry in SHELL_NAV_ITEMS, and standalone ProjectsShellComponent.",
+      "evidence": "Merged PR #36",
+      "status": "source-documented",
+      "dependsOn": [
+        "projects-api"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/app.routes.ts"
+        },
+        {
+          "path": "frontend/src/app/core/layout/shell-navigation.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/core/layout/shell-navigation.ts"
+        },
+        {
+          "path": "frontend/src/app/core/models/project.models.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/core/models/project.models.ts"
+        },
+        {
+          "path": "frontend/src/app/core/services/project.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/core/services/project.service.ts"
+        },
+        {
+          "path": "frontend/src/app/features/projects/pages/projects-shell/projects-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/features/projects/pages/projects-shell/projects-shell.component.ts"
+        }
+      ]
     }
   ],
   "interfaces": [
@@ -1852,6 +1983,35 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/contracts/openapi.yaml"
         }
       ]
+    },
+    {
+      "id": "projects-api-contracts",
+      "title": "Projects HTTP API & Frontend Service Contracts",
+      "summary": "Authenticated /api/projects controller and matching Angular ProjectService client contracts.",
+      "items": [
+        "ProjectsController is decorated with [ApiController], [Authorize], and [Route(\"api/projects\")] and delegates to IProjectService.",
+        "GET /api/projects (GetProjects) supports an optional includeArchived query flag (default false) and returns ProjectDto items.",
+        "ProjectDto exposes Id, Name, Key, Description, Status (Active/Archived), CurrentUserRole (Owner/Admin/Member/Viewer), MemberCount, CreatedByUserId, CreatedAtUtc, UpdatedAtUtc, and ArchivedAtUtc.",
+        "Frontend ProjectService calls ${environment.apiBaseUrl}/api/projects using typed models in project.models.ts (ProjectDto, ProjectMemberDto, CreateProjectRequest, UpdateProjectRequest, AddProjectMemberRequest, UpdateProjectMemberRoleRequest)."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Controllers/ProjectsController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Controllers/ProjectsController.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Contracts/ProjectDtos.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Contracts/ProjectDtos.cs"
+        },
+        {
+          "label": "frontend/src/app/core/models/project.models.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/core/models/project.models.ts"
+        },
+        {
+          "label": "frontend/src/app/core/services/project.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/core/services/project.service.ts"
+        }
+      ]
     }
   ],
   "data": [
@@ -2128,6 +2288,34 @@
         {
           "label": "backend/TodoApp.Api/Persistence/Migrations/20261215150000_AddUserProfileFields.Designer.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/8da4445afdb1f23139933a86710c11cda94e7b06/backend/TodoApp.Api/Persistence/Migrations/20261215150000_AddUserProfileFields.Designer.cs"
+        }
+      ]
+    },
+    {
+      "id": "projects-database-schema",
+      "title": "Projects & ProjectMembers Database Schema",
+      "summary": "Relational tables and entity configurations introduced by migration 20261217120000_AddProjectsAndMembers.",
+      "items": [
+        "Projects table stores Id, Name (max length 120), Key (max length 16), NormalizedKey, Description (max length 2000), Status (ProjectStatus: Active = 0, Archived = 1), CreatedByUserId, CreatedAtUtc, UpdatedAtUtc, and ArchivedAtUtc.",
+        "ProjectMembers table stores Id, ProjectId, UserId, Role (ProjectRole: Owner = 0, Admin = 1, Member = 2, Viewer = 3), JoinedAtUtc, and UpdatedAtUtc.",
+        "TodoDbContext exposes DbSet<Project> Projects and DbSet<ProjectMember> ProjectMembers without altering existing personal Todo ownership columns."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Entities/Project.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Entities/Project.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Entities/ProjectMember.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Entities/ProjectMember.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Persistence/Configurations/ProjectConfiguration.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Persistence/Configurations/ProjectConfiguration.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Persistence/Configurations/ProjectMemberConfiguration.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Persistence/Configurations/ProjectMemberConfiguration.cs"
         }
       ]
     }
