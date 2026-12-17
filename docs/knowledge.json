@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 67,
+  "revision": 68,
   "projects": [
     {
       "id": "factory",
@@ -6056,7 +6056,7 @@
         "revision": 67
       },
       "production": {
-        "updatedAt": "2026-12-17T16:11:43Z",
+        "updatedAt": "2026-12-17T16:29:58Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -6134,8 +6134,7 @@
             "TODOAPP-7",
             "TODOAPP-8",
             "TODOAPP-9",
-            "TODOAPP-999",
-            "TODOAPP-33"
+            "TODOAPP-999"
           ],
           "deployedTickets": [
             "TODOAPP-1",
@@ -6172,8 +6171,7 @@
           "implementedPendingDeployTickets": [
             "TODOAPP-30",
             "TODOAPP-31",
-            "TODOAPP-34",
-            "TODOAPP-33"
+            "TODOAPP-34"
           ]
         },
         "environments": {
@@ -8203,6 +8201,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 68,
+      "title": "todo-app: Production docker-compose Running (f9485086)",
+      "description": "Reconciled deployment snapshot for todo-app (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 30.",
+      "source": "f94850869f1a74037b2a7702273639a6cdb59df9"
+    },
     {
       "revision": 67,
       "title": "Todo App: Issue Collaboration & Activity History",
