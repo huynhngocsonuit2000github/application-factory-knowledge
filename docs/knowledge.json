@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 58,
+  "revision": 59,
   "projects": [
     {
       "id": "factory",
@@ -1472,6 +1472,10 @@
         [
           "Project Workspaces & Member Authorization",
           "Enables authenticated users to create, view, edit, and archive/restore private project workspaces and manage project-local members with role-based access control (Owner, Admin, Member, Viewer), while keeping existing personal Todos and their ownership unchanged."
+        ],
+        [
+          "Issue Management & Assignment",
+          "[TASK-068] Issue Management & Assignment (Files: backend/TodoApp.Api.Tests/IssueManagementIntegrationTests.cs, backend/TodoApp.Api/Configuration/DependencyInjection.cs, backend/TodoApp.Api/Contracts/IssueDtos.cs, backend/TodoApp.Api/Controllers/IssuesController.cs, backend/TodoApp.Api/Entities/Issue.cs)"
         ]
       ],
       "modules": [
@@ -1532,27 +1536,27 @@
         ],
         [
           "Automated Tests",
-          "Handles automated tests (backend/TodoApp.Api.Tests/ApiStartupTests.cs, backend/TodoApp.Api.Tests/AuthIntegrationTests.cs, backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs, backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs).",
+          "Handles automated tests (backend/TodoApp.Api.Tests/IssueManagementIntegrationTests.cs, frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts).",
           "source-documented"
         ],
         [
           "Application Core",
-          "Handles application core (backend/TodoApp.Api/Configuration/AuthOptions.cs, backend/TodoApp.Api/Configuration/DependencyInjection.cs, backend/TodoApp.Api/Configuration/WebApplicationExtensions.cs, backend/TodoApp.Api/Contracts/ApiErrorContracts.cs).",
+          "Handles application core (backend/TodoApp.Api/Configuration/DependencyInjection.cs, backend/TodoApp.Api/Contracts/IssueDtos.cs, backend/TodoApp.Api/Entities/Issue.cs, backend/TodoApp.Api/Entities/IssueHistory.cs).",
           "source-documented"
         ],
         [
           "Backend API & Endpoints",
-          "Handles backend api & endpoints (backend/TodoApp.Api/Controllers/AuthController.cs, backend/TodoApp.Api/Controllers/CategoriesController.cs, backend/TodoApp.Api/Controllers/CreateTodoController.cs, backend/TodoApp.Api/Controllers/DeleteTodoController.cs).",
+          "Handles backend api & endpoints (backend/TodoApp.Api/Controllers/IssuesController.cs).",
           "source-documented"
         ],
         [
           "Persistence & Data Model",
-          "Handles persistence & data model (backend/TodoApp.Api/Persistence/Migrations/20261215120000_AddIdentityAndRefreshTokens.Designer.cs, backend/TodoApp.Api/Persistence/Migrations/20261215120000_AddIdentityAndRefreshTokens.cs, backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs, backend/TodoApp.Api/Persistence/TodoDbContext.cs).",
+          "Handles persistence & data model (backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.Designer.cs, backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.cs, backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs, backend/TodoApp.Api/Persistence/TodoDbContext.cs).",
           "source-documented"
         ],
         [
           "Frontend UI",
-          "Handles frontend ui (frontend/src/app/app.component.css, frontend/src/app/app.component.html, frontend/src/app/app.component.ts, frontend/src/app/app.config.ts).",
+          "Handles frontend ui (frontend/src/app/app.routes.ts, frontend/src/app/core/services/issue.service.ts, frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts).",
           "source-documented"
         ],
         [
@@ -1839,9 +1843,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/todo-app",
         "branch": "main",
-        "commit": "f94850869f1a74037b2a7702273639a6cdb59df9",
-        "version": "sync-20261217-r56",
-        "status": "Merged implementation verified via PR #36; knowledge synchronized."
+        "commit": "a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b",
+        "version": "sync-20261217-r59",
+        "status": "Merged implementation verified via PR #37; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -2212,6 +2216,32 @@
               {
                 "label": "frontend/src/app/features/projects/pages/projects-shell/projects-shell.component.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/features/projects/pages/projects-shell/projects-shell.component.ts"
+              }
+            ]
+          },
+          {
+            "id": "ux-task-068",
+            "title": "Issue Management & Assignment UI flow",
+            "summary": "[TASK-068] Issue Management & Assignment",
+            "items": [
+              "UI components updated: frontend/src/app/app.routes.ts, frontend/src/app/core/models/issue.models.ts, frontend/src/app/core/services/issue.service.ts, frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts, frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts (PR #37)."
+            ],
+            "refs": [
+              {
+                "label": "frontend/src/app/app.routes.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/frontend/src/app/app.routes.ts"
+              },
+              {
+                "label": "frontend/src/app/core/models/issue.models.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/frontend/src/app/core/models/issue.models.ts"
+              },
+              {
+                "label": "frontend/src/app/core/services/issue.service.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/frontend/src/app/core/services/issue.service.ts"
+              },
+              {
+                "label": "frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts"
               }
             ]
           }
@@ -2893,6 +2923,32 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/core/services/project.service.ts"
               }
             ]
+          },
+          {
+            "id": "api-task-068",
+            "title": "Issue Management & Assignment endpoints & contracts",
+            "summary": "[TASK-068] Issue Management & Assignment",
+            "items": [
+              "Issue Management & Assignment: modified backend/TodoApp.Api/Controllers/IssuesController.cs, backend/TodoApp.Api/Services/IIssueHistoryWriter.cs, backend/TodoApp.Api/Services/IIssueService.cs, backend/TodoApp.Api/Services/IssueHistoryWriter.cs, backend/TodoApp.Api/Services/IssueService.cs, backend/TodoApp.Api/Services/ProjectService.cs (PR #37)."
+            ],
+            "refs": [
+              {
+                "label": "backend/TodoApp.Api/Controllers/IssuesController.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Controllers/IssuesController.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Services/IIssueHistoryWriter.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Services/IIssueHistoryWriter.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Services/IIssueService.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Services/IIssueService.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Services/IssueHistoryWriter.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Services/IssueHistoryWriter.cs"
+              }
+            ]
           }
         ],
         "data": [
@@ -3197,6 +3253,32 @@
               {
                 "label": "backend/TodoApp.Api/Persistence/Configurations/ProjectMemberConfiguration.cs",
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/backend/TodoApp.Api/Persistence/Configurations/ProjectMemberConfiguration.cs"
+              }
+            ]
+          },
+          {
+            "id": "data-task-068",
+            "title": "Issue Management & Assignment persistence & schema",
+            "summary": "Database models or state persistence updated via PR #37.",
+            "items": [
+              "Issue Management & Assignment: updated backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.Designer.cs, backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.cs, backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs, backend/TodoApp.Api/Persistence/TodoDbContext.cs, frontend/src/app/core/models/issue.models.ts (PR #37)."
+            ],
+            "refs": [
+              {
+                "label": "backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.Designer.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.Designer.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs"
+              },
+              {
+                "label": "backend/TodoApp.Api/Persistence/TodoDbContext.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Persistence/TodoDbContext.cs"
               }
             ]
           }
@@ -3843,6 +3925,24 @@
                 "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/app.component.spec.ts"
               }
             ]
+          },
+          {
+            "id": "quality-task-068",
+            "title": "Issue Management & Assignment automated tests",
+            "summary": "Tests merged in PR #37.",
+            "items": [
+              "Verified tests added/updated in backend/TodoApp.Api.Tests/IssueManagementIntegrationTests.cs, frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts."
+            ],
+            "refs": [
+              {
+                "label": "backend/TodoApp.Api.Tests/IssueManagementIntegrationTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api.Tests/IssueManagementIntegrationTests.cs"
+              },
+              {
+                "label": "frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -4129,155 +4229,119 @@
         {
           "id": "automated-tests",
           "name": "Automated Tests",
-          "description": "Handles automated tests (backend/TodoApp.Api.Tests/ApiStartupTests.cs, backend/TodoApp.Api.Tests/AuthIntegrationTests.cs, backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs, backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs).",
-          "evidence": "Verified from merged PR #31 (bcb4c16b)",
+          "description": "Handles automated tests (backend/TodoApp.Api.Tests/IssueManagementIntegrationTests.cs, frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts).",
+          "evidence": "Verified from merged PR #37 (a725fcdd)",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "backend/TodoApp.Api.Tests/ApiStartupTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api.Tests/ApiStartupTests.cs"
+              "path": "backend/TodoApp.Api.Tests/IssueManagementIntegrationTests.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api.Tests/IssueManagementIntegrationTests.cs"
             },
             {
-              "path": "backend/TodoApp.Api.Tests/AuthIntegrationTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api.Tests/AuthIntegrationTests.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api.Tests/Controllers/CategoriesAndTagsControllerTests.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api.Tests/Controllers/DeleteTodoControllerTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api.Tests/Controllers/DeleteTodoControllerTests.cs"
+              "path": "frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts"
             }
           ]
         },
         {
           "id": "core-application",
           "name": "Application Core",
-          "description": "Handles application core (backend/TodoApp.Api/Configuration/AuthOptions.cs, backend/TodoApp.Api/Configuration/DependencyInjection.cs, backend/TodoApp.Api/Configuration/WebApplicationExtensions.cs, backend/TodoApp.Api/Contracts/ApiErrorContracts.cs).",
-          "evidence": "Verified from merged PR #31 (bcb4c16b)",
+          "description": "Handles application core (backend/TodoApp.Api/Configuration/DependencyInjection.cs, backend/TodoApp.Api/Contracts/IssueDtos.cs, backend/TodoApp.Api/Entities/Issue.cs, backend/TodoApp.Api/Entities/IssueHistory.cs).",
+          "evidence": "Verified from merged PR #37 (a725fcdd)",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "backend/TodoApp.Api/Configuration/AuthOptions.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Configuration/AuthOptions.cs"
-            },
-            {
               "path": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
             },
             {
-              "path": "backend/TodoApp.Api/Configuration/WebApplicationExtensions.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Configuration/WebApplicationExtensions.cs"
+              "path": "backend/TodoApp.Api/Contracts/IssueDtos.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Contracts/IssueDtos.cs"
             },
             {
-              "path": "backend/TodoApp.Api/Contracts/ApiErrorContracts.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Contracts/ApiErrorContracts.cs"
+              "path": "backend/TodoApp.Api/Entities/Issue.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Entities/Issue.cs"
             },
             {
-              "path": "backend/TodoApp.Api/Contracts/AuthDtos.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Contracts/AuthDtos.cs"
+              "path": "backend/TodoApp.Api/Entities/IssueHistory.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Entities/IssueHistory.cs"
+            },
+            {
+              "path": "backend/TodoApp.Api/Entities/IssuePriority.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Entities/IssuePriority.cs"
             }
           ]
         },
         {
           "id": "backend-api",
           "name": "Backend API & Endpoints",
-          "description": "Handles backend api & endpoints (backend/TodoApp.Api/Controllers/AuthController.cs, backend/TodoApp.Api/Controllers/CategoriesController.cs, backend/TodoApp.Api/Controllers/CreateTodoController.cs, backend/TodoApp.Api/Controllers/DeleteTodoController.cs).",
-          "evidence": "Verified from merged PR #31 (bcb4c16b)",
+          "description": "Handles backend api & endpoints (backend/TodoApp.Api/Controllers/IssuesController.cs).",
+          "evidence": "Verified from merged PR #37 (a725fcdd)",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "backend/TodoApp.Api/Controllers/AuthController.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Controllers/AuthController.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api/Controllers/CategoriesController.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Controllers/CategoriesController.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api/Controllers/CreateTodoController.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Controllers/CreateTodoController.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api/Controllers/DeleteTodoController.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Controllers/DeleteTodoController.cs"
-            },
-            {
-              "path": "backend/TodoApp.Api/Controllers/SubtasksController.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Controllers/SubtasksController.cs"
+              "path": "backend/TodoApp.Api/Controllers/IssuesController.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Controllers/IssuesController.cs"
             }
           ]
         },
         {
           "id": "data-persistence",
           "name": "Persistence & Data Model",
-          "description": "Handles persistence & data model (backend/TodoApp.Api/Persistence/Migrations/20261215120000_AddIdentityAndRefreshTokens.Designer.cs, backend/TodoApp.Api/Persistence/Migrations/20261215120000_AddIdentityAndRefreshTokens.cs, backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs, backend/TodoApp.Api/Persistence/TodoDbContext.cs).",
-          "evidence": "Verified from merged PR #31 (bcb4c16b)",
+          "description": "Handles persistence & data model (backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.Designer.cs, backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.cs, backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs, backend/TodoApp.Api/Persistence/TodoDbContext.cs).",
+          "evidence": "Verified from merged PR #37 (a725fcdd)",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "backend/TodoApp.Api/Persistence/Migrations/20261215120000_AddIdentityAndRefreshTokens.Designer.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Persistence/Migrations/20261215120000_AddIdentityAndRefreshTokens.Designer.cs"
+              "path": "backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.Designer.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.Designer.cs"
             },
             {
-              "path": "backend/TodoApp.Api/Persistence/Migrations/20261215120000_AddIdentityAndRefreshTokens.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Persistence/Migrations/20261215120000_AddIdentityAndRefreshTokens.cs"
+              "path": "backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Persistence/Migrations/20261217140000_AddIssuesAndHistory.cs"
             },
             {
               "path": "backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Persistence/Migrations/TodoDbContextModelSnapshot.cs"
             },
             {
               "path": "backend/TodoApp.Api/Persistence/TodoDbContext.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/backend/TodoApp.Api/Persistence/TodoDbContext.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api/Persistence/TodoDbContext.cs"
             },
             {
-              "path": "frontend/src/app/core/models/todo.models.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/frontend/src/app/core/models/todo.models.ts"
+              "path": "frontend/src/app/core/models/issue.models.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/frontend/src/app/core/models/issue.models.ts"
             }
           ]
         },
         {
           "id": "frontend-ui",
           "name": "Frontend UI",
-          "description": "Handles frontend ui (frontend/src/app/app.component.css, frontend/src/app/app.component.html, frontend/src/app/app.component.ts, frontend/src/app/app.config.ts).",
-          "evidence": "Verified from merged PR #31 (bcb4c16b)",
+          "description": "Handles frontend ui (frontend/src/app/app.routes.ts, frontend/src/app/core/services/issue.service.ts, frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts).",
+          "evidence": "Verified from merged PR #37 (a725fcdd)",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "frontend/src/app/app.component.css",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/frontend/src/app/app.component.css"
-            },
-            {
-              "path": "frontend/src/app/app.component.html",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/frontend/src/app/app.component.html"
-            },
-            {
-              "path": "frontend/src/app/app.component.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/frontend/src/app/app.component.ts"
-            },
-            {
-              "path": "frontend/src/app/app.config.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/frontend/src/app/app.config.ts"
-            },
-            {
               "path": "frontend/src/app/app.routes.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/bcb4c16b02509efa24d9d4e716a86803320903f7/frontend/src/app/app.routes.ts"
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/frontend/src/app/app.routes.ts"
+            },
+            {
+              "path": "frontend/src/app/core/services/issue.service.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/frontend/src/app/core/services/issue.service.ts"
+            },
+            {
+              "path": "frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts"
             }
           ]
         },
@@ -5607,6 +5671,25 @@
             "Existing personal Todos and their ownership remain unchanged."
           ],
           "verification": "Verified via merged PR #36 (ProjectManagementIntegrationTests, ProjectsShellComponent specs, and app.component.spec.ts)."
+        },
+        {
+          "id": "task-068",
+          "name": "Issue Management & Assignment",
+          "description": "[TASK-068] Issue Management & Assignment (Files: backend/TodoApp.Api.Tests/IssueManagementIntegrationTests.cs, backend/TodoApp.Api/Configuration/DependencyInjection.cs, backend/TodoApp.Api/Contracts/IssueDtos.cs, backend/TodoApp.Api/Controllers/IssuesController.cs, backend/TodoApp.Api/Entities/Issue.cs)",
+          "status": "source-documented",
+          "moduleIds": [
+            "automated-tests",
+            "core-application",
+            "backend-api",
+            "data-persistence",
+            "frontend-ui"
+          ],
+          "rules": [
+            "Authorized members can manage all five issue types; generated keys are unique and stable under concurrent creation.",
+            "Issue hierarchy, assignments and field validation are enforced; cross-project references and unauthorized writes are rejected.",
+            "Project issues never appear in or alter personal Todo data."
+          ],
+          "verification": "Merged PR #37 @ a725fcdd3c3c"
         }
       ],
       "questions": [
@@ -5621,11 +5704,11 @@
         "Todo App V4 - Project Management (Mini Jira)"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-17T15:18:49Z",
-        "ticket": "TODOAPP-29",
-        "pullRequestNumber": 36,
-        "sourceCommit": "f94850869f1a74037b2a7702273639a6cdb59df9",
-        "revision": 56
+        "syncedAt": "2026-12-17T15:29:04Z",
+        "ticket": "TODOAPP-30",
+        "pullRequestNumber": 37,
+        "sourceCommit": "a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b",
+        "revision": 59
       },
       "production": {
         "updatedAt": "2026-12-17T15:20:45Z",
@@ -5703,7 +5786,8 @@
             "TODOAPP-7",
             "TODOAPP-8",
             "TODOAPP-9",
-            "TODOAPP-999"
+            "TODOAPP-999",
+            "TODOAPP-30"
           ],
           "deployedTickets": [
             "TODOAPP-1",
@@ -5737,7 +5821,8 @@
             "TODOAPP-999"
           ],
           "implementedPendingDeployTickets": [
-            "TODOAPP-29"
+            "TODOAPP-29",
+            "TODOAPP-30"
           ]
         },
         "environments": {
@@ -7767,6 +7852,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 59,
+      "title": "Todo App: Issue Management & Assignment",
+      "description": "Issue Management & Assignment merged via PR #37 (27 changed file(s) grounded from GitHub diff).",
+      "source": "a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b"
+    },
     {
       "revision": 58,
       "title": "todo-app: Production docker-compose Running (a386bd63)",
