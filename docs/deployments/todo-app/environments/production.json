@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "projectId": "todo-app",
   "environment": "production",
-  "generatedAt": "2026-12-17T16:30:42Z",
+  "generatedAt": "2026-12-17T16:35:06Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/todo-app",
     "branch": "main",
@@ -13,9 +13,9 @@
   "deployedVersion": {
     "mode": "docker-compose",
     "environment": "production",
-    "version": "2dc2c9bdc85a4b11aa21a16900e1b304",
-    "deployedCommitSha": "f94850869f1a74037b2a7702273639a6cdb59df9",
-    "deployedAt": "2026-12-17T16:10:14.9180000+00:00",
+    "version": "6ea0d90b01ab437ea285259729f5b921",
+    "deployedCommitSha": "9de36d0548e8bac3eaf93f2c783a09888179dc96",
+    "deployedAt": "2026-12-17T16:33:40.7930000+00:00",
     "applicationUrl": "http://127.0.0.1:49784/",
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
@@ -28,20 +28,20 @@
     "status": "Running",
     "mode": "docker-compose",
     "environment": "production",
-    "version": "2dc2c9bdc85a4b11aa21a16900e1b304",
-    "deployedCommitSha": "f94850869f1a74037b2a7702273639a6cdb59df9",
-    "timestamp": "2026-12-17T16:10:14.9180000+00:00",
+    "version": "6ea0d90b01ab437ea285259729f5b921",
+    "deployedCommitSha": "9de36d0548e8bac3eaf93f2c783a09888179dc96",
+    "timestamp": "2026-12-17T16:33:40.7930000+00:00",
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage",
     "applicationUrl": "http://127.0.0.1:49784/",
-    "recordPath": "docs/deployments/todo-app/docker-compose/1797520700053-2dc2c9bdc85a4b11aa21a16900e1b304.json",
-    "pullRequestNumber": 156
+    "recordPath": "docs/deployments/todo-app/docker-compose/1797523836499-6ea0d90b01ab437ea285259729f5b921.json",
+    "pullRequestNumber": 161
   },
   "observedRuntimeHealth": {
     "status": "Healthy",
-    "lastObservedAt": "2026-12-17T16:10:14.9180000+00:00",
+    "lastObservedAt": "2026-12-17T16:33:40.7930000+00:00",
     "isLiveCheck": false,
-    "summary": "Historical verification observed at 2026-12-17T16:10:14.9180000+00:00 during docker-compose deployment (Healthy). Static public knowledge does not continuously poll live runtime health.",
+    "summary": "Historical verification observed at 2026-12-17T16:33:40.7930000+00:00 during docker-compose deployment (Healthy). Static public knowledge does not continuously poll live runtime health.",
     "services": [
       {
         "name": "backend",
@@ -116,6 +116,9 @@
       "TODOAPP-28",
       "TODOAPP-29",
       "TODOAPP-3",
+      "TODOAPP-30",
+      "TODOAPP-31",
+      "TODOAPP-34",
       "TODOAPP-4",
       "TODOAPP-5",
       "TODOAPP-6",
@@ -125,13 +128,20 @@
       "TODOAPP-999"
     ],
     "implementedPendingDeployTickets": [
-      "TODOAPP-30",
-      "TODOAPP-31",
-      "TODOAPP-33",
-      "TODOAPP-34"
+      "TODOAPP-33"
     ]
   },
   "recentRecords": [
+    {
+      "mode": "docker-compose",
+      "environment": "production",
+      "status": "Running",
+      "version": "6ea0d90b01ab437ea285259729f5b921",
+      "deployedCommitSha": "9de36d0548e8bac3eaf93f2c783a09888179dc96",
+      "timestamp": "2026-12-17T16:33:40.7930000+00:00",
+      "runtimeHealthStatus": "Healthy",
+      "recordPath": "docs/deployments/todo-app/docker-compose/1797523836499-6ea0d90b01ab437ea285259729f5b921.json"
+    },
     {
       "mode": "docker-compose",
       "environment": "production",
@@ -221,16 +231,6 @@
       "timestamp": "2026-12-13T10:58:41.8900000+00:00",
       "runtimeHealthStatus": "Healthy",
       "recordPath": "docs/deployments/todo-app/docker-compose/1797159380464-bf4df77a648e4623a6f8ead2c6e53055.json"
-    },
-    {
-      "mode": "docker-compose",
-      "environment": "production",
-      "status": "Failed",
-      "version": "499bb36ae7de4f00a1879aa937938ef0",
-      "deployedCommitSha": null,
-      "timestamp": "2026-12-13T10:56:20.4690000+00:00",
-      "runtimeHealthStatus": "Incomplete",
-      "recordPath": "docs/deployments/todo-app/docker-compose/1797159262104-499bb36ae7de4f00a1879aa937938ef0.json"
     }
   ]
 }
