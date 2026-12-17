@@ -9,7 +9,7 @@
       "source": "huynhngocsonuit2000github/application-factory-knowledge",
       "branch": "main",
       "sourceCommit": "7d91f3844c231fcd9dec2ad2c9aeab5d7e8f54a3",
-      "knowledgeRevision": 73,
+      "knowledgeRevision": 74,
       "projection": "docs/knowledge.json",
       "executionEnabled": false,
       "contextIndex": "knowledge/projects/application-factory/INDEX.json"
@@ -20,7 +20,7 @@
       "source": "huynhngocsonuit2000github/entertainment",
       "branch": "main",
       "sourceCommit": "f038b2586aca66d112b553afc0acf744a784544a",
-      "knowledgeRevision": 73,
+      "knowledgeRevision": 74,
       "projection": "docs/knowledge.json",
       "executionEnabled": false,
       "contextIndex": "knowledge/projects/entertainment/INDEX.json"
@@ -31,7 +31,7 @@
       "source": "huynhngocsonuit2000github/todo-app",
       "branch": "main",
       "sourceCommit": "c4df2b727a6cefa826b9cf8e8a73e2d54973838a",
-      "knowledgeRevision": 73,
+      "knowledgeRevision": 74,
       "projection": "docs/knowledge.json",
       "executionEnabled": false,
       "contextIndex": "knowledge/projects/todo-app/INDEX.json",
@@ -61,10 +61,29 @@
       "source": "huynhngocsonuit2000github/social-media-ai",
       "branch": "main",
       "sourceCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
-      "knowledgeRevision": 73,
+      "knowledgeRevision": 74,
       "projection": "docs/knowledge.json",
       "executionEnabled": false,
-      "contextIndex": "knowledge/projects/social-media/INDEX.json"
+      "contextIndex": "knowledge/projects/social-media/INDEX.json",
+      "productionSummary": {
+        "status": "Running",
+        "environment": "production",
+        "mode": "docker-compose",
+        "version": "912ff1e99e6c47e2bcb5e8d0b49d5f4c",
+        "deployedCommitSha": "4406be1f531e4563353cee49e6d5c3faa0b7379d",
+        "latestMergedCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
+        "sourceCommitMatchesDeployed": false,
+        "includesLatestMergedSource": true,
+        "lastDeploymentAt": "2026-12-17T17:58:10.8030000+00:00",
+        "lastObservedRuntimeHealth": "Healthy",
+        "lastObservedAt": "2026-12-17T17:58:10.8030000+00:00",
+        "isLiveCheck": false,
+        "deployedFeaturesCount": 1,
+        "implementedPendingDeployCount": 0,
+        "applicationUrl": "http://127.0.0.1:49674/",
+        "snapshotPath": "docs/deployments/social-media/latest.json",
+        "productionPack": "knowledge/projects/social-media/production.json"
+      }
     }
   ],
   "requirementContract": {

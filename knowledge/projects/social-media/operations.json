@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 73,
+  "revision": 74,
   "visibility": "public",
   "sourceCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
   "quality": [
@@ -62,22 +62,22 @@
     ]
   ],
   "production": {
-    "status": "Not Deployed",
-    "environment": null,
-    "mode": null,
-    "version": null,
-    "deployedCommitSha": null,
+    "status": "Running",
+    "environment": "production",
+    "mode": "docker-compose",
+    "version": "912ff1e99e6c47e2bcb5e8d0b49d5f4c",
+    "deployedCommitSha": "4406be1f531e4563353cee49e6d5c3faa0b7379d",
     "latestMergedCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": false,
-    "lastDeploymentAt": null,
-    "lastObservedRuntimeHealth": "Not Deployed",
-    "lastObservedAt": null,
+    "includesLatestMergedSource": true,
+    "lastDeploymentAt": "2026-12-17T17:58:10.8030000+00:00",
+    "lastObservedRuntimeHealth": "Healthy",
+    "lastObservedAt": "2026-12-17T17:58:10.8030000+00:00",
     "isLiveCheck": false,
-    "deployedFeaturesCount": 0,
+    "deployedFeaturesCount": 1,
     "implementedPendingDeployCount": 0,
-    "applicationUrl": null,
-    "snapshotPath": null,
+    "applicationUrl": "http://127.0.0.1:49674/",
+    "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"
   }
 }
