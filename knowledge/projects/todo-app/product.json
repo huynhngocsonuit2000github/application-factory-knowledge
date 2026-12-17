@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 70,
+  "revision": 71,
   "visibility": "public",
-  "sourceCommit": "374b7998d1dc33686608ec7257c0e2a79dc6b387",
+  "sourceCommit": "c4df2b727a6cefa826b9cf8e8a73e2d54973838a",
   "features": [
     {
       "id": "todo-read-apis",
@@ -510,6 +510,25 @@
         "Cross-project mentions, comment tampering and unauthorized history access are rejected."
       ],
       "verification": "Merged PR #40 @ 374b7998d1dc"
+    },
+    {
+      "id": "task-070",
+      "name": "Project Kanban Board",
+      "description": "Conflict resolution for [TASK-070] Project Kanban Board (Files: backend/TodoApp.Api.Tests/ProjectBoardIntegrationTests.cs, backend/TodoApp.Api/Contracts/IssueDtos.cs, backend/TodoApp.Api/Controllers/IssuesController.cs, backend/TodoApp.Api/Services/IIssueService.cs, backend/TodoApp.Api/Services/IssueService.cs)",
+      "status": "source-documented",
+      "moduleIds": [
+        "automated-tests",
+        "core-application",
+        "backend-api",
+        "frontend-ui",
+        "data-persistence"
+      ],
+      "rules": [
+        "Authorized members can move issues between columns; board status persists and matches issue detail and backlog.",
+        "Project/sprint filters and assignee/type/priority filters return only authorized issues.",
+        "Viewer and non-member writes fail; stale or failed moves recover without inconsistent UI."
+      ],
+      "verification": "Merged PR #41 @ c4df2b727a6c"
     }
   ],
   "journeys": [
@@ -984,6 +1003,32 @@
         {
           "label": "frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/374b7998d1dc33686608ec7257c0e2a79dc6b387/frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "ux-task-070",
+      "title": "Project Kanban Board UI flow",
+      "summary": "Conflict resolution for [TASK-070] Project Kanban Board",
+      "items": [
+        "UI components updated: frontend/src/app/app.routes.ts, frontend/src/app/core/models/issue.models.ts, frontend/src/app/core/services/issue.service.ts, frontend/src/app/features/projects/pages/project-board-shell/project-board-shell.component.spec.ts, frontend/src/app/features/projects/pages/project-board-shell/project-board-shell.component.ts (PR #41)."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/c4df2b727a6cefa826b9cf8e8a73e2d54973838a/frontend/src/app/app.routes.ts"
+        },
+        {
+          "label": "frontend/src/app/core/models/issue.models.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/c4df2b727a6cefa826b9cf8e8a73e2d54973838a/frontend/src/app/core/models/issue.models.ts"
+        },
+        {
+          "label": "frontend/src/app/core/services/issue.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/c4df2b727a6cefa826b9cf8e8a73e2d54973838a/frontend/src/app/core/services/issue.service.ts"
+        },
+        {
+          "label": "frontend/src/app/features/projects/pages/project-board-shell/project-board-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/c4df2b727a6cefa826b9cf8e8a73e2d54973838a/frontend/src/app/features/projects/pages/project-board-shell/project-board-shell.component.spec.ts"
         }
       ]
     }
