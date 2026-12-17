@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 59,
+  "revision": 60,
   "projects": [
     {
       "id": "factory",
@@ -5711,7 +5711,7 @@
         "revision": 59
       },
       "production": {
-        "updatedAt": "2026-12-17T15:20:45Z",
+        "updatedAt": "2026-12-17T15:32:32Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -5780,14 +5780,14 @@
             "TODOAPP-28",
             "TODOAPP-29",
             "TODOAPP-3",
+            "TODOAPP-30",
             "TODOAPP-4",
             "TODOAPP-5",
             "TODOAPP-6",
             "TODOAPP-7",
             "TODOAPP-8",
             "TODOAPP-9",
-            "TODOAPP-999",
-            "TODOAPP-30"
+            "TODOAPP-999"
           ],
           "deployedTickets": [
             "TODOAPP-1",
@@ -7852,6 +7852,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 60,
+      "title": "todo-app: Production docker-compose Running (a386bd63)",
+      "description": "Reconciled deployment snapshot for todo-app (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 29.",
+      "source": "a386bd63d4c940bbb3ed8868dcd571a1874d6814"
+    },
     {
       "revision": 59,
       "title": "Todo App: Issue Management & Assignment",
