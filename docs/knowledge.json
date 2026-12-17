@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 71,
+  "revision": 72,
   "projects": [
     {
       "id": "factory",
@@ -6139,7 +6139,7 @@
         "revision": 71
       },
       "production": {
-        "updatedAt": "2026-12-17T16:35:06Z",
+        "updatedAt": "2026-12-17T16:44:44Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -6218,8 +6218,7 @@
             "TODOAPP-7",
             "TODOAPP-8",
             "TODOAPP-9",
-            "TODOAPP-999",
-            "TODOAPP-32"
+            "TODOAPP-999"
           ],
           "deployedTickets": [
             "TODOAPP-1",
@@ -6257,8 +6256,7 @@
             "TODOAPP-999"
           ],
           "implementedPendingDeployTickets": [
-            "TODOAPP-33",
-            "TODOAPP-32"
+            "TODOAPP-33"
           ]
         },
         "environments": {
@@ -8288,6 +8286,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 72,
+      "title": "todo-app: Production docker-compose Running (9de36d05)",
+      "description": "Reconciled deployment snapshot for todo-app (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 33.",
+      "source": "9de36d0548e8bac3eaf93f2c783a09888179dc96"
+    },
     {
       "revision": 71,
       "title": "Todo App: Project Kanban Board",
