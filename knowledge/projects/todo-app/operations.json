@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 58,
+  "revision": 59,
   "visibility": "public",
-  "sourceCommit": "f94850869f1a74037b2a7702273639a6cdb59df9",
+  "sourceCommit": "a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b",
   "quality": [
     {
       "id": "verification-coverage",
@@ -646,6 +646,24 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/app.component.spec.ts"
         }
       ]
+    },
+    {
+      "id": "quality-task-068",
+      "title": "Issue Management & Assignment automated tests",
+      "summary": "Tests merged in PR #37.",
+      "items": [
+        "Verified tests added/updated in backend/TodoApp.Api.Tests/IssueManagementIntegrationTests.cs, frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api.Tests/IssueManagementIntegrationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/backend/TodoApp.Api.Tests/IssueManagementIntegrationTests.cs"
+        },
+        {
+          "label": "frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b/frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -783,7 +801,7 @@
     "mode": "docker-compose",
     "version": "d2e13fea1a724725b42d31daecd5ea75",
     "deployedCommitSha": "a386bd63d4c940bbb3ed8868dcd571a1874d6814",
-    "latestMergedCommit": "f94850869f1a74037b2a7702273639a6cdb59df9",
+    "latestMergedCommit": "a725fcdd3c3c9c164e9c4bf5eb8e3b967b4dea8b",
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-15T16:51:31.6080000+00:00",
@@ -791,7 +809,7 @@
     "lastObservedAt": "2026-12-15T16:51:31.6080000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 29,
-    "implementedPendingDeployCount": 1,
+    "implementedPendingDeployCount": 2,
     "applicationUrl": "http://127.0.0.1:49784/",
     "snapshotPath": "docs/deployments/todo-app/latest.json",
     "productionPack": "knowledge/projects/todo-app/production.json"
