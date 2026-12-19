@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 87,
+  "revision": 88,
   "visibility": "public",
-  "sourceCommit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
+  "sourceCommit": "2f2a9a0d0b7950e52600f97b9c83e086eb028d8f",
   "quality": [
     {
       "id": "verification-coverage",
@@ -149,6 +149,30 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/skeleton/skeleton.component.spec.ts"
         }
       ]
+    },
+    {
+      "id": "advanced-profile-verification-tests",
+      "title": "Profile and Author Timeline Tests",
+      "summary": "Integration and frontend unit test coverage added for extended profile fields and authorId filtering.",
+      "items": [
+        "AccountAndProfileTests.ProfileUpdate_EnforcesOwnership_And_RejectsInvalidTokens sends CoverUrl and Bio to PUT /api/users/me and asserts DisplayName update (remaining assertions truncated in diff).",
+        "PostAndFeedTests.PostCrud_LatestFirstFeed_And_Persistence_WorkEndToEnd verifies GET /api/posts?authorId= returns matching author posts with TotalCount == 2 and returns TotalCount == 0 with an empty list for a random author ID.",
+        "Added web-client/src/app/features/profile/profile.component.spec.ts using Vitest, provideRouter, ActivatedRoute, and mocked AuthService/PostService with a user fixture containing coverUrl and bio (test cases truncated in diff)."
+      ],
+      "refs": [
+        {
+          "label": "tests/Foundation.Tests/AccountAndProfileTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/tests/Foundation.Tests/AccountAndProfileTests.cs"
+        },
+        {
+          "label": "tests/Foundation.Tests/PostAndFeedTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/tests/Foundation.Tests/PostAndFeedTests.cs"
+        },
+        {
+          "label": "web-client/src/app/features/profile/profile.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/features/profile/profile.component.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -161,8 +185,8 @@
   "decisions": [
     [
       "D-01",
-      "Incremental PR-grounded knowledge",
-      "Only merged code changes update canonical product and technical knowledge.",
+      "Additive Startup Column Migration for identity.users",
+      "IdentityService runs PostgreSQL conditional ALTER TABLE ... ADD COLUMN IF NOT EXISTS statements for CoverUrl and Bio inside InitializeDatabaseSafelyAsync after EnsureCreatedAsync so existing identity.users databases gain the new columns safely.",
       "Documented"
     ],
     [
@@ -190,7 +214,7 @@
     "mode": "docker-compose",
     "version": "53ee7486adad44efbfdba85da0889531",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
+    "latestMergedCommit": "2f2a9a0d0b7950e52600f97b9c83e086eb028d8f",
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
@@ -198,7 +222,7 @@
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 1,
-    "implementedPendingDeployCount": 5,
+    "implementedPendingDeployCount": 6,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"

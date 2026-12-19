@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 87,
+  "revision": 88,
   "visibility": "public",
-  "sourceCommit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
+  "sourceCommit": "2f2a9a0d0b7950e52600f97b9c83e086eb028d8f",
   "features": [
     {
       "id": "task-001",
@@ -27,7 +27,7 @@
     {
       "id": "account-and-profile",
       "name": "Account & Profile",
-      "description": "Adds persistent user accounts backed by IdentityDbContext (identity.users), PBKDF2-HMAC-SHA256 password hashing, signed expiring JWT authentication across IdentityService and SocialService, and standalone Angular screens for registration, sign-in, and profile management with client-side session logout.",
+      "description": "Extends the existing persistent Account & Profile feature with Advanced User Profile fields (editable DisplayName, AvatarUrl, CoverUrl, and Bio), a /users/:id profile route, client profile lookup via AuthService.getUserProfile, and author-filtered timeline queries via GET /api/posts?authorId=. IdentityDbContext maps CoverUrl and Bio as nullable strings up to 500 characters on identity.users, and IdentityService applies additive PostgreSQL column creation on startup when using Npgsql. (Portions of IdentityService/Program.cs, SocialService/Program.cs, ProfileComponent, and test bodies were truncated in the merged diff.)",
       "status": "source-documented",
       "moduleIds": [
         "shared-contracts",
@@ -35,14 +35,19 @@
         "identity-authentication",
         "social-service-auth",
         "frontend-ui",
-        "automated-tests"
+        "automated-tests",
+        "social-service",
+        "web-client"
       ],
       "rules": [
         "Accounts persist; passwords are hashed before storage.",
         "Authentication tokens are verified; logout ends the client session.",
-        "Users cannot edit another user's profile."
+        "Users cannot edit another user's profile.",
+        "Only the profile owner can edit their profile.",
+        "Profile fields (display name, avatar URL, cover URL, bio) persist in identity.users.",
+        "The profile timeline shows posts belonging to the requested author via authorId filtering."
       ],
-      "verification": "Merged PR #2 (merge commit 99b9ae4f3526ec30b36da0a597baf13a92723f7d); acceptance criteria approved under SOCIALMEAI-2 / TASK-002; integration and Angular unit tests added."
+      "verification": "Verified via merged PR #8 (commit 2f2a9a0d0b7950e52600f97b9c83e086eb028d8f) with updated backend tests in AccountAndProfileTests.cs and PostAndFeedTests.cs and added Angular spec profile.component.spec.ts."
     },
     {
       "id": "post-news-feed",
@@ -289,6 +294,26 @@
         {
           "label": "web-client/src/app/features/auth/login.component.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/features/auth/login.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "profile-viewing-and-timeline",
+      "title": "Profile Viewing and Author Timeline",
+      "summary": "Supports viewing profiles via /users/:id and loading author-specific posts alongside editable owner profile fields.",
+      "items": [
+        "Route /users/:id renders ProfileComponent for viewing a user profile.",
+        "ProfileComponent imports ActivatedRoute, computed, UserProfile, PostResponse, and PostService (full component template and behavior were truncated in the merged diff).",
+        "Approved acceptance criteria specify that only the owner edits a profile, fields persist, and the timeline shows the correct author's posts."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/app.routes.ts"
+        },
+        {
+          "label": "web-client/src/app/features/profile/profile.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/features/profile/profile.component.ts"
         }
       ]
     }
