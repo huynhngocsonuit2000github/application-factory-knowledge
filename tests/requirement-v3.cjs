@@ -24,26 +24,26 @@ assert.equal(v3.approve(d,snapshot,sha,validate(d).approvalStatement,at).approva
 console.log("PASS: unified V3 existing/new projects, immutable legacy lineage, exact approval, DAG, new-publication guard and Atlas discovery");
 
 // Advisory completion model (not a source of authorization).
-const {next,disposition}=require("../scripts/assistant-checkpoint.cjs");
+const {next:nextAction,disposition}=require("../scripts/assistant-checkpoint.cjs");
 const prep={discover:true,baseline:true,plan:true,validateHash:true,artifact:true};
 const bound={...prep,approval:true,freshness:"NON_MATERIAL",reconcile:true,pr:true,prHead:"a".repeat(40)};
 const passed={...bound,ci:"SUCCESS",ciHead:bound.prHead,requiredChecks:true};
 for(const step of ["discover","baseline","plan","validateHash","artifact"])
-  assert.equal(next({...prep,[step]:false}),"DO_"+step.toUpperCase());
-assert.equal(next(prep),"AWAIT_BOUND_APPROVAL");
-assert.equal(next({...prep,approval:true,freshness:"UNKNOWN"}),"VERIFY_FRESHNESS");
-assert.equal(next({...bound,freshness:"MATERIAL"}),"REPREPARE");
-assert.equal(next({...bound,reconcile:false}),"DO_RECONCILE");
-assert.equal(next({...bound,conflictingIdentity:true}),"BLOCK_CONFLICT");
-assert.equal(next({...bound,pr:false}),"DO_PR");
-assert.equal(next({...bound,ci:"PENDING"}),"POLL_CI");
-assert.equal(next({...bound,ci:"FAILED"}),"DIAGNOSE_CI");
-assert.equal(next({...bound,ci:"SUCCESS",ciHead:"b".repeat(40),requiredChecks:true}),"VERIFY_CI");
-assert.equal(next({...passed,requiredChecks:false}),"VERIFY_CI");
-assert.equal(next(passed),"DO_MERGE");
-assert.equal(next({...passed,merge:true}),"DO_READBACK");
-assert.equal(next({...passed,merge:true,readBack:true}),"PUBLISHED");
-assert.equal(next({...passed,merge:true,readBack:true,approval:false}),"AWAIT_BOUND_APPROVAL");
+  assert.equal(nextAction({...prep,[step]:false}),"DO_"+step.toUpperCase());
+assert.equal(nextAction(prep),"AWAIT_BOUND_APPROVAL");
+assert.equal(nextAction({...prep,approval:true,freshness:"UNKNOWN"}),"VERIFY_FRESHNESS");
+assert.equal(nextAction({...bound,freshness:"MATERIAL"}),"REPREPARE");
+assert.equal(nextAction({...bound,reconcile:false}),"DO_RECONCILE");
+assert.equal(nextAction({...bound,conflictingIdentity:true}),"BLOCK_CONFLICT");
+assert.equal(nextAction({...bound,pr:false}),"DO_PR");
+assert.equal(nextAction({...bound,ci:"PENDING"}),"POLL_CI");
+assert.equal(nextAction({...bound,ci:"FAILED"}),"DIAGNOSE_CI");
+assert.equal(nextAction({...bound,ci:"SUCCESS",ciHead:"b".repeat(40),requiredChecks:true}),"VERIFY_CI");
+assert.equal(nextAction({...passed,requiredChecks:false}),"VERIFY_CI");
+assert.equal(nextAction(passed),"DO_MERGE");
+assert.equal(nextAction({...passed,merge:true}),"DO_READBACK");
+assert.equal(nextAction({...passed,merge:true,readBack:true}),"PUBLISHED");
+assert.equal(nextAction({...passed,merge:true,readBack:true,approval:false}),"AWAIT_BOUND_APPROVAL");
 assert.equal(disposition({...prep,validateHash:false},{action:"DO_VALIDATEHASH",attempted:false}),"DO_VALIDATEHASH");
 assert.equal(disposition({...prep,validateHash:false},{action:"DO_VALIDATEHASH",attempted:true,alternativesExhausted:true,error:"no compute",remedy:"restore compute",checkpoint:"draft"}),"BLOCKED");
 console.log("PASS: autonomous checkpoint preparation, approval, freshness, recovery, CI and read-back gates");
