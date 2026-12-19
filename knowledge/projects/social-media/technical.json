@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 107,
+  "revision": 108,
   "visibility": "public",
-  "sourceCommit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
+  "sourceCommit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
   "modules": [
     {
       "id": "core-application",
@@ -407,8 +407,8 @@
     {
       "id": "api-gateway",
       "name": "ApiGateway",
-      "description": "Routes /api/friends/{**catch-all} requests to identity-cluster via the friends-api-route configuration.",
-      "evidence": "Merged PR #9",
+      "description": "YARP reverse proxy configuration routing API paths to downstream microservices; updated in PR #15 to forward /api/notifications/{**catch-all} to social-cluster.",
+      "evidence": "Merged PR #15 (merge commit 727e84ca3273ec7da130ccbc1257106ff02d827b)",
       "status": "source-documented",
       "dependsOn": [
         "identity-service"
@@ -417,7 +417,11 @@
       "sources": [
         {
           "path": "src/ApiGateway/appsettings.json",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/ApiGateway/appsettings.json"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/src/ApiGateway/appsettings.json"
+        },
+        {
+          "path": "tests/Foundation.Tests/GatewayRoutingTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/tests/Foundation.Tests/GatewayRoutingTests.cs"
         }
       ]
     },
@@ -496,19 +500,37 @@
     {
       "id": "web-client",
       "name": "Angular Web Client",
-      "description": "Defines the PostAudience union type ('Public' | 'Friends' | 'OnlyMe'), adds audience fields to PostResponse, CreatePostRequest, and UpdatePostRequest, and updates FeedComponent to import PostAudience and modify the composer footer area (remainder truncated in diff).",
-      "evidence": "Merged PR #10",
+      "description": "Standalone Angular frontend updated in PR #15 with revised shell header/branding, root redirect to /feed, reworked route components and avatar styling, JWT expiry validation and interceptor updates, and a Docker ignore file.",
+      "evidence": "Merged PR #15 (merge commit 727e84ca3273ec7da130ccbc1257106ff02d827b)",
       "status": "source-documented",
-      "dependsOn": [],
+      "dependsOn": [
+        "api-gateway"
+      ],
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
-          "path": "web-client/src/app/core/models/post.models.ts",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/web-client/src/app/core/models/post.models.ts"
+          "path": "web-client/.dockerignore",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/.dockerignore"
         },
         {
-          "path": "web-client/src/app/features/feed/feed.component.ts",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/web-client/src/app/features/feed/feed.component.ts"
+          "path": "web-client/src/styles.css",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/styles.css"
+        },
+        {
+          "path": "web-client/src/app/app.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/app.ts"
+        },
+        {
+          "path": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/app.html"
+        },
+        {
+          "path": "web-client/src/app/app.css",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/app.css"
+        },
+        {
+          "path": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/app.routes.ts"
         }
       ]
     },
@@ -1012,6 +1034,25 @@
         {
           "label": "web-client/src/app/features/feed/feed.component.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/features/feed/feed.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "gateway-notifications-route",
+      "title": "Notifications API Gateway Route",
+      "summary": "YARP reverse proxy route mapping notifications endpoints to social-cluster.",
+      "items": [
+        "Added route 'notifications-api-route' in src/ApiGateway/appsettings.json matching '/api/notifications/{**catch-all}' targeting ClusterId 'social-cluster'.",
+        "GatewayRoutingTests.GatewayRoutes_ForwardNotificationsToSocialService verifies unauthenticated GET /api/notifications and POST /api/notifications/{guid}/read return HTTP 401 Unauthorized rather than 404 Not Found."
+      ],
+      "refs": [
+        {
+          "label": "src/ApiGateway/appsettings.json",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/src/ApiGateway/appsettings.json"
+        },
+        {
+          "label": "tests/Foundation.Tests/GatewayRoutingTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/tests/Foundation.Tests/GatewayRoutingTests.cs"
         }
       ]
     }

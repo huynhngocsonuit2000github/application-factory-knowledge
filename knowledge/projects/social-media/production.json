@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 107,
+  "revision": 108,
   "visibility": "public",
-  "sourceCommit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
+  "sourceCommit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
   "updatedAt": "2026-12-19T11:04:23Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/social-media-ai",
     "branch": "main",
-    "commit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
-    "version": "sync-20261219-r105",
-    "status": "Merged implementation verified via PR #14; knowledge synchronized."
+    "commit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
+    "version": "sync-20261219-r108",
+    "status": "Merged implementation verified via PR #15; knowledge synchronized."
   },
   "deployedVersion": {
     "mode": "docker-compose",
@@ -20,12 +20,12 @@
     "deployedAt": "2026-12-19T11:02:37.7280000+00:00",
     "applicationUrl": "http://127.0.0.1:49674/",
     "sourceCommitMatchesDeployed": true,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage"
   },
-  "sourceCommitMatchesDeployed": true,
-  "includesLatestMergedSource": true,
+  "sourceCommitMatchesDeployed": false,
+  "includesLatestMergedSource": false,
   "lastDeploymentOutcome": {
     "status": "Running",
     "mode": "docker-compose",
