@@ -10,4 +10,15 @@ const oldDraft={...fresh,schemaVersion:"greenfield-1.0",executionEligible:false}
 assert.equal(inbox.validateEntries([oldItem,item(next)],resolve),2);assert.throws(()=>inbox.validateEntries([oldItem,item(b)],resolve));
 assert.throws(()=>inbox.checkNewContracts([{status:"A",path:oldItem[0]}],()=>oldItem[1]));inbox.checkNewContracts([{status:"A",path:item(b)[0]}],()=>item(b)[1]);
 const entry={path:item(b)[0],type:"blob",size:item(b)[1].length},record=atlas.summarize(b,atlas.rows([entry])[0],sha);assert.equal(atlas.group([record])[0].projectId,"new-app");assert.equal(viewer.summarize(b,viewer.projectRows([entry],"new-app")[0],sha).id,b.id);
+// Historical pin is immutable. A later observation is not a replacement snapshot.
+const laterSha="a".repeat(40),laterSnapshot={...snapshot,revision:snapshot.revision+1};
+assert.equal(v3.validate(a,snapshot,sha).payloadHash,a.payloadHash);
+assert.throws(()=>v3.validate(a,laterSnapshot,laterSha),/Knowledge snapshot mismatch/);
+const repinned={...d,knowledgeCommit:laterSha,knowledgeRevision:laterSnapshot.revision};
+const newer=v3.validate(repinned,laterSnapshot,laterSha);
+assert.notEqual(newer.payloadHash,a.payloadHash);
+assert.throws(()=>v3.approve(repinned,laterSnapshot,laterSha,validate(d).approvalStatement,at),/Exact approval required/);
+// The UX may collect explicit bound natural-language approval, but the CLI wire stays exact.
+assert.throws(()=>v3.approve(d,snapshot,sha,"t approve, m làm hết đi",at),/Exact approval required/);
+assert.equal(v3.approve(d,snapshot,sha,validate(d).approvalStatement,at).approval.statement,validate(d).approvalStatement);
 console.log("PASS: unified V3 existing/new projects, immutable legacy lineage, exact approval, DAG, new-publication guard and Atlas discovery");
