@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 84,
+  "revision": 85,
   "visibility": "public",
-  "sourceCommit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
+  "sourceCommit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
   "quality": [
     {
       "id": "verification-coverage",
@@ -106,6 +106,20 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/services/post.service.spec.ts"
         }
       ]
+    },
+    {
+      "id": "comment-and-notification-tests",
+      "title": "Comment & Notification Integration Tests",
+      "summary": "Adds backend integration test file CommentAndNotificationTests in Foundation.Tests.",
+      "items": [
+        "Adds tests/Foundation.Tests/CommentAndNotificationTests.cs (233 lines added) defining CommentAndNotificationTests with WebApplicationFactory<IdentityServiceEntryPoint> setup; individual test methods were truncated in the merged diff."
+      ],
+      "refs": [
+        {
+          "label": "tests/Foundation.Tests/CommentAndNotificationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/tests/Foundation.Tests/CommentAndNotificationTests.cs"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -147,15 +161,15 @@
     "mode": "docker-compose",
     "version": "53ee7486adad44efbfdba85da0889531",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
+    "latestMergedCommit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 1,
-    "implementedPendingDeployCount": 3,
+    "implementedPendingDeployCount": 4,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"
