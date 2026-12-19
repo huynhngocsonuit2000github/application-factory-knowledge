@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.2",
+  "projectId": "social-media",
+  "requirementId": "REQ-dcb89859-59bc-4ab4-bcd2-19e09f77de5b",
+  "version": 1,
+  "payloadHash": "06e914daba8d594bceeabbf56853f59a1c56f6382e8bd6203289c6a7a0c9a854",
+  "revision": 1,
+  "observedAt": "2026-12-19T10:50:24Z",
+  "jiraProjectUrl": "https://huynhngocsonuit2000.atlassian.net/browse/SOCIALMEAI",
+  "tasks": [
+    {
+      "taskId": "TASK-001",
+      "issueKey": "SOCIALMEAI-13",
+      "status": "In Progress"
+    }
+  ],
+  "links": [],
+  "provisioningState": "complete",
+  "implementationProgress": {
+    "total": 1,
+    "done": 0,
+    "inProgress": 1,
+    "todo": 0,
+    "percent": 0
+  }
+}
