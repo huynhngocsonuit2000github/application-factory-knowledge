@@ -26,6 +26,11 @@ jobs:
       - run: node tests/greenfield.cjs
       - run: node tests/requirement-v3.cjs
       - run: node tests/prepare-requirement.cjs
+      - run: node tests/publish-requirement.cjs
+      - name: Validate publication request / prohibit merge
+        env:
+          INTAKE_BRANCH_CREATED: ${{ github.event.created }}
+        run: node scripts/publication-request.cjs
       - name: Prepare public-safe draft / prohibit draft publication
         id: prepare
         env:
