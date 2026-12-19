@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 83,
+  "revision": 84,
   "visibility": "public",
-  "sourceCommit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
+  "sourceCommit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
   "features": [
     {
       "id": "task-001",
@@ -83,6 +83,26 @@
         "The FeedComponent Like/Unlike button is disabled when the user is not authenticated or while a like request for that post is in progress."
       ],
       "verification": "Merged PR #5 (31a064dc565c503c97e312786d2a7ab35f4cf88a); verified by backend test PostLikes_AreUnique_ConcurrentSafe_Authorized_And_Persistent and Angular unit test 'likes and unlikes a post' (test bodies partially truncated in diff)."
+    },
+    {
+      "id": "comments-and-notifications",
+      "name": "Comments & Notifications",
+      "description": "Extends the merged Post & News Feed feature with post comments and basic persistent comment notifications in PostgreSQL without realtime expansion. Adds comment count and comment/notification contracts, SocialDbContext DbSets (Comments and Notifications), a grouped comment count query in SocialService, an Angular Notifications route/view and NotificationService, a comments toggle control in FeedComponent, and backend integration tests.",
+      "status": "source-documented",
+      "moduleIds": [
+        "shared-contracts",
+        "persistence-data-model",
+        "social-service-posts-feed-api",
+        "frontend-ui",
+        "automated-tests"
+      ],
+      "rules": [
+        "Valid comments are saved and displayed.",
+        "Comment count on posts is accurate.",
+        "Related data is handled correctly on post deletion.",
+        "A comment by another user creates a persistent notification accessible only to the post owner."
+      ],
+      "verification": "Verified via merged PR #4 (40ef1de6ef5547ec71d396d3381059fb636b9d0e) and acceptance criteria for SOCIALMEAI-5 / TASK-005."
     }
   ],
   "journeys": [
@@ -193,6 +213,35 @@
         {
           "label": "web-client/src/app/features/feed/feed.component.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/features/feed/feed.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "comment-and-notification-flows",
+      "title": "Comment & Notification User Flows",
+      "summary": "Angular routing, navigation, and component entry points added for comments and notifications.",
+      "items": [
+        "Authenticated navigation bar in app.html adds a Notifications link targeting /notifications.",
+        "Route /notifications renders standalone NotificationsComponent protected by authGuard with title 'Notifications | Social Media'.",
+        "NotificationsComponent displays a Notifications header and unread count summary ('All caught up' when unreadCount() is 0; remaining template and logic truncated in diff).",
+        "FeedComponent adds a Comments / Hide comments toggle button invoking toggleComments(post.id) and checking isCommentsExpanded(post.id) (remaining template and logic truncated in diff)."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/app.html"
+        },
+        {
+          "label": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/app.routes.ts"
+        },
+        {
+          "label": "web-client/src/app/features/feed/feed.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/features/feed/feed.component.ts"
+        },
+        {
+          "label": "web-client/src/app/features/notifications/notifications.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/features/notifications/notifications.component.ts"
         }
       ]
     }

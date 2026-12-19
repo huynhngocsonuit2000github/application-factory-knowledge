@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 83,
+  "revision": 84,
   "projects": [
     {
       "id": "factory",
@@ -6412,6 +6412,10 @@
         [
           "Like & Unlike",
           "Extends the merged Post & News Feed feature with post like and unlike support across shared DTO contracts, SocialDbContext (social.post_likes), SocialService, and the Angular FeedComponent toggle action, enforcing one like per user per post."
+        ],
+        [
+          "Comments & Notifications",
+          "Extends the merged Post & News Feed feature with post comments and basic persistent comment notifications in PostgreSQL without realtime expansion. Adds comment count and comment/notification contracts, SocialDbContext DbSets (Comments and Notifications), a grouped comment count query in SocialService, an Angular Notifications route/view and NotificationService, a comments toggle control in FeedComponent, and backend integration tests."
         ]
       ],
       "modules": [
@@ -6422,22 +6426,22 @@
         ],
         [
           "Automated Tests",
-          "Adds backend integration test PostLikes_AreUnique_ConcurrentSafe_Authorized_And_Persistent in PostAndFeedTests (test body partially truncated in diff) and an Angular unit test verifying PostService likePost and unlikePost HTTP calls in post.service.spec.ts.",
+          "Adds Foundation.Tests.CommentAndNotificationTests using WebApplicationFactory<IdentityServiceEntryPoint> and referencing SocialService and SocialMedia.Contracts; test method bodies were truncated in the diff.",
           "source-documented"
         ],
         [
           "Persistence & Data Model",
-          "Extends SocialDbContext with a PostLikes DbSet (PostLikeEntity) mapped to the social.post_likes table with primary key Id and required PostId and UserId properties (remaining entity mappings were truncated in diff).",
+          "Extends SocialDbContext with Comments (CommentEntity) and Notifications (NotificationEntity) DbSets. Maps CommentEntity to social.comments with primary key Id and required PostId; remaining entity configurations were truncated in the diff.",
           "source-documented"
         ],
         [
           "Frontend UI",
-          "Extends PostResponse and adds PostLikeResponse TypeScript interfaces, adds likePost and unlikePost methods to PostService, and renders an accessible Like/Unlike toggle button with like count inside FeedComponent's post-actions footer (remaining component logic truncated in diff).",
+          "Adds commentCount to PostResponse and introduces CommentResponse, CommentListResponse, CreateCommentRequest, and NotificationResponse (partially truncated) TypeScript models. Adds NotificationService (getNotifications, markAsRead), PostService.getComments, an authenticated /notifications route and navigation link, a standalone NotificationsComponent showing unread notification counts, and a Comments/Hide comments toggle button in FeedComponent (remaining templates/logic truncated).",
           "source-documented"
         ],
         [
           "Shared Contracts",
-          "Extends PostResponse with defaulted LikeCount (0) and IsLikedByCurrentUser (false) fields, and adds PostLikeResponse (PostId, LikeCount, IsLikedByCurrentUser) alongside existing post and feed DTO records.",
+          "Adds defaulted CommentCount (0) to PostResponse and introduces CreateCommentRequest (Content) and CommentResponse (Id, PostId, AuthorId, AuthorUsername, AuthorDisplayName, Content, CreatedAtUtc); subsequent comment list/notification records in the file were truncated in the diff.",
           "source-documented"
         ],
         [
@@ -6452,7 +6456,7 @@
         ],
         [
           "Social Service Posts & Feed API",
-          "Updates GET /api/posts to accept ClaimsPrincipal and resolve currentUserId via ExtractUserIdentity(principal)?.UserId alongside bounded limit/offset pagination, and imports System.Collections.Concurrent; remaining endpoint and like/unlike handler changes in Program.cs were truncated in diff.",
+          "Updates feed assembly in Program.cs to query dbContext.Comments with AsNoTracking() grouped by PostId into commentCounts and pass commentCounts.GetValueOrDefault(p.Id, 0) into ToPostResponse alongside like counts; remaining endpoint and handler changes (+198/-3) were truncated in the diff.",
           "source-documented"
         ]
       ],
@@ -6487,15 +6491,21 @@
           "Bounded, deterministic latest-first feed pagination",
           "GET /api/posts normalizes limit to [1, 100] (default 50) and offset to >= 0 (default 0), reads with AsNoTracking, and orders by CreatedAtUtc descending with Id descending as a deterministic tie-breaker.",
           "Documented"
+        ],
+        [
+          "D-COMMENT-01",
+          "Persist comments and basic comment notifications without realtime expansion",
+          "Per PR #4 (TASK-005 / SOCIALMEAI-5), comments and basic comment notifications are persisted in PostgreSQL via SocialDbContext without introducing realtime notification delivery.",
+          "Documented"
         ]
       ],
       "projectId": "social-media",
       "source": {
         "repository": "huynhngocsonuit2000github/social-media-ai",
         "branch": "main",
-        "commit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
-        "version": "sync-20261219-r83",
-        "status": "Merged implementation verified via PR #5; knowledge synchronized."
+        "commit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
+        "version": "sync-20261219-r84",
+        "status": "Merged implementation verified via PR #4; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -6606,6 +6616,35 @@
               {
                 "label": "web-client/src/app/features/feed/feed.component.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/features/feed/feed.component.ts"
+              }
+            ]
+          },
+          {
+            "id": "comment-and-notification-flows",
+            "title": "Comment & Notification User Flows",
+            "summary": "Angular routing, navigation, and component entry points added for comments and notifications.",
+            "items": [
+              "Authenticated navigation bar in app.html adds a Notifications link targeting /notifications.",
+              "Route /notifications renders standalone NotificationsComponent protected by authGuard with title 'Notifications | Social Media'.",
+              "NotificationsComponent displays a Notifications header and unread count summary ('All caught up' when unreadCount() is 0; remaining template and logic truncated in diff).",
+              "FeedComponent adds a Comments / Hide comments toggle button invoking toggleComments(post.id) and checking isCommentsExpanded(post.id) (remaining template and logic truncated in diff)."
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/app/app.html",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/app.html"
+              },
+              {
+                "label": "web-client/src/app/app.routes.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/app.routes.ts"
+              },
+              {
+                "label": "web-client/src/app/features/feed/feed.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/features/feed/feed.component.ts"
+              },
+              {
+                "label": "web-client/src/app/features/notifications/notifications.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/features/notifications/notifications.component.ts"
               }
             ]
           }
@@ -6735,6 +6774,37 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/services/post.service.ts"
               }
             ]
+          },
+          {
+            "id": "comment-and-notification-contracts",
+            "title": "Comment & Notification Contracts and Client Calls",
+            "summary": "DTO additions and Angular HTTP service calls introduced in PR #4.",
+            "items": [
+              "PostResponse adds int CommentCount = 0 in C# contracts and commentCount: number in post.models.ts.",
+              "Adds CreateCommentRequest (Content) and CommentResponse (Id, PostId, AuthorId, AuthorUsername, AuthorDisplayName, Content, CreatedAtUtc) in ServiceFoundationContracts.cs; remainder of file diff truncated.",
+              "Adds TypeScript interfaces CommentResponse, CommentListResponse (comments, totalCount), CreateCommentRequest (content), and NotificationResponse (visible fields: id, recipientUserId, actorUserId, actorUsername, actorDisplayName, postId, commentId, type; remaining fields truncated).",
+              "NotificationService.getNotifications() sends GET {apiBaseUrl}/notifications returning Observable<NotificationListResponse>.",
+              "NotificationService.markAsRead(id) sends POST {apiBaseUrl}/notifications/{id}/read with an empty JSON body returning Observable<NotificationResponse>.",
+              "PostService.getComments(postId) returns Observable<CommentListResponse> via HttpClient.get under {apiBaseUrl}/posts/ (remaining URL suffix and methods truncated in diff)."
+            ],
+            "refs": [
+              {
+                "label": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+              },
+              {
+                "label": "web-client/src/app/core/models/post.models.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/core/models/post.models.ts"
+              },
+              {
+                "label": "web-client/src/app/core/services/notification.service.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/core/services/notification.service.ts"
+              },
+              {
+                "label": "web-client/src/app/core/services/post.service.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/core/services/post.service.ts"
+              }
+            ]
           }
         ],
         "data": [
@@ -6828,6 +6898,27 @@
               {
                 "label": "src/SocialService/Data/SocialDbContext.cs",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/src/SocialService/Data/SocialDbContext.cs"
+              }
+            ]
+          },
+          {
+            "id": "comments-and-notifications-schema",
+            "title": "Comments & Notifications Data Model",
+            "summary": "SocialDbContext updates and comment count aggregation for PostgreSQL persistence.",
+            "items": [
+              "SocialDbContext adds DbSet<CommentEntity> Comments and DbSet<NotificationEntity> Notifications.",
+              "CommentEntity is mapped to table social.comments with primary key Id and required PostId (remaining CommentEntity and NotificationEntity mappings truncated in diff).",
+              "Feed queries compute comment counts per post via AsNoTracking() grouping on dbContext.Comments, defaulting to 0 when no posts or comments exist.",
+              "Approved acceptance criterion: related data is handled correctly on post deletion."
+            ],
+            "refs": [
+              {
+                "label": "src/SocialService/Data/SocialDbContext.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/src/SocialService/Data/SocialDbContext.cs"
+              },
+              {
+                "label": "src/SocialService/Program.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/src/SocialService/Program.cs"
               }
             ]
           }
@@ -6934,6 +7025,21 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/services/post.service.spec.ts"
               }
             ]
+          },
+          {
+            "id": "comment-and-notification-tests",
+            "title": "Comment & Notification Integration Test Coverage",
+            "summary": "New Foundation.Tests suite file added for comment and notification scenarios.",
+            "items": [
+              "Adds tests/Foundation.Tests/CommentAndNotificationTests.cs (+233/-0) configuring WebApplicationFactory<IdentityServiceEntryPoint> with SocialService and SocialMedia.Contracts references.",
+              "Individual test methods and assertions were truncated in the provided diff."
+            ],
+            "refs": [
+              {
+                "label": "tests/Foundation.Tests/CommentAndNotificationTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/tests/Foundation.Tests/CommentAndNotificationTests.cs"
+              }
+            ]
           }
         ]
       },
@@ -6972,25 +7078,22 @@
         {
           "id": "automated-tests",
           "name": "Automated Tests",
-          "description": "Adds backend integration test PostLikes_AreUnique_ConcurrentSafe_Authorized_And_Persistent in PostAndFeedTests (test body partially truncated in diff) and an Angular unit test verifying PostService likePost and unlikePost HTTP calls in post.service.spec.ts.",
-          "evidence": "Merged PR #5",
+          "description": "Adds Foundation.Tests.CommentAndNotificationTests using WebApplicationFactory<IdentityServiceEntryPoint> and referencing SocialService and SocialMedia.Contracts; test method bodies were truncated in the diff.",
+          "evidence": "Merged PR #4",
           "status": "source-documented",
           "dependsOn": [
             "identity-authentication",
             "social-service-auth",
             "frontend-ui",
             "social-posts-api",
-            "social-service-posts-feed-api"
+            "social-service-posts-feed-api",
+            "shared-contracts"
           ],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "tests/Foundation.Tests/PostAndFeedTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/tests/Foundation.Tests/PostAndFeedTests.cs"
-            },
-            {
-              "path": "web-client/src/app/core/services/post.service.spec.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/services/post.service.spec.ts"
+              "path": "tests/Foundation.Tests/CommentAndNotificationTests.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/tests/Foundation.Tests/CommentAndNotificationTests.cs"
             }
           ]
         },
@@ -7028,8 +7131,8 @@
         {
           "id": "frontend-ui",
           "name": "Frontend UI",
-          "description": "Extends PostResponse and adds PostLikeResponse TypeScript interfaces, adds likePost and unlikePost methods to PostService, and renders an accessible Like/Unlike toggle button with like count inside FeedComponent's post-actions footer (remaining component logic truncated in diff).",
-          "evidence": "Merged PR #5",
+          "description": "Adds commentCount to PostResponse and introduces CommentResponse, CommentListResponse, CreateCommentRequest, and NotificationResponse (partially truncated) TypeScript models. Adds NotificationService (getNotifications, markAsRead), PostService.getComments, an authenticated /notifications route and navigation link, a standalone NotificationsComponent showing unread notification counts, and a Comments/Hide comments toggle button in FeedComponent (remaining templates/logic truncated).",
+          "evidence": "Merged PR #4",
           "status": "source-documented",
           "dependsOn": [
             "social-posts-api",
@@ -7038,46 +7141,58 @@
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
+              "path": "web-client/src/app/app.html",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/app.html"
+            },
+            {
+              "path": "web-client/src/app/app.routes.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/app.routes.ts"
+            },
+            {
               "path": "web-client/src/app/core/models/post.models.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/models/post.models.ts"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/core/models/post.models.ts"
+            },
+            {
+              "path": "web-client/src/app/core/services/notification.service.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/core/services/notification.service.ts"
             },
             {
               "path": "web-client/src/app/core/services/post.service.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/services/post.service.ts"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/core/services/post.service.ts"
             },
             {
               "path": "web-client/src/app/features/feed/feed.component.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/features/feed/feed.component.ts"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/features/feed/feed.component.ts"
             }
           ]
         },
         {
           "id": "shared-contracts",
           "name": "Shared Contracts",
-          "description": "Extends PostResponse with defaulted LikeCount (0) and IsLikedByCurrentUser (false) fields, and adds PostLikeResponse (PostId, LikeCount, IsLikedByCurrentUser) alongside existing post and feed DTO records.",
-          "evidence": "Merged PR #5",
+          "description": "Adds defaulted CommentCount (0) to PostResponse and introduces CreateCommentRequest (Content) and CommentResponse (Id, PostId, AuthorId, AuthorUsername, AuthorDisplayName, Content, CreatedAtUtc); subsequent comment list/notification records in the file were truncated in the diff.",
+          "evidence": "Merged PR #4",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
               "path": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
             }
           ]
         },
         {
           "id": "persistence-data-model",
           "name": "Persistence & Data Model",
-          "description": "Extends SocialDbContext with a PostLikes DbSet (PostLikeEntity) mapped to the social.post_likes table with primary key Id and required PostId and UserId properties (remaining entity mappings were truncated in diff).",
-          "evidence": "Merged PR #5",
+          "description": "Extends SocialDbContext with Comments (CommentEntity) and Notifications (NotificationEntity) DbSets. Maps CommentEntity to social.comments with primary key Id and required PostId; remaining entity configurations were truncated in the diff.",
+          "evidence": "Merged PR #4",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
               "path": "src/SocialService/Data/SocialDbContext.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/src/SocialService/Data/SocialDbContext.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/src/SocialService/Data/SocialDbContext.cs"
             }
           ]
         },
@@ -7153,8 +7268,8 @@
         {
           "id": "social-service-posts-feed-api",
           "name": "Social Service Posts & Feed API",
-          "description": "Updates GET /api/posts to accept ClaimsPrincipal and resolve currentUserId via ExtractUserIdentity(principal)?.UserId alongside bounded limit/offset pagination, and imports System.Collections.Concurrent; remaining endpoint and like/unlike handler changes in Program.cs were truncated in diff.",
-          "evidence": "Merged PR #5",
+          "description": "Updates feed assembly in Program.cs to query dbContext.Comments with AsNoTracking() grouped by PostId into commentCounts and pass commentCounts.GetValueOrDefault(p.Id, 0) into ToPostResponse alongside like counts; remaining endpoint and handler changes (+198/-3) were truncated in the diff.",
+          "evidence": "Merged PR #4",
           "status": "source-documented",
           "dependsOn": [
             "shared-contracts",
@@ -7164,7 +7279,7 @@
           "sources": [
             {
               "path": "src/SocialService/Program.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/src/SocialService/Program.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/src/SocialService/Program.cs"
             }
           ]
         }
@@ -7248,6 +7363,26 @@
             "The FeedComponent Like/Unlike button is disabled when the user is not authenticated or while a like request for that post is in progress."
           ],
           "verification": "Merged PR #5 (31a064dc565c503c97e312786d2a7ab35f4cf88a); verified by backend test PostLikes_AreUnique_ConcurrentSafe_Authorized_And_Persistent and Angular unit test 'likes and unlikes a post' (test bodies partially truncated in diff)."
+        },
+        {
+          "id": "comments-and-notifications",
+          "name": "Comments & Notifications",
+          "description": "Extends the merged Post & News Feed feature with post comments and basic persistent comment notifications in PostgreSQL without realtime expansion. Adds comment count and comment/notification contracts, SocialDbContext DbSets (Comments and Notifications), a grouped comment count query in SocialService, an Angular Notifications route/view and NotificationService, a comments toggle control in FeedComponent, and backend integration tests.",
+          "status": "source-documented",
+          "moduleIds": [
+            "shared-contracts",
+            "persistence-data-model",
+            "social-service-posts-feed-api",
+            "frontend-ui",
+            "automated-tests"
+          ],
+          "rules": [
+            "Valid comments are saved and displayed.",
+            "Comment count on posts is accurate.",
+            "Related data is handled correctly on post deletion.",
+            "A comment by another user creates a persistent notification accessible only to the post owner."
+          ],
+          "verification": "Verified via merged PR #4 (40ef1de6ef5547ec71d396d3381059fb636b9d0e) and acceptance criteria for SOCIALMEAI-5 / TASK-005."
         }
       ],
       "questions": [
@@ -7259,15 +7394,14 @@
       ],
       "contextPath": "knowledge/projects/social-media/INDEX.json",
       "upcomingFeatures": [
-        "Social Media V2 - Basic Microservices from Scratch",
         "UI/UX Redesign & Social Network"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-19T04:59:41Z",
-        "ticket": "SOCIALMEAI-4",
-        "pullRequestNumber": 5,
-        "sourceCommit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
-        "revision": 83
+        "syncedAt": "2026-12-19T05:00:49Z",
+        "ticket": "SOCIALMEAI-5",
+        "pullRequestNumber": 4,
+        "sourceCommit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
+        "revision": 84
       },
       "production": {
         "updatedAt": "2026-12-19T04:58:25Z",
@@ -7339,7 +7473,8 @@
             "SOCIALMEAI-1",
             "SOCIALMEAI-2",
             "SOCIALMEAI-3",
-            "SOCIALMEAI-4"
+            "SOCIALMEAI-4",
+            "SOCIALMEAI-5"
           ],
           "deployedTickets": [
             "SOCIALMEAI-1"
@@ -7347,7 +7482,8 @@
           "implementedPendingDeployTickets": [
             "SOCIALMEAI-2",
             "SOCIALMEAI-3",
-            "SOCIALMEAI-4"
+            "SOCIALMEAI-4",
+            "SOCIALMEAI-5"
           ]
         },
         "environments": {
@@ -8925,6 +9061,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 84,
+      "title": "Add comments and basic comment notifications (PR #4)",
+      "description": "Merged TASK-005 (SOCIALMEAI-5, commit 40ef1de6ef5547ec71d396d3381059fb636b9d0e) adding comment contracts and counts, Comments and Notifications DbSets in SocialDbContext, Angular comment toggle UI, NotificationService, the guarded /notifications view, and CommentAndNotificationTests.",
+      "source": "40ef1de6ef5547ec71d396d3381059fb636b9d0e"
+    },
     {
       "revision": 83,
       "title": "Like & Unlike (PR #5)",

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 83,
+  "revision": 84,
   "visibility": "public",
-  "sourceCommit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
+  "sourceCommit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
   "quality": [
     {
       "id": "verification-coverage",
@@ -106,6 +106,21 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/services/post.service.spec.ts"
         }
       ]
+    },
+    {
+      "id": "comment-and-notification-tests",
+      "title": "Comment & Notification Integration Test Coverage",
+      "summary": "New Foundation.Tests suite file added for comment and notification scenarios.",
+      "items": [
+        "Adds tests/Foundation.Tests/CommentAndNotificationTests.cs (+233/-0) configuring WebApplicationFactory<IdentityServiceEntryPoint> with SocialService and SocialMedia.Contracts references.",
+        "Individual test methods and assertions were truncated in the provided diff."
+      ],
+      "refs": [
+        {
+          "label": "tests/Foundation.Tests/CommentAndNotificationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/tests/Foundation.Tests/CommentAndNotificationTests.cs"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -139,6 +154,12 @@
       "Bounded, deterministic latest-first feed pagination",
       "GET /api/posts normalizes limit to [1, 100] (default 50) and offset to >= 0 (default 0), reads with AsNoTracking, and orders by CreatedAtUtc descending with Id descending as a deterministic tie-breaker.",
       "Documented"
+    ],
+    [
+      "D-COMMENT-01",
+      "Persist comments and basic comment notifications without realtime expansion",
+      "Per PR #4 (TASK-005 / SOCIALMEAI-5), comments and basic comment notifications are persisted in PostgreSQL via SocialDbContext without introducing realtime notification delivery.",
+      "Documented"
     ]
   ],
   "production": {
@@ -147,7 +168,7 @@
     "mode": "docker-compose",
     "version": "53ee7486adad44efbfdba85da0889531",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
+    "latestMergedCommit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
@@ -155,7 +176,7 @@
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 1,
-    "implementedPendingDeployCount": 3,
+    "implementedPendingDeployCount": 4,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"
