@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 80,
+  "revision": 81,
   "visibility": "public",
-  "sourceCommit": "99b9ae4f3526ec30b36da0a597baf13a92723f7d",
+  "sourceCommit": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3",
   "features": [
     {
       "id": "task-001",
@@ -43,6 +43,26 @@
         "Users cannot edit another user's profile."
       ],
       "verification": "Merged PR #2 (merge commit 99b9ae4f3526ec30b36da0a597baf13a92723f7d); acceptance criteria approved under SOCIALMEAI-2 / TASK-002; integration and Angular unit tests added."
+    },
+    {
+      "id": "post-news-feed",
+      "name": "Post & News Feed",
+      "description": "Adds PostgreSQL-backed post creation, editing, deletion, and a latest-first news feed across SocialService and the Angular client (PostService, standalone FeedComponent at /feed, and News Feed navigation link).",
+      "status": "source-documented",
+      "moduleIds": [
+        "shared-contracts",
+        "persistence-data-model",
+        "social-posts-api",
+        "frontend-ui",
+        "automated-tests"
+      ],
+      "rules": [
+        "Newest posts appear first (ordered by CreatedAtUtc descending, then Id descending).",
+        "Only post owners can edit or delete posts.",
+        "Post data is persisted in PostgreSQL and survives service restarts.",
+        "API errors never display fake data."
+      ],
+      "verification": "Verified via merged PR #3 (merge commit 2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3), including backend PostAndFeedTests and Angular post.service.spec.ts; full diff for edit/delete handlers and component template was truncated in input."
     }
   ],
   "journeys": [
@@ -111,6 +131,30 @@
         {
           "label": "web-client/src/app/app.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.ts"
+        }
+      ]
+    },
+    {
+      "id": "news-feed-journey",
+      "title": "News Feed User Journey",
+      "summary": "Users navigate to /feed via the News Feed header link to view latest-first community posts and refresh the feed.",
+      "items": [
+        "App navigation adds a routerLink to /feed labeled News Feed, mapped to standalone FeedComponent with page title 'News Feed | Social Media'.",
+        "FeedComponent injects AuthService and PostService, manages state with Angular signals (including loading state), and triggers loadFeed() from the Refresh control.",
+        "Acceptance criteria require newest posts first, owner-only edit/delete actions, restart persistence, and no fake fallback data on API errors."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/app.html"
+        },
+        {
+          "label": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/app.routes.ts"
+        },
+        {
+          "label": "web-client/src/app/features/feed/feed.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/features/feed/feed.component.ts"
         }
       ]
     }

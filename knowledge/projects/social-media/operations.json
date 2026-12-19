@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 80,
+  "revision": 81,
   "visibility": "public",
-  "sourceCommit": "99b9ae4f3526ec30b36da0a597baf13a92723f7d",
+  "sourceCommit": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3",
   "quality": [
     {
       "id": "verification-coverage",
@@ -68,6 +68,25 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.spec.ts"
         }
       ]
+    },
+    {
+      "id": "post-feed-test-coverage",
+      "title": "Post & News Feed Automated Tests",
+      "summary": "Merged PR #3 adds both backend test scaffolding/tests and Angular HTTP service unit tests.",
+      "items": [
+        "Backend PostAndFeedTests (tests/Foundation.Tests/PostAndFeedTests.cs) uses WebApplicationFactory<IdentityServiceEntryPoint> configured with the Development environment alongside SocialService and SocialMedia.Contracts references.",
+        "Frontend post.service.spec.ts uses TestBed with provideHttpClient and provideHttpClientTesting (HttpTestingController), verifying getFeed(25, 0) requests the paginated latest-first feed."
+      ],
+      "refs": [
+        {
+          "label": "tests/Foundation.Tests/PostAndFeedTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/tests/Foundation.Tests/PostAndFeedTests.cs"
+        },
+        {
+          "label": "web-client/src/app/core/services/post.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/core/services/post.service.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -95,6 +114,12 @@
       "Symmetric JWT Bearer authentication across services",
       "Issue signed expiring JWT access tokens (2-hour lifetime) from IdentityService via JwtTokenService and configure Microsoft.AspNetCore.Authentication.JwtBearer in both IdentityService and SocialService using Jwt configuration settings (with MapInboundClaims set to false in SocialService).",
       "Documented"
+    ],
+    [
+      "D-04",
+      "Bounded, deterministic latest-first feed pagination",
+      "GET /api/posts normalizes limit to [1, 100] (default 50) and offset to >= 0 (default 0), reads with AsNoTracking, and orders by CreatedAtUtc descending with Id descending as a deterministic tie-breaker.",
+      "Documented"
     ]
   ],
   "production": {
@@ -103,15 +128,15 @@
     "mode": "docker-compose",
     "version": "53ee7486adad44efbfdba85da0889531",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "99b9ae4f3526ec30b36da0a597baf13a92723f7d",
+    "latestMergedCommit": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 1,
-    "implementedPendingDeployCount": 1,
+    "implementedPendingDeployCount": 2,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"
