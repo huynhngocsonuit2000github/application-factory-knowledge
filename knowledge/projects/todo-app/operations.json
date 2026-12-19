@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 99,
+  "revision": 100,
   "visibility": "public",
-  "sourceCommit": "c4df2b727a6cefa826b9cf8e8a73e2d54973838a",
+  "sourceCommit": "807bac30cb777f22c731e7731391e2a01b81a253",
   "quality": [
     {
       "id": "verification-coverage",
@@ -736,6 +736,36 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/c4df2b727a6cefa826b9cf8e8a73e2d54973838a/frontend/src/app/features/projects/pages/project-board-shell/project-board-shell.component.spec.ts"
         }
       ]
+    },
+    {
+      "id": "project-reports-verification",
+      "title": "Project Reports Test Coverage",
+      "summary": "Automated backend integration, OpenAPI contract alignment, and Angular unit tests added or updated in PR #42.",
+      "items": [
+        "ProjectReportsIntegrationTests covers project dashboard overview, sprint progress including historical sprint scope, member workload, empty project edge cases, personal Todo isolation, and project RBAC/membership enforcement.",
+        "ContractSpecificationAlignmentTests asserts OpenAPI includes the three /api/projects/{projectId}/reports/... paths and ProjectProgressMetricsDto, SprintProgressReportDto, and MemberWorkloadDto schemas.",
+        "project-report.service.spec.ts tests HTTP requests made by ProjectReportService using HttpTestingController (including omitting query params when no filters are supplied).",
+        "project-reports-shell.component.spec.ts provides unit tests for ProjectReportsShellComponent.",
+        "projects-shell.component.spec.ts was updated to include provideRouter([]) for the added RouterLink usage."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/backend/TodoApp.Api.Tests/Contracts/ContractSpecificationAlignmentTests.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api.Tests/ProjectReportsIntegrationTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/backend/TodoApp.Api.Tests/ProjectReportsIntegrationTests.cs"
+        },
+        {
+          "label": "frontend/src/app/core/services/project-report.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/core/services/project-report.service.spec.ts"
+        },
+        {
+          "label": "frontend/src/app/features/projects/pages/project-reports-shell/project-reports-shell.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/features/projects/pages/project-reports-shell/project-reports-shell.component.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -865,6 +895,18 @@
       "Centralized Server-Side Project Authorization & Operation Result Pattern",
       "Encapsulated project membership lookup and role hierarchy checks in a scoped IProjectAuthorizationService (ProjectAuthorizationService) using AsNoTracking queries against ProjectMembers, paired with ProjectOperationResult<T> (Success, NotFound, Forbidden, Conflict, ValidationError) in IProjectService to enforce authorization consistently across endpoints.",
       "Documented"
+    ],
+    [
+      "D-PR42-01",
+      "Exclude archived issues from active report progress and workload while surfacing count",
+      "ProjectProgressMetricsDto and ProjectReportService exclude archived issues from active counts, progress, and active workload while exposing ArchivedIssueCount explicitly.",
+      "Documented"
+    ],
+    [
+      "D-PR42-02",
+      "Enforce project-scoped authorization and preserve historical sprint scope in reports",
+      "ProjectReportService enforces project membership via IProjectAuthorizationService, validates against cross-project filters, isolates personal Todos, and preserves historical sprint scope using authoritative Issue, Sprint, ProjectMember, and IssueHistory records.",
+      "Documented"
     ]
   ],
   "production": {
@@ -873,15 +915,15 @@
     "mode": "docker-compose",
     "version": "e96473cc4bd941d6b27140d458428f46",
     "deployedCommitSha": "c4df2b727a6cefa826b9cf8e8a73e2d54973838a",
-    "latestMergedCommit": "c4df2b727a6cefa826b9cf8e8a73e2d54973838a",
-    "sourceCommitMatchesDeployed": true,
-    "includesLatestMergedSource": true,
+    "latestMergedCommit": "807bac30cb777f22c731e7731391e2a01b81a253",
+    "sourceCommitMatchesDeployed": false,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-17T16:44:32.9400000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-17T16:44:32.9400000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 35,
-    "implementedPendingDeployCount": 0,
+    "implementedPendingDeployCount": 1,
     "applicationUrl": "http://127.0.0.1:49784/",
     "snapshotPath": "docs/deployments/todo-app/latest.json",
     "productionPack": "knowledge/projects/todo-app/production.json"
