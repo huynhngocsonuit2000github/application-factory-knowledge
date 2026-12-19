@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 102,
+  "revision": 103,
   "visibility": "public",
   "sourceCommit": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5",
-  "updatedAt": "2026-12-19T05:33:19Z",
+  "updatedAt": "2026-12-19T10:05:23Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/social-media-ai",
     "branch": "main",
@@ -83,6 +83,7 @@
       "SOCIALMEAI-1",
       "SOCIALMEAI-10",
       "SOCIALMEAI-11",
+      "SOCIALMEAI-12",
       "SOCIALMEAI-2",
       "SOCIALMEAI-3",
       "SOCIALMEAI-4",
@@ -90,8 +91,7 @@
       "SOCIALMEAI-6",
       "SOCIALMEAI-7",
       "SOCIALMEAI-8",
-      "SOCIALMEAI-9",
-      "SOCIALMEAI-12"
+      "SOCIALMEAI-9"
     ]
   },
   "deployedTickets": {

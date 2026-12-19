@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 102,
+  "revision": 103,
   "projects": [
     {
       "id": "factory",
@@ -8859,7 +8859,7 @@
         "revision": 102
       },
       "production": {
-        "updatedAt": "2026-12-19T05:33:19Z",
+        "updatedAt": "2026-12-19T10:05:23Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -8928,6 +8928,7 @@
             "SOCIALMEAI-1",
             "SOCIALMEAI-10",
             "SOCIALMEAI-11",
+            "SOCIALMEAI-12",
             "SOCIALMEAI-2",
             "SOCIALMEAI-3",
             "SOCIALMEAI-4",
@@ -8935,8 +8936,7 @@
             "SOCIALMEAI-6",
             "SOCIALMEAI-7",
             "SOCIALMEAI-8",
-            "SOCIALMEAI-9",
-            "SOCIALMEAI-12"
+            "SOCIALMEAI-9"
           ],
           "deployedTickets": [
             "SOCIALMEAI-1",
@@ -10540,6 +10540,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 103,
+      "title": "social-media: Production docker-compose Running (f0692067)",
+      "description": "Reconciled deployment snapshot for social-media (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 11.",
+      "source": "f06920676adc29470f57af1971af6d625018b553"
+    },
     {
       "revision": 102,
       "title": "PR #13: Facebook-inspired Social Experience Refresh",
