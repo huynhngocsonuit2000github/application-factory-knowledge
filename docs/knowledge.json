@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 105,
+  "revision": 106,
   "projects": [
     {
       "id": "factory",
@@ -8956,7 +8956,7 @@
         "revision": 105
       },
       "production": {
-        "updatedAt": "2026-12-19T10:06:33Z",
+        "updatedAt": "2026-12-19T11:03:13Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -8964,7 +8964,7 @@
           "deployedCommitSha": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5",
           "deployedAt": "2026-12-19T10:05:15.0560000+00:00",
           "applicationUrl": "http://127.0.0.1:49674/",
-          "sourceCommitMatchesDeployed": true,
+          "sourceCommitMatchesDeployed": false,
           "includesLatestMergedSource": false,
           "architecture": "Docker Compose application with an isolated project network",
           "infrastructure": "Local Docker host and project-managed storage"
@@ -9033,8 +9033,7 @@
             "SOCIALMEAI-6",
             "SOCIALMEAI-7",
             "SOCIALMEAI-8",
-            "SOCIALMEAI-9",
-            "SOCIALMEAI-13"
+            "SOCIALMEAI-9"
           ],
           "deployedTickets": [
             "SOCIALMEAI-1",
@@ -9050,9 +9049,7 @@
             "SOCIALMEAI-8",
             "SOCIALMEAI-9"
           ],
-          "implementedPendingDeployTickets": [
-            "SOCIALMEAI-13"
-          ]
+          "implementedPendingDeployTickets": []
         },
         "environments": {
           "production": {
@@ -10649,6 +10646,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 106,
+      "title": "social-media: Production docker-compose Running (f553284a)",
+      "description": "Reconciled deployment snapshot for social-media (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 12.",
+      "source": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5"
+    },
     {
       "revision": 105,
       "title": "PR #14: Align UI with teal design target and simplify shell navigation",
