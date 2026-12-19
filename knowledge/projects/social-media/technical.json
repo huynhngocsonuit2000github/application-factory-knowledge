@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 101,
+  "revision": 102,
   "visibility": "public",
-  "sourceCommit": "0ac146713ffbf93d1b93e547dc5b98de4cd2d70c",
+  "sourceCommit": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5",
   "modules": [
     {
       "id": "core-application",
@@ -509,6 +509,100 @@
         {
           "path": "web-client/src/app/features/feed/feed.component.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/web-client/src/app/features/feed/feed.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "web-client-shell",
+      "name": "Angular Web Client Shell & Global Styles",
+      "description": "Owns the top-bar navigation shell, brand link, header quick-search form, and global CSS custom property design tokens and shared styling.",
+      "evidence": "Merged PR #13 (commit f553284af4a22cd8bcdf9b3623cb2a38e5400dc5)",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/app.html"
+        },
+        {
+          "path": "web-client/src/app/app.css",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/app.css"
+        },
+        {
+          "path": "web-client/src/app/app.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/app.spec.ts"
+        },
+        {
+          "path": "web-client/src/styles.css",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/styles.css"
+        }
+      ]
+    },
+    {
+      "id": "web-client-shared-ui",
+      "name": "Angular Shared UI Components",
+      "description": "Provides reusable standalone UI primitives (AvatarComponent with sm/md/lg/xl sizes, EmptyStateComponent with decorative SVG badge, and SkeletonComponent) using design-system card shadow and border tokens.",
+      "evidence": "Merged PR #13 (commit f553284af4a22cd8bcdf9b3623cb2a38e5400dc5)",
+      "status": "source-documented",
+      "dependsOn": [
+        "web-client-shell"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "web-client/src/app/shared/components/avatar/avatar.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/shared/components/avatar/avatar.component.ts"
+        },
+        {
+          "path": "web-client/src/app/shared/components/avatar/avatar.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/shared/components/avatar/avatar.component.spec.ts"
+        },
+        {
+          "path": "web-client/src/app/shared/components/empty-state/empty-state.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/shared/components/empty-state/empty-state.component.ts"
+        },
+        {
+          "path": "web-client/src/app/shared/components/skeleton/skeleton.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/shared/components/skeleton/skeleton.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "web-client-social-features",
+      "name": "Angular Social Feature Screens",
+      "description": "Refreshes Feed, Friends, Notifications, Profile, and Search standalone components to use shared .social-* styling classes and shared Avatar, EmptyState, and Skeleton components, accompanied by added/updated Vitest specs.",
+      "evidence": "Merged PR #13 (commit f553284af4a22cd8bcdf9b3623cb2a38e5400dc5)",
+      "status": "source-documented",
+      "dependsOn": [
+        "web-client-shell",
+        "web-client-shared-ui"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "web-client/src/app/features/feed/feed.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/feed/feed.component.ts"
+        },
+        {
+          "path": "web-client/src/app/features/feed/feed.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/feed/feed.component.spec.ts"
+        },
+        {
+          "path": "web-client/src/app/features/friends/friends.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/friends/friends.component.ts"
+        },
+        {
+          "path": "web-client/src/app/features/friends/friends.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/friends/friends.component.spec.ts"
+        },
+        {
+          "path": "web-client/src/app/features/notifications/notifications.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/notifications/notifications.component.ts"
+        },
+        {
+          "path": "web-client/src/app/features/notifications/notifications.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/notifications/notifications.component.spec.ts"
         }
       ]
     }

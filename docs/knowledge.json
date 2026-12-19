@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 101,
+  "revision": 102,
   "projects": [
     {
       "id": "factory",
@@ -6685,7 +6685,7 @@
         ],
         [
           "UI/UX Redesign & Design System",
-          "Redesigns the Angular web client with expanded CSS custom property design tokens (:root and [data-theme='light']), signal-based light/dark theming via ThemeService persisted under localStorage key 'social_media_theme', reusable standalone AvatarComponent, EmptyStateComponent, and SkeletonComponent, and a sticky top-bar shell that removes Platform Status (/), News Feed (/feed), Architecture (/architecture), and Notifications (/notifications) from the former flat top-nav layout. Existing auth (login, register), profile, feed, and notifications components adopt design tokens and/or shared skeleton and empty-state imports. Per the PR description and acceptance criteria, the redesign targets a responsive three-column desktop shell, mobile navigation, operational screens moved out of primary navigation, existing flows working at desktop/tablet/mobile widths, persisted theme, and no horizontal overflow. (Full layout CSS, dark-theme token block, full shell/mobile-nav markup, and component template usages were truncated in the merged diff.)"
+          "Extends the Angular web client design system and shell (merged PR #13, SOCIALMEAI-12 / TASK-001) to apply a cohesive Facebook-inspired visual language across the shell and primary social screens while retaining the application's own identity (brand mark 'S' and appTitle). Expands global CSS custom properties in web-client/src/styles.css (--bg-input, --bg-hover-soft, --border-subtle, --ok-border, --warn-border) and refines existing surface, text, and border tokens (--bg-subtle, --bg-hover, --text-primary, --text-muted, --border-color, --border-strong). Adds a header quick-search form (role='search', aria-label='Quick search', submitting via submitQuickSearch()) grouped with the brand link in app.html, refactors shell styles in app.css, updates AvatarComponent (adds xl 92px profile hero size, subtle border, adjusts md to 40px), EmptyStateComponent (adds decorative SVG badge and card shadow), and SkeletonComponent (adds card shadow), and adopts shared .social-* layout/control classes and shared components across FeedComponent, FriendsComponent, NotificationsComponent, ProfileComponent, and SearchComponent. (Portions of app.css, app.html, styles.css, and feature component bodies/templates were truncated in the merged diff; dark-theme tokens and full layout rules were not completely visible.)"
         ],
         [
           "User & Post Search",
@@ -6820,6 +6820,21 @@
           "Foundation Tests",
           "Adds PostPrivacyTests integration test class targeting IdentityService and SocialService via WebApplicationFactory (test cases truncated in diff).",
           "source-documented"
+        ],
+        [
+          "Angular Web Client Shell & Global Styles",
+          "Owns the top-bar navigation shell, brand link, header quick-search form, and global CSS custom property design tokens and shared styling.",
+          "source-documented"
+        ],
+        [
+          "Angular Shared UI Components",
+          "Provides reusable standalone UI primitives (AvatarComponent with sm/md/lg/xl sizes, EmptyStateComponent with decorative SVG badge, and SkeletonComponent) using design-system card shadow and border tokens.",
+          "source-documented"
+        ],
+        [
+          "Angular Social Feature Screens",
+          "Refreshes Feed, Friends, Notifications, Profile, and Search standalone components to use shared .social-* styling classes and shared Avatar, EmptyState, and Skeleton components, accompanied by added/updated Vitest specs.",
+          "source-documented"
         ]
       ],
       "roadmap": [
@@ -6889,9 +6904,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/social-media-ai",
         "branch": "main",
-        "commit": "0ac146713ffbf93d1b93e547dc5b98de4cd2d70c",
-        "version": "sync-20261219-r97",
-        "status": "Merged implementation verified via PR #10; knowledge synchronized."
+        "commit": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5",
+        "version": "sync-20261219-r102",
+        "status": "Merged implementation verified via PR #13; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -7170,6 +7185,36 @@
               {
                 "label": "web-client/src/app/features/feed/feed.component.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/web-client/src/app/features/feed/feed.component.ts"
+              }
+            ]
+          },
+          {
+            "id": "social-shell-and-screens-refresh",
+            "title": "Header Quick Search & Refreshed Social Screen Adoption",
+            "summary": "Updates the shell header and five core Angular social feature screens to adopt unified styling classes and shared UI primitives without recreating existing features.",
+            "items": [
+              "Top bar groups the brand link (routerLink='/feed', mark 'S', appTitle) and a new quick-search form (.top-search, role='search', aria-label='Quick search', submitting via submitQuickSearch()) inside .top-left.",
+              "FeedComponent and SearchComponent adopt .social-page, .social-page-header, and .social-subtitle classes; FeedComponent uses .social-btn/.social-btn-secondary/.social-btn-sm on its refresh action, and SearchComponent wraps its form with .social-card.",
+              "FriendsComponent imports SkeletonComponent and adopts .social-page and .social-page-header.",
+              "NotificationsComponent imports AvatarComponent alongside EmptyStateComponent and SkeletonComponent.",
+              "ProfileComponent imports PostAudience alongside AvatarComponent, EmptyStateComponent, and SkeletonComponent."
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/app/app.html",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/app.html"
+              },
+              {
+                "label": "web-client/src/app/features/feed/feed.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/feed/feed.component.ts"
+              },
+              {
+                "label": "web-client/src/app/features/friends/friends.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/friends/friends.component.ts"
+              },
+              {
+                "label": "web-client/src/app/features/notifications/notifications.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/notifications/notifications.component.ts"
               }
             ]
           }
@@ -7965,6 +8010,34 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/tests/Foundation.Tests/PostPrivacyTests.cs"
               }
             ]
+          },
+          {
+            "id": "social-refresh-unit-tests-and-accessibility",
+            "title": "Frontend Unit Test Coverage & Responsive/Accessibility Checks",
+            "summary": "Adds unit test suites for Feed, Friends, and Notifications, extends existing specs, and preserves accessible search/tab markup and brand identity constraints.",
+            "items": [
+              "Added Vitest unit test files: feed.component.spec.ts (+233 lines), friends.component.spec.ts (+111 lines), and notifications.component.spec.ts (+136 lines).",
+              "Updated app.spec.ts with signed-in AuthService/Router setup, avatar.component.spec.ts to verify .avatar-xl rendering, profile.component.spec.ts with friend action mocks (sendRequest, acceptRequest, rejectRequest, cancelRequest, unfriend) and post audience field, and search.component.spec.ts to verify app-avatar rendering and accessible tab/tabpanel ARIA attributes.",
+              "Approved acceptance criteria specify no horizontal overflow at 375px, 768px, and 1280px, both light and dark theme coherence, passing Angular production build and frontend tests, and screenshot review of representative states."
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/app/app.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/app.spec.ts"
+              },
+              {
+                "label": "web-client/src/app/features/feed/feed.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/feed/feed.component.spec.ts"
+              },
+              {
+                "label": "web-client/src/app/features/friends/friends.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/friends/friends.component.spec.ts"
+              },
+              {
+                "label": "web-client/src/app/features/notifications/notifications.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/notifications/notifications.component.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -8475,6 +8548,100 @@
               "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/web-client/src/app/features/feed/feed.component.ts"
             }
           ]
+        },
+        {
+          "id": "web-client-shell",
+          "name": "Angular Web Client Shell & Global Styles",
+          "description": "Owns the top-bar navigation shell, brand link, header quick-search form, and global CSS custom property design tokens and shared styling.",
+          "evidence": "Merged PR #13 (commit f553284af4a22cd8bcdf9b3623cb2a38e5400dc5)",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "web-client/src/app/app.html",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/app.html"
+            },
+            {
+              "path": "web-client/src/app/app.css",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/app.css"
+            },
+            {
+              "path": "web-client/src/app/app.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/app.spec.ts"
+            },
+            {
+              "path": "web-client/src/styles.css",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/styles.css"
+            }
+          ]
+        },
+        {
+          "id": "web-client-shared-ui",
+          "name": "Angular Shared UI Components",
+          "description": "Provides reusable standalone UI primitives (AvatarComponent with sm/md/lg/xl sizes, EmptyStateComponent with decorative SVG badge, and SkeletonComponent) using design-system card shadow and border tokens.",
+          "evidence": "Merged PR #13 (commit f553284af4a22cd8bcdf9b3623cb2a38e5400dc5)",
+          "status": "source-documented",
+          "dependsOn": [
+            "web-client-shell"
+          ],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "web-client/src/app/shared/components/avatar/avatar.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/shared/components/avatar/avatar.component.ts"
+            },
+            {
+              "path": "web-client/src/app/shared/components/avatar/avatar.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/shared/components/avatar/avatar.component.spec.ts"
+            },
+            {
+              "path": "web-client/src/app/shared/components/empty-state/empty-state.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/shared/components/empty-state/empty-state.component.ts"
+            },
+            {
+              "path": "web-client/src/app/shared/components/skeleton/skeleton.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/shared/components/skeleton/skeleton.component.ts"
+            }
+          ]
+        },
+        {
+          "id": "web-client-social-features",
+          "name": "Angular Social Feature Screens",
+          "description": "Refreshes Feed, Friends, Notifications, Profile, and Search standalone components to use shared .social-* styling classes and shared Avatar, EmptyState, and Skeleton components, accompanied by added/updated Vitest specs.",
+          "evidence": "Merged PR #13 (commit f553284af4a22cd8bcdf9b3623cb2a38e5400dc5)",
+          "status": "source-documented",
+          "dependsOn": [
+            "web-client-shell",
+            "web-client-shared-ui"
+          ],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "web-client/src/app/features/feed/feed.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/feed/feed.component.ts"
+            },
+            {
+              "path": "web-client/src/app/features/feed/feed.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/feed/feed.component.spec.ts"
+            },
+            {
+              "path": "web-client/src/app/features/friends/friends.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/friends/friends.component.ts"
+            },
+            {
+              "path": "web-client/src/app/features/friends/friends.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/friends/friends.component.spec.ts"
+            },
+            {
+              "path": "web-client/src/app/features/notifications/notifications.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/notifications/notifications.component.ts"
+            },
+            {
+              "path": "web-client/src/app/features/notifications/notifications.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/notifications/notifications.component.spec.ts"
+            }
+          ]
         }
       ],
       "featureRecords": [
@@ -8594,18 +8761,24 @@
         {
           "id": "ui-ux-design-system",
           "name": "UI/UX Redesign & Design System",
-          "description": "Redesigns the Angular web client with expanded CSS custom property design tokens (:root and [data-theme='light']), signal-based light/dark theming via ThemeService persisted under localStorage key 'social_media_theme', reusable standalone AvatarComponent, EmptyStateComponent, and SkeletonComponent, and a sticky top-bar shell that removes Platform Status (/), News Feed (/feed), Architecture (/architecture), and Notifications (/notifications) from the former flat top-nav layout. Existing auth (login, register), profile, feed, and notifications components adopt design tokens and/or shared skeleton and empty-state imports. Per the PR description and acceptance criteria, the redesign targets a responsive three-column desktop shell, mobile navigation, operational screens moved out of primary navigation, existing flows working at desktop/tablet/mobile widths, persisted theme, and no horizontal overflow. (Full layout CSS, dark-theme token block, full shell/mobile-nav markup, and component template usages were truncated in the merged diff.)",
+          "description": "Extends the Angular web client design system and shell (merged PR #13, SOCIALMEAI-12 / TASK-001) to apply a cohesive Facebook-inspired visual language across the shell and primary social screens while retaining the application's own identity (brand mark 'S' and appTitle). Expands global CSS custom properties in web-client/src/styles.css (--bg-input, --bg-hover-soft, --border-subtle, --ok-border, --warn-border) and refines existing surface, text, and border tokens (--bg-subtle, --bg-hover, --text-primary, --text-muted, --border-color, --border-strong). Adds a header quick-search form (role='search', aria-label='Quick search', submitting via submitQuickSearch()) grouped with the brand link in app.html, refactors shell styles in app.css, updates AvatarComponent (adds xl 92px profile hero size, subtle border, adjusts md to 40px), EmptyStateComponent (adds decorative SVG badge and card shadow), and SkeletonComponent (adds card shadow), and adopts shared .social-* layout/control classes and shared components across FeedComponent, FriendsComponent, NotificationsComponent, ProfileComponent, and SearchComponent. (Portions of app.css, app.html, styles.css, and feature component bodies/templates were truncated in the merged diff; dark-theme tokens and full layout rules were not completely visible.)",
           "status": "source-documented",
           "moduleIds": [
             "frontend-ui",
-            "automated-tests"
+            "automated-tests",
+            "web-client-shell",
+            "web-client-shared-ui",
+            "web-client-social-features"
           ],
           "rules": [
             "Selected light or dark theme is stored in localStorage under 'social_media_theme' and reflected via the 'data-theme' attribute on document.documentElement.",
             "Approved acceptance criteria require existing flows to work at desktop, tablet, and mobile widths with theme persistence and no horizontal overflow.",
-            "Per PR description, operational screens are moved out of primary navigation."
+            "Per PR description, operational screens are moved out of primary navigation.",
+            "Retain the application's own identity (brand mark 'S' and appTitle) with no Facebook trademarks, logos, or proprietary assets.",
+            "Preserve existing navigation, post, comment, like, profile, friendship, notification, and search interactions across refreshed screens.",
+            "Responsive layouts must have no horizontal overflow at 375px, 768px, and 1280px while preserving usable navigation in both light and dark themes."
           ],
-          "verification": "Merged in PR #7 (merge commit b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5) with added/updated unit tests in app.spec.ts, theme.service.spec.ts, avatar.component.spec.ts, and skeleton.component.spec.ts."
+          "verification": "Approved acceptance criteria require passing Angular production build, passing affected frontend tests, and screenshot review of representative light/dark responsive states; PR #13 adds and expands Vitest unit test specs across App, FeedComponent, FriendsComponent, NotificationsComponent, ProfileComponent, SearchComponent, and AvatarComponent."
         },
         {
           "id": "user-and-post-search",
@@ -8679,11 +8852,11 @@
       "contextPath": "knowledge/projects/social-media/INDEX.json",
       "upcomingFeatures": [],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-19T05:21:34Z",
-        "ticket": "SOCIALMEAI-9",
-        "pullRequestNumber": 10,
-        "sourceCommit": "0ac146713ffbf93d1b93e547dc5b98de4cd2d70c",
-        "revision": 97
+        "syncedAt": "2026-12-19T10:04:41Z",
+        "ticket": "SOCIALMEAI-12",
+        "pullRequestNumber": 13,
+        "sourceCommit": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5",
+        "revision": 102
       },
       "production": {
         "updatedAt": "2026-12-19T05:33:19Z",
@@ -8695,7 +8868,7 @@
           "deployedAt": "2026-12-19T05:32:12.2180000+00:00",
           "applicationUrl": "http://127.0.0.1:49674/",
           "sourceCommitMatchesDeployed": false,
-          "includesLatestMergedSource": true,
+          "includesLatestMergedSource": false,
           "architecture": "Docker Compose application with an isolated project network",
           "infrastructure": "Local Docker host and project-managed storage"
         },
@@ -8762,7 +8935,8 @@
             "SOCIALMEAI-6",
             "SOCIALMEAI-7",
             "SOCIALMEAI-8",
-            "SOCIALMEAI-9"
+            "SOCIALMEAI-9",
+            "SOCIALMEAI-12"
           ],
           "deployedTickets": [
             "SOCIALMEAI-1",
@@ -8777,7 +8951,9 @@
             "SOCIALMEAI-8",
             "SOCIALMEAI-9"
           ],
-          "implementedPendingDeployTickets": []
+          "implementedPendingDeployTickets": [
+            "SOCIALMEAI-12"
+          ]
         },
         "environments": {
           "production": {
@@ -10364,6 +10540,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 102,
+      "title": "PR #13: Facebook-inspired Social Experience Refresh",
+      "description": "Refreshed the Angular shell, global CSS design tokens, shared Avatar/EmptyState/Skeleton components, and Feed/Friends/Notifications/Profile/Search screens under SOCIALMEAI-12 (TASK-001) while keeping existing identity and interactions. Added and expanded Vitest unit test coverage across the shell, shared avatar, and social feature components.",
+      "source": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5"
+    },
     {
       "revision": 101,
       "title": "todo-app: Production docker-compose Running (807bac30)",
