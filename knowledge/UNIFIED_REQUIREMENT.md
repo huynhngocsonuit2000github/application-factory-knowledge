@@ -76,3 +76,6 @@ Follow APPROVAL_PROTOCOL.md and PUBLICATION_ENGINE.md. Recover the actual explic
 
 ## Visual acceptance
 For all user-facing UI/UX work follow knowledge/VISUAL_ACCEPTANCE.md. Freeze an original visual reference plus hash-bound screen/state/viewport matrix in existing V3 strings before the single approval; require independent screenshot/interaction review at exact PR head and verified evidence PASS before READY_FOR_MERGE. Build/test alone is insufficient. Missing evidence or unverified runtime gate is not completion. No change to immutable approved payloads or execution authorization.
+
+## Visual design artifact prerequisite
+For new UI/UX tasks follow DESIGN_ARTIFACT_PIPELINE.md before freezing: explicit intent/exclusions, actual image preview, public-safe immutable design bundle separate PR, pin resulting commit and both visual/design markers within task technicalRequirements. One unchanged V3 payload-bound approval; no extra formal approval, no public private images. Central cannot substitute mutable URLs for actual image bytes.

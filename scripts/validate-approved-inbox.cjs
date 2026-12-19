@@ -2,7 +2,7 @@
 const {execFileSync}=require("node:child_process");
 const {parseApprovedBytes,validate,hash,schemas,expectedPath}=require("./requirement-v2.cjs");
 const ROOT="requirements/approved/", GREEN="requirements/greenfield/";
-const greenfield=require("./greenfield.cjs"),v3=require("./requirement-v3.cjs");
+const greenfield=require("./greenfield.cjs"),v3=require("./requirement-v3.cjs"),design=require("./design-artifacts.cjs");
 const SAMPLE_ID="REQ-12345678-1234-4234-8234-123456789abc";
 const isCandidate=p=>[ROOT,GREEN].some(root=>p.startsWith(root)&&p!==root+"README.md");
 function validateEntries(entries,resolveSnapshot){
@@ -52,6 +52,10 @@ function run(){
     const changes=[];for(let i=0;i<parts.length;i+=2)changes.push({status:parts[i],path:parts[i+1]});
     checkChanges(changes,pr);
     checkNewContracts(changes,p=>git(["show","HEAD:"+p]));
+    for(const change of changes.filter(x=>isCandidate(x.path)&&x.status==="A")){
+      const v=parseApprovedBytes(git(["show","HEAD:"+change.path]));
+      if(v.schemaVersion==="3.0")design.validateDesignPlan(v,p=>design.pinnedRead(v.knowledgeCommit,p),design.pinnedHasContract(v.knowledgeCommit));
+    }
   }
   console.log("PASS: "+n+" approved and greenfield inbox versions; content and append-only checks only, no provenance authorization.");
 }

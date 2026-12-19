@@ -38,3 +38,6 @@ After explicit bound human approval, use knowledge/PUBLICATION_ENGINE.md to subm
 
 ## Visual acceptance
 For all user-facing UI/UX work follow knowledge/VISUAL_ACCEPTANCE.md. Freeze an original visual reference plus hash-bound screen/state/viewport matrix in existing V3 strings before the single approval; require independent screenshot/interaction review at exact PR head and verified evidence PASS before READY_FOR_MERGE. Build/test alone is insufficient. Missing evidence or unverified runtime gate is not completion. No change to immutable approved payloads or execution authorization.
+
+## Universal design artifacts
+For UI/UX read knowledge/DESIGN_ARTIFACT_PIPELINE.md. Publish public-safe original mockups/images and manifest in an append-only design PR before freezing; show actual images and bind the manifest SHA-256, pinned knowledgeCommit and task screens in V3. Central imports actual image bytes into Jira/agent handoffs; one payload approval, no immutable rewrites.
