@@ -27,9 +27,12 @@ jobs:
       - run: node tests/requirement-v3.cjs
       - run: node tests/prepare-requirement.cjs
       - name: Prepare public-safe draft / prohibit draft publication
+        id: prepare
+        env:
+          INTAKE_BRANCH_CREATED: ${{ github.event.created }}
         run: node scripts/prepare-requirement.cjs "$RUNNER_TEMP/requirement-preparation"
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push' && startsWith(github.ref_name, 'feature/requirement-intake/')
+        if: steps.prepare.outputs.prepared == 'true'
         with:
           name: requirement-preparation
           path: ${{ runner.temp }}/requirement-preparation/

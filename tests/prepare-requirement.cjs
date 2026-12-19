@@ -13,6 +13,9 @@ process.chdir(tmp);git("init","-b","main");git("config","user.name","Fixture");g
 write("docs/knowledge.json",JSON.stringify(snapshot));let main=commit("fixture knowledge");
 const draft={...rest,schemaVersion:"3.0",projectName:"Entertainment",id:"REQ-6ba343ee-6777-4555-8999-123456789abc",knowledgeCommit:main};
 function submit(d,extra=false){git("checkout","--detach",main);write(INTAKE,JSON.stringify(d));if(extra)write("unexpected.txt","bad");return commit("draft")}
+git("update-ref","refs/remotes/origin/main",main);
+assert.equal(gate("push",PREFIX+"fixture","unused",true),null);
+assert.throws(()=>gate("push",PREFIX+"fixture","unused",false),/exactly one/);
 let head=submit(draft),out=path.join(tmp,"..",path.basename(tmp)+"-artifact");
 const run=(output=out)=>prepare({head,main,output});
 let receipt=run();assert.equal(receipt.state,"VALIDATED_UNAPPROVED");assert.equal(receipt.authorization,"none");

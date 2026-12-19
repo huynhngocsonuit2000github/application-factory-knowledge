@@ -62,11 +62,13 @@ function prepare({head,main,output}){
   }
   return receipt;
 }
-function gate(event,branch,output){
+function gate(event,branch,output,created=false){
   const head=commit("HEAD"),paths=list(head,["requirement-intake/"]);
   if(event==="push"&&branch.startsWith(PREFIX)){
+    const main=commit("refs/remotes/origin/main");
+    if(!paths.length&&created){git("merge-base","--is-ancestor",head,main);console.log("INTAKE_AWAITING_DRAFT: branch created; no payload validated");return null}
     if(paths.length!==1||paths[0]!==INTAKE)throw Error("Intake branch must contain exactly one unapproved draft");
-    const receipt=prepare({head,main:commit("refs/remotes/origin/main"),output});
+    const receipt=prepare({head,main,output});
     // Print only bounded schema-validated values: draft contents are untrusted data.
     console.log("VALIDATED_UNAPPROVED "+receipt.approvalStatement);
     console.log("SOURCE_AND_SEMANTIC_OVERLAP_REVIEW_REQUIRED");
@@ -76,5 +78,5 @@ function gate(event,branch,output){
   console.log("PASS: no unapproved intake files");return null;
 }
 module.exports={prepare,gate,INTAKE,PREFIX};
-if(require.main===module){try{gate(process.env.GITHUB_EVENT_NAME||"",process.env.GITHUB_REF_NAME||"",process.argv[2]||"requirement-preparation")}
+if(require.main===module){try{const receipt=gate(process.env.GITHUB_EVENT_NAME||"",process.env.GITHUB_REF_NAME||"",process.argv[2]||"requirement-preparation",process.env.INTAKE_BRANCH_CREATED==="true");if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,"prepared="+Boolean(receipt)+"\n")}
 catch(e){console.error("Preparation failed: "+String(e.message).replace(/[\r\n]/g," "));process.exitCode=1}}
