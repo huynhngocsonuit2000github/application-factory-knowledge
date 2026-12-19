@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "3.0",
+  "id": "REQ-dcb89859-59bc-4ab4-bcd2-19e09f77de5b",
+  "version": 1,
+  "supersedes": null,
+  "projectId": "social-media",
+  "projectName": "Social Media AI",
+  "knowledgeCommit": "31a7e5e778a9ef68820eca992c57c694f7ee9697",
+  "knowledgeRevision": 104,
+  "title": "Social Media V2 corrective UI/UX — exact original visual target",
+  "objective": "Fix user-rejected visual quality of deployed SOCIALMEAI-12 with a polished original social-network experience, precise pin-bound UI target and independently verified visual acceptance; retain existing features.",
+  "scope": [
+    "Correct the already deployed SOCIALMEAI-12 / PR #13 visual quality shortfall, not duplicate base features: update Angular shell, Feed, Search, Profile (own and other), Friends and Notifications against pinned original Social Media V2 reference.html/spec.json.",
+    "Move operational/architecture and duplicated management shortcuts out of primary social content; keep secondary access and all existing routes. Implement original teal design, compact sticky header, single clear navigation, centered feed/results, real contextual friends/activity rail at desktop, tablet two columns, mobile bottom nav; avoid generic admin forms and oversized empty cards.",
+    "Use visually cohesive composer, author metadata, cards, engagement and comment states; search uses compact query and People/Posts views with result rows; profile cover/identity/posts/edit; friend requests and connection lists; read/unread notifications. Map prototype visual elements to working existing functions; no unsupported actions."
+  ],
+  "outOfScope": [
+    "Exact or visually indistinguishable Facebook reproduction, trademarks/proprietary assets or deceptive branding.",
+    "New backend features, story/chat/reels/groups/media upload, database or API changes, new online-presence status, unrelated redesign or alteration of historical requirements."
+  ],
+  "functionalRequirements": [
+    "A clear responsive social app shell and each existing core route match the original target and remain fully functional.",
+    "All user roles, social operations, permissions and error/loading/empty interactions retain existing behavior; operational links remain available but secondary.",
+    "Visual QA is mandatory on this corrective task, with independent reviewer and real evidence before merge."
+  ],
+  "technicalRequirements": [
+    "Reuse current Angular components, routes, theme persistence, services and API contracts; do not change backend, persistence or authorization.",
+    "VISUAL_QA_REQUIRED spec=knowledge/design-targets/social-media-v2/spec.json sha256=16706da5fbb15bd3c8264311c5db495e814294d4c1acc7f414dbe13f0cbc6dd8 reference=knowledge/design-targets/social-media-v2/reference.html sha256=bfe35109be00a698bb260094fa44220b260f408dca4d3a7d2d87e4af652c9e9b",
+    "Pin original visual target and independent QA runner; keep original brand and design, match precise layout, tokens and component hierarchy; verify actual screenshot input and geometry, not broad style judgment.",
+    "For core screen screenshot measurements compare header/content/primaryCard/navigation within 8 CSS px against reference at same viewport/theme/seed; capture actual app on exact PR head and current base. All checks must pass; independent QA and functional CI mandatory."
+  ],
+  "impactedModules": [
+    "frontend-ui",
+    "web-client-feed",
+    "web-client-profile",
+    "web-client-friends",
+    "web-client-search",
+    "automated-tests"
+  ],
+  "newModules": [],
+  "acceptanceCriteria": [
+    "Each of 5 core routes matches original target in all 30 viewport/theme cases; no admin-shell appearance, duplicated prominent navigation, clipped content, arbitrary visual deviations or fallback dashboard styling. Match original teal/neutral palette, card radius, typography, gaps and hierarchy.",
+    "All 24 additional states captured and reviewed (12 states at desktop light and mobile dark); every screenshot check PASS, no unresolved issues. Use real application with deterministic seed, not prototype screenshots as actual.",
+    "All existing flows retained: auth, feed pagination/create/edit/delete/like/comment, privacy, profile update, search users/posts and pagination, friends requests/accept/reject/cancel/remove, notifications read actions; guest/empty/error/loading states remain usable.",
+    "Independent trusted QA evidence verifier PASS for 54-case matrix bound to approved payload hash, target hash and exact head/base. Missing or bad evidence = NEED_FIX/BLOCKED; do not auto-merge or deploy. Production build, full unit suite and actual browser interaction tests pass."
+  ],
+  "testingRequirements": [
+    "Angular production build and full frontend unit suite; extend component tests for new shell and all 5 routes.",
+    "Real Playwright E2E: seed synthetic data, capture core 5 × 3 viewport sizes (375×812, 768×1024, 1440×900) × 2 themes, and 12 extra states × desktop light/mobile dark as spec; reference render and actual screenshots separately with SHA-256.",
+    "Assert visible route/nav, keyboard focus, accessible labels, contrast, no clipping or overflow, actual click/submit and API-backed state changes; inspect screenshot comparisons independently, record issues and fix until all checks PASS; run trusted visual-qa.cjs verifier.",
+    "Verify regression on current app and source head before merge; post-deploy smoke only after verified merge and authorized deployment."
+  ],
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "kind": "bugfix",
+      "title": "Correct Social Media UI against approved original design target",
+      "description": "Correct concrete visual defects after deployed SOCIALMEAI-12/PR #13; implement the pinned design and ensure independent real UI acceptance gate.",
+      "deliverable": "Angular UI matching original Social Media V2 target, working flows and complete independently validated 54-case visual/interaction evidence.",
+      "scope": [
+        "Correct the already deployed SOCIALMEAI-12 / PR #13 visual quality shortfall, not duplicate base features: update Angular shell, Feed, Search, Profile (own and other), Friends and Notifications against pinned original Social Media V2 reference.html/spec.json.",
+        "Move operational/architecture and duplicated management shortcuts out of primary social content; keep secondary access and all existing routes. Implement original teal design, compact sticky header, single clear navigation, centered feed/results, real contextual friends/activity rail at desktop, tablet two columns, mobile bottom nav; avoid generic admin forms and oversized empty cards.",
+        "Use visually cohesive composer, author metadata, cards, engagement and comment states; search uses compact query and People/Posts views with result rows; profile cover/identity/posts/edit; friend requests and connection lists; read/unread notifications. Map prototype visual elements to working existing functions; no unsupported actions."
+      ],
+      "technicalRequirements": [
+        "Reuse current Angular components, routes, theme persistence, services and API contracts; do not change backend, persistence or authorization.",
+        "VISUAL_QA_REQUIRED spec=knowledge/design-targets/social-media-v2/spec.json sha256=16706da5fbb15bd3c8264311c5db495e814294d4c1acc7f414dbe13f0cbc6dd8 reference=knowledge/design-targets/social-media-v2/reference.html sha256=bfe35109be00a698bb260094fa44220b260f408dca4d3a7d2d87e4af652c9e9b",
+        "Pin original visual target and independent QA runner; keep original brand and design, match precise layout, tokens and component hierarchy; verify actual screenshot input and geometry, not broad style judgment.",
+        "For core screen screenshot measurements compare header/content/primaryCard/navigation within 8 CSS px against reference at same viewport/theme/seed; capture actual app on exact PR head and current base. All checks must pass; independent QA and functional CI mandatory."
+      ],
+      "moduleIds": [
+        "frontend-ui",
+        "web-client-feed",
+        "web-client-profile",
+        "web-client-friends",
+        "web-client-search",
+        "automated-tests"
+      ],
+      "dependsOn": [],
+      "acceptanceCriteria": [
+        "Each of 5 core routes matches original target in all 30 viewport/theme cases; no admin-shell appearance, duplicated prominent navigation, clipped content, arbitrary visual deviations or fallback dashboard styling. Match original teal/neutral palette, card radius, typography, gaps and hierarchy.",
+        "All 24 additional states captured and reviewed (12 states at desktop light and mobile dark); every screenshot check PASS, no unresolved issues. Use real application with deterministic seed, not prototype screenshots as actual.",
+        "All existing flows retained: auth, feed pagination/create/edit/delete/like/comment, privacy, profile update, search users/posts and pagination, friends requests/accept/reject/cancel/remove, notifications read actions; guest/empty/error/loading states remain usable.",
+        "Independent trusted QA evidence verifier PASS for 54-case matrix bound to approved payload hash, target hash and exact head/base. Missing or bad evidence = NEED_FIX/BLOCKED; do not auto-merge or deploy. Production build, full unit suite and actual browser interaction tests pass."
+      ],
+      "tests": [
+        "Angular production build and full frontend unit suite; extend component tests for new shell and all 5 routes.",
+        "Real Playwright E2E: seed synthetic data, capture core 5 × 3 viewport sizes (375×812, 768×1024, 1440×900) × 2 themes, and 12 extra states × desktop light/mobile dark as spec; reference render and actual screenshots separately with SHA-256.",
+        "Assert visible route/nav, keyboard focus, accessible labels, contrast, no clipping or overflow, actual click/submit and API-backed state changes; inspect screenshot comparisons independently, record issues and fix until all checks PASS; run trusted visual-qa.cjs verifier.",
+        "Verify regression on current app and source head before merge; post-deploy smoke only after verified merge and authorized deployment."
+      ]
+    }
+  ],
+  "status": "draft",
+  "payloadHash": null,
+  "approval": null
+}
