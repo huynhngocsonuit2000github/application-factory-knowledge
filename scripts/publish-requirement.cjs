@@ -70,10 +70,14 @@ async function prCI(api,pr,head,base,{poll=60,delay=10000}={}){
   }
   throw Error("Exact-head/current-base PR CI not complete; rerun request to resume");
 }
-async function verifiedMerged(api,pr,expected,bytes){
+function timeProvenance(e){
+  return e?.approvalTimeBasis==="verified-at-request"?"Approval time basis: verified-at-request\nOriginal human timestamp: unavailable\nVerified request timestamp: "+e.approvalVerifiedAt+"\nEvidence: https://github.com/"+REPO+"/actions/runs/"+e.approvalEvidenceRunId:null;
+}
+async function verifiedMerged(api,pr,expected,bytes,approvalEvidence){
   const root="/repos/"+REPO,full=await prDetails(api,pr.number,expected,pr.head.sha,bytes);
   must(full.merged&&full.merged_by?.id===ACTOR&&req.sha(full.merge_commit_sha),"Trusted squash merge not verified");
   const m=await api("GET",root+"/git/commits/"+full.merge_commit_sha);must(m.parents?.length===1,"Not a single-parent squash commit");
+  const marker=timeProvenance(approvalEvidence);if(marker)must(m.message?.includes(marker),"Recovery approval timestamp provenance missing from squash commit");
   const base=m.parents[0].sha,ci=await prCI(api,full.number,full.head.sha,base,{poll:1});
   must(await file(api,expected,base)===null,"Approved path already existed before merge");
   const merged=await file(api,expected,full.merge_commit_sha),main=await current(api),live=await file(api,expected,main);
@@ -82,10 +86,10 @@ async function verifiedMerged(api,pr,expected,bytes){
   return {state:"PUBLISHED",pr:full.number,head:full.head.sha,ciRunId:ci,mergeCommit:full.merge_commit_sha,mainCommit:main,blobSha:merged.sha};
 }
 async function publish(api,plan,options={}){
-  const {q,draft,bytes,expected,output}=plan,root="/repos/"+REPO;
+  const {q,draft,bytes,expected,output,approvalEvidence}=plan,root="/repos/"+REPO;
   const self=await api("GET","/user");must(self?.id===ACTOR,"Publication credential is not the authorized account");
   const branch="feature/requirement-approved/"+draft.projectId+"/"+draft.id+"/v"+String(draft.version).padStart(4,"0");
-  let pr=await prList(api,branch);if(pr?.merged_at)return verifiedMerged(api,pr,expected,bytes);
+  let pr=await prList(api,branch);if(pr?.merged_at)return verifiedMerged(api,pr,expected,bytes,approvalEvidence);
   must(!pr||pr.state==="open","Prior PR closed; reconcile manually, no duplicate");
   let main=await current(api);
   if(await file(api,expected,main))throw Error("Immutable path already exists; reconcile existing publication, never overwrite");
@@ -100,7 +104,7 @@ async function publish(api,plan,options={}){
     candidate=await file(api,expected,branch);
   }
   must(candidate&&candidate.bytes.equals(bytes),"Publication branch bytes conflict");
-  if(!pr){try{pr=await api("POST",root+"/pulls",{title:"Publish "+draft.id+" v"+draft.version,head:branch,base:"main",body:"Immutable approved V3 requirement; exact payload-bound approval attested by trusted chat publisher."})}catch(e){pr=await prList(api,branch);if(!pr)throw e}}
+  if(!pr){try{pr=await api("POST",root+"/pulls",{title:"Publish "+draft.id+" v"+draft.version,head:branch,base:"main",body:"Immutable approved V3 requirement; exact payload-bound approval attested by trusted chat publisher."+ (approvalEvidence?"\n\nApproval time basis: "+approvalEvidence.approvalTimeBasis+"\nOriginal human timestamp: "+(approvalEvidence.originalApprovedAt||"unavailable")+"\nVerified request timestamp: "+(approvalEvidence.approvalVerifiedAt||"not used")+"\nEvidence: https://github.com/"+REPO+"/actions/runs/"+approvalEvidence.approvalEvidenceRunId:"")})}catch(e){pr=await prList(api,branch);if(!pr)throw e}}
   let head=(await api("GET",root+"/git/ref/heads/"+encodePath(branch)))?.object?.sha;
   let detail=await prDetails(api,pr.number,expected,head,bytes);
   writeState(output,{state:"PR_OPEN",pr:pr.number,head,expected});
@@ -110,8 +114,29 @@ async function publish(api,plan,options={}){
   must(await current(api)===main,"Main advanced after CI; rerun with current-base validation");
   await verifySource(api,q,draft.projectId,main);
   detail=await prDetails(api,pr.number,expected,head,bytes);must(detail.state==="open"&&!detail.draft,"PR no longer mergeable");
-  try{const m=await api("PUT",root+"/pulls/"+pr.number+"/merge",{sha:head,merge_method:"squash"});must(m?.merged,"Squash merge rejected")}catch(e){const check=await api("GET",root+"/pulls/"+pr.number);if(!check?.merged)throw e}
-  return verifiedMerged(api,pr,expected,bytes);
+  try{const m=await api("PUT",root+"/pulls/"+pr.number+"/merge",{sha:head,merge_method:"squash",...(timeProvenance(approvalEvidence)?{commit_title:"Publish "+draft.id+" v"+draft.version,commit_message:timeProvenance(approvalEvidence)}:{})});must(m?.merged,"Squash merge rejected")}catch(e){const check=await api("GET",root+"/pulls/"+pr.number);if(!check?.merged)throw e}
+  return verifiedMerged(api,pr,expected,bytes,approvalEvidence);
+}
+function approvalTime(q,intakeRun,requestRun,evidenceRun=requestRun){
+  must(req.utc(intakeRun.created_at)&&req.utc(requestRun.created_at)&&req.utc(evidenceRun.created_at),"Verified workflow UTC timestamps missing or invalid");
+  const recovered=q.schemaVersion==="1.1"&&q.approvalTimeBasis==="verified-at-request";
+  const at=recovered?evidenceRun.created_at:q.approvedAt;
+  must(req.utc(at)&&Date.parse(at)>=Date.parse(intakeRun.created_at)&&Date.parse(at)<=Date.parse(requestRun.created_at),"Approval timestamp not within verified preview/request window");
+  return {approvalTimeBasis:recovered?"verified-at-request":"observed-human",originalApprovedAt:recovered?null:at,approvalVerifiedAt:recovered?at:null,wireApprovedAt:at,approvalEvidenceRunId:recovered?evidenceRun.id:requestRun.id};
+}
+async function resolveApprovalTime(api,q,intakeRun,requestRun,main){
+  let evidenceRun=requestRun;
+  if(q.schemaVersion==="1.1"&&q.approvalEvidenceRunId!==null){
+    const root="/repos/"+REPO,id=q.approvalEvidenceRunId;
+    evidenceRun=await api("GET",root+"/actions/runs/"+id);
+    must(evidenceRun?.id===id&&evidenceRun.head_branch?.startsWith(req.PREFIX)&&id!==requestRun.id,"Untrusted prior approval request");
+    runValid(evidenceRun,evidenceRun.head_sha,"push",evidenceRun.head_branch);
+    requiredJobs(await api("GET",root+"/actions/runs/"+id+"/jobs?per_page=100"),"request");
+    req.git("fetch","--no-tags","origin",evidenceRun.head_sha);
+    const prior=req.readRequest(evidenceRun.head_sha,main);
+    must(prior.schemaVersion==="1.1"&&prior.mode==="publish"&&prior.approvalTimeBasis==="verified-at-request"&&prior.approvalEvidenceRunId===null&&["intakeCommit","intakeRunId","payloadHash","approvalStatement"].every(k=>prior[k]===q[k]),"Prior request does not attest the same frozen approval");
+  }
+  return approvalTime(q,intakeRun,requestRun,evidenceRun);
 }
 async function execute({api,publishApi,event,output}){
   const root="/repos/"+REPO,run=event.workflow_run;
@@ -133,14 +158,15 @@ async function execute({api,publishApi,event,output}){
   const expected=v3.expectedPath(draft);
   if(q.mode==="dry-run"){must(draft.projectId==="factory-preparation-smoke","Dry run reserved for synthetic smoke");assertFresh(q.reviewedMainCommit,main,draft.projectId,expected);const done={state:"DRY_RUN_VERIFIED",authorization:"none",intakeCommit:q.intakeCommit,payloadHash:prep.payloadHash};writeState(output,done);return done}
   must(draft.projectId!=="factory-preparation-smoke"&&q.approvalStatement===prep.approvalStatement,"Synthetic or mismatched approval prohibited");
-  must(Date.parse(q.approvedAt)<=Date.parse(requestRun.created_at)&&Date.parse(q.approvedAt)>=Date.parse(intakeRun.created_at),"Approval timestamp not within verified preview/request window");
-  const approved=v3.approve(draft,snapshot(draft.knowledgeCommit),draft.knowledgeCommit,q.approvalStatement,q.approvedAt),bytes=Buffer.from(canonical(approved)+"\n");must(bytes.length<=2*1024*1024,"Approved envelope too large");
+  const approvalEvidence=await resolveApprovalTime(api,q,intakeRun,requestRun,main);
+  fs.writeFileSync(path.join(output,"approval-time-evidence.json"),JSON.stringify(approvalEvidence,null,2)+"\n");
+  const approved=v3.approve(draft,snapshot(draft.knowledgeCommit),draft.knowledgeCommit,q.approvalStatement,approvalEvidence.wireApprovedAt),bytes=Buffer.from(canonical(approved)+"\n");must(bytes.length<=2*1024*1024,"Approved envelope too large");
   if(!await file(api,expected,main)){assertFresh(q.reviewedMainCommit,main,draft.projectId,expected);await verifySource(api,q,draft.projectId,main)}
   fs.writeFileSync(path.join(output,"approved.json"),bytes);
-  writeState(output,{state:"APPROVED_ENVELOPE_READY",expected,payloadHash:q.payloadHash,intakeCommit:q.intakeCommit});
+  writeState(output,{state:"APPROVED_ENVELOPE_READY",expected,payloadHash:q.payloadHash,intakeCommit:q.intakeCommit,approvalEvidence});
   if(!publishApi)throw Error("FACTORY_PUBLISH_TOKEN missing; canonical envelope recoverable, no PR created");
-  const receipt=await publish(publishApi,{q,draft,bytes,expected,output});writeState(output,{...receipt,payloadHash:q.payloadHash,expected});return receipt;
+  const receipt=await publish(publishApi,{q,draft,bytes,expected,output,approvalEvidence});writeState(output,{...receipt,payloadHash:q.payloadHash,expected,approvalEvidence});return receipt;
 }
-module.exports={execute,publish,runValid,requiredJobs,prCI,blobSha,assertFresh};
+module.exports={execute,publish,runValid,requiredJobs,prCI,blobSha,assertFresh,approvalTime,resolveApprovalTime,timeProvenance};
 if(require.main===module){const output=process.argv[2]||"publication-output";(async()=>{try{const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,"utf8"));await execute({api:rest(process.env.GITHUB_TOKEN),publishApi:process.env.FACTORY_PUBLISH_TOKEN?rest(process.env.FACTORY_PUBLISH_TOKEN):null,event,output})}
 catch(e){fs.mkdirSync(output,{recursive:true});fs.writeFileSync(path.join(output,"error.txt"),String(e.message).replace(/[\r\n]/g," ")+"\n");console.error("Publication stopped: "+String(e.message).replace(/[\r\n]/g," "));process.exitCode=1}})()}
