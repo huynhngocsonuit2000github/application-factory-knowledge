@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 83,
+  "revision": 84,
   "projects": [
     {
       "id": "factory",
@@ -7270,7 +7270,7 @@
         "revision": 83
       },
       "production": {
-        "updatedAt": "2026-12-19T04:58:25Z",
+        "updatedAt": "2026-12-19T05:00:46Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -7279,7 +7279,7 @@
           "deployedAt": "2026-12-19T04:46:27.6260000+00:00",
           "applicationUrl": "http://127.0.0.1:49674/",
           "sourceCommitMatchesDeployed": false,
-          "includesLatestMergedSource": false,
+          "includesLatestMergedSource": true,
           "architecture": "Docker Compose application with an isolated project network",
           "infrastructure": "Local Docker host and project-managed storage"
         },
@@ -8925,6 +8925,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 84,
+      "title": "social-media: Production docker-compose Running (f0692067)",
+      "description": "Reconciled deployment snapshot for social-media (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 1.",
+      "source": "f06920676adc29470f57af1971af6d625018b553"
+    },
     {
       "revision": 83,
       "title": "Like & Unlike (PR #5)",
