@@ -73,3 +73,6 @@ For public-safe drafts authorized for public disclosure, prefer the executable i
 
 ## Missing approval timestamp (V3 wire unchanged)
 Follow APPROVAL_PROTOCOL.md and PUBLICATION_ENGINE.md. Recover the actual explicit payload-bound approval, not an assistant summary. If only its original UTC timestamp is inaccessible, use request 1.1 verified-at-request; the verified request submission time records the approval attestation, not the historical human message time. Original time remains unknown; recovery receipt and squash commit explicitly preserve provenance. No second approval solely for timestamp metadata. Existing approval bytes, identity, hash and Central authorization remain unchanged.
+
+## Visual acceptance
+For all user-facing UI/UX work follow knowledge/VISUAL_ACCEPTANCE.md. Freeze an original visual reference plus hash-bound screen/state/viewport matrix in existing V3 strings before the single approval; require independent screenshot/interaction review at exact PR head and verified evidence PASS before READY_FOR_MERGE. Build/test alone is insufficient. Missing evidence or unverified runtime gate is not completion. No change to immutable approved payloads or execution authorization.

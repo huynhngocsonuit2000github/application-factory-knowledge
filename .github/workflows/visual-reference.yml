@@ -1,0 +1,46 @@
+name: Visual reference checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'knowledge/design-targets/**'
+      - 'scripts/visual-qa.cjs'
+      - 'tests/visual-qa.cjs'
+      - 'tests/render-visual-reference.cjs'
+      - '.github/workflows/visual-reference.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'knowledge/design-targets/**'
+      - 'scripts/visual-qa.cjs'
+      - 'tests/visual-qa.cjs'
+      - 'tests/render-visual-reference.cjs'
+      - '.github/workflows/visual-reference.yml'
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/visual-qa.cjs
+      - name: Install pinned screenshot runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/visual-browser" --no-save playwright@1.55.0
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            "$RUNNER_TEMP/visual-browser/node_modules/.bin/playwright" install chromium --with-deps
+          fi
+          echo "NODE_PATH=$RUNNER_TEMP/visual-browser/node_modules" >> "$GITHUB_ENV"
+      - name: Render original reference matrix
+        run: node tests/render-visual-reference.cjs "$RUNNER_TEMP/visual-reference"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-ui-reference
+          path: ${{ runner.temp }}/visual-reference/
+          if-no-files-found: error
