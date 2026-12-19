@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 78,
+  "revision": 79,
   "visibility": "public",
-  "sourceCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
+  "sourceCommit": "99b9ae4f3526ec30b36da0a597baf13a92723f7d",
   "modules": [
     {
       "id": "core-application",
@@ -39,31 +39,27 @@
     {
       "id": "automated-tests",
       "name": "Automated Tests",
-      "description": "Handles automated tests (scripts/smoke-test.sh, tests/Foundation.Tests/Foundation.Tests.csproj, tests/Foundation.Tests/GatewayRoutingTests.cs, tests/Foundation.Tests/IdentityServiceSmokeTests.cs).",
-      "evidence": "Verified from merged PR #1 (447b470b)",
+      "description": "Adds backend AccountAndProfileTests using WebApplicationFactory for IdentityService, Angular AuthService unit tests verifying login persistence and logout clearing via HttpTestingController, and resets TestBed between App component tests.",
+      "evidence": "Merged PR #2 (TASK-002)",
       "status": "source-documented",
-      "dependsOn": [],
+      "dependsOn": [
+        "identity-authentication",
+        "social-service-auth",
+        "frontend-ui"
+      ],
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
-          "path": "scripts/smoke-test.sh",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/scripts/smoke-test.sh"
+          "path": "tests/Foundation.Tests/AccountAndProfileTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/tests/Foundation.Tests/AccountAndProfileTests.cs"
         },
         {
-          "path": "tests/Foundation.Tests/Foundation.Tests.csproj",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/Foundation.Tests.csproj"
+          "path": "web-client/src/app/core/services/auth.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/core/services/auth.service.spec.ts"
         },
         {
-          "path": "tests/Foundation.Tests/GatewayRoutingTests.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/GatewayRoutingTests.cs"
-        },
-        {
-          "path": "tests/Foundation.Tests/IdentityServiceSmokeTests.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/IdentityServiceSmokeTests.cs"
-        },
-        {
-          "path": "tests/Foundation.Tests/ServiceContractTests.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/ServiceContractTests.cs"
+          "path": "web-client/src/app/app.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.spec.ts"
         }
       ]
     },
@@ -101,31 +97,116 @@
     {
       "id": "frontend-ui",
       "name": "Frontend UI",
-      "description": "Handles frontend ui (web-client/src/app/app.config.ts, web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts).",
-      "evidence": "Verified from merged PR #1 (447b470b)",
+      "description": "Adds AuthService (signal-based session state backed by localStorage), authInterceptor (attaches Bearer tokens to /api/ requests), authGuard (redirects unauthenticated navigation to /login), auth TypeScript models, conditional navigation links with logout, /login and /register routes, and standalone LoginComponent, RegisterComponent, and ProfileComponent.",
+      "evidence": "Merged PR #2 (TASK-002)",
       "status": "source-documented",
       "dependsOn": [],
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
           "path": "web-client/src/app/app.config.ts",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.config.ts"
-        },
-        {
-          "path": "web-client/src/app/app.css",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.css"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.config.ts"
         },
         {
           "path": "web-client/src/app/app.html",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.html"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.html"
         },
         {
           "path": "web-client/src/app/app.routes.ts",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.routes.ts"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.routes.ts"
         },
         {
           "path": "web-client/src/app/app.ts",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.ts"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.ts"
+        },
+        {
+          "path": "web-client/src/app/core/guards/auth.guard.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/core/guards/auth.guard.ts"
+        },
+        {
+          "path": "web-client/src/app/core/interceptors/auth.interceptor.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/core/interceptors/auth.interceptor.ts"
+        }
+      ]
+    },
+    {
+      "id": "shared-contracts",
+      "name": "Shared Contracts",
+      "description": "Defines shared account and profile DTO records in BuildingBlocks: RegisterRequest, LoginRequest (username or email identifier), and UserProfileResponse.",
+      "evidence": "Merged PR #2 (TASK-002)",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+        }
+      ]
+    },
+    {
+      "id": "persistence-data-model",
+      "name": "Persistence & Data Model",
+      "description": "Extends IdentityDbContext with a Users DbSet for UserAccount mapped to the identity.users table, including required Username (max length 64) and primary key Id.",
+      "evidence": "Merged PR #2 (TASK-002)",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "src/IdentityService/Data/IdentityDbContext.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/IdentityService/Data/IdentityDbContext.cs"
+        }
+      ]
+    },
+    {
+      "id": "identity-authentication",
+      "name": "Identity Authentication",
+      "description": "Adds Microsoft.AspNetCore.Authentication.JwtBearer (10.0.0), JWT Bearer authentication wiring, singleton PasswordHashingService (PBKDF2-HMAC-SHA256, 100,000 iterations), and singleton JwtTokenService (signed symmetric-key JWTs with 2-hour expiry).",
+      "evidence": "Merged PR #2 (TASK-002)",
+      "status": "source-documented",
+      "dependsOn": [
+        "persistence-data-model",
+        "shared-contracts"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "src/IdentityService/IdentityService.csproj",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/IdentityService/IdentityService.csproj"
+        },
+        {
+          "path": "src/IdentityService/Program.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/IdentityService/Program.cs"
+        },
+        {
+          "path": "src/IdentityService/Services/JwtTokenService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/IdentityService/Services/JwtTokenService.cs"
+        },
+        {
+          "path": "src/IdentityService/Services/PasswordHashingService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/IdentityService/Services/PasswordHashingService.cs"
+        }
+      ]
+    },
+    {
+      "id": "social-service-auth",
+      "name": "Social Service Authentication",
+      "description": "Adds Microsoft.AspNetCore.Authentication.JwtBearer (10.0.0) and configures JWT Bearer authentication reading issuer, audience, and signing key from the Jwt configuration section with MapInboundClaims set to false.",
+      "evidence": "Merged PR #2 (TASK-002)",
+      "status": "source-documented",
+      "dependsOn": [
+        "shared-contracts"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "src/SocialService/SocialService.csproj",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/SocialService/SocialService.csproj"
+        },
+        {
+          "path": "src/SocialService/Program.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/SocialService/Program.cs"
         }
       ]
     }
@@ -170,6 +251,30 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/IdentityService/Dockerfile"
         }
       ]
+    },
+    {
+      "id": "account-profile-contracts",
+      "title": "Account & profile contracts",
+      "summary": "Shared backend records and Angular client models for registration, login, authentication responses, and profile updates.",
+      "items": [
+        "Backend contracts add RegisterRequest (Username, Email, Password, optional DisplayName, optional AvatarUrl), LoginRequest (Identifier for username or email, Password), and UserProfileResponse (Id, Username, Email, DisplayName, AvatarUrl, CreatedAtUtc, UpdatedAtUtc).",
+        "Frontend models define UserProfile, AuthResponse (accessToken, expiresAtUtc, user), RegisterPayload, LoginPayload, and UpdateProfilePayload (displayName, optional nullable avatarUrl).",
+        "authInterceptor attaches an Authorization: Bearer [REDACTED] to outgoing HTTP requests whose URL contains /api/ when a client token is present."
+      ],
+      "refs": [
+        {
+          "label": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+        },
+        {
+          "label": "web-client/src/app/core/models/auth.models.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/core/models/auth.models.ts"
+        },
+        {
+          "label": "web-client/src/app/core/interceptors/auth.interceptor.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/core/interceptors/auth.interceptor.ts"
+        }
+      ]
     }
   ],
   "data": [
@@ -210,6 +315,26 @@
         {
           "label": "src/IdentityService/IdentityService.csproj",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/src/IdentityService/IdentityService.csproj"
+        }
+      ]
+    },
+    {
+      "id": "identity-users-table",
+      "title": "Identity users persistence model",
+      "summary": "User accounts are persisted in the identity schema via IdentityDbContext.",
+      "items": [
+        "IdentityDbContext exposes DbSet<UserAccount> Users mapped to table identity.users.",
+        "Primary key is Id; Username is required with a maximum length of 64 characters.",
+        "PasswordHashingService generates a 16-byte random salt and a 32-byte PBKDF2-HMAC-SHA256 hash using 100,000 iterations, encoded as Base64 salt and hash separated by a period."
+      ],
+      "refs": [
+        {
+          "label": "src/IdentityService/Data/IdentityDbContext.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/IdentityService/Data/IdentityDbContext.cs"
+        },
+        {
+          "label": "src/IdentityService/Services/PasswordHashingService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/IdentityService/Services/PasswordHashingService.cs"
         }
       ]
     }
