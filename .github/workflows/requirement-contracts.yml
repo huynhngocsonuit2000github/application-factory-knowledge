@@ -27,6 +27,7 @@ jobs:
       - run: node tests/requirement-v3.cjs
       - run: node tests/prepare-requirement.cjs
       - run: node tests/publish-requirement.cjs
+      - run: node tests/visual-qa.cjs
       - name: Validate publication request / prohibit merge
         env:
           INTAKE_BRANCH_CREATED: ${{ github.event.created }}

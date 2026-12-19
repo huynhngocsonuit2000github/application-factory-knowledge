@@ -28,3 +28,6 @@ Follow AUTONOMOUS_COMPLETION.md for next action and exit conditions. Unfinished 
 
 ## Deterministic remote preparation
 For public-safe drafts authorized for public disclosure, prefer the executable intake service in REQUIREMENT_SERVICE.md: commit the single unapproved draft to a dedicated non-mergeable intake branch, then read the exact push CI/hash/artifact. This removes local compute dependency without changing V3 approval or publication trust. Source/semantic overlap checks remain required; no automatic approval, merge of intake, Central authorization or private disclosure.
+
+## Visual acceptance
+For all user-facing UI/UX work follow knowledge/VISUAL_ACCEPTANCE.md. Freeze an original visual reference plus hash-bound screen/state/viewport matrix in existing V3 strings before the single approval; require independent screenshot/interaction review at exact PR head and verified evidence PASS before READY_FOR_MERGE. Build/test alone is insufficient. Missing evidence or unverified runtime gate is not completion. No change to immutable approved payloads or execution authorization.

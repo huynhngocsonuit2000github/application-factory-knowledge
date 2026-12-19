@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0",
+  "id": "social-media-v2",
+  "reference": "reference.html",
+  "screens": [
+    "feed",
+    "search",
+    "profile",
+    "friends",
+    "notifications"
+  ],
+  "viewports": [
+    {
+      "width": 375,
+      "height": 812
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "checks": [
+    "layout",
+    "typography",
+    "spacing",
+    "colors",
+    "components",
+    "responsive",
+    "accessibility",
+    "interaction",
+    "noOverflow",
+    "noUnsupportedControls"
+  ],
+  "extraStates": [
+    "feed-composer-expanded",
+    "feed-comments",
+    "search-posts",
+    "search-empty",
+    "search-loading",
+    "search-error",
+    "profile-other",
+    "profile-edit",
+    "friends-empty",
+    "notifications-empty",
+    "guest-feed",
+    "guest-search"
+  ],
+  "requirements": [
+    "Original Social Media identity: teal accent, offset rounded square mark, labeled vertical navigation, compact header; no Facebook branding or copied layout.",
+    "Desktop header 72px; 220px left rail, max 680px content, 270px right rail; 28px gutters; header is sticky; tablet hides right rail; mobile hides left rail with visible bottom navigation and 64px header.",
+    "Visual target is reference.html at identical viewport/theme with deterministic seed accounts and text. For core regions allow 8 CSS px geometry tolerance; typography/palette tokens match target, interactive and state content may vary legitimately. No horizontal overflow, clipping or unreadable contrast. Test real app routes, not the mockup.",
+    "Reference is a visual prototype, not API behavior; preserve existing capabilities, no placeholder actions, no fabricated online status, no new backend or social features. Operations links secondary, no admin shortcuts/cards in primary content.",
+    "Capture core routes in all 30 viewport/theme combinations; capture each extra state at minimum desktop light and mobile dark. Review visual and behavior against target; one failure, missing capture or unapproved deviation means NEED_FIX."
+  ],
+  "regions": [
+    "header",
+    "content",
+    "primaryCard",
+    "navigation"
+  ]
+}

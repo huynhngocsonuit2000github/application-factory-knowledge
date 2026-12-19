@@ -35,3 +35,6 @@ For public-safe drafts authorized for public disclosure, prefer the executable i
 
 ## Remote publication engine
 After explicit bound human approval, use knowledge/PUBLICATION_ENGINE.md to submit the minimal trusted request; never require the chat assistant to generate approved JSON before submission. Actual approval evidence must be recovered, not fabricated. Verified account, immutable V3 wire, required CI and downstream local authorization remain unchanged.
+
+## Visual acceptance
+For all user-facing UI/UX work follow knowledge/VISUAL_ACCEPTANCE.md. Freeze an original visual reference plus hash-bound screen/state/viewport matrix in existing V3 strings before the single approval; require independent screenshot/interaction review at exact PR head and verified evidence PASS before READY_FOR_MERGE. Build/test alone is insufficient. Missing evidence or unverified runtime gate is not completion. No change to immutable approved payloads or execution authorization.
