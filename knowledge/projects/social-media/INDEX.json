@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "social-media",
   "routeId": "social-media",
-  "revision": 87,
+  "revision": 88,
   "visibility": "public",
   "executionEnabled": false,
   "source": {
@@ -20,7 +20,7 @@
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
     "latestMergedCommit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": false,
+    "includesLatestMergedSource": true,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",

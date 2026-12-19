@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 87,
+  "revision": 88,
   "visibility": "public",
   "sourceCommit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
-  "updatedAt": "2026-12-19T05:03:10Z",
+  "updatedAt": "2026-12-19T05:05:32Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/social-media-ai",
     "branch": "main",
@@ -20,12 +20,12 @@
     "deployedAt": "2026-12-19T04:46:27.6260000+00:00",
     "applicationUrl": "http://127.0.0.1:49674/",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": false,
+    "includesLatestMergedSource": true,
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage"
   },
   "sourceCommitMatchesDeployed": false,
-  "includesLatestMergedSource": false,
+  "includesLatestMergedSource": true,
   "lastDeploymentOutcome": {
     "status": "Running",
     "mode": "docker-compose",
