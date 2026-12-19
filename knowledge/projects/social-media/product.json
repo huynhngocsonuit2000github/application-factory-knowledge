@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 95,
+  "revision": 96,
   "visibility": "public",
-  "sourceCommit": "036409a2fbc0abadc8c6d40b0adff36540c32671",
+  "sourceCommit": "0ac146713ffbf93d1b93e547dc5b98de4cd2d70c",
   "features": [
     {
       "id": "task-001",
@@ -174,6 +174,25 @@
         "An accepted friendship relationship is symmetric."
       ],
       "verification": "Verified via merged PR #9 (merge commit 036409a2fbc0abadc8c6d40b0adff36540c32671), including FriendshipTests, friend.service.spec.ts, and updated profile.component.spec.ts."
+    },
+    {
+      "id": "post-privacy-and-authorization",
+      "name": "Post Privacy & Authorization",
+      "description": "Adds Public, Friends, and OnlyMe post audience support across shared contracts (PostAudience enum with JsonStringEnumConverter, CreatePostRequest default Public, optional UpdatePostRequest audience), EF Core persistence in SocialDbContext (string-converted Audience column, max length 32, required, default Public), SocialService named HttpClient configuration for IdentityService (5-second timeout via IdentityService:BaseUrl), docker-compose IdentityService__BaseUrl configuration, Angular PostAudience types and FeedComponent composer updates, and PostPrivacyTests integration test coverage. Per the PR description and approved acceptance criteria, audience selection/editing and visibility enforcement cover timeline, feed, direct access, and engagement. (Portions of SocialService/Program.cs, ServiceFoundationContracts.cs, SocialDbContext.cs, PostPrivacyTests.cs, and feed.component.ts were truncated in the merged diff.)",
+      "status": "source-documented",
+      "moduleIds": [
+        "building-blocks-contracts",
+        "social-service",
+        "web-client-feed",
+        "foundation-tests"
+      ],
+      "rules": [
+        "Supported post audience values are Public, Friends, and OnlyMe (serialized as strings via JsonStringEnumConverter and persisted as strings with max length 32).",
+        "New posts default to Public when Audience is omitted in CreatePostRequest or in SocialDbContext storage.",
+        "UpdatePostRequest accepts an optional Audience field defaulting to null.",
+        "Owner sees own posts; friends see Friends posts; strangers cannot access restricted content or engage via API (per approved acceptance criteria; enforcement logic in SocialService/Program.cs is truncated in the merged diff)."
+      ],
+      "verification": "Verified via merged PR #10 (merge commit 0ac146713ffbf93d1b93e547dc5b98de4cd2d70c), adding tests/Foundation.Tests/PostPrivacyTests.cs."
     }
   ],
   "journeys": [

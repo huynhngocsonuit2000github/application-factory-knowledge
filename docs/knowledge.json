@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 95,
+  "revision": 96,
   "projects": [
     {
       "id": "factory",
@@ -6428,6 +6428,10 @@
         [
           "Friendship Management",
           "Adds friendship management (send, accept, reject, and cancel friend requests; unfriend; list friends and pending requests; and persistent friend notifications) across ApiGateway, shared contracts, IdentityService (backed by identity.friendships), SocialService (internal friend-notification endpoint with nullable PostId/CommentId), integration/unit tests, and the Angular web client (FriendService, /friends FriendsComponent, authenticated navigation link, and ProfileComponent friendship status integration). (Portions of IdentityService/Program.cs, IdentityDbContext.cs, ServiceFoundationContracts.cs, SocialService/Program.cs, SocialDbContext.cs, FriendService, FriendsComponent, ProfileComponent, and test files were truncated in the merged diff.)"
+        ],
+        [
+          "Post Privacy & Authorization",
+          "Adds Public, Friends, and OnlyMe post audience support across shared contracts (PostAudience enum with JsonStringEnumConverter, CreatePostRequest default Public, optional UpdatePostRequest audience), EF Core persistence in SocialDbContext (string-converted Audience column, max length 32, required, default Public), SocialService named HttpClient configuration for IdentityService (5-second timeout via IdentityService:BaseUrl), docker-compose IdentityService__BaseUrl configuration, Angular PostAudience types and FeedComponent composer updates, and PostPrivacyTests integration test coverage. Per the PR description and approved acceptance criteria, audience selection/editing and visibility enforcement cover timeline, feed, direct access, and engagement. (Portions of SocialService/Program.cs, ServiceFoundationContracts.cs, SocialDbContext.cs, PostPrivacyTests.cs, and feed.component.ts were truncated in the merged diff.)"
         ]
       ],
       "modules": [
@@ -6493,7 +6497,7 @@
         ],
         [
           "Web Client Feed",
-          "Adds optional nextCursor and hasMore fields to FeedResponse in post.models.ts, adds an optional cursor parameter forwarded as a query parameter in PostService.getFeed, and imports AvatarComponent plus AfterViewInit, ElementRef, OnDestroy, and ViewChild in FeedComponent. (The remainder of the +108/-8 FeedComponent diff was truncated.)",
+          "Adds PostAudience union type ('Public' | 'Friends' | 'OnlyMe') to post models (required on PostResponse, optional on CreatePostRequest and UpdatePostRequest) and imports/updates FeedComponent around the post composer footer. (Template and handler details in feed.component.ts were truncated in the merged diff.)",
           "source-documented"
         ],
         [
@@ -6523,7 +6527,7 @@
         ],
         [
           "SocialService",
-          "Makes notification PostId and CommentId optional in SocialDbContext and exposes POST /api/social/internal/notifications/friend to validate and create persistent friend NotificationEntity records (persistence/response lines truncated in diff).",
+          "Configures PostEntity.Audience persistence in SocialDbContext (string conversion, max length 32, required, default Public), registers a named IdentityService HttpClient using IdentityService:BaseUrl with a 5-second timeout, updates the GET /api/posts handler signature, and adds IdentityService__BaseUrl configuration in docker-compose.yml. (Detailed authorization and endpoint logic in Program.cs was truncated in the merged diff.)",
           "source-documented"
         ],
         [
@@ -6539,6 +6543,16 @@
         [
           "Foundation.Tests",
           "Adds FriendshipTests xUnit test class hosting both IdentityServiceEntryPoint and SocialServiceEntryPoint via WebApplicationFactory (test cases truncated in diff).",
+          "source-documented"
+        ],
+        [
+          "BuildingBlocks Contracts",
+          "Defines the shared PostAudience enum (Public, Friends, OnlyMe) with string JSON serialization and extends CreatePostRequest and UpdatePostRequest with Audience fields.",
+          "source-documented"
+        ],
+        [
+          "Foundation Tests",
+          "Adds PostPrivacyTests integration test file using WebApplicationFactory<IdentityServiceEntryPoint> and referencing SocialService. (Test cases and assertions were truncated in the merged diff.)",
           "source-documented"
         ]
       ],
@@ -6591,15 +6605,27 @@
           "Persist friend notifications in SocialService via internal endpoint and nullable PostId/CommentId",
           "IdentityService registers a named HttpClient (\"SocialService\") with a 3-second timeout configured via SocialService:BaseUrl (added in docker-compose.yml) to deliver friend notifications to POST /api/social/internal/notifications/friend, while NotificationResponse and SocialDbContext make PostId and CommentId nullable to reuse the existing notification storage.",
           "Documented"
+        ],
+        [
+          "D-PR10-01",
+          "String Representation for PostAudience Across API and Storage",
+          "PostAudience uses JsonStringEnumConverter in API contracts and EF Core HasConversion<string>() with max length 32 and default Public in SocialDbContext, matching the TypeScript literal union 'Public' | 'Friends' | 'OnlyMe'.",
+          "Documented"
+        ],
+        [
+          "D-PR10-02",
+          "Named HttpClient for SocialService to IdentityService Calls",
+          "SocialService registers a named HttpClient ('IdentityService') with a 5-second timeout configured via IdentityService:BaseUrl (added as IdentityService__BaseUrl in docker-compose.yml).",
+          "Documented"
         ]
       ],
       "projectId": "social-media",
       "source": {
         "repository": "huynhngocsonuit2000github/social-media-ai",
         "branch": "main",
-        "commit": "036409a2fbc0abadc8c6d40b0adff36540c32671",
-        "version": "sync-20261219-r95",
-        "status": "Merged implementation verified via PR #9; knowledge synchronized."
+        "commit": "0ac146713ffbf93d1b93e547dc5b98de4cd2d70c",
+        "version": "sync-20261219-r96",
+        "status": "Merged implementation verified via PR #10; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -7178,6 +7204,37 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/core/models/friend.models.ts"
               }
             ]
+          },
+          {
+            "id": "post-privacy-contracts-and-client",
+            "title": "Post Audience Contracts & IdentityService Client",
+            "summary": "Shared .NET and TypeScript post DTOs add string-serialized audience values, and SocialService registers a named IdentityService HttpClient.",
+            "items": [
+              "ServiceFoundationContracts.cs adds [JsonConverter(typeof(JsonStringEnumConverter))] enum PostAudience { Public = 0, Friends = 1, OnlyMe = 2 }.",
+              "CreatePostRequest adds PostAudience Audience = PostAudience.Public; UpdatePostRequest adds PostAudience? Audience = null.",
+              "post.models.ts defines PostAudience = 'Public' | 'Friends' | 'OnlyMe', adds audience: PostAudience to PostResponse, and adds optional audience?: PostAudience to CreatePostRequest and UpdatePostRequest.",
+              "SocialService/Program.cs registers HttpClient named 'IdentityService' configured from IdentityService:BaseUrl (if non-empty and valid absolute URI) with a 5-second timeout.",
+              "docker-compose.yml adds the IdentityService__BaseUrl configuration key to two services (values omitted).",
+              "GET /api/posts signature and PostResponse C# contract updates were partially truncated in the merged diff."
+            ],
+            "refs": [
+              {
+                "label": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+              },
+              {
+                "label": "src/SocialService/Program.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/src/SocialService/Program.cs"
+              },
+              {
+                "label": "docker-compose.yml",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/docker-compose.yml"
+              },
+              {
+                "label": "web-client/src/app/core/models/post.models.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/web-client/src/app/core/models/post.models.ts"
+              }
+            ]
           }
         ],
         "data": [
@@ -7350,6 +7407,21 @@
               {
                 "label": "src/SocialService/Data/SocialDbContext.cs",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/SocialService/Data/SocialDbContext.cs"
+              }
+            ]
+          },
+          {
+            "id": "post-audience-schema",
+            "title": "Post Audience Persistence Mapping",
+            "summary": "SocialDbContext maps PostEntity.Audience as a required string column defaulting to Public.",
+            "items": [
+              "PostEntity.Audience uses EF Core HasConversion<string>(), HasMaxLength(32), IsRequired(), and HasDefaultValue(PostAudience.Public).",
+              "PostEntity class property addition is present in SocialDbContext.cs (+8/-0 total; full entity definition truncated in the merged diff)."
+            ],
+            "refs": [
+              {
+                "label": "src/SocialService/Data/SocialDbContext.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/src/SocialService/Data/SocialDbContext.cs"
               }
             ]
           }
@@ -7595,6 +7667,21 @@
               {
                 "label": "web-client/src/app/features/profile/profile.component.spec.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/features/profile/profile.component.spec.ts"
+              }
+            ]
+          },
+          {
+            "id": "post-privacy-integration-tests",
+            "title": "Post Privacy Integration Tests",
+            "summary": "Adds dedicated integration test coverage file for post privacy using WebApplicationFactory.",
+            "items": [
+              "Added tests/Foundation.Tests/PostPrivacyTests.cs (+244/-0) referencing IdentityServiceEntryPoint, SocialService, and SocialMedia.Contracts.",
+              "Individual test methods and assertions were truncated in the merged diff."
+            ],
+            "refs": [
+              {
+                "label": "tests/Foundation.Tests/PostPrivacyTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/tests/Foundation.Tests/PostPrivacyTests.cs"
               }
             ]
           }
@@ -7898,26 +7985,27 @@
         {
           "id": "social-service",
           "name": "Social Service & Feed Filtering",
-          "description": "Makes notification PostId and CommentId optional in SocialDbContext and exposes POST /api/social/internal/notifications/friend to validate and create persistent friend NotificationEntity records (persistence/response lines truncated in diff).",
-          "evidence": "Merged PR #9",
+          "description": "Configures PostEntity.Audience persistence in SocialDbContext (string conversion, max length 32, required, default Public), registers a named IdentityService HttpClient using IdentityService:BaseUrl with a 5-second timeout, updates the GET /api/posts handler signature, and adds IdentityService__BaseUrl configuration in docker-compose.yml. (Detailed authorization and endpoint logic in Program.cs was truncated in the merged diff.)",
+          "evidence": "Merged PR #10",
           "status": "source-documented",
           "dependsOn": [
             "shared-contracts",
-            "service-foundation-contracts"
+            "service-foundation-contracts",
+            "building-blocks-contracts"
           ],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
+              "path": "docker-compose.yml",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/docker-compose.yml"
+            },
+            {
               "path": "src/SocialService/Data/SocialDbContext.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/SocialService/Data/SocialDbContext.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/src/SocialService/Data/SocialDbContext.cs"
             },
             {
               "path": "src/SocialService/Program.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/SocialService/Program.cs"
-            },
-            {
-              "path": "docker-compose.yml",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/docker-compose.yml"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/src/SocialService/Program.cs"
             }
           ]
         },
@@ -7945,23 +8033,21 @@
         {
           "id": "web-client-feed",
           "name": "Web Client Feed",
-          "description": "Adds optional nextCursor and hasMore fields to FeedResponse in post.models.ts, adds an optional cursor parameter forwarded as a query parameter in PostService.getFeed, and imports AvatarComponent plus AfterViewInit, ElementRef, OnDestroy, and ViewChild in FeedComponent. (The remainder of the +108/-8 FeedComponent diff was truncated.)",
-          "evidence": "Merged PR #11",
+          "description": "Adds PostAudience union type ('Public' | 'Friends' | 'OnlyMe') to post models (required on PostResponse, optional on CreatePostRequest and UpdatePostRequest) and imports/updates FeedComponent around the post composer footer. (Template and handler details in feed.component.ts were truncated in the merged diff.)",
+          "evidence": "Merged PR #10",
           "status": "source-documented",
-          "dependsOn": [],
+          "dependsOn": [
+            "building-blocks-contracts"
+          ],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
               "path": "web-client/src/app/core/models/post.models.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/core/models/post.models.ts"
-            },
-            {
-              "path": "web-client/src/app/core/services/post.service.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/core/services/post.service.ts"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/web-client/src/app/core/models/post.models.ts"
             },
             {
               "path": "web-client/src/app/features/feed/feed.component.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/features/feed/feed.component.ts"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/web-client/src/app/features/feed/feed.component.ts"
             }
           ]
         },
@@ -8072,19 +8158,35 @@
         {
           "id": "foundation-tests",
           "name": "Foundation.Tests",
-          "description": "Adds FriendshipTests xUnit test class hosting both IdentityServiceEntryPoint and SocialServiceEntryPoint via WebApplicationFactory (test cases truncated in diff).",
-          "evidence": "Merged PR #9",
+          "description": "Adds PostPrivacyTests integration test file using WebApplicationFactory<IdentityServiceEntryPoint> and referencing SocialService. (Test cases and assertions were truncated in the merged diff.)",
+          "evidence": "Merged PR #10",
           "status": "source-documented",
           "dependsOn": [
             "identity-service",
             "social-service",
-            "service-foundation-contracts"
+            "service-foundation-contracts",
+            "building-blocks-contracts"
           ],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "tests/Foundation.Tests/FriendshipTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/tests/Foundation.Tests/FriendshipTests.cs"
+              "path": "tests/Foundation.Tests/PostPrivacyTests.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/tests/Foundation.Tests/PostPrivacyTests.cs"
+            }
+          ]
+        },
+        {
+          "id": "building-blocks-contracts",
+          "name": "BuildingBlocks Contracts",
+          "description": "Defines the shared PostAudience enum (Public, Friends, OnlyMe) with string JSON serialization and extends CreatePostRequest and UpdatePostRequest with Audience fields.",
+          "evidence": "Merged PR #10",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
             }
           ]
         }
@@ -8259,6 +8361,25 @@
             "An accepted friendship relationship is symmetric."
           ],
           "verification": "Verified via merged PR #9 (merge commit 036409a2fbc0abadc8c6d40b0adff36540c32671), including FriendshipTests, friend.service.spec.ts, and updated profile.component.spec.ts."
+        },
+        {
+          "id": "post-privacy-and-authorization",
+          "name": "Post Privacy & Authorization",
+          "description": "Adds Public, Friends, and OnlyMe post audience support across shared contracts (PostAudience enum with JsonStringEnumConverter, CreatePostRequest default Public, optional UpdatePostRequest audience), EF Core persistence in SocialDbContext (string-converted Audience column, max length 32, required, default Public), SocialService named HttpClient configuration for IdentityService (5-second timeout via IdentityService:BaseUrl), docker-compose IdentityService__BaseUrl configuration, Angular PostAudience types and FeedComponent composer updates, and PostPrivacyTests integration test coverage. Per the PR description and approved acceptance criteria, audience selection/editing and visibility enforcement cover timeline, feed, direct access, and engagement. (Portions of SocialService/Program.cs, ServiceFoundationContracts.cs, SocialDbContext.cs, PostPrivacyTests.cs, and feed.component.ts were truncated in the merged diff.)",
+          "status": "source-documented",
+          "moduleIds": [
+            "building-blocks-contracts",
+            "social-service",
+            "web-client-feed",
+            "foundation-tests"
+          ],
+          "rules": [
+            "Supported post audience values are Public, Friends, and OnlyMe (serialized as strings via JsonStringEnumConverter and persisted as strings with max length 32).",
+            "New posts default to Public when Audience is omitted in CreatePostRequest or in SocialDbContext storage.",
+            "UpdatePostRequest accepts an optional Audience field defaulting to null.",
+            "Owner sees own posts; friends see Friends posts; strangers cannot access restricted content or engage via API (per approved acceptance criteria; enforcement logic in SocialService/Program.cs is truncated in the merged diff)."
+          ],
+          "verification": "Verified via merged PR #10 (merge commit 0ac146713ffbf93d1b93e547dc5b98de4cd2d70c), adding tests/Foundation.Tests/PostPrivacyTests.cs."
         }
       ],
       "questions": [
@@ -8269,15 +8390,13 @@
         }
       ],
       "contextPath": "knowledge/projects/social-media/INDEX.json",
-      "upcomingFeatures": [
-        "UI/UX Redesign & Social Network"
-      ],
+      "upcomingFeatures": [],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-19T05:19:16Z",
-        "ticket": "SOCIALMEAI-8",
-        "pullRequestNumber": 9,
-        "sourceCommit": "036409a2fbc0abadc8c6d40b0adff36540c32671",
-        "revision": 95
+        "syncedAt": "2026-12-19T05:20:19Z",
+        "ticket": "SOCIALMEAI-9",
+        "pullRequestNumber": 10,
+        "sourceCommit": "0ac146713ffbf93d1b93e547dc5b98de4cd2d70c",
+        "revision": 96
       },
       "production": {
         "updatedAt": "2026-12-19T05:17:47Z",
@@ -8355,7 +8474,8 @@
             "SOCIALMEAI-5",
             "SOCIALMEAI-6",
             "SOCIALMEAI-7",
-            "SOCIALMEAI-8"
+            "SOCIALMEAI-8",
+            "SOCIALMEAI-9"
           ],
           "deployedTickets": [
             "SOCIALMEAI-1"
@@ -8369,7 +8489,8 @@
             "SOCIALMEAI-5",
             "SOCIALMEAI-6",
             "SOCIALMEAI-7",
-            "SOCIALMEAI-8"
+            "SOCIALMEAI-8",
+            "SOCIALMEAI-9"
           ]
         },
         "environments": {
@@ -9947,6 +10068,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 96,
+      "title": "Post Privacy & Authorization (PR #10)",
+      "description": "Merged SOCIALMEAI-9 / TASK-004 adding PostAudience (Public, Friends, OnlyMe) contracts, EF Core string-mapped Audience persistence defaulting to Public, IdentityService named HttpClient wiring and docker-compose configuration, Angular post model/feed updates, and PostPrivacyTests.",
+      "source": "0ac146713ffbf93d1b93e547dc5b98de4cd2d70c"
+    },
     {
       "revision": 95,
       "title": "PR #9: Friendship Management",
