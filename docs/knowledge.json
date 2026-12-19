@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 92,
+  "revision": 93,
   "projects": [
     {
       "id": "factory",
@@ -6420,6 +6420,10 @@
         [
           "UI/UX Redesign & Design System",
           "Redesigns the Angular web client with expanded CSS custom property design tokens (:root and [data-theme='light']), signal-based light/dark theming via ThemeService persisted under localStorage key 'social_media_theme', reusable standalone AvatarComponent, EmptyStateComponent, and SkeletonComponent, and a sticky top-bar shell that removes Platform Status (/), News Feed (/feed), Architecture (/architecture), and Notifications (/notifications) from the former flat top-nav layout. Existing auth (login, register), profile, feed, and notifications components adopt design tokens and/or shared skeleton and empty-state imports. Per the PR description and acceptance criteria, the redesign targets a responsive three-column desktop shell, mobile navigation, operational screens moved out of primary navigation, existing flows working at desktop/tablet/mobile widths, persisted theme, and no horizontal overflow. (Full layout CSS, dark-theme token block, full shell/mobile-nav markup, and component template usages were truncated in the merged diff.)"
+        ],
+        [
+          "User & Post Search",
+          "Adds user and visible text post search with separate result tabs and pagination across shared contracts, IdentityService, SocialService, and the Angular web client. Adds GET /api/users/search in IdentityService (mapped without RequireAuthorization), a DisplayName index on identity.users, UserSearchItemResponse (excluding private account fields such as email), UserSearchResponse, and PostSearchResponse (C# definition truncated; TypeScript interface defines query, posts, totalCount, page, pageSize, and hasMore). In the Angular client, adds the /search route (SearchComponent), SearchService (GET /users/search with q, page, pageSize query parameters; searchPosts body truncated), a desktop top-bar quick search form (maxlength 100), and Search navigation links. Per the PR description and approved acceptance criteria, the feature provides relevant results, empty states, separate result tabs, pagination, and excludes unauthorized posts and private account fields. (Portions of IdentityService/Program.cs search handler, SocialService/Program.cs post search handler and feed helper refactor, PostSearchResponse C# record, SearchService.searchPosts, App.submitQuickSearch, SearchComponent template/body, and test bodies were truncated in the merged diff.)"
         ]
       ],
       "modules": [
@@ -6445,7 +6449,7 @@
         ],
         [
           "Shared Contracts",
-          "Extends the FeedResponse record in ServiceFoundationContracts.cs with optional NextCursor (default null) and HasMore (default false) properties for cursor-based feed pagination.",
+          "Adds paginated search response and public user summary contracts (UserSearchItemResponse, UserSearchResponse, and PostSearchResponse; PostSearchResponse C# fields were truncated in the merged diff).",
           "source-documented"
         ],
         [
@@ -6480,12 +6484,22 @@
         ],
         [
           "Social Service",
-          "Updates the feed query handler (GET /api/posts) in SocialService/Program.cs to accept an optional cursor parameter, validate it via TryDecodeFeedCursor returning ApiErrorResponse('invalid_cursor', ...) on failure, and filter posts using descending (CreatedAtUtc, Id) keyset comparison. (Additional +94/-5 changes were truncated in the merged diff.)",
+          "Updated to support post search responses exposed at GET /api/posts/search through the gateway (verified by GatewayRoutingTests and smoke-test.sh) and refactors post count/like aggregation in Program.cs. Full post search handler implementation and visibility filtering logic were truncated in the merged diff.",
           "source-documented"
         ],
         [
           "Web Client Feed",
           "Adds optional nextCursor and hasMore fields to FeedResponse in post.models.ts, adds an optional cursor parameter forwarded as a query parameter in PostService.getFeed, and imports AvatarComponent plus AfterViewInit, ElementRef, OnDestroy, and ViewChild in FeedComponent. (The remainder of the +108/-8 FeedComponent diff was truncated.)",
+          "source-documented"
+        ],
+        [
+          "Identity Service",
+          "Maps GET /api/users/search to SearchUsersAsync (without RequireAuthorization) and adds a non-unique DisplayName index on identity.users via EF Core model configuration and idempotent startup SQL DDL. SearchUsersAsync implementation details were truncated in the merged diff.",
+          "source-documented"
+        ],
+        [
+          "Web Client Search",
+          "Adds the /search route, standalone SearchComponent (importing AvatarComponent, EmptyStateComponent, SkeletonComponent, FormsModule, and RouterLink), SearchService, TypeScript search models (SearchTab, UserSearchItemResponse, UserSearchResponse, PostSearchResponse), desktop quick search form in the app shell, and Search navigation links.",
           "source-documented"
         ]
       ],
@@ -6532,9 +6546,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/social-media-ai",
         "branch": "main",
-        "commit": "8736bee61352b5fad4fed11b162cf453390cbd24",
-        "version": "sync-20261219-r91",
-        "status": "Merged implementation verified via PR #11; knowledge synchronized."
+        "commit": "f06920676adc29470f57af1971af6d625018b553",
+        "version": "sync-20261219-r93",
+        "status": "Merged implementation verified via PR #12; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -6739,6 +6753,36 @@
               {
                 "label": "web-client/src/app/features/feed/feed.component.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/features/feed/feed.component.ts"
+              }
+            ]
+          },
+          {
+            "id": "search-web-navigation",
+            "title": "Search Route & Shell Navigation",
+            "summary": "Exposes search entry points in the Angular application shell and registers the /search route.",
+            "items": [
+              "app.routes.ts maps path 'search' to SearchComponent with page title 'Search | Social Media'.",
+              "app.html adds a role=\"search\" quick search form (.top-search) bound via FormsModule to searchQuery, with maxlength=\"100\", autocomplete=\"off\", placeholder \"Search people and posts...\", and screen-reader label \"Search users and posts\".",
+              "app.css hides .top-search below 768px and displays it as a flexible bar (max-width: 340px) at min-width: 768px.",
+              "app.html adds a rail-link pointing to /search; app.spec.ts asserts both primaryNav and mobileNav contain 'Search'.",
+              "SearchComponent is a standalone component importing CommonModule, FormsModule, ActivatedRoute, Router, RouterLink, SearchService, AvatarComponent, EmptyStateComponent, and SkeletonComponent (template and method bodies truncated in the merged diff)."
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/app/app.css",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.css"
+              },
+              {
+                "label": "web-client/src/app/app.html",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.html"
+              },
+              {
+                "label": "web-client/src/app/app.routes.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.routes.ts"
+              },
+              {
+                "label": "web-client/src/app/app.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.ts"
               }
             ]
           }
@@ -6992,6 +7036,37 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/core/services/post.service.ts"
               }
             ]
+          },
+          {
+            "id": "search-api-contracts",
+            "title": "User and Post Search Endpoints & Contracts",
+            "summary": "Public HTTP search endpoints routed via the gateway and their paginated response contracts.",
+            "items": [
+              "GET /api/users/search is mapped in IdentityService to SearchUsersAsync without RequireAuthorization; gateway forwarding is verified with query parameter q.",
+              "GET /api/posts/search is routed through the gateway to SocialService and returns a JSON payload containing totalCount, query, and page (exact C# handler and PostSearchResponse record body were truncated in the merged diff).",
+              "UserSearchItemResponse includes Id, Username, DisplayName, AvatarUrl (nullable), Bio (nullable), and CreatedAtUtc, excluding private account fields such as email.",
+              "UserSearchResponse includes Query, Users (IReadOnlyList<UserSearchItemResponse>), TotalCount, Page, PageSize, and HasMore.",
+              "Angular search.models.ts defines SearchTab ('users' | 'posts'), UserSearchItemResponse, UserSearchResponse, and PostSearchResponse (query, posts: PostResponse[], totalCount, page, pageSize, hasMore).",
+              "Angular SearchService.searchUsers(query, page = 1, pageSize = 10) sends GET {apiBaseUrl}/users/search with q, page, and pageSize query parameters; searchPosts signature is present with its body truncated in the diff."
+            ],
+            "refs": [
+              {
+                "label": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+              },
+              {
+                "label": "src/IdentityService/Program.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/IdentityService/Program.cs"
+              },
+              {
+                "label": "src/SocialService/Program.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/SocialService/Program.cs"
+              },
+              {
+                "label": "web-client/src/app/core/models/search.models.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/core/models/search.models.ts"
+              }
+            ]
           }
         ],
         "data": [
@@ -7126,6 +7201,25 @@
               {
                 "label": "src/IdentityService/Program.cs",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/IdentityService/Program.cs"
+              }
+            ]
+          },
+          {
+            "id": "identity-users-display-name-index",
+            "title": "Identity Users DisplayName Index",
+            "summary": "Adds a non-unique database index on DisplayName in the identity.users table to support user search.",
+            "items": [
+              "IdentityDbContext.OnModelCreating configures entity.HasIndex(x => x.DisplayName) alongside existing unique indexes on NormalizedUsername and NormalizedEmail.",
+              "IdentityService startup SQL executes CREATE INDEX IF NOT EXISTS \"IX_users_DisplayName\" ON identity.users (\"DisplayName\"); idempotently."
+            ],
+            "refs": [
+              {
+                "label": "src/IdentityService/Data/IdentityDbContext.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/IdentityService/Data/IdentityDbContext.cs"
+              },
+              {
+                "label": "src/IdentityService/Program.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/IdentityService/Program.cs"
               }
             ]
           }
@@ -7318,6 +7412,37 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/core/services/post.service.spec.ts"
               }
             ]
+          },
+          {
+            "id": "search-verification-suite",
+            "title": "Search Smoke, Gateway, and Unit Tests",
+            "summary": "Adds automated verification for gateway routing, smoke checks, backend search integration tests, and Angular search units.",
+            "items": [
+              "scripts/smoke-test.sh adds checks verifying GET /api/users/search?q=smoke and GET /api/posts/search?q=smoke through the gateway return JSON containing 'totalCount'.",
+              "GatewayRoutingTests.GatewayRoutes_ForwardUserAndPostSearchRequestsToTargetServices asserts both /api/users/search?q=test and /api/posts/search?q=test forward via the gateway and return query 'test' with page 1.",
+              "tests/Foundation.Tests/SearchTests.cs (440 lines added; body truncated after factory setup) adds backend search test coverage using WebApplicationFactory.",
+              "web-client/src/app/app.spec.ts verifies 'Search' appears in both primaryNav and mobileNav.",
+              "web-client/src/app/core/services/search.service.spec.ts (97 lines added) tests SearchService HTTP calls via HttpTestingController; the visible test checks paginated user search requests (remaining cases truncated).",
+              "web-client/src/app/features/search/search.component.spec.ts (183 lines added) sets up SearchComponent tests with mocked SearchService and ActivatedRoute queryParamMap (assertions truncated)."
+            ],
+            "refs": [
+              {
+                "label": "scripts/smoke-test.sh",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/scripts/smoke-test.sh"
+              },
+              {
+                "label": "tests/Foundation.Tests/GatewayRoutingTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/tests/Foundation.Tests/GatewayRoutingTests.cs"
+              },
+              {
+                "label": "tests/Foundation.Tests/SearchTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/tests/Foundation.Tests/SearchTests.cs"
+              },
+              {
+                "label": "web-client/src/app/app.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -7454,15 +7579,15 @@
         {
           "id": "shared-contracts",
           "name": "Shared Contracts",
-          "description": "Extends the FeedResponse record in ServiceFoundationContracts.cs with optional NextCursor (default null) and HasMore (default false) properties for cursor-based feed pagination.",
-          "evidence": "Merged PR #11",
+          "description": "Adds paginated search response and public user summary contracts (UserSearchItemResponse, UserSearchResponse, and PostSearchResponse; PostSearchResponse C# fields were truncated in the merged diff).",
+          "evidence": "Merged PR #12",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
               "path": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
             }
           ]
         },
@@ -7591,29 +7716,30 @@
         {
           "id": "identity-service",
           "name": "Identity Service & Profile Contracts",
-          "description": "Extends shared UserProfileResponse and UpdateProfileRequest DTO contracts with optional CoverUrl and Bio fields, updates IdentityService startup schema initialization for PostgreSQL, and begins CoverUrl whitespace normalization in UpdateUserProfileInternalAsync (remainder truncated in diff).",
-          "evidence": "Merged PR #8",
+          "description": "Maps GET /api/users/search to SearchUsersAsync (without RequireAuthorization) and adds a non-unique DisplayName index on identity.users via EF Core model configuration and idempotent startup SQL DDL. SearchUsersAsync implementation details were truncated in the merged diff.",
+          "evidence": "Merged PR #12",
           "status": "source-documented",
           "dependsOn": [
-            "persistence-and-data-model"
+            "persistence-and-data-model",
+            "shared-contracts"
           ],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+              "path": "src/IdentityService/Data/IdentityDbContext.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/IdentityService/Data/IdentityDbContext.cs"
             },
             {
               "path": "src/IdentityService/Program.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/IdentityService/Program.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/IdentityService/Program.cs"
             }
           ]
         },
         {
           "id": "social-service",
           "name": "Social Service & Feed Filtering",
-          "description": "Updates the feed query handler (GET /api/posts) in SocialService/Program.cs to accept an optional cursor parameter, validate it via TryDecodeFeedCursor returning ApiErrorResponse('invalid_cursor', ...) on failure, and filter posts using descending (CreatedAtUtc, Id) keyset comparison. (Additional +94/-5 changes were truncated in the merged diff.)",
-          "evidence": "Merged PR #11",
+          "description": "Updated to support post search responses exposed at GET /api/posts/search through the gateway (verified by GatewayRoutingTests and smoke-test.sh) and refactors post count/like aggregation in Program.cs. Full post search handler implementation and visibility filtering logic were truncated in the merged diff.",
+          "evidence": "Merged PR #12",
           "status": "source-documented",
           "dependsOn": [
             "shared-contracts"
@@ -7622,7 +7748,7 @@
           "sources": [
             {
               "path": "src/SocialService/Program.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/src/SocialService/Program.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/SocialService/Program.cs"
             }
           ]
         },
@@ -7677,6 +7803,41 @@
             {
               "path": "web-client/src/app/features/feed/feed.component.ts",
               "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/features/feed/feed.component.ts"
+            }
+          ]
+        },
+        {
+          "id": "web-client-search",
+          "name": "Web Client Search",
+          "description": "Adds the /search route, standalone SearchComponent (importing AvatarComponent, EmptyStateComponent, SkeletonComponent, FormsModule, and RouterLink), SearchService, TypeScript search models (SearchTab, UserSearchItemResponse, UserSearchResponse, PostSearchResponse), desktop quick search form in the app shell, and Search navigation links.",
+          "evidence": "Merged PR #12",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "web-client/src/app/app.css",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.css"
+            },
+            {
+              "path": "web-client/src/app/app.html",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.html"
+            },
+            {
+              "path": "web-client/src/app/app.routes.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.routes.ts"
+            },
+            {
+              "path": "web-client/src/app/app.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.ts"
+            },
+            {
+              "path": "web-client/src/app/core/models/search.models.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/core/models/search.models.ts"
+            },
+            {
+              "path": "web-client/src/app/core/services/search.service.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/core/services/search.service.ts"
             }
           ]
         }
@@ -7810,6 +7971,25 @@
             "Per PR description, operational screens are moved out of primary navigation."
           ],
           "verification": "Merged in PR #7 (merge commit b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5) with added/updated unit tests in app.spec.ts, theme.service.spec.ts, avatar.component.spec.ts, and skeleton.component.spec.ts."
+        },
+        {
+          "id": "user-and-post-search",
+          "name": "User & Post Search",
+          "description": "Adds user and visible text post search with separate result tabs and pagination across shared contracts, IdentityService, SocialService, and the Angular web client. Adds GET /api/users/search in IdentityService (mapped without RequireAuthorization), a DisplayName index on identity.users, UserSearchItemResponse (excluding private account fields such as email), UserSearchResponse, and PostSearchResponse (C# definition truncated; TypeScript interface defines query, posts, totalCount, page, pageSize, and hasMore). In the Angular client, adds the /search route (SearchComponent), SearchService (GET /users/search with q, page, pageSize query parameters; searchPosts body truncated), a desktop top-bar quick search form (maxlength 100), and Search navigation links. Per the PR description and approved acceptance criteria, the feature provides relevant results, empty states, separate result tabs, pagination, and excludes unauthorized posts and private account fields. (Portions of IdentityService/Program.cs search handler, SocialService/Program.cs post search handler and feed helper refactor, PostSearchResponse C# record, SearchService.searchPosts, App.submitQuickSearch, SearchComponent template/body, and test bodies were truncated in the merged diff.)",
+          "status": "source-documented",
+          "moduleIds": [
+            "shared-contracts",
+            "identity-service",
+            "social-service",
+            "web-client-search"
+          ],
+          "rules": [
+            "UserSearchItemResponse returns public user summary fields only (Id, Username, DisplayName, AvatarUrl, Bio, CreatedAtUtc) and explicitly excludes private account fields such as email.",
+            "Search results use separate 'users' and 'posts' tabs (SearchTab) with paginated responses containing query, totalCount, page, pageSize, and hasMore.",
+            "Per approved acceptance criteria, search must return relevant results, show empty states, and exclude unauthorized posts and private account fields.",
+            "Quick search input in the top bar enforces maxlength=\"100\" and is displayed at viewport widths of 768px and above."
+          ],
+          "verification": "Verified via merged PR #12 (merge commit f06920676adc29470f57af1971af6d625018b553) with GatewayRoutingTests, SearchTests, smoke-test.sh gateway checks, app.spec.ts, search.service.spec.ts, and search.component.spec.ts."
         }
       ],
       "questions": [
@@ -7824,11 +8004,11 @@
         "UI/UX Redesign & Social Network"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-19T05:14:19Z",
-        "ticket": "SOCIALMEAI-10",
-        "pullRequestNumber": 11,
-        "sourceCommit": "8736bee61352b5fad4fed11b162cf453390cbd24",
-        "revision": 91
+        "syncedAt": "2026-12-19T05:16:49Z",
+        "ticket": "SOCIALMEAI-11",
+        "pullRequestNumber": 12,
+        "sourceCommit": "f06920676adc29470f57af1971af6d625018b553",
+        "revision": 93
       },
       "production": {
         "updatedAt": "2026-12-19T05:15:20Z",
@@ -7904,7 +8084,8 @@
             "SOCIALMEAI-4",
             "SOCIALMEAI-5",
             "SOCIALMEAI-6",
-            "SOCIALMEAI-7"
+            "SOCIALMEAI-7",
+            "SOCIALMEAI-11"
           ],
           "deployedTickets": [
             "SOCIALMEAI-1"
@@ -7916,7 +8097,8 @@
             "SOCIALMEAI-4",
             "SOCIALMEAI-5",
             "SOCIALMEAI-6",
-            "SOCIALMEAI-7"
+            "SOCIALMEAI-7",
+            "SOCIALMEAI-11"
           ]
         },
         "environments": {
@@ -9494,6 +9676,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 93,
+      "title": "Add User & Post Search",
+      "description": "Merged PR #12 (SOCIALMEAI-11 / TASK-006) adds paginated user and post search contracts, GET /api/users/search and gateway-routed GET /api/posts/search endpoints, an IX_users_DisplayName index on identity.users, the Angular /search page and desktop quick search bar, and gateway/unit/smoke test coverage.",
+      "source": "f06920676adc29470f57af1971af6d625018b553"
+    },
     {
       "revision": 92,
       "title": "social-media: Production docker-compose Running (f0692067)",
