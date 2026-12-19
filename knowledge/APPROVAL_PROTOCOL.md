@@ -39,3 +39,6 @@ Follow AUTONOMOUS_COMPLETION.md for next action and exit conditions. Unfinished 
 
 ## Remote publication engine
 After explicit bound human approval, use PUBLICATION_ENGINE.md to submit the minimal trusted request; never require the chat assistant to generate approved JSON before submission. Actual approval evidence must be recovered, not fabricated. Verified account, immutable V3 wire, required CI and downstream local authorization remain unchanged.
+
+## Design artifact preview
+Follow DESIGN_ARTIFACT_PIPELINE.md: a public-safe design-bundle PR is a candidate, not approval. Present actual images, scope/exclusions and the frozen V3 payload binding the manifest and image hashes before ONE approval. Never modify the approved design bundle or imply approval from mere publication.

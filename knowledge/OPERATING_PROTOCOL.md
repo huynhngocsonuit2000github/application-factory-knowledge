@@ -31,3 +31,6 @@ For public-safe drafts authorized for public disclosure, prefer the executable i
 
 ## Visual acceptance
 For all user-facing UI/UX work follow knowledge/VISUAL_ACCEPTANCE.md. Freeze an original visual reference plus hash-bound screen/state/viewport matrix in existing V3 strings before the single approval; require independent screenshot/interaction review at exact PR head and verified evidence PASS before READY_FOR_MERGE. Build/test alone is insufficient. Missing evidence or unverified runtime gate is not completion. No change to immutable approved payloads or execution authorization.
+
+## Universal design-intent transfer
+For UI tasks follow DESIGN_ARTIFACT_PIPELINE.md: discuss, produce and show original visual references, publish public-safe images and immutable manifest before freeze. Bind exact screen/manifest hash in one approved V3; Central verifies actual bytes, maps Jira links and passes them to Developer/Reviewer/QA/Fix. Missing assets or multimodal access block.

@@ -59,5 +59,5 @@ function verify({spec,specBytes,referenceBytes,receipt,context,artifactDir}){
  }
  return {verdict:"PASS",headSha:context.headSha,captures:cases.length,requirementId:context.requirementId,scope:"visual-evidence-verified; independent reviewer identity must be authenticated by caller"};
 }
-module.exports={matrix,verify,hash,crc32,validatePlan};
+module.exports={matrix,verify,hash,crc32,validatePlan,validatePng};
 if(require.main===module){try{const [specFile,referenceFile,receiptFile,contextFile,artifactDir]=process.argv.slice(2);const specBytes=fs.readFileSync(specFile),referenceBytes=fs.readFileSync(referenceFile);console.log(JSON.stringify(verify({spec:JSON.parse(specBytes),specBytes,referenceBytes,receipt:JSON.parse(fs.readFileSync(receiptFile)),context:JSON.parse(fs.readFileSync(contextFile)),artifactDir}),null,2))}catch(e){console.error("NEED_FIX: "+e.message);process.exitCode=1}}

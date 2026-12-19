@@ -40,3 +40,6 @@ For public-safe drafts authorized for public disclosure, prefer the executable i
 
 ## Remote publication engine
 After explicit bound human approval, use PUBLICATION_ENGINE.md to submit the minimal trusted request; never require the chat assistant to generate approved JSON before submission. Actual bound human approval evidence must be recovered, not fabricated. Missing original message UTC time alone does not block: submit request 1.1 with approvedAt null, approvalTimeBasis verified-at-request and approvalEvidenceRunId null; trusted engine derives submission time from the authenticated request run, distinguishes original unknown and verifies durable squash provenance. Reuse original evidence run on reviewed retry. Do not reapprove or invent a time. Verified account, immutable V3 wire, required CI and downstream local authorization remain unchanged.
+
+## Visual artifacts in handoff
+Before intake follow DESIGN_ARTIFACT_PIPELINE.md: original public-safe PNGs + manifest committed by separate append-only design PR, CI and byte readback, visual preview, hash-bound markers and pinned knowledge SHA. Central hands actual pinned image bytes (not just links) to authorized multimodal coding, review, fix and QA workers. No auto-approval or duplicate ticket.

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "social-media",
+  "designId": "v2-reference-demo",
+  "intent": {
+    "goal": "Demonstrate immutable multimodal handoff using the existing original Social Media V2 reference. Transport demo only, not a new approved design or accepted implementation.",
+    "referencePatterns": [
+      "Social-network feed, profile, friends, search, notifications"
+    ],
+    "exclusions": [
+      "No exact proprietary interface reproduction",
+      "Not an approved new requirement",
+      "Not production screenshots"
+    ]
+  },
+  "visualTarget": {
+    "specPath": "knowledge/design-targets/social-media-v2/spec.json",
+    "specSha256": "16706da5fbb15bd3c8264311c5db495e814294d4c1acc7f414dbe13f0cbc6dd8",
+    "referencePath": "knowledge/design-targets/social-media-v2/reference.html",
+    "referenceSha256": "bfe35109be00a698bb260094fa44220b260f408dca4d3a7d2d87e4af652c9e9b"
+  },
+  "assets": [
+    {
+      "path": "images/feed-1440x900-light.png",
+      "sha256": "4ac8436539bccf044b7401e8ecec7e9df017993fe44aa44c16b7281f57f6b6ac",
+      "screen": "feed",
+      "state": "feed",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "kind": "target"
+    },
+    {
+      "path": "images/search-1440x900-light.png",
+      "sha256": "ab7acee1d1cc4ce890d71e3fcef5d87624366b2c3547fc21a04299185eb0b397",
+      "screen": "search",
+      "state": "search",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "kind": "target"
+    },
+    {
+      "path": "images/profile-1440x900-light.png",
+      "sha256": "27a0890f8d998b0984bf88ca3ac68ecde83995a061d81c3148d7e1b85a58597f",
+      "screen": "profile",
+      "state": "profile",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "kind": "target"
+    },
+    {
+      "path": "images/friends-1440x900-light.png",
+      "sha256": "0057ce3159db281268246f2c770f830992c29a987908d94d3a2d2cca66dc1fad",
+      "screen": "friends",
+      "state": "friends",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "kind": "target"
+    },
+    {
+      "path": "images/notifications-1440x900-light.png",
+      "sha256": "dc3a79c2858cbbddaaaedade9f183d5e7c9a768729fbeef22256773edbb23f77",
+      "screen": "notifications",
+      "state": "notifications",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "kind": "target"
+    }
+  ]
+}

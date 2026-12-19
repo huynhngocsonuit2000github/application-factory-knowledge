@@ -2,7 +2,7 @@
 // Read-only deterministic draft preparation; never creates approved files or authorizes execution.
 const fs=require("node:fs"),path=require("node:path"),{execFileSync}=require("node:child_process");
 const {canonical,decodeUtf8,parseApprovedBytes}=require("./requirement-v2.cjs");
-const v3=require("./requirement-v3.cjs"),inbox=require("./validate-approved-inbox.cjs"),visual=require("./visual-qa.cjs");
+const v3=require("./requirement-v3.cjs"),inbox=require("./validate-approved-inbox.cjs"),visual=require("./visual-qa.cjs"),design=require("./design-artifacts.cjs");
 const INTAKE="requirement-intake/draft.json",PREFIX="feature/requirement-intake/";
 const ROOTS=["requirements/approved/","requirements/greenfield/"];
 const LIMIT=2*1024*1024;
@@ -28,6 +28,7 @@ function prepare({head,main,output}){
   if(draft.knowledgeCommit!==base)throw Error("Draft must pin intake base");
   const result=v3.validate(draft,snapshot(base),base),frozen=canonical(draft)+"\n";
   const visualTargets=visual.validatePlan(draft,p=>read(base,p));
+  const designArtifacts=design.validateDesignPlan(draft,p=>design.pinnedRead(base,p),design.pinnedHasContract(base));
   if(Buffer.byteLength(frozen)>LIMIT)throw Error("Canonical draft exceeds 2 MiB");
   const entries=list(main,ROOTS).filter(p=>!ROOTS.some(r=>p===r+"README.md")).map(p=>[p,read(main,p)]);
   // Official committed inbox validation, including historic snapshots and version lineage.
@@ -50,7 +51,7 @@ function prepare({head,main,output}){
   const receipt={state:"VALIDATED_UNAPPROVED",authorization:"none",sourceReview:"required",semanticOverlapReview:"required",
     intakeCommit:head,observedMainCommit:main,knowledgeCommit:base,knowledgeRevision:draft.knowledgeRevision,projectId:draft.projectId,id:draft.id,version:draft.version,
     payloadHash:result.payloadHash,approvalStatement:result.approvalStatement,expectedApprovedPath:result.path,topologicalOrder:result.topologicalOrder,
-    approvedInventoryCount:records.length,projectCandidates:candidates,...(visualTargets.length?{visualTargets}:{})};
+    approvedInventoryCount:records.length,projectCandidates:candidates,...(visualTargets.length?{visualTargets}:{}),...(designArtifacts.length?{designArtifacts}:{})};
   // Atomic directory rename avoids partial artifacts. Replays must produce identical bytes.
   const files={"frozen-draft.json":frozen,"receipt.json":JSON.stringify(receipt,null,2)+"\n"};
   if(fs.existsSync(output)){

@@ -18,3 +18,6 @@ Implement a fail-closed VisualQaGate in the real local Runner/Central review and
 
 ## Pilot
 Social Media V2 original UI target lives under knowledge/design-targets/social-media-v2/. Core 5 routes × 3 sizes × 2 themes (30); twelve extra states × desktop light/mobile dark (24) = 54 mandatory cases. Exact reference visuals for core routes; extra states preserve original component system and required real interactions. Reference CI renders only the mockup (not actual product). Full visual QA must run against the new implementation before it is merged; if Central gate is unavailable, enforce the same independent review in the delivery workflow and do not auto-merge.
+
+## Image artifacts and intent handoff (current)
+Follow DESIGN_ARTIFACT_PIPELINE.md for new visual requirements: publish original, public-safe PNG references and a hash-bound manifest before freezing, show actual previews, and include DESIGN_ARTIFACTS_REQUIRED alongside VISUAL_QA_REQUIRED in each visual task. Central must verify/import actual image bytes and enforce multimodal access for Developer, Reviewer, QA and Fix. Historical pins remain valid without the new marker.

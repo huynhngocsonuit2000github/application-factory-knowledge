@@ -20,3 +20,6 @@ Run `node tests/prepare-requirement.cjs` and full contract CI. It exercises actu
 
 ## Remote publication engine
 After explicit bound human approval, use PUBLICATION_ENGINE.md to submit the minimal trusted request; never require the chat assistant to generate approved JSON before submission. Actual bound human approval evidence must be recovered, not fabricated. Missing original message UTC time alone does not block: submit request 1.1 with approvedAt null, approvalTimeBasis verified-at-request and approvalEvidenceRunId null; trusted engine derives submission time from the authenticated request run, distinguishes original unknown and verifies durable squash provenance. Reuse original evidence run on reviewed retry. Do not reapprove or invent a time. Verified account, immutable V3 wire, required CI and downstream local authorization remain unchanged.
+
+## Design artifact intake
+New UI/UX tasks follow DESIGN_ARTIFACT_PIPELINE.md before intake. The preparation receipt includes designArtifacts with taskId, pinned knowledgeCommit, manifest SHA-256, screen IDs and file paths/hashes. This is candidate evidence only; approval/publication and Central acquisition/authorization unchanged.
