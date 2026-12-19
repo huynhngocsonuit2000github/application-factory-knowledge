@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 74,
+  "revision": 75,
   "projects": [
     {
       "id": "factory",
@@ -6783,13 +6783,13 @@
         "revision": 55
       },
       "production": {
-        "updatedAt": "2026-12-17T22:12:32Z",
+        "updatedAt": "2026-12-19T04:11:13Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
-          "version": "912ff1e99e6c47e2bcb5e8d0b49d5f4c",
-          "deployedCommitSha": "4406be1f531e4563353cee49e6d5c3faa0b7379d",
-          "deployedAt": "2026-12-17T17:58:10.8030000+00:00",
+          "version": "0d6c613c39ee4ec3891bcf27a7fd3583",
+          "deployedCommitSha": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
+          "deployedAt": "2026-12-19T04:10:29.7660000+00:00",
           "applicationUrl": "http://127.0.0.1:49674/",
           "sourceCommitMatchesDeployed": false,
           "includesLatestMergedSource": true,
@@ -6800,20 +6800,20 @@
           "status": "Running",
           "mode": "docker-compose",
           "environment": "production",
-          "version": "912ff1e99e6c47e2bcb5e8d0b49d5f4c",
-          "deployedCommitSha": "4406be1f531e4563353cee49e6d5c3faa0b7379d",
-          "timestamp": "2026-12-17T17:58:10.8030000+00:00",
+          "version": "0d6c613c39ee4ec3891bcf27a7fd3583",
+          "deployedCommitSha": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
+          "timestamp": "2026-12-19T04:10:29.7660000+00:00",
           "architecture": "Docker Compose application with an isolated project network",
           "infrastructure": "Local Docker host and project-managed storage",
           "applicationUrl": "http://127.0.0.1:49674/",
-          "recordPath": "docs/deployments/social-media/docker-compose/1797523328026-912ff1e99e6c47e2bcb5e8d0b49d5f4c.json",
-          "pullRequestNumber": 167
+          "recordPath": "docs/deployments/social-media/docker-compose/1797653387262-0d6c613c39ee4ec3891bcf27a7fd3583.json",
+          "pullRequestNumber": 176
         },
         "observedRuntimeHealth": {
           "status": "Healthy",
-          "lastObservedAt": "2026-12-17T17:58:10.8030000+00:00",
+          "lastObservedAt": "2026-12-19T04:10:29.7660000+00:00",
           "isLiveCheck": false,
-          "summary": "Historical verification observed at 2026-12-17T17:58:10.8030000+00:00 during docker-compose deployment (Healthy). Static public knowledge does not continuously poll live runtime health.",
+          "summary": "Historical verification observed at 2026-12-19T04:10:29.7660000+00:00 during docker-compose deployment (Healthy). Static public knowledge does not continuously poll live runtime health.",
           "services": [
             {
               "name": "api-gateway",
@@ -6861,18 +6861,28 @@
             "environment": "production",
             "mode": "docker-compose",
             "outcomeStatus": "Running",
-            "version": "912ff1e99e6c47e2bcb5e8d0b49d5f4c",
-            "deployedCommitSha": "4406be1f531e4563353cee49e6d5c3faa0b7379d",
-            "deployedAt": "2026-12-17T17:58:10.8030000+00:00",
+            "version": "0d6c613c39ee4ec3891bcf27a7fd3583",
+            "deployedCommitSha": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
+            "deployedAt": "2026-12-19T04:10:29.7660000+00:00",
             "runtimeHealthStatus": "Healthy",
-            "lastObservedAt": "2026-12-17T17:58:10.8030000+00:00",
+            "lastObservedAt": "2026-12-19T04:10:29.7660000+00:00",
             "isLiveCheck": false,
             "applicationUrl": "http://127.0.0.1:49674/",
             "snapshotPath": "docs/deployments/social-media/environments/production.json",
-            "recordPath": "docs/deployments/social-media/docker-compose/1797523328026-912ff1e99e6c47e2bcb5e8d0b49d5f4c.json"
+            "recordPath": "docs/deployments/social-media/docker-compose/1797653387262-0d6c613c39ee4ec3891bcf27a7fd3583.json"
           }
         },
         "recentRecords": [
+          {
+            "mode": "docker-compose",
+            "environment": "production",
+            "status": "Running",
+            "version": "0d6c613c39ee4ec3891bcf27a7fd3583",
+            "deployedCommitSha": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
+            "timestamp": "2026-12-19T04:10:29.7660000+00:00",
+            "runtimeHealthStatus": "Healthy",
+            "recordPath": "docs/deployments/social-media/docker-compose/1797653387262-0d6c613c39ee4ec3891bcf27a7fd3583.json"
+          },
           {
             "mode": "docker-compose",
             "environment": "production",
@@ -8391,6 +8401,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 75,
+      "title": "social-media: Production docker-compose Running (b9ca35b5)",
+      "description": "Reconciled deployment snapshot for social-media (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 1.",
+      "source": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5"
+    },
     {
       "revision": 74,
       "title": "social-media: Production docker-compose Running (4406be1f)",
