@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 107,
+  "revision": 108,
   "visibility": "public",
-  "sourceCommit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
+  "sourceCommit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
   "questions": [
     {
       "q": "What capabilities are currently implemented in Social Media AI?",

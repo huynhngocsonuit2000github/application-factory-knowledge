@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 107,
+  "revision": 108,
   "visibility": "public",
-  "sourceCommit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
+  "sourceCommit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
   "quality": [
     {
       "id": "verification-coverage",
@@ -307,6 +307,36 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.spec.ts"
         }
       ]
+    },
+    {
+      "id": "auth-expiry-and-build-hygiene",
+      "title": "JWT Expiry Validation, Testing & Docker Context Hygiene",
+      "summary": "Client-side expired JWT handling, updated unit/gateway tests, and Docker build context exclusions.",
+      "items": [
+        "Added exported isJwtExpired(token, nowMs) in AuthService validating the base64url-encoded exp claim (malformed 3-part tokens return expired; non-3-part strings allowed for unit tests).",
+        "Added unit test verifying expired JWT tokens and associated stored user records are rejected and cleared from storage.",
+        "Updated authInterceptor to inject Router, check '/api/' request URLs, identify login/register auth attempts, and import HttpErrorResponse/catchError/throwError (full 401 handling body truncated in diff).",
+        "Added web-client/.dockerignore excluding node_modules, dist, .angular, .git, and coverage.",
+        "ExecutionChangeSummary reports Foundation.Tests 29/29, web-client 42/42, 30/30 core Playwright captures, and 24/24 extra-state captures verified."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/core/services/auth.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/core/services/auth.service.ts"
+        },
+        {
+          "label": "web-client/src/app/core/services/auth.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/core/services/auth.service.spec.ts"
+        },
+        {
+          "label": "web-client/src/app/core/interceptors/auth.interceptor.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/core/interceptors/auth.interceptor.ts"
+        },
+        {
+          "label": "web-client/.dockerignore",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/.dockerignore"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -376,6 +406,24 @@
       "Align Web Client Tokens to Teal Palette & Simplify Shell Navigation",
       "Following visual defects identified after deployed SOCIALMEAI-12 / PR #13, PR #14 switches brand/accent tokens from blue to teal in light and dark themes, removes the header top-tabs quick navigation block, and shifts left-rail operational navigation styling to a footer layout to match the approved original design target and eliminate duplicated prominent navigation.",
       "Documented"
+    ],
+    [
+      "D-15-01",
+      "Redirect root route to /feed",
+      "Default route '' redirects to 'feed' (pathMatch: 'full') instead of rendering DashboardComponent so users land directly on the social feed matching the approved UI target.",
+      "Documented"
+    ],
+    [
+      "D-15-02",
+      "Proxy /api/notifications through ApiGateway",
+      "Configured 'notifications-api-route' in ApiGateway to forward '/api/notifications/{**catch-all}' to 'social-cluster' so notifications requests reach SocialService instead of returning 404.",
+      "Documented"
+    ],
+    [
+      "D-15-03",
+      "Validate JWT expiration client-side in AuthService",
+      "Added isJwtExpired helper checking the JWT exp claim so expired tokens are rejected and cleared from browser storage rather than leaving stale authenticated client state.",
+      "Documented"
     ]
   ],
   "production": {
@@ -384,9 +432,9 @@
     "mode": "docker-compose",
     "version": "a673841a139a4327b9020581a824123d",
     "deployedCommitSha": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
-    "latestMergedCommit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
-    "sourceCommitMatchesDeployed": true,
-    "includesLatestMergedSource": true,
+    "latestMergedCommit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
+    "sourceCommitMatchesDeployed": false,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T11:02:37.7280000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-19T11:02:37.7280000+00:00",

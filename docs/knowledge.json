@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 107,
+  "revision": 108,
   "projects": [
     {
       "id": "factory",
@@ -6669,7 +6669,7 @@
         ],
         [
           "Account & Profile",
-          "Extends the existing Account & Profile feature (backed by IdentityDbContext / identity.users, PBKDF2-HMAC-SHA256 hashing, JWT auth, and standalone Angular screens) with optional CoverUrl and Bio fields (up to 500 characters in IdentityDbContext and idempotent Npgsql ALTER TABLE startup DDL), a public /users/:id route rendering ProfileComponent without authGuard, AuthService.getUserProfile(userId), and updated ProfileComponent imports for ActivatedRoute, PostService, and computed signals. Per the PR description and approved acceptance criteria, the feature supports editable avatar, cover URL, bio, and display name, owner-only profile editing, field persistence, and viewing other profiles with their author timeline. (Portions of IdentityService/Program.cs update logic, AccountAndProfileTests assertions, and ProfileComponent template/body were truncated in the merged diff.)"
+          "Adds client-side JWT expiration checking via exported isJwtExpired(token, nowMs) in AuthService (base64url-decodes the JWT payload exp claim, treats malformed 3-part tokens as expired, and allows non-3-part synthetic strings used in unit tests) and unit coverage verifying expired JWTs are rejected and cleared from storage. Updates authInterceptor to inject Router, scope handling to '/api/' URLs, distinguish '/api/auth/login' and '/api/auth/register' requests, and import RxJS error-handling operators (remainder of interceptor diff truncated). Updates ProfileComponent with ProfileTab ('posts' | 'about') and button-toggled edit form verified by profile.component.spec.ts."
         ],
         [
           "Post & News Feed",
@@ -6681,11 +6681,11 @@
         ],
         [
           "Comment & Notifications",
-          "Extends the merged Post feature with persistent comments (without realtime expansion), per-post comment counts in feed responses, and basic persistent comment notifications in PostgreSQL. Adds shared DTO contracts, SocialDbContext DbSets, SocialService comment-count aggregation, Angular FeedComponent comment toggle, NotificationService, authenticated /notifications route with navigation link, and NotificationsComponent. (Portions of SocialService/Program.cs, SocialDbContext.cs, contracts, UI components, and tests were truncated in the merged diff.)"
+          "Extends gateway routing for the existing persistent notifications feature by adding the YARP 'notifications-api-route' in ApiGateway forwarding '/api/notifications/{**catch-all}' to 'social-cluster', backed by GatewayRoutingTests.GatewayRoutes_ForwardNotificationsToSocialService. On the client, App imports NotificationService and NotificationResponse, and NotificationsComponent adds computed and forkJoin imports while updating its template/styles (template/body truncated in diff)."
         ],
         [
           "UI/UX Redesign & Design System",
-          "Follow-up correction to merged PR #13 (SOCIALMEAI-12) in PR #14 (SOCIALMEAI-13 / TASK-001) to align the Angular web client with the approved original teal/neutral design target. Updates global light and dark brand/accent tokens and light-theme --cover-gradient in web-client/src/styles.css from blue to teal, removes the <nav class=\"top-tabs\" aria-label=\"Quick navigation\"> block from web-client/src/app/app.html, replaces .rail-divider and .rail-section-label with .rail-footer and .rail-meta-link in web-client/src/app/app.css, and updates web-client/src/app/app.spec.ts selectors to target aside.left-rail nav.rail-nav and aside.left-rail footer[aria-label=\"Operational navigation\"]. Adds border-color transitions and hover/focus-within border highlights to .post-card (feed), .notification-card (notifications), .timeline-post (profile), and .search-form (search), and adjusts .user-row styling (friends). Per the approved acceptance criteria, the 5 core routes retain all existing auth, feed, privacy, profile, search, friends, notifications, and guest/empty/error/loading flows while matching the original teal/neutral palette, card radius, typography, gaps, and hierarchy without duplicated prominent navigation or clipped content. (Exact remaining hunks in app.css, app.html, app.spec.ts, friends.component.ts, and styles.css were truncated in the merged diff.)"
+          "Merged PR #15 (SOCIALMEAI-13 / TASK-001, merge commit 727e84ca3273ec7da130ccbc1257106ff02d827b) continues alignment of the Angular web client with the approved design target following SOCIALMEAI-12/PR #13. Updates the application shell header (<header class=\"top\">, brand mark \"s.\" and appTitle changed from \"Social Media AI\" to \"Social Media\", quick search form), global stylesheet theme root, AvatarComponent host/root classes, and route templates/imports for Feed (\"Your feed\"), Friends, Search, Profile (adds ProfileTab = 'posts' | 'about' and toggled edit form), and Notifications (adds computed and forkJoin imports). Root route '' now redirects to 'feed' (pathMatch: 'full') and the 'friends' route is placed directly in the visible route configuration. (Exact CSS rules and full component templates/bodies were truncated in the merged diff.) Per the ExecutionChangeSummary and approved acceptance criteria, the redesign targets 30 viewport/theme cases across 5 core routes plus 24 extra states while retaining existing social flows."
         ],
         [
           "User & Post Search",
@@ -6778,7 +6778,7 @@
         ],
         [
           "ApiGateway",
-          "Routes /api/friends/{**catch-all} requests to identity-cluster via the friends-api-route configuration.",
+          "YARP reverse proxy configuration routing API paths to downstream microservices; updated in PR #15 to forward /api/notifications/{**catch-all} to social-cluster.",
           "source-documented"
         ],
         [
@@ -6813,7 +6813,7 @@
         ],
         [
           "Angular Web Client",
-          "Defines the PostAudience union type ('Public' | 'Friends' | 'OnlyMe'), adds audience fields to PostResponse, CreatePostRequest, and UpdatePostRequest, and updates FeedComponent to import PostAudience and modify the composer footer area (remainder truncated in diff).",
+          "Standalone Angular frontend updated in PR #15 with revised shell header/branding, root redirect to /feed, reworked route components and avatar styling, JWT expiry validation and interceptor updates, and a Docker ignore file.",
           "source-documented"
         ],
         [
@@ -6909,15 +6909,33 @@
           "Align Web Client Tokens to Teal Palette & Simplify Shell Navigation",
           "Following visual defects identified after deployed SOCIALMEAI-12 / PR #13, PR #14 switches brand/accent tokens from blue to teal in light and dark themes, removes the header top-tabs quick navigation block, and shifts left-rail operational navigation styling to a footer layout to match the approved original design target and eliminate duplicated prominent navigation.",
           "Documented"
+        ],
+        [
+          "D-15-01",
+          "Redirect root route to /feed",
+          "Default route '' redirects to 'feed' (pathMatch: 'full') instead of rendering DashboardComponent so users land directly on the social feed matching the approved UI target.",
+          "Documented"
+        ],
+        [
+          "D-15-02",
+          "Proxy /api/notifications through ApiGateway",
+          "Configured 'notifications-api-route' in ApiGateway to forward '/api/notifications/{**catch-all}' to 'social-cluster' so notifications requests reach SocialService instead of returning 404.",
+          "Documented"
+        ],
+        [
+          "D-15-03",
+          "Validate JWT expiration client-side in AuthService",
+          "Added isJwtExpired helper checking the JWT exp claim so expired tokens are rejected and cleared from browser storage rather than leaving stale authenticated client state.",
+          "Documented"
         ]
       ],
       "projectId": "social-media",
       "source": {
         "repository": "huynhngocsonuit2000github/social-media-ai",
         "branch": "main",
-        "commit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
-        "version": "sync-20261219-r105",
-        "status": "Merged implementation verified via PR #14; knowledge synchronized."
+        "commit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
+        "version": "sync-20261219-r108",
+        "status": "Merged implementation verified via PR #15; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -7226,6 +7244,37 @@
               {
                 "label": "web-client/src/app/features/notifications/notifications.component.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/notifications/notifications.component.ts"
+              }
+            ]
+          },
+          {
+            "id": "angular-shell-and-routing",
+            "title": "Updated Application Shell & Core Routes",
+            "summary": "Revised Angular shell, branding, route defaults, and feature view entry states aligned with the approved design target.",
+            "items": [
+              "Root path '' redirects to 'feed' (pathMatch: 'full'); '/feed' title is 'Your feed | Social Media'.",
+              "App title updated from 'Social Media AI' to 'Social Media' with header brand mark 's.' and quick search form labeled 'Search people and posts'.",
+              "App component now integrates FriendService and NotificationService imports alongside signals/computed/effect/OnInit.",
+              "ProfileComponent introduces ProfileTab ('posts' | 'about') and renders the edit form when the 'Edit profile' toggle button is clicked.",
+              "FeedComponent heading updated to 'Your feed' with an error banner and Retry button; FriendsComponent heading updated to 'Friends'.",
+              "SearchComponent removes OnDestroy, computed, Subscription, and SearchTab imports; NotificationsComponent adds computed and forkJoin imports. (Detailed templates and styles were truncated in the merged diff.)"
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/app/app.html",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/app.html"
+              },
+              {
+                "label": "web-client/src/app/app.css",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/app.css"
+              },
+              {
+                "label": "web-client/src/app/app.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/app.ts"
+              },
+              {
+                "label": "web-client/src/app/app.routes.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/app.routes.ts"
               }
             ]
           }
@@ -7600,6 +7649,25 @@
               {
                 "label": "web-client/src/app/features/feed/feed.component.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/features/feed/feed.component.ts"
+              }
+            ]
+          },
+          {
+            "id": "gateway-notifications-route",
+            "title": "Notifications API Gateway Route",
+            "summary": "YARP reverse proxy route mapping notifications endpoints to social-cluster.",
+            "items": [
+              "Added route 'notifications-api-route' in src/ApiGateway/appsettings.json matching '/api/notifications/{**catch-all}' targeting ClusterId 'social-cluster'.",
+              "GatewayRoutingTests.GatewayRoutes_ForwardNotificationsToSocialService verifies unauthenticated GET /api/notifications and POST /api/notifications/{guid}/read return HTTP 401 Unauthorized rather than 404 Not Found."
+            ],
+            "refs": [
+              {
+                "label": "src/ApiGateway/appsettings.json",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/src/ApiGateway/appsettings.json"
+              },
+              {
+                "label": "tests/Foundation.Tests/GatewayRoutingTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/tests/Foundation.Tests/GatewayRoutingTests.cs"
               }
             ]
           }
@@ -8096,6 +8164,36 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.spec.ts"
               }
             ]
+          },
+          {
+            "id": "auth-expiry-and-build-hygiene",
+            "title": "JWT Expiry Validation, Testing & Docker Context Hygiene",
+            "summary": "Client-side expired JWT handling, updated unit/gateway tests, and Docker build context exclusions.",
+            "items": [
+              "Added exported isJwtExpired(token, nowMs) in AuthService validating the base64url-encoded exp claim (malformed 3-part tokens return expired; non-3-part strings allowed for unit tests).",
+              "Added unit test verifying expired JWT tokens and associated stored user records are rejected and cleared from storage.",
+              "Updated authInterceptor to inject Router, check '/api/' request URLs, identify login/register auth attempts, and import HttpErrorResponse/catchError/throwError (full 401 handling body truncated in diff).",
+              "Added web-client/.dockerignore excluding node_modules, dist, .angular, .git, and coverage.",
+              "ExecutionChangeSummary reports Foundation.Tests 29/29, web-client 42/42, 30/30 core Playwright captures, and 24/24 extra-state captures verified."
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/app/core/services/auth.service.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/core/services/auth.service.ts"
+              },
+              {
+                "label": "web-client/src/app/core/services/auth.service.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/core/services/auth.service.spec.ts"
+              },
+              {
+                "label": "web-client/src/app/core/interceptors/auth.interceptor.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/core/interceptors/auth.interceptor.ts"
+              },
+              {
+                "label": "web-client/.dockerignore",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/.dockerignore"
+              }
+            ]
           }
         ]
       },
@@ -8502,8 +8600,8 @@
         {
           "id": "api-gateway",
           "name": "ApiGateway",
-          "description": "Routes /api/friends/{**catch-all} requests to identity-cluster via the friends-api-route configuration.",
-          "evidence": "Merged PR #9",
+          "description": "YARP reverse proxy configuration routing API paths to downstream microservices; updated in PR #15 to forward /api/notifications/{**catch-all} to social-cluster.",
+          "evidence": "Merged PR #15 (merge commit 727e84ca3273ec7da130ccbc1257106ff02d827b)",
           "status": "source-documented",
           "dependsOn": [
             "identity-service"
@@ -8512,7 +8610,11 @@
           "sources": [
             {
               "path": "src/ApiGateway/appsettings.json",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/ApiGateway/appsettings.json"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/src/ApiGateway/appsettings.json"
+            },
+            {
+              "path": "tests/Foundation.Tests/GatewayRoutingTests.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/tests/Foundation.Tests/GatewayRoutingTests.cs"
             }
           ]
         },
@@ -8591,19 +8693,37 @@
         {
           "id": "web-client",
           "name": "Angular Web Client",
-          "description": "Defines the PostAudience union type ('Public' | 'Friends' | 'OnlyMe'), adds audience fields to PostResponse, CreatePostRequest, and UpdatePostRequest, and updates FeedComponent to import PostAudience and modify the composer footer area (remainder truncated in diff).",
-          "evidence": "Merged PR #10",
+          "description": "Standalone Angular frontend updated in PR #15 with revised shell header/branding, root redirect to /feed, reworked route components and avatar styling, JWT expiry validation and interceptor updates, and a Docker ignore file.",
+          "evidence": "Merged PR #15 (merge commit 727e84ca3273ec7da130ccbc1257106ff02d827b)",
           "status": "source-documented",
-          "dependsOn": [],
+          "dependsOn": [
+            "api-gateway"
+          ],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "web-client/src/app/core/models/post.models.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/web-client/src/app/core/models/post.models.ts"
+              "path": "web-client/.dockerignore",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/.dockerignore"
             },
             {
-              "path": "web-client/src/app/features/feed/feed.component.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/web-client/src/app/features/feed/feed.component.ts"
+              "path": "web-client/src/styles.css",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/styles.css"
+            },
+            {
+              "path": "web-client/src/app/app.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/app.ts"
+            },
+            {
+              "path": "web-client/src/app/app.html",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/app.html"
+            },
+            {
+              "path": "web-client/src/app/app.css",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/app.css"
+            },
+            {
+              "path": "web-client/src/app/app.routes.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/727e84ca3273ec7da130ccbc1257106ff02d827b/web-client/src/app/app.routes.ts"
             }
           ]
         },
@@ -8760,7 +8880,7 @@
         {
           "id": "account-and-profile",
           "name": "Account & Profile",
-          "description": "Extends the existing Account & Profile feature (backed by IdentityDbContext / identity.users, PBKDF2-HMAC-SHA256 hashing, JWT auth, and standalone Angular screens) with optional CoverUrl and Bio fields (up to 500 characters in IdentityDbContext and idempotent Npgsql ALTER TABLE startup DDL), a public /users/:id route rendering ProfileComponent without authGuard, AuthService.getUserProfile(userId), and updated ProfileComponent imports for ActivatedRoute, PostService, and computed signals. Per the PR description and approved acceptance criteria, the feature supports editable avatar, cover URL, bio, and display name, owner-only profile editing, field persistence, and viewing other profiles with their author timeline. (Portions of IdentityService/Program.cs update logic, AccountAndProfileTests assertions, and ProfileComponent template/body were truncated in the merged diff.)",
+          "description": "Adds client-side JWT expiration checking via exported isJwtExpired(token, nowMs) in AuthService (base64url-decodes the JWT payload exp claim, treats malformed 3-part tokens as expired, and allows non-3-part synthetic strings used in unit tests) and unit coverage verifying expired JWTs are rejected and cleared from storage. Updates authInterceptor to inject Router, scope handling to '/api/' URLs, distinguish '/api/auth/login' and '/api/auth/register' requests, and import RxJS error-handling operators (remainder of interceptor diff truncated). Updates ProfileComponent with ProfileTab ('posts' | 'about') and button-toggled edit form verified by profile.component.spec.ts.",
           "status": "source-documented",
           "moduleIds": [
             "shared-contracts",
@@ -8771,7 +8891,8 @@
             "automated-tests",
             "persistence-and-data-model",
             "identity-service",
-            "web-client-profile"
+            "web-client-profile",
+            "web-client"
           ],
           "rules": [
             "Accounts persist; passwords are hashed before storage.",
@@ -8780,9 +8901,11 @@
             "Only the profile owner can edit profile fields (approved acceptance criteria; ownership test exists in AccountAndProfileTests.ProfileUpdate_EnforcesOwnership_And_RejectsInvalidTokens).",
             "CoverUrl and Bio are optional nullable fields with a maximum length of 500 characters on identity.users.",
             "Profile fields persist in PostgreSQL via IdentityDbContext (identity.users), with idempotent Npgsql column additions on startup.",
-            "The /users/:id route renders ProfileComponent without authGuard so other user profiles can be viewed."
+            "The /users/:id route renders ProfileComponent without authGuard so other user profiles can be viewed.",
+            "Expired JWT tokens in browser storage are rejected and cleared so the user session is not treated as authenticated.",
+            "On a user's own profile, the edit form opens when the 'Edit profile' toggle button is clicked."
           ],
-          "verification": "Verified via merged PR #8 (merge commit 2f2a9a0d0b7950e52600f97b9c83e086eb028d8f), AccountAndProfileTests.cs, and added profile.component.spec.ts"
+          "verification": "Verified via merged PR #15 diff in auth.service.ts, auth.service.spec.ts, auth.interceptor.ts, profile.component.ts, and profile.component.spec.ts."
         },
         {
           "id": "post-news-feed",
@@ -8834,27 +8957,30 @@
         {
           "id": "comments-and-notifications",
           "name": "Comment & Notifications",
-          "description": "Extends the merged Post feature with persistent comments (without realtime expansion), per-post comment counts in feed responses, and basic persistent comment notifications in PostgreSQL. Adds shared DTO contracts, SocialDbContext DbSets, SocialService comment-count aggregation, Angular FeedComponent comment toggle, NotificationService, authenticated /notifications route with navigation link, and NotificationsComponent. (Portions of SocialService/Program.cs, SocialDbContext.cs, contracts, UI components, and tests were truncated in the merged diff.)",
+          "description": "Extends gateway routing for the existing persistent notifications feature by adding the YARP 'notifications-api-route' in ApiGateway forwarding '/api/notifications/{**catch-all}' to 'social-cluster', backed by GatewayRoutingTests.GatewayRoutes_ForwardNotificationsToSocialService. On the client, App imports NotificationService and NotificationResponse, and NotificationsComponent adds computed and forkJoin imports while updating its template/styles (template/body truncated in diff).",
           "status": "source-documented",
           "moduleIds": [
             "shared-contracts",
             "persistence-and-data-model",
             "social-service-posts-feed-api",
             "frontend-ui",
-            "automated-tests"
+            "automated-tests",
+            "api-gateway",
+            "web-client"
           ],
           "rules": [
             "Valid comments are saved and displayed.",
             "Comment count is accurate.",
             "Related data is handled correctly on post deletion.",
-            "A comment by another user creates a persistent notification accessible only to the post owner."
+            "A comment by another user creates a persistent notification accessible only to the post owner.",
+            "Requests to /api/notifications and /api/notifications/{id}/read route through ApiGateway to SocialService and return HTTP 401 Unauthorized (not 404 Not Found) when unauthenticated."
           ],
-          "verification": "Merged PR #4 (commit 40ef1de6ef5547ec71d396d3381059fb636b9d0e); approved acceptance criteria for SOCIALMEAI-5 / TASK-005."
+          "verification": "Verified via merged PR #15 and GatewayRoutingTests.GatewayRoutes_ForwardNotificationsToSocialService; ExecutionChangeSummary reports Foundation.Tests 29/29 passing."
         },
         {
           "id": "ui-ux-design-system",
           "name": "UI/UX Redesign & Design System",
-          "description": "Follow-up correction to merged PR #13 (SOCIALMEAI-12) in PR #14 (SOCIALMEAI-13 / TASK-001) to align the Angular web client with the approved original teal/neutral design target. Updates global light and dark brand/accent tokens and light-theme --cover-gradient in web-client/src/styles.css from blue to teal, removes the <nav class=\"top-tabs\" aria-label=\"Quick navigation\"> block from web-client/src/app/app.html, replaces .rail-divider and .rail-section-label with .rail-footer and .rail-meta-link in web-client/src/app/app.css, and updates web-client/src/app/app.spec.ts selectors to target aside.left-rail nav.rail-nav and aside.left-rail footer[aria-label=\"Operational navigation\"]. Adds border-color transitions and hover/focus-within border highlights to .post-card (feed), .notification-card (notifications), .timeline-post (profile), and .search-form (search), and adjusts .user-row styling (friends). Per the approved acceptance criteria, the 5 core routes retain all existing auth, feed, privacy, profile, search, friends, notifications, and guest/empty/error/loading flows while matching the original teal/neutral palette, card radius, typography, gaps, and hierarchy without duplicated prominent navigation or clipped content. (Exact remaining hunks in app.css, app.html, app.spec.ts, friends.component.ts, and styles.css were truncated in the merged diff.)",
+          "description": "Merged PR #15 (SOCIALMEAI-13 / TASK-001, merge commit 727e84ca3273ec7da130ccbc1257106ff02d827b) continues alignment of the Angular web client with the approved design target following SOCIALMEAI-12/PR #13. Updates the application shell header (<header class=\"top\">, brand mark \"s.\" and appTitle changed from \"Social Media AI\" to \"Social Media\", quick search form), global stylesheet theme root, AvatarComponent host/root classes, and route templates/imports for Feed (\"Your feed\"), Friends, Search, Profile (adds ProfileTab = 'posts' | 'about' and toggled edit form), and Notifications (adds computed and forkJoin imports). Root route '' now redirects to 'feed' (pathMatch: 'full') and the 'friends' route is placed directly in the visible route configuration. (Exact CSS rules and full component templates/bodies were truncated in the merged diff.) Per the ExecutionChangeSummary and approved acceptance criteria, the redesign targets 30 viewport/theme cases across 5 core routes plus 24 extra states while retaining existing social flows.",
           "status": "source-documented",
           "moduleIds": [
             "frontend-ui",
@@ -8862,7 +8988,8 @@
             "web-client-shell",
             "web-client-shared-ui",
             "web-client-social-features",
-            "web-client-ui-shell"
+            "web-client-ui-shell",
+            "web-client"
           ],
           "rules": [
             "Selected light or dark theme is stored in localStorage under 'social_media_theme' and reflected via the 'data-theme' attribute on document.documentElement.",
@@ -8873,9 +9000,12 @@
             "Responsive layouts must have no horizontal overflow at 375px, 768px, and 1280px while preserving usable navigation in both light and dark themes.",
             "Core routes must match the original teal/neutral palette, card radius, typography, gaps, and hierarchy without admin-shell appearance, duplicated prominent navigation, clipped content, or fallback dashboard styling.",
             "All existing user flows (auth, feed pagination/create/edit/delete/like/comment, privacy, profile update, search users/posts and pagination, friends requests/accept/reject/cancel/remove, notifications read actions) and guest/empty/error/loading states remain usable.",
-            "Missing or invalid QA evidence for the 54-case matrix blocks acceptance (NEED_FIX/BLOCKED) and must not auto-merge or deploy."
+            "Missing or invalid QA evidence for the 54-case matrix blocks acceptance (NEED_FIX/BLOCKED) and must not auto-merge or deploy.",
+            "The root path '' redirects directly to '/feed' with pathMatch 'full' rather than rendering DashboardComponent.",
+            "Core route layouts align with the approved teal/neutral design target without duplicated prominent navigation or admin-shell styling.",
+            "Own-profile edit form is displayed when toggled via the 'Edit profile' button instead of rendered unconditionally."
           ],
-          "verification": "Grounded in merged PR #14 (5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1) and updated app.spec.ts selectors. Approved acceptance criteria specify production build, full unit suite, browser interaction tests, and an independent QA evidence verifier PASS across the 54-case matrix (30 viewport/theme cases across 5 core routes plus 24 additional states)."
+          "verification": "Verified via merged PR #15 (commit 0c7b421a4b8ed0d2e2dd2dd07a628d194c6338ab, merge 727e84ca3273ec7da130ccbc1257106ff02d827b); ExecutionChangeSummary reports 30/30 core and 24/24 extra-state Playwright checks and web-client 42/42 unit tests passing."
         },
         {
           "id": "user-and-post-search",
@@ -8949,11 +9079,11 @@
       "contextPath": "knowledge/projects/social-media/INDEX.json",
       "upcomingFeatures": [],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-19T11:02:35Z",
+        "syncedAt": "2026-12-19T13:06:38Z",
         "ticket": "SOCIALMEAI-13",
-        "pullRequestNumber": 14,
-        "sourceCommit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
-        "revision": 105
+        "pullRequestNumber": 15,
+        "sourceCommit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
+        "revision": 108
       },
       "production": {
         "updatedAt": "2026-12-19T11:04:23Z",
@@ -8965,7 +9095,7 @@
           "deployedAt": "2026-12-19T11:02:37.7280000+00:00",
           "applicationUrl": "http://127.0.0.1:49674/",
           "sourceCommitMatchesDeployed": true,
-          "includesLatestMergedSource": true,
+          "includesLatestMergedSource": false,
           "architecture": "Docker Compose application with an isolated project network",
           "infrastructure": "Local Docker host and project-managed storage"
         },
@@ -10658,6 +10788,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 108,
+      "title": "PR #15: Align Social Media UI, add notifications gateway route & JWT expiry fix",
+      "description": "Merged SOCIALMEAI-13 (PR #15, commit 727e84ca3273ec7da130ccbc1257106ff02d827b) updating the Angular shell, theme, and core feature views to match the approved design target, redirecting '' to /feed, adding YARP routing for /api/notifications, adding client-side JWT expiry checks and auth interceptor updates, and adding web-client/.dockerignore.",
+      "source": "727e84ca3273ec7da130ccbc1257106ff02d827b"
+    },
     {
       "revision": 107,
       "title": "social-media: Production docker-compose Running (5dcd1a0b)",
