@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 86,
+  "revision": 87,
   "visibility": "public",
-  "sourceCommit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
+  "sourceCommit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
   "features": [
     {
       "id": "task-001",
@@ -103,6 +103,22 @@
         "A comment by another user creates a persistent notification accessible only to the post owner."
       ],
       "verification": "Merged PR #4 (commit 40ef1de6ef5547ec71d396d3381059fb636b9d0e); approved acceptance criteria for SOCIALMEAI-5 / TASK-005."
+    },
+    {
+      "id": "ui-ux-design-system",
+      "name": "UI/UX Redesign & Design System",
+      "description": "Redesigns the Angular web client with expanded CSS custom property design tokens (:root and [data-theme='light']), signal-based light/dark theming via ThemeService persisted under localStorage key 'social_media_theme', reusable standalone AvatarComponent, EmptyStateComponent, and SkeletonComponent, and a sticky top-bar shell that removes Platform Status (/), News Feed (/feed), Architecture (/architecture), and Notifications (/notifications) from the former flat top-nav layout. Existing auth (login, register), profile, feed, and notifications components adopt design tokens and/or shared skeleton and empty-state imports. Per the PR description and acceptance criteria, the redesign targets a responsive three-column desktop shell, mobile navigation, operational screens moved out of primary navigation, existing flows working at desktop/tablet/mobile widths, persisted theme, and no horizontal overflow. (Full layout CSS, dark-theme token block, full shell/mobile-nav markup, and component template usages were truncated in the merged diff.)",
+      "status": "source-documented",
+      "moduleIds": [
+        "frontend-ui",
+        "automated-tests"
+      ],
+      "rules": [
+        "Selected light or dark theme is stored in localStorage under 'social_media_theme' and reflected via the 'data-theme' attribute on document.documentElement.",
+        "Approved acceptance criteria require existing flows to work at desktop, tablet, and mobile widths with theme persistence and no horizontal overflow.",
+        "Per PR description, operational screens are moved out of primary navigation."
+      ],
+      "verification": "Merged in PR #7 (merge commit b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5) with added/updated unit tests in app.spec.ts, theme.service.spec.ts, avatar.component.spec.ts, and skeleton.component.spec.ts."
     }
   ],
   "journeys": [
@@ -242,6 +258,37 @@
         {
           "label": "web-client/src/app/features/notifications/notifications.component.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/features/notifications/notifications.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "responsive-shell-and-screens",
+      "title": "App Shell Redesign & Existing Screen Updates",
+      "summary": "Replaces the flat .top-nav header with a sticky .top-bar shell wired to ThemeService and updates existing auth, profile, feed, and notifications components.",
+      "items": [
+        "App component injects ThemeService, imports AvatarComponent, and exposes toggleTheme().",
+        "app.html replaces <nav class='top-nav'> with sticky <header class='top-bar'> containing a .brand link to /feed with brand mark 'S' and .top-actions (remainder of header, left rail, operational section, and mobile navigation markup was truncated in diff).",
+        "app.css styles .top-bar (sticky, top: 0, z-index: 30, height: var(--nav-height)) and .top-bar-inner (max-width: 1320px); remaining layout and responsive rules were truncated in diff.",
+        "LoginComponent, RegisterComponent, and ProfileComponent replace hardcoded color and border-radius values with design system CSS variables (--bg-surface, --bg-page, --bg-subtle, --border-color, --border-strong, --text-primary, --radius-md, --radius-sm, --shadow-sm).",
+        "FeedComponent and NotificationsComponent import SkeletonComponent and EmptyStateComponent (exact template bindings were truncated in diff).",
+        "PR description and acceptance criteria specify a three-column desktop shell, mobile navigation, operational screens moved out of primary navigation, existing flows working across desktop/tablet/mobile widths, persisted theme, and no horizontal overflow."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.ts"
+        },
+        {
+          "label": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.html"
+        },
+        {
+          "label": "web-client/src/app/app.css",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.css"
+        },
+        {
+          "label": "web-client/src/app/features/auth/login.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/features/auth/login.component.ts"
         }
       ]
     }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 86,
+  "revision": 87,
   "visibility": "public",
-  "sourceCommit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
+  "sourceCommit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
   "quality": [
     {
       "id": "verification-coverage",
@@ -120,6 +120,35 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/tests/Foundation.Tests/CommentAndNotificationTests.cs"
         }
       ]
+    },
+    {
+      "id": "frontend-ui-unit-tests",
+      "title": "Frontend UI & Theme Unit Tests",
+      "summary": "Unit test coverage added and updated for theming, shared components, and the redesigned App shell.",
+      "items": [
+        "theme.service.spec.ts verifies toggleTheme() flips theme, persists to localStorage key 'social_media_theme', updates document.documentElement 'data-theme', and begins a test to restore persisted 'dark' theme (body truncated).",
+        "avatar.component.spec.ts verifies initials fallback ('AL' for 'Ada Lovelace') and begins a test for rendering an image when src is provided (body truncated).",
+        "skeleton.component.spec.ts verifies variant 'post' with count 4 renders 4 .skeleton-card elements.",
+        "app.spec.ts clears localStorage key 'social_media_theme' before each test and updates the navigation test to assert primary navigation, operational section, and mobile navigation (assertions truncated)."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.spec.ts"
+        },
+        {
+          "label": "web-client/src/app/core/services/theme.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/core/services/theme.service.spec.ts"
+        },
+        {
+          "label": "web-client/src/app/shared/components/avatar/avatar.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/avatar/avatar.component.spec.ts"
+        },
+        {
+          "label": "web-client/src/app/shared/components/skeleton/skeleton.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/skeleton/skeleton.component.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -161,15 +190,15 @@
     "mode": "docker-compose",
     "version": "53ee7486adad44efbfdba85da0889531",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
+    "latestMergedCommit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 1,
-    "implementedPendingDeployCount": 4,
+    "implementedPendingDeployCount": 5,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"

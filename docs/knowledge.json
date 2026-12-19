@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 86,
+  "revision": 87,
   "projects": [
     {
       "id": "factory",
@@ -6416,6 +6416,10 @@
         [
           "Comment & Notifications",
           "Extends the merged Post feature with persistent comments (without realtime expansion), per-post comment counts in feed responses, and basic persistent comment notifications in PostgreSQL. Adds shared DTO contracts, SocialDbContext DbSets, SocialService comment-count aggregation, Angular FeedComponent comment toggle, NotificationService, authenticated /notifications route with navigation link, and NotificationsComponent. (Portions of SocialService/Program.cs, SocialDbContext.cs, contracts, UI components, and tests were truncated in the merged diff.)"
+        ],
+        [
+          "UI/UX Redesign & Design System",
+          "Redesigns the Angular web client with expanded CSS custom property design tokens (:root and [data-theme='light']), signal-based light/dark theming via ThemeService persisted under localStorage key 'social_media_theme', reusable standalone AvatarComponent, EmptyStateComponent, and SkeletonComponent, and a sticky top-bar shell that removes Platform Status (/), News Feed (/feed), Architecture (/architecture), and Notifications (/notifications) from the former flat top-nav layout. Existing auth (login, register), profile, feed, and notifications components adopt design tokens and/or shared skeleton and empty-state imports. Per the PR description and acceptance criteria, the redesign targets a responsive three-column desktop shell, mobile navigation, operational screens moved out of primary navigation, existing flows working at desktop/tablet/mobile widths, persisted theme, and no horizontal overflow. (Full layout CSS, dark-theme token block, full shell/mobile-nav markup, and component template usages were truncated in the merged diff.)"
         ]
       ],
       "modules": [
@@ -6426,7 +6430,7 @@
         ],
         [
           "Automated Tests",
-          "Adds integration test class CommentAndNotificationTests configured with WebApplicationFactory<IdentityServiceEntryPoint> in the Development environment and referencing SocialMedia.Contracts and SocialService (test methods were truncated in diff).",
+          "Adds Angular unit tests for ThemeService (toggling, persistence to localStorage key 'social_media_theme', documentElement data-theme attribute, and restoration), AvatarComponent (initials fallback and image rendering), and SkeletonComponent (renders requested count of .skeleton-card elements for variant 'post'). Updates App tests to clear 'social_media_theme' before each test and check primary navigation, operational section, and mobile navigation. (Some test assertions were truncated in the merged diff.)",
           "source-documented"
         ],
         [
@@ -6436,7 +6440,7 @@
         ],
         [
           "Frontend UI",
-          "Extends PostResponse with commentCount and adds CommentResponse, CommentListResponse, CreateCommentRequest, and NotificationResponse (partially truncated) TypeScript interfaces; adds getComments to PostService (URL truncated in diff) and adds NotificationService (getNotifications, markAsRead); adds a Comments/Hide comments toggle button in FeedComponent, an authenticated Notifications nav link in app.html, a guarded /notifications route in app.routes.ts, and standalone NotificationsComponent showing unread count or 'All caught up' (component bodies partially truncated in diff).",
+          "Extends the Angular client styling and shell with CSS design tokens in styles.css, root-provided ThemeService (light/dark signals, localStorage persistence), sticky top-bar shell wiring ThemeService.toggleTheme() and AvatarComponent in App, reusable standalone AvatarComponent, EmptyStateComponent, and SkeletonComponent, CSS token updates in LoginComponent, RegisterComponent, and ProfileComponent, and SkeletonComponent/EmptyStateComponent imports in FeedComponent and NotificationsComponent. (Portions of app.css, app.html, app.ts, styles.css, theme.service.ts, shared components, and feature components were truncated in the merged diff.)",
           "source-documented"
         ],
         [
@@ -6497,9 +6501,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/social-media-ai",
         "branch": "main",
-        "commit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
-        "version": "sync-20261219-r85",
-        "status": "Merged implementation verified via PR #4; knowledge synchronized."
+        "commit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
+        "version": "sync-20261219-r87",
+        "status": "Merged implementation verified via PR #7; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -6639,6 +6643,37 @@
               {
                 "label": "web-client/src/app/features/notifications/notifications.component.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/features/notifications/notifications.component.ts"
+              }
+            ]
+          },
+          {
+            "id": "responsive-shell-and-screens",
+            "title": "App Shell Redesign & Existing Screen Updates",
+            "summary": "Replaces the flat .top-nav header with a sticky .top-bar shell wired to ThemeService and updates existing auth, profile, feed, and notifications components.",
+            "items": [
+              "App component injects ThemeService, imports AvatarComponent, and exposes toggleTheme().",
+              "app.html replaces <nav class='top-nav'> with sticky <header class='top-bar'> containing a .brand link to /feed with brand mark 'S' and .top-actions (remainder of header, left rail, operational section, and mobile navigation markup was truncated in diff).",
+              "app.css styles .top-bar (sticky, top: 0, z-index: 30, height: var(--nav-height)) and .top-bar-inner (max-width: 1320px); remaining layout and responsive rules were truncated in diff.",
+              "LoginComponent, RegisterComponent, and ProfileComponent replace hardcoded color and border-radius values with design system CSS variables (--bg-surface, --bg-page, --bg-subtle, --border-color, --border-strong, --text-primary, --radius-md, --radius-sm, --shadow-sm).",
+              "FeedComponent and NotificationsComponent import SkeletonComponent and EmptyStateComponent (exact template bindings were truncated in diff).",
+              "PR description and acceptance criteria specify a three-column desktop shell, mobile navigation, operational screens moved out of primary navigation, existing flows working across desktop/tablet/mobile widths, persisted theme, and no horizontal overflow."
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/app/app.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.ts"
+              },
+              {
+                "label": "web-client/src/app/app.html",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.html"
+              },
+              {
+                "label": "web-client/src/app/app.css",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.css"
+              },
+              {
+                "label": "web-client/src/app/features/auth/login.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/features/auth/login.component.ts"
               }
             ]
           }
@@ -6797,6 +6832,36 @@
               {
                 "label": "web-client/src/app/core/services/notification.service.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/core/services/notification.service.ts"
+              }
+            ]
+          },
+          {
+            "id": "web-client-design-system",
+            "title": "Web Client Design Tokens, ThemeService & Shared Components",
+            "summary": "Introduces themeable CSS custom properties, a root-provided signal-based ThemeService, and three standalone shared UI components in web-client.",
+            "items": [
+              "styles.css applies light tokens under ':root, [data-theme='light']' covering surface/background (--bg-page: #f0f2f5, --bg-surface, --bg-subtle, --bg-elevated, --bg-hover), text (--text-primary, --text-secondary, --text-muted), borders (--border-color, --border-strong), accent (--accent: #1877f2, --accent-hover, --accent-soft, --accent-text), semantic status (--ok-*, --warn-*, --err-*), and skeleton tokens (--skeleton-base, etc.; remaining rules including any dark-theme block were truncated in diff).",
+              "ThemeService (providedIn: 'root') exposes ThemeMode ('light' | 'dark'), readonly signal theme(), computed isDark(), toggleTheme(), and setTheme(mode); persists to localStorage key 'social_media_theme' when localStorage is defined and sets document.documentElement 'data-theme' (readInitialTheme and applyTheme implementations were truncated in diff).",
+              "AvatarComponent (selector: 'app-avatar') accepts signal inputs name and src, renders <img> when src() is set or computed initials inside a circular container using --radius-full, --accent-soft, and --accent (size variants and helper logic truncated in diff).",
+              "EmptyStateComponent (selector: 'app-empty-state') accepts signal inputs title and message with <ng-content /> projection inside a card styled with --bg-surface, --border-color, --radius-md, and --text-primary.",
+              "SkeletonComponent (selector: 'app-skeleton') renders an aria-busy='true' loading stack (aria-label='Loading content') supporting a 'post' card skeleton variant (remaining variants and styles truncated in diff)."
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/styles.css",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/styles.css"
+              },
+              {
+                "label": "web-client/src/app/core/services/theme.service.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/core/services/theme.service.ts"
+              },
+              {
+                "label": "web-client/src/app/shared/components/avatar/avatar.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/avatar/avatar.component.ts"
+              },
+              {
+                "label": "web-client/src/app/shared/components/empty-state/empty-state.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/empty-state/empty-state.component.ts"
               }
             ]
           }
@@ -7033,6 +7098,35 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/tests/Foundation.Tests/CommentAndNotificationTests.cs"
               }
             ]
+          },
+          {
+            "id": "frontend-ui-unit-tests",
+            "title": "Frontend UI & Theme Unit Tests",
+            "summary": "Unit test coverage added and updated for theming, shared components, and the redesigned App shell.",
+            "items": [
+              "theme.service.spec.ts verifies toggleTheme() flips theme, persists to localStorage key 'social_media_theme', updates document.documentElement 'data-theme', and begins a test to restore persisted 'dark' theme (body truncated).",
+              "avatar.component.spec.ts verifies initials fallback ('AL' for 'Ada Lovelace') and begins a test for rendering an image when src is provided (body truncated).",
+              "skeleton.component.spec.ts verifies variant 'post' with count 4 renders 4 .skeleton-card elements.",
+              "app.spec.ts clears localStorage key 'social_media_theme' before each test and updates the navigation test to assert primary navigation, operational section, and mobile navigation (assertions truncated)."
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/app/app.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.spec.ts"
+              },
+              {
+                "label": "web-client/src/app/core/services/theme.service.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/core/services/theme.service.spec.ts"
+              },
+              {
+                "label": "web-client/src/app/shared/components/avatar/avatar.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/avatar/avatar.component.spec.ts"
+              },
+              {
+                "label": "web-client/src/app/shared/components/skeleton/skeleton.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/skeleton/skeleton.component.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -7071,8 +7165,8 @@
         {
           "id": "automated-tests",
           "name": "Automated Tests",
-          "description": "Adds integration test class CommentAndNotificationTests configured with WebApplicationFactory<IdentityServiceEntryPoint> in the Development environment and referencing SocialMedia.Contracts and SocialService (test methods were truncated in diff).",
-          "evidence": "Merged PR #4 (40ef1de6ef5547ec71d396d3381059fb636b9d0e)",
+          "description": "Adds Angular unit tests for ThemeService (toggling, persistence to localStorage key 'social_media_theme', documentElement data-theme attribute, and restoration), AvatarComponent (initials fallback and image rendering), and SkeletonComponent (renders requested count of .skeleton-card elements for variant 'post'). Updates App tests to clear 'social_media_theme' before each test and check primary navigation, operational section, and mobile navigation. (Some test assertions were truncated in the merged diff.)",
+          "evidence": "Merged PR #7",
           "status": "source-documented",
           "dependsOn": [
             "identity-authentication",
@@ -7085,8 +7179,20 @@
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "tests/Foundation.Tests/CommentAndNotificationTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/tests/Foundation.Tests/CommentAndNotificationTests.cs"
+              "path": "web-client/src/app/app.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.spec.ts"
+            },
+            {
+              "path": "web-client/src/app/core/services/theme.service.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/core/services/theme.service.spec.ts"
+            },
+            {
+              "path": "web-client/src/app/shared/components/avatar/avatar.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/avatar/avatar.component.spec.ts"
+            },
+            {
+              "path": "web-client/src/app/shared/components/skeleton/skeleton.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/skeleton/skeleton.component.spec.ts"
             }
           ]
         },
@@ -7124,8 +7230,8 @@
         {
           "id": "frontend-ui",
           "name": "Frontend UI",
-          "description": "Extends PostResponse with commentCount and adds CommentResponse, CommentListResponse, CreateCommentRequest, and NotificationResponse (partially truncated) TypeScript interfaces; adds getComments to PostService (URL truncated in diff) and adds NotificationService (getNotifications, markAsRead); adds a Comments/Hide comments toggle button in FeedComponent, an authenticated Notifications nav link in app.html, a guarded /notifications route in app.routes.ts, and standalone NotificationsComponent showing unread count or 'All caught up' (component bodies partially truncated in diff).",
-          "evidence": "Merged PR #4 (40ef1de6ef5547ec71d396d3381059fb636b9d0e)",
+          "description": "Extends the Angular client styling and shell with CSS design tokens in styles.css, root-provided ThemeService (light/dark signals, localStorage persistence), sticky top-bar shell wiring ThemeService.toggleTheme() and AvatarComponent in App, reusable standalone AvatarComponent, EmptyStateComponent, and SkeletonComponent, CSS token updates in LoginComponent, RegisterComponent, and ProfileComponent, and SkeletonComponent/EmptyStateComponent imports in FeedComponent and NotificationsComponent. (Portions of app.css, app.html, app.ts, styles.css, theme.service.ts, shared components, and feature components were truncated in the merged diff.)",
+          "evidence": "Merged PR #7",
           "status": "source-documented",
           "dependsOn": [
             "social-posts-api",
@@ -7135,28 +7241,28 @@
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
+              "path": "web-client/src/styles.css",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/styles.css"
+            },
+            {
+              "path": "web-client/src/app/app.css",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.css"
+            },
+            {
               "path": "web-client/src/app/app.html",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/app.html"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.html"
             },
             {
-              "path": "web-client/src/app/app.routes.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/app.routes.ts"
+              "path": "web-client/src/app/app.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.ts"
             },
             {
-              "path": "web-client/src/app/core/models/post.models.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/core/models/post.models.ts"
+              "path": "web-client/src/app/core/services/theme.service.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/core/services/theme.service.ts"
             },
             {
-              "path": "web-client/src/app/core/services/notification.service.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/core/services/notification.service.ts"
-            },
-            {
-              "path": "web-client/src/app/core/services/post.service.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/core/services/post.service.ts"
-            },
-            {
-              "path": "web-client/src/app/features/feed/feed.component.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/web-client/src/app/features/feed/feed.component.ts"
+              "path": "web-client/src/app/shared/components/avatar/avatar.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/avatar/avatar.component.ts"
             }
           ]
         },
@@ -7393,6 +7499,22 @@
             "A comment by another user creates a persistent notification accessible only to the post owner."
           ],
           "verification": "Merged PR #4 (commit 40ef1de6ef5547ec71d396d3381059fb636b9d0e); approved acceptance criteria for SOCIALMEAI-5 / TASK-005."
+        },
+        {
+          "id": "ui-ux-design-system",
+          "name": "UI/UX Redesign & Design System",
+          "description": "Redesigns the Angular web client with expanded CSS custom property design tokens (:root and [data-theme='light']), signal-based light/dark theming via ThemeService persisted under localStorage key 'social_media_theme', reusable standalone AvatarComponent, EmptyStateComponent, and SkeletonComponent, and a sticky top-bar shell that removes Platform Status (/), News Feed (/feed), Architecture (/architecture), and Notifications (/notifications) from the former flat top-nav layout. Existing auth (login, register), profile, feed, and notifications components adopt design tokens and/or shared skeleton and empty-state imports. Per the PR description and acceptance criteria, the redesign targets a responsive three-column desktop shell, mobile navigation, operational screens moved out of primary navigation, existing flows working at desktop/tablet/mobile widths, persisted theme, and no horizontal overflow. (Full layout CSS, dark-theme token block, full shell/mobile-nav markup, and component template usages were truncated in the merged diff.)",
+          "status": "source-documented",
+          "moduleIds": [
+            "frontend-ui",
+            "automated-tests"
+          ],
+          "rules": [
+            "Selected light or dark theme is stored in localStorage under 'social_media_theme' and reflected via the 'data-theme' attribute on document.documentElement.",
+            "Approved acceptance criteria require existing flows to work at desktop, tablet, and mobile widths with theme persistence and no horizontal overflow.",
+            "Per PR description, operational screens are moved out of primary navigation."
+          ],
+          "verification": "Merged in PR #7 (merge commit b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5) with added/updated unit tests in app.spec.ts, theme.service.spec.ts, avatar.component.spec.ts, and skeleton.component.spec.ts."
         }
       ],
       "questions": [
@@ -7407,11 +7529,11 @@
         "UI/UX Redesign & Social Network"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-19T05:02:09Z",
-        "ticket": "SOCIALMEAI-5",
-        "pullRequestNumber": 4,
-        "sourceCommit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
-        "revision": 85
+        "syncedAt": "2026-12-19T05:04:34Z",
+        "ticket": "SOCIALMEAI-6",
+        "pullRequestNumber": 7,
+        "sourceCommit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
+        "revision": 87
       },
       "production": {
         "updatedAt": "2026-12-19T05:03:10Z",
@@ -7423,7 +7545,7 @@
           "deployedAt": "2026-12-19T04:46:27.6260000+00:00",
           "applicationUrl": "http://127.0.0.1:49674/",
           "sourceCommitMatchesDeployed": false,
-          "includesLatestMergedSource": true,
+          "includesLatestMergedSource": false,
           "architecture": "Docker Compose application with an isolated project network",
           "infrastructure": "Local Docker host and project-managed storage"
         },
@@ -7484,7 +7606,8 @@
             "SOCIALMEAI-2",
             "SOCIALMEAI-3",
             "SOCIALMEAI-4",
-            "SOCIALMEAI-5"
+            "SOCIALMEAI-5",
+            "SOCIALMEAI-6"
           ],
           "deployedTickets": [
             "SOCIALMEAI-1"
@@ -7493,7 +7616,8 @@
             "SOCIALMEAI-2",
             "SOCIALMEAI-3",
             "SOCIALMEAI-4",
-            "SOCIALMEAI-5"
+            "SOCIALMEAI-5",
+            "SOCIALMEAI-6"
           ]
         },
         "environments": {
@@ -9071,6 +9195,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 87,
+      "title": "UI/UX Redesign & Design System (PR #7)",
+      "description": "Merged PR #7 (SOCIALMEAI-6 / TASK-001) introduces CSS design tokens, signal-based ThemeService with localStorage persistence, shared standalone AvatarComponent, EmptyStateComponent, and SkeletonComponent, a sticky top-bar App shell, design-token/shared-component adoption across existing screens, and corresponding Angular unit tests. Backend services, contracts, and database schemas were unchanged.",
+      "source": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5"
+    },
     {
       "revision": 86,
       "title": "social-media: Production docker-compose Running (f0692067)",
