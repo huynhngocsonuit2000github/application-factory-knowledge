@@ -29,3 +29,6 @@ Follow the Approve-to-Published execution runbook in knowledge/ASSISTANT_HANDOFF
 
 ## Autonomous completion checkpoint
 Follow knowledge/AUTONOMOUS_COMPLETION.md for next action and exit conditions. Unfinished internal operations are not blockers: execute supported steps and preserve evidence. Unequal SHAs alone do not establish pending deployment; verify actual coverage and ancestry. All immutable payload, approval, CI, provenance and local authorization gates remain unchanged.
+
+## Deterministic remote preparation
+For public-safe drafts authorized for public disclosure, prefer the executable intake service in knowledge/REQUIREMENT_SERVICE.md: commit the single unapproved draft to a dedicated non-mergeable intake branch, then read the exact push CI/hash/artifact. This removes local compute dependency without changing V3 approval or publication trust. Source/semantic overlap checks remain required; no automatic approval, merge of intake, Central authorization or private disclosure.

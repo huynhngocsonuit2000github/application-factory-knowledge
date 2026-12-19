@@ -30,3 +30,6 @@ Record privately the immutable identity/hash/artifact, pinned and latest heads, 
 ## Regression model
 
 scripts/assistant-checkpoint.cjs is an advisory next-action selector based on independently verified evidence, exercised in tests/requirement-v3.cjs by the existing official workflow. It does not fetch evidence, interpret user intent, authorize writes or prove publication. All existing schemas, canonical hash, exact challenge, immutable inbox, provenance and local authorization checks remain authoritative. Passing this model does not prove live Central integration or guarantee every LLM execution. Documentation PRs are separate from requirement publication.
+
+## Deterministic remote preparation
+For public-safe drafts authorized for public disclosure, prefer the executable intake service in REQUIREMENT_SERVICE.md: commit the single unapproved draft to a dedicated non-mergeable intake branch, then read the exact push CI/hash/artifact. This removes local compute dependency without changing V3 approval or publication trust. Source/semantic overlap checks remain required; no automatic approval, merge of intake, Central authorization or private disclosure.
