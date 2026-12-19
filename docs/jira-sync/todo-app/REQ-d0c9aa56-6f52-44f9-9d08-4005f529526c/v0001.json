@@ -4,8 +4,8 @@
   "requirementId": "REQ-d0c9aa56-6f52-44f9-9d08-4005f529526c",
   "version": 1,
   "payloadHash": "524e3c98321792bbd8a1f074b9cfcea225b540aacc63a035164ef37ede1cab97",
-  "revision": 4,
-  "observedAt": "2026-12-17T15:28:53Z",
+  "revision": 5,
+  "observedAt": "2026-12-19T02:30:33Z",
   "jiraProjectUrl": "https://huynhngocsonuit2000.atlassian.net/browse/TODOAPP",
   "tasks": [
     {
@@ -25,27 +25,35 @@
     {
       "taskId": "TASK-069",
       "issueKey": "TODOAPP-31",
-      "status": "To Do"
+      "status": "Done",
+      "prUrl": "https://github.com/huynhngocsonuit2000github/todo-app/pull/39",
+      "mergeCommitSha": "9de36d0548e8bac3eaf93f2c783a09888179dc96"
     },
     {
       "taskId": "TASK-070",
       "issueKey": "TODOAPP-32",
-      "status": "To Do"
+      "status": "Done",
+      "prUrl": "https://github.com/huynhngocsonuit2000github/todo-app/pull/41",
+      "mergeCommitSha": "c4df2b727a6cefa826b9cf8e8a73e2d54973838a"
     },
     {
       "taskId": "TASK-071",
       "issueKey": "TODOAPP-33",
-      "status": "To Do"
+      "status": "Done",
+      "prUrl": "https://github.com/huynhngocsonuit2000github/todo-app/pull/40",
+      "mergeCommitSha": "374b7998d1dc33686608ec7257c0e2a79dc6b387"
     },
     {
       "taskId": "TASK-072",
       "issueKey": "TODOAPP-34",
-      "status": "To Do"
+      "status": "Done",
+      "prUrl": "https://github.com/huynhngocsonuit2000github/todo-app/pull/38",
+      "mergeCommitSha": "0c95c075efe4b417d51c4f8e4cfdf785a6dbf728"
     },
     {
       "taskId": "TASK-073",
       "issueKey": "TODOAPP-35",
-      "status": "To Do"
+      "status": "In Progress"
     }
   ],
   "links": [
@@ -81,9 +89,9 @@
   "provisioningState": "complete",
   "implementationProgress": {
     "total": 7,
-    "done": 2,
-    "inProgress": 0,
-    "todo": 5,
-    "percent": 29
+    "done": 6,
+    "inProgress": 1,
+    "todo": 0,
+    "percent": 86
   }
 }
