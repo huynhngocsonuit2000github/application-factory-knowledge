@@ -26,3 +26,6 @@ All new requirements use knowledge/UNIFIED_REQUIREMENT.md and schemaVersion "3.0
 
 ## Publication completion and recovery
 Follow the Approve-to-Published execution runbook in knowledge/ASSISTANT_HANDOFF.md. Complete validation/tool preflight and provide a recoverable frozen artifact before requesting approval. After explicit bound approval, classify freshness semantically (do not repin for non-material drift) and execute the remaining supported publication steps without additional ceremonial confirmations. Do not stop merely because a step has not been attempted. Report Published only with verified PR, head-specific CI, squash merge and byte/hash read-back evidence; otherwise report the real pending state or precise blocker and preserve the checkpoint. Documentation changes do not prove requirement publication or Central runtime changes.
+
+## Autonomous completion checkpoint
+Follow knowledge/AUTONOMOUS_COMPLETION.md for next action and exit conditions. Unfinished internal operations are not blockers: execute supported steps and preserve evidence. Unequal SHAs alone do not establish pending deployment; verify actual coverage and ancestry. All immutable payload, approval, CI, provenance and local authorization gates remain unchanged.

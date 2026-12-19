@@ -33,3 +33,6 @@ All new requirements use knowledge/UNIFIED_REQUIREMENT.md and schemaVersion "3.0
 
 ## Jira sync-back (public projection exception)
 Follow JIRA_SYNC_BACK.md. For explicitly authorized public personal projects, Central publishes the minimal reconciled Jira task/issue mapping, normalized status and verified directed edges after successful Sync. No raw receipts or credentials; no automatic execution. This narrow display-only exception supersedes earlier prohibitions on public issue keys only for these authorized snapshots.
+
+## Autonomous completion checkpoint
+Follow AUTONOMOUS_COMPLETION.md for next action and exit conditions. Unfinished internal operations are not blockers: execute supported steps and preserve evidence. Unequal SHAs alone do not establish pending deployment; verify actual coverage and ancestry. All immutable payload, approval, CI, provenance and local authorization gates remain unchanged.

@@ -16,3 +16,6 @@ This is a derived inventory, not a new mutable registry. PROJECTS.json remains t
 
 ## Atlas navigation grouping
 Atlas groups Registered source snapshots and Onboarded projects under Registered projects in the application selector. The Onboarded label remains visible until verified source knowledge is registered. Planned projects have no published onboarding metadata; Unknown is separate. Keep the four distinct evidence statuses in inventory reports. Classification automatically follows validated public metadata, not Jira completion, source link visibility or task counts. This is a presentation change only.
+
+## Autonomous completion checkpoint
+Follow AUTONOMOUS_COMPLETION.md for next action and exit conditions. Unfinished internal operations are not blockers: execute supported steps and preserve evidence. Unequal SHAs alone do not establish pending deployment; verify actual coverage and ancestry. All immutable payload, approval, CI, provenance and local authorization gates remain unchanged.
