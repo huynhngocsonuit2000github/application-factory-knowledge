@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 101,
+  "revision": 102,
   "visibility": "public",
-  "sourceCommit": "0ac146713ffbf93d1b93e547dc5b98de4cd2d70c",
+  "sourceCommit": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5",
   "quality": [
     {
       "id": "verification-coverage",
@@ -262,6 +262,34 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/tests/Foundation.Tests/PostPrivacyTests.cs"
         }
       ]
+    },
+    {
+      "id": "social-refresh-unit-tests-and-accessibility",
+      "title": "Frontend Unit Test Coverage & Responsive/Accessibility Checks",
+      "summary": "Adds unit test suites for Feed, Friends, and Notifications, extends existing specs, and preserves accessible search/tab markup and brand identity constraints.",
+      "items": [
+        "Added Vitest unit test files: feed.component.spec.ts (+233 lines), friends.component.spec.ts (+111 lines), and notifications.component.spec.ts (+136 lines).",
+        "Updated app.spec.ts with signed-in AuthService/Router setup, avatar.component.spec.ts to verify .avatar-xl rendering, profile.component.spec.ts with friend action mocks (sendRequest, acceptRequest, rejectRequest, cancelRequest, unfriend) and post audience field, and search.component.spec.ts to verify app-avatar rendering and accessible tab/tabpanel ARIA attributes.",
+        "Approved acceptance criteria specify no horizontal overflow at 375px, 768px, and 1280px, both light and dark theme coherence, passing Angular production build and frontend tests, and screenshot review of representative states."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/app.spec.ts"
+        },
+        {
+          "label": "web-client/src/app/features/feed/feed.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/feed/feed.component.spec.ts"
+        },
+        {
+          "label": "web-client/src/app/features/friends/friends.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/friends/friends.component.spec.ts"
+        },
+        {
+          "label": "web-client/src/app/features/notifications/notifications.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/notifications/notifications.component.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -333,15 +361,15 @@
     "mode": "docker-compose",
     "version": "9f14d61032c64e0a8c9198920961418a",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "0ac146713ffbf93d1b93e547dc5b98de4cd2d70c",
+    "latestMergedCommit": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T05:32:12.2180000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-19T05:32:12.2180000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 11,
-    "implementedPendingDeployCount": 0,
+    "implementedPendingDeployCount": 1,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"
