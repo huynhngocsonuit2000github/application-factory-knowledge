@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 78,
+  "revision": 79,
   "visibility": "public",
-  "sourceCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
+  "sourceCommit": "99b9ae4f3526ec30b36da0a597baf13a92723f7d",
   "quality": [
     {
       "id": "verification-coverage",
@@ -44,6 +44,30 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/IdentityServiceSmokeTests.cs"
         }
       ]
+    },
+    {
+      "id": "account-profile-tests",
+      "title": "Account & profile verification coverage",
+      "summary": "Automated tests added in PR #2 cover IdentityService account flows and Angular session handling.",
+      "items": [
+        "AccountAndProfileTests adds WebApplicationFactory-based integration testing scaffolding for IdentityService with isolated database configuration.",
+        "auth.service.spec.ts uses HttpTestingController to verify that AuthService persists session state on login and clears it on logout.",
+        "app.spec.ts resets TestBed between specs to keep component tests isolated."
+      ],
+      "refs": [
+        {
+          "label": "tests/Foundation.Tests/AccountAndProfileTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/tests/Foundation.Tests/AccountAndProfileTests.cs"
+        },
+        {
+          "label": "web-client/src/app/core/services/auth.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/core/services/auth.service.spec.ts"
+        },
+        {
+          "label": "web-client/src/app/app.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -59,6 +83,18 @@
       "Incremental PR-grounded knowledge",
       "Only merged code changes update canonical product and technical knowledge.",
       "Documented"
+    ],
+    [
+      "D-02",
+      "PBKDF2-HMAC-SHA256 password hashing",
+      "Use built-in .NET cryptography (Rfc2898DeriveBytes.Pbkdf2 with SHA-256, 16-byte random salt, 32-byte hash, 100,000 iterations) and constant-time verification via PasswordHashingService so passwords are never stored in plaintext.",
+      "Documented"
+    ],
+    [
+      "D-03",
+      "Symmetric JWT Bearer authentication across services",
+      "Issue signed expiring JWT access tokens (2-hour lifetime) from IdentityService via JwtTokenService and configure Microsoft.AspNetCore.Authentication.JwtBearer in both IdentityService and SocialService using Jwt configuration settings (with MapInboundClaims set to false in SocialService).",
+      "Documented"
     ]
   ],
   "production": {
@@ -67,15 +103,15 @@
     "mode": "docker-compose",
     "version": "53ee7486adad44efbfdba85da0889531",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
+    "latestMergedCommit": "99b9ae4f3526ec30b36da0a597baf13a92723f7d",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 1,
-    "implementedPendingDeployCount": 0,
+    "implementedPendingDeployCount": 1,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"

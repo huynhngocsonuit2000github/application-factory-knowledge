@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 78,
+  "revision": 79,
   "visibility": "public",
-  "sourceCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
+  "sourceCommit": "99b9ae4f3526ec30b36da0a597baf13a92723f7d",
   "features": [
     {
       "id": "task-001",
@@ -23,6 +23,26 @@
         "Each service connects to its own database."
       ],
       "verification": "Merged PR #1 @ 447b470b8f72"
+    },
+    {
+      "id": "account-and-profile",
+      "name": "Account & Profile",
+      "description": "Adds persistent user accounts backed by IdentityDbContext (identity.users), PBKDF2-HMAC-SHA256 password hashing, signed expiring JWT authentication across IdentityService and SocialService, and standalone Angular screens for registration, sign-in, and profile management with client-side session logout.",
+      "status": "source-documented",
+      "moduleIds": [
+        "shared-contracts",
+        "persistence-data-model",
+        "identity-authentication",
+        "social-service-auth",
+        "frontend-ui",
+        "automated-tests"
+      ],
+      "rules": [
+        "Accounts persist; passwords are hashed before storage.",
+        "Authentication tokens are verified; logout ends the client session.",
+        "Users cannot edit another user's profile."
+      ],
+      "verification": "Merged PR #2 (merge commit 99b9ae4f3526ec30b36da0a597baf13a92723f7d); acceptance criteria approved under SOCIALMEAI-2 / TASK-002; integration and Angular unit tests added."
     }
   ],
   "journeys": [
@@ -63,6 +83,34 @@
         {
           "label": "web-client/src/app/app.routes.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.routes.ts"
+        }
+      ]
+    },
+    {
+      "id": "ux-task-002",
+      "title": "Account & Profile UI flow",
+      "summary": "Angular authentication, navigation, route guarding, and profile management screens introduced in PR #2.",
+      "items": [
+        "Navigation in App toggles between Sign In (/login) and Register (/register) when logged out, and Profile (/profile) and Log Out when authenticated.",
+        "Calling logout clears the client session via AuthService and navigates to /login; authGuard redirects unauthenticated users to /login.",
+        "Standalone LoginComponent supports username or email sign-in, RegisterComponent supports new account creation (username minlength 3), and ProfileComponent displays user identity details with a Log Out action."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.config.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.config.ts"
+        },
+        {
+          "label": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.html"
+        },
+        {
+          "label": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.routes.ts"
+        },
+        {
+          "label": "web-client/src/app/app.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.ts"
         }
       ]
     }
