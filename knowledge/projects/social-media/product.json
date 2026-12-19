@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 81,
+  "revision": 82,
   "visibility": "public",
-  "sourceCommit": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3",
+  "sourceCommit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
   "features": [
     {
       "id": "task-001",
@@ -63,6 +63,26 @@
         "API errors never display fake data."
       ],
       "verification": "Verified via merged PR #3 (merge commit 2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3), including backend PostAndFeedTests and Angular post.service.spec.ts; full diff for edit/delete handlers and component template was truncated in input."
+    },
+    {
+      "id": "like-unlike",
+      "name": "Like & Unlike",
+      "description": "Adds post like and unlike capability across shared contracts, PostgreSQL-backed SocialService persistence (social.post_likes), JWT-aware feed responses, and the Angular FeedComponent UI, enforcing one like per user per post.",
+      "status": "source-documented",
+      "moduleIds": [
+        "shared-contracts",
+        "persistence-data-model",
+        "social-service-posts-feed-api",
+        "frontend-ui",
+        "automated-tests"
+      ],
+      "rules": [
+        "One like per user per post; duplicate likes cannot occur (approved acceptance criteria and PR scope).",
+        "Like count is accurate (approved acceptance criteria).",
+        "Deleted posts cannot be liked (approved acceptance criteria).",
+        "In FeedComponent, the Like/Unlike button is disabled when the user is unauthenticated or a like request is in progress for that post."
+      ],
+      "verification": "Verified via merged PR #5 (commit 31a064dc565c503c97e312786d2a7ab35f4cf88a), backend test PostLikes_AreUnique_ConcurrentSafe_Authorized_And_Persistent, and Angular unit test for PostService.likePost/unlikePost."
     }
   ],
   "journeys": [
@@ -155,6 +175,23 @@
         {
           "label": "web-client/src/app/features/feed/feed.component.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/features/feed/feed.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "feed-like-unlike-interaction",
+      "title": "Feed Like & Unlike UI Interaction",
+      "summary": "Adds a per-post Like/Unlike toggle button in FeedComponent's post-actions footer.",
+      "items": [
+        "Renders the post-actions footer outside the owner-only edit/delete guard so non-owners can view and use the like button.",
+        "Displays 'Unlike (<count>)' when post.isLikedByCurrentUser is true and 'Like (<count>)' otherwise, applying the .liked CSS class when liked.",
+        "Invokes toggleLike(post) on click, sets aria-pressed to post.isLikedByCurrentUser, and disables the button when !authService.isAuthenticated() or likingPostId() === post.id.",
+        "Remaining FeedComponent component logic and styles (+65/-4) were truncated in the merged diff."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/features/feed/feed.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/features/feed/feed.component.ts"
         }
       ]
     }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 81,
+  "revision": 82,
   "visibility": "public",
-  "sourceCommit": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3",
+  "sourceCommit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
   "quality": [
     {
       "id": "verification-coverage",
@@ -87,6 +87,25 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/core/services/post.service.spec.ts"
         }
       ]
+    },
+    {
+      "id": "post-like-test-coverage",
+      "title": "Like & Unlike Automated Test Coverage",
+      "summary": "Unit and integration tests added for backend like semantics and Angular HTTP service calls.",
+      "items": [
+        "Backend test PostLikes_AreUnique_ConcurrentSafe_Authorized_And_Persistent provisions isolated identity-likes-* and social-likes-* databases with two registered test users (remaining assertions truncated in diff).",
+        "Frontend spec in post.service.spec.ts verifies POST /posts/p1/like returning likeCount: 1 and isLikedByCurrentUser: true, and DELETE /posts/p1/like returning likeCount: 0 and isLikedByCurrentUser: false (tail of diff truncated)."
+      ],
+      "refs": [
+        {
+          "label": "tests/Foundation.Tests/PostAndFeedTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/tests/Foundation.Tests/PostAndFeedTests.cs"
+        },
+        {
+          "label": "web-client/src/app/core/services/post.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/services/post.service.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -128,7 +147,7 @@
     "mode": "docker-compose",
     "version": "53ee7486adad44efbfdba85da0889531",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3",
+    "latestMergedCommit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
@@ -136,7 +155,7 @@
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 1,
-    "implementedPendingDeployCount": 2,
+    "implementedPendingDeployCount": 3,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"

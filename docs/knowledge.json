@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 81,
+  "revision": 82,
   "projects": [
     {
       "id": "factory",
@@ -6408,6 +6408,10 @@
         [
           "Post & News Feed",
           "Adds PostgreSQL-backed post creation, editing, deletion, and a latest-first news feed across SocialService and the Angular client (PostService, standalone FeedComponent at /feed, and News Feed navigation link)."
+        ],
+        [
+          "Like & Unlike",
+          "Adds post like and unlike capability across shared contracts, PostgreSQL-backed SocialService persistence (social.post_likes), JWT-aware feed responses, and the Angular FeedComponent UI, enforcing one like per user per post."
         ]
       ],
       "modules": [
@@ -6418,22 +6422,22 @@
         ],
         [
           "Automated Tests",
-          "Adds backend PostAndFeedTests using WebApplicationFactory<IdentityServiceEntryPoint> (configured for Development environment alongside SocialService and SocialMedia.Contracts) and Angular unit tests in post.service.spec.ts verifying PostService HTTP requests via HttpTestingController.",
+          "Adds backend integration test PostLikes_AreUnique_ConcurrentSafe_Authorized_And_Persistent in PostAndFeedTests (using isolated identity and social test databases and two registered users; test body truncated in diff) and Angular unit test verifying PostService like and unlike HTTP requests via HttpTestingController.",
           "source-documented"
         ],
         [
           "Persistence & Data Model",
-          "Extends SocialDbContext with a Posts DbSet (PostEntity) mapped to the social.posts table with primary key Id, required AuthorId, and required AuthorUsername (max length 64); remaining entity mappings were truncated in diff.",
+          "Extends SocialDbContext with a PostLikes DbSet (PostLikeEntity) mapped to the social.post_likes table with primary key Id and required PostId and UserId properties; remaining entity configuration lines were truncated in the merged diff.",
           "source-documented"
         ],
         [
           "Frontend UI",
-          "Adds TypeScript post/feed models (PostResponse, FeedResponse, CreatePostRequest, UpdatePostRequest), root-injectable PostService using HttpClient against environment.apiBaseUrl, standalone FeedComponent with signal-based loading state and manual refresh, the /feed route, and the News Feed navigation link.",
+          "Adds likeCount and isLikedByCurrentUser to PostResponse and the PostLikeResponse interface, adds PostService.likePost(id) and PostService.unlikePost(id), and updates FeedComponent to render an accessible Like/Unlike button with count, active liked styling, auth gating, and in-flight disabling.",
           "source-documented"
         ],
         [
           "Shared Contracts",
-          "Adds shared post and news feed DTO records in BuildingBlocks: CreatePostRequest, UpdatePostRequest, PostResponse (id, author identity, content, timestamps, isEdited), and FeedResponse (definition truncated in diff).",
+          "Extends PostResponse with optional LikeCount (default 0) and IsLikedByCurrentUser (default false) fields, and adds PostLikeResponse(PostId, LikeCount, IsLikedByCurrentUser) for like/unlike responses.",
           "source-documented"
         ],
         [
@@ -6448,7 +6452,7 @@
         ],
         [
           "Social Service Posts & Feed API",
-          "Adds the paginated latest-first GET /api/posts endpoint (AsNoTracking query, total count, bounded limit and offset) and updates GET /api/social/me to extract user identity from ClaimsPrincipal and require authorization; remaining endpoints added in Program.cs were truncated in diff.",
+          "Updates GET /api/posts to accept ClaimsPrincipal and extract the current user ID via ExtractUserIdentity(principal)?.UserId, and imports System.Collections.Concurrent; remaining Program.cs changes (+143/-7, including like/unlike endpoint handlers) were truncated in the merged diff.",
           "source-documented"
         ]
       ],
@@ -6489,9 +6493,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/social-media-ai",
         "branch": "main",
-        "commit": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3",
-        "version": "sync-20261219-r81",
-        "status": "Merged implementation verified via PR #3; knowledge synchronized."
+        "commit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
+        "version": "sync-20261219-r82",
+        "status": "Merged implementation verified via PR #5; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -6584,6 +6588,23 @@
               {
                 "label": "web-client/src/app/features/feed/feed.component.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/features/feed/feed.component.ts"
+              }
+            ]
+          },
+          {
+            "id": "feed-like-unlike-interaction",
+            "title": "Feed Like & Unlike UI Interaction",
+            "summary": "Adds a per-post Like/Unlike toggle button in FeedComponent's post-actions footer.",
+            "items": [
+              "Renders the post-actions footer outside the owner-only edit/delete guard so non-owners can view and use the like button.",
+              "Displays 'Unlike (<count>)' when post.isLikedByCurrentUser is true and 'Like (<count>)' otherwise, applying the .liked CSS class when liked.",
+              "Invokes toggleLike(post) on click, sets aria-pressed to post.isLikedByCurrentUser, and disables the button when !authService.isAuthenticated() or likingPostId() === post.id.",
+              "Remaining FeedComponent component logic and styles (+65/-4) were truncated in the merged diff."
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/app/features/feed/feed.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/features/feed/feed.component.ts"
               }
             ]
           }
@@ -6682,6 +6703,36 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/core/services/post.service.ts"
               }
             ]
+          },
+          {
+            "id": "post-like-api-and-contracts",
+            "title": "Post Like API & DTO Contracts",
+            "summary": "Shared .NET and TypeScript DTOs and HTTP endpoints used for reading per-post like state and toggling likes.",
+            "items": [
+              "PostResponse adds LikeCount (int, default 0) and IsLikedByCurrentUser (bool, default false) in C#, and likeCount: number / isLikedByCurrentUser: boolean in TypeScript.",
+              "PostLikeResponse exposes PostId (Guid/string), LikeCount (int/number), and IsLikedByCurrentUser (bool/boolean).",
+              "GET /api/posts accepts ClaimsPrincipal and extracts currentUserId via ExtractUserIdentity(principal)?.UserId (remaining server handler diff truncated).",
+              "PostService.likePost(id) sends POST {apiBaseUrl}/posts/{id}/like with an empty object body and returns Observable<PostLikeResponse>.",
+              "PostService.unlikePost(id) returns Observable<PostLikeResponse>; post.service.spec.ts asserts a DELETE request to /posts/p1/like (method body truncated in post.service.ts diff)."
+            ],
+            "refs": [
+              {
+                "label": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+              },
+              {
+                "label": "src/SocialService/Program.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/src/SocialService/Program.cs"
+              },
+              {
+                "label": "web-client/src/app/core/models/post.models.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/models/post.models.ts"
+              },
+              {
+                "label": "web-client/src/app/core/services/post.service.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/services/post.service.ts"
+              }
+            ]
           }
         ],
         "data": [
@@ -6758,6 +6809,22 @@
               {
                 "label": "src/SocialService/Data/SocialDbContext.cs",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/src/SocialService/Data/SocialDbContext.cs"
+              }
+            ]
+          },
+          {
+            "id": "social-post-likes-table",
+            "title": "Post Likes Schema (social.post_likes)",
+            "summary": "PostgreSQL EF Core mapping added to SocialDbContext for tracking user likes on posts.",
+            "items": [
+              "Adds DbSet<PostLikeEntity> PostLikes on SocialDbContext.",
+              "Maps PostLikeEntity to table post_likes in schema social with primary key Id.",
+              "Configures PostId and UserId as required properties; remaining entity configuration lines were truncated in the merged diff."
+            ],
+            "refs": [
+              {
+                "label": "src/SocialService/Data/SocialDbContext.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/src/SocialService/Data/SocialDbContext.cs"
               }
             ]
           }
@@ -6845,6 +6912,25 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/core/services/post.service.spec.ts"
               }
             ]
+          },
+          {
+            "id": "post-like-test-coverage",
+            "title": "Like & Unlike Automated Test Coverage",
+            "summary": "Unit and integration tests added for backend like semantics and Angular HTTP service calls.",
+            "items": [
+              "Backend test PostLikes_AreUnique_ConcurrentSafe_Authorized_And_Persistent provisions isolated identity-likes-* and social-likes-* databases with two registered test users (remaining assertions truncated in diff).",
+              "Frontend spec in post.service.spec.ts verifies POST /posts/p1/like returning likeCount: 1 and isLikedByCurrentUser: true, and DELETE /posts/p1/like returning likeCount: 0 and isLikedByCurrentUser: false (tail of diff truncated)."
+            ],
+            "refs": [
+              {
+                "label": "tests/Foundation.Tests/PostAndFeedTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/tests/Foundation.Tests/PostAndFeedTests.cs"
+              },
+              {
+                "label": "web-client/src/app/core/services/post.service.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/services/post.service.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -6883,24 +6969,25 @@
         {
           "id": "automated-tests",
           "name": "Automated Tests",
-          "description": "Adds backend PostAndFeedTests using WebApplicationFactory<IdentityServiceEntryPoint> (configured for Development environment alongside SocialService and SocialMedia.Contracts) and Angular unit tests in post.service.spec.ts verifying PostService HTTP requests via HttpTestingController.",
-          "evidence": "Merged PR #3",
+          "description": "Adds backend integration test PostLikes_AreUnique_ConcurrentSafe_Authorized_And_Persistent in PostAndFeedTests (using isolated identity and social test databases and two registered users; test body truncated in diff) and Angular unit test verifying PostService like and unlike HTTP requests via HttpTestingController.",
+          "evidence": "Merged PR #5 (31a064dc565c503c97e312786d2a7ab35f4cf88a)",
           "status": "source-documented",
           "dependsOn": [
             "identity-authentication",
             "social-service-auth",
             "frontend-ui",
-            "social-posts-api"
+            "social-posts-api",
+            "social-service-posts-feed-api"
           ],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
               "path": "tests/Foundation.Tests/PostAndFeedTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/tests/Foundation.Tests/PostAndFeedTests.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/tests/Foundation.Tests/PostAndFeedTests.cs"
             },
             {
               "path": "web-client/src/app/core/services/post.service.spec.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/core/services/post.service.spec.ts"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/services/post.service.spec.ts"
             }
           ]
         },
@@ -6938,63 +7025,56 @@
         {
           "id": "frontend-ui",
           "name": "Frontend UI",
-          "description": "Adds TypeScript post/feed models (PostResponse, FeedResponse, CreatePostRequest, UpdatePostRequest), root-injectable PostService using HttpClient against environment.apiBaseUrl, standalone FeedComponent with signal-based loading state and manual refresh, the /feed route, and the News Feed navigation link.",
-          "evidence": "Merged PR #3",
+          "description": "Adds likeCount and isLikedByCurrentUser to PostResponse and the PostLikeResponse interface, adds PostService.likePost(id) and PostService.unlikePost(id), and updates FeedComponent to render an accessible Like/Unlike button with count, active liked styling, auth gating, and in-flight disabling.",
+          "evidence": "Merged PR #5 (31a064dc565c503c97e312786d2a7ab35f4cf88a)",
           "status": "source-documented",
           "dependsOn": [
-            "social-posts-api"
+            "social-posts-api",
+            "social-service-posts-feed-api"
           ],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "web-client/src/app/app.html",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/app.html"
-            },
-            {
-              "path": "web-client/src/app/app.routes.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/app.routes.ts"
-            },
-            {
               "path": "web-client/src/app/core/models/post.models.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/core/models/post.models.ts"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/models/post.models.ts"
             },
             {
               "path": "web-client/src/app/core/services/post.service.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/core/services/post.service.ts"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/core/services/post.service.ts"
             },
             {
               "path": "web-client/src/app/features/feed/feed.component.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/features/feed/feed.component.ts"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/web-client/src/app/features/feed/feed.component.ts"
             }
           ]
         },
         {
           "id": "shared-contracts",
           "name": "Shared Contracts",
-          "description": "Adds shared post and news feed DTO records in BuildingBlocks: CreatePostRequest, UpdatePostRequest, PostResponse (id, author identity, content, timestamps, isEdited), and FeedResponse (definition truncated in diff).",
-          "evidence": "Merged PR #3",
+          "description": "Extends PostResponse with optional LikeCount (default 0) and IsLikedByCurrentUser (default false) fields, and adds PostLikeResponse(PostId, LikeCount, IsLikedByCurrentUser) for like/unlike responses.",
+          "evidence": "Merged PR #5 (31a064dc565c503c97e312786d2a7ab35f4cf88a)",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
               "path": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
             }
           ]
         },
         {
           "id": "persistence-data-model",
           "name": "Persistence & Data Model",
-          "description": "Extends SocialDbContext with a Posts DbSet (PostEntity) mapped to the social.posts table with primary key Id, required AuthorId, and required AuthorUsername (max length 64); remaining entity mappings were truncated in diff.",
-          "evidence": "Merged PR #3",
+          "description": "Extends SocialDbContext with a PostLikes DbSet (PostLikeEntity) mapped to the social.post_likes table with primary key Id and required PostId and UserId properties; remaining entity configuration lines were truncated in the merged diff.",
+          "evidence": "Merged PR #5 (31a064dc565c503c97e312786d2a7ab35f4cf88a)",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
               "path": "src/SocialService/Data/SocialDbContext.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/src/SocialService/Data/SocialDbContext.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/src/SocialService/Data/SocialDbContext.cs"
             }
           ]
         },
@@ -7066,6 +7146,24 @@
               "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/src/SocialService/Program.cs"
             }
           ]
+        },
+        {
+          "id": "social-service-posts-feed-api",
+          "name": "Social Service Posts & Feed API",
+          "description": "Updates GET /api/posts to accept ClaimsPrincipal and extract the current user ID via ExtractUserIdentity(principal)?.UserId, and imports System.Collections.Concurrent; remaining Program.cs changes (+143/-7, including like/unlike endpoint handlers) were truncated in the merged diff.",
+          "evidence": "Merged PR #5 (31a064dc565c503c97e312786d2a7ab35f4cf88a)",
+          "status": "source-documented",
+          "dependsOn": [
+            "shared-contracts",
+            "persistence-data-model"
+          ],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "src/SocialService/Program.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/31a064dc565c503c97e312786d2a7ab35f4cf88a/src/SocialService/Program.cs"
+            }
+          ]
         }
       ],
       "featureRecords": [
@@ -7127,6 +7225,26 @@
             "API errors never display fake data."
           ],
           "verification": "Verified via merged PR #3 (merge commit 2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3), including backend PostAndFeedTests and Angular post.service.spec.ts; full diff for edit/delete handlers and component template was truncated in input."
+        },
+        {
+          "id": "like-unlike",
+          "name": "Like & Unlike",
+          "description": "Adds post like and unlike capability across shared contracts, PostgreSQL-backed SocialService persistence (social.post_likes), JWT-aware feed responses, and the Angular FeedComponent UI, enforcing one like per user per post.",
+          "status": "source-documented",
+          "moduleIds": [
+            "shared-contracts",
+            "persistence-data-model",
+            "social-service-posts-feed-api",
+            "frontend-ui",
+            "automated-tests"
+          ],
+          "rules": [
+            "One like per user per post; duplicate likes cannot occur (approved acceptance criteria and PR scope).",
+            "Like count is accurate (approved acceptance criteria).",
+            "Deleted posts cannot be liked (approved acceptance criteria).",
+            "In FeedComponent, the Like/Unlike button is disabled when the user is unauthenticated or a like request is in progress for that post."
+          ],
+          "verification": "Verified via merged PR #5 (commit 31a064dc565c503c97e312786d2a7ab35f4cf88a), backend test PostLikes_AreUnique_ConcurrentSafe_Authorized_And_Persistent, and Angular unit test for PostService.likePost/unlikePost."
         }
       ],
       "questions": [
@@ -7142,11 +7260,11 @@
         "UI/UX Redesign & Social Network"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-19T04:57:28Z",
-        "ticket": "SOCIALMEAI-3",
-        "pullRequestNumber": 3,
-        "sourceCommit": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3",
-        "revision": 81
+        "syncedAt": "2026-12-19T04:58:32Z",
+        "ticket": "SOCIALMEAI-4",
+        "pullRequestNumber": 5,
+        "sourceCommit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
+        "revision": 82
       },
       "production": {
         "updatedAt": "2026-12-19T04:56:04Z",
@@ -7217,14 +7335,16 @@
           "implementedTickets": [
             "SOCIALMEAI-1",
             "SOCIALMEAI-2",
-            "SOCIALMEAI-3"
+            "SOCIALMEAI-3",
+            "SOCIALMEAI-4"
           ],
           "deployedTickets": [
             "SOCIALMEAI-1"
           ],
           "implementedPendingDeployTickets": [
             "SOCIALMEAI-2",
-            "SOCIALMEAI-3"
+            "SOCIALMEAI-3",
+            "SOCIALMEAI-4"
           ]
         },
         "environments": {
@@ -8802,6 +8922,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 82,
+      "title": "Like & Unlike (PR #5 / TASK-004)",
+      "description": "Added PostLikeResponse and PostResponse like fields, mapped PostLikeEntity to social.post_likes, updated GET /api/posts to read ClaimsPrincipal, added Angular like/unlike service methods and FeedComponent button controls, and added backend/frontend tests.",
+      "source": "31a064dc565c503c97e312786d2a7ab35f4cf88a"
+    },
     {
       "revision": 81,
       "title": "Post & News Feed (PR #3)",
