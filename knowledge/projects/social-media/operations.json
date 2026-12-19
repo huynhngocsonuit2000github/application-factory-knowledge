@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 104,
+  "revision": 105,
   "visibility": "public",
-  "sourceCommit": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5",
+  "sourceCommit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
   "quality": [
     {
       "id": "verification-coverage",
@@ -290,6 +290,23 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/notifications/notifications.component.spec.ts"
         }
       ]
+    },
+    {
+      "id": "ui-acceptance-gate-and-spec-updates",
+      "title": "Shell Spec Selector Updates & Approved UI Acceptance Criteria",
+      "summary": "Updates app.spec.ts queries to reflect the simplified left-rail structure and documents the approved acceptance criteria for the 54-case real-app UI verification gate.",
+      "items": [
+        "web-client/src/app/app.spec.ts updates primaryNav query from aside.left-rail nav.rail-nav:not(.secondary) to aside.left-rail nav.rail-nav, and opsNav query from aside.left-rail nav[aria-label=\"Operational navigation\"] to aside.left-rail footer[aria-label=\"Operational navigation\"].",
+        "Per approved acceptance criteria: 5 core routes verified across 30 viewport/theme cases against the original target.",
+        "Per approved acceptance criteria: 24 additional states (12 states at desktop light and mobile dark) captured from the real application with deterministic seed and reviewed with no unresolved issues.",
+        "Per approved acceptance criteria: independent trusted QA evidence verifier required to PASS the 54-case matrix bound to approved payload hash, target hash, and exact head/base, alongside passing production build, full unit suite, and browser interaction tests."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -353,6 +370,12 @@
       "Named IdentityService HttpClient with Bounded Timeout",
       "SocialService registers a named 'IdentityService' HttpClient configured from IdentityService:BaseUrl (parsed as an absolute URI) with a 5-second timeout, paired with IdentityService__BaseUrl configuration entries in docker-compose.yml.",
       "Documented"
+    ],
+    [
+      "D-SOCIALMEAI-13",
+      "Align Web Client Tokens to Teal Palette & Simplify Shell Navigation",
+      "Following visual defects identified after deployed SOCIALMEAI-12 / PR #13, PR #14 switches brand/accent tokens from blue to teal in light and dark themes, removes the header top-tabs quick navigation block, and shifts left-rail operational navigation styling to a footer layout to match the approved original design target and eliminate duplicated prominent navigation.",
+      "Documented"
     ]
   ],
   "production": {
@@ -361,15 +384,15 @@
     "mode": "docker-compose",
     "version": "478907e3fee643ac9b1ec5b906f48ccd",
     "deployedCommitSha": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5",
-    "latestMergedCommit": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5",
-    "sourceCommitMatchesDeployed": true,
-    "includesLatestMergedSource": true,
+    "latestMergedCommit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
+    "sourceCommitMatchesDeployed": false,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T10:05:15.0560000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-19T10:05:15.0560000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 12,
-    "implementedPendingDeployCount": 0,
+    "implementedPendingDeployCount": 1,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 104,
+  "revision": 105,
   "visibility": "public",
-  "sourceCommit": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5",
+  "sourceCommit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
   "modules": [
     {
       "id": "core-application",
@@ -605,6 +605,41 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/notifications/notifications.component.spec.ts"
         }
       ]
+    },
+    {
+      "id": "web-client-ui-shell",
+      "name": "Web Client Shell & Visual Theme",
+      "description": "Angular web client global CSS theme tokens (light and dark), application shell navigation and rail footer layout, shell unit tests, and card/form interaction styling across the five core feature views (feed, friends, notifications, profile, search).",
+      "evidence": "Merged PR #14 (5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1)",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "web-client/src/styles.css",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/styles.css"
+        },
+        {
+          "path": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.html"
+        },
+        {
+          "path": "web-client/src/app/app.css",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.css"
+        },
+        {
+          "path": "web-client/src/app/app.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.spec.ts"
+        },
+        {
+          "path": "web-client/src/app/features/feed/feed.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/features/feed/feed.component.ts"
+        },
+        {
+          "path": "web-client/src/app/features/friends/friends.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/features/friends/friends.component.ts"
+        }
+      ]
     }
   ],
   "interfaces": [
@@ -947,6 +982,36 @@
         {
           "label": "web-client/src/app/core/models/post.models.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/web-client/src/app/core/models/post.models.ts"
+        }
+      ]
+    },
+    {
+      "id": "web-client-teal-theme-and-shell",
+      "title": "Teal Theme Tokens, Shell Footer & Feature Transitions",
+      "summary": "Replaces blue accent CSS tokens with teal tokens in light and dark themes, removes duplicated quick navigation tabs from the header, transitions left-rail operational links to a footer selector, and adds subtle border-color transitions on core feature cards and search form.",
+      "items": [
+        "Light theme tokens in web-client/src/styles.css updated: --accent (#1877f2 -> #0d9488), --accent-hover (#166fe5 -> #0f766e), --accent-soft (#e7f3ff -> #ccfbf1), and --cover-gradient (blue gradient -> #0d9488 / #0f766e / #115e59).",
+        "Dark theme tokens in web-client/src/styles.css updated: --accent (#2d88ff -> #14b8a6), --accent-hover (#4599ff -> #2dd4bf), and --accent-soft (rgba(45, 136, 255, 0.18) -> rgba(20, 184, 166, 0.18)). Remaining dark-theme diff lines were truncated.",
+        "web-client/src/app/app.html removes the <nav class=\"top-tabs\" aria-label=\"Quick navigation\"> block (further template diff lines truncated).",
+        "web-client/src/app/app.css replaces .rail-divider and .rail-section-label with .rail-footer (flex layout with muted text) and .rail-meta-link (truncated after transition declaration).",
+        "Feature CSS updates: .post-card:hover border-color (--border-strong) with border-color/box-shadow transition in feed.component.ts; .notification-card:hover border-color (--border-strong) with border-color transition in notifications.component.ts; .timeline-post:hover border-color (--border-strong) with transition in profile.component.ts; .search-form:focus-within border-color (--accent) with transition in search.component.ts; .user-row rule updated in friends.component.ts (exact replacement truncated)."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/styles.css",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/styles.css"
+        },
+        {
+          "label": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.html"
+        },
+        {
+          "label": "web-client/src/app/app.css",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.css"
+        },
+        {
+          "label": "web-client/src/app/features/feed/feed.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/features/feed/feed.component.ts"
         }
       ]
     }

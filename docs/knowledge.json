@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 104,
+  "revision": 105,
   "projects": [
     {
       "id": "factory",
@@ -6685,7 +6685,7 @@
         ],
         [
           "UI/UX Redesign & Design System",
-          "Extends the Angular web client design system and shell (merged PR #13, SOCIALMEAI-12 / TASK-001) to apply a cohesive Facebook-inspired visual language across the shell and primary social screens while retaining the application's own identity (brand mark 'S' and appTitle). Expands global CSS custom properties in web-client/src/styles.css (--bg-input, --bg-hover-soft, --border-subtle, --ok-border, --warn-border) and refines existing surface, text, and border tokens (--bg-subtle, --bg-hover, --text-primary, --text-muted, --border-color, --border-strong). Adds a header quick-search form (role='search', aria-label='Quick search', submitting via submitQuickSearch()) grouped with the brand link in app.html, refactors shell styles in app.css, updates AvatarComponent (adds xl 92px profile hero size, subtle border, adjusts md to 40px), EmptyStateComponent (adds decorative SVG badge and card shadow), and SkeletonComponent (adds card shadow), and adopts shared .social-* layout/control classes and shared components across FeedComponent, FriendsComponent, NotificationsComponent, ProfileComponent, and SearchComponent. (Portions of app.css, app.html, styles.css, and feature component bodies/templates were truncated in the merged diff; dark-theme tokens and full layout rules were not completely visible.)"
+          "Follow-up correction to merged PR #13 (SOCIALMEAI-12) in PR #14 (SOCIALMEAI-13 / TASK-001) to align the Angular web client with the approved original teal/neutral design target. Updates global light and dark brand/accent tokens and light-theme --cover-gradient in web-client/src/styles.css from blue to teal, removes the <nav class=\"top-tabs\" aria-label=\"Quick navigation\"> block from web-client/src/app/app.html, replaces .rail-divider and .rail-section-label with .rail-footer and .rail-meta-link in web-client/src/app/app.css, and updates web-client/src/app/app.spec.ts selectors to target aside.left-rail nav.rail-nav and aside.left-rail footer[aria-label=\"Operational navigation\"]. Adds border-color transitions and hover/focus-within border highlights to .post-card (feed), .notification-card (notifications), .timeline-post (profile), and .search-form (search), and adjusts .user-row styling (friends). Per the approved acceptance criteria, the 5 core routes retain all existing auth, feed, privacy, profile, search, friends, notifications, and guest/empty/error/loading flows while matching the original teal/neutral palette, card radius, typography, gaps, and hierarchy without duplicated prominent navigation or clipped content. (Exact remaining hunks in app.css, app.html, app.spec.ts, friends.component.ts, and styles.css were truncated in the merged diff.)"
         ],
         [
           "User & Post Search",
@@ -6835,6 +6835,11 @@
           "Angular Social Feature Screens",
           "Refreshes Feed, Friends, Notifications, Profile, and Search standalone components to use shared .social-* styling classes and shared Avatar, EmptyState, and Skeleton components, accompanied by added/updated Vitest specs.",
           "source-documented"
+        ],
+        [
+          "Web Client Shell & Visual Theme",
+          "Angular web client global CSS theme tokens (light and dark), application shell navigation and rail footer layout, shell unit tests, and card/form interaction styling across the five core feature views (feed, friends, notifications, profile, search).",
+          "source-documented"
         ]
       ],
       "roadmap": [
@@ -6898,15 +6903,21 @@
           "Named IdentityService HttpClient with Bounded Timeout",
           "SocialService registers a named 'IdentityService' HttpClient configured from IdentityService:BaseUrl (parsed as an absolute URI) with a 5-second timeout, paired with IdentityService__BaseUrl configuration entries in docker-compose.yml.",
           "Documented"
+        ],
+        [
+          "D-SOCIALMEAI-13",
+          "Align Web Client Tokens to Teal Palette & Simplify Shell Navigation",
+          "Following visual defects identified after deployed SOCIALMEAI-12 / PR #13, PR #14 switches brand/accent tokens from blue to teal in light and dark themes, removes the header top-tabs quick navigation block, and shifts left-rail operational navigation styling to a footer layout to match the approved original design target and eliminate duplicated prominent navigation.",
+          "Documented"
         ]
       ],
       "projectId": "social-media",
       "source": {
         "repository": "huynhngocsonuit2000github/social-media-ai",
         "branch": "main",
-        "commit": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5",
-        "version": "sync-20261219-r102",
-        "status": "Merged implementation verified via PR #13; knowledge synchronized."
+        "commit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
+        "version": "sync-20261219-r105",
+        "status": "Merged implementation verified via PR #14; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -7561,6 +7572,36 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/web-client/src/app/core/models/post.models.ts"
               }
             ]
+          },
+          {
+            "id": "web-client-teal-theme-and-shell",
+            "title": "Teal Theme Tokens, Shell Footer & Feature Transitions",
+            "summary": "Replaces blue accent CSS tokens with teal tokens in light and dark themes, removes duplicated quick navigation tabs from the header, transitions left-rail operational links to a footer selector, and adds subtle border-color transitions on core feature cards and search form.",
+            "items": [
+              "Light theme tokens in web-client/src/styles.css updated: --accent (#1877f2 -> #0d9488), --accent-hover (#166fe5 -> #0f766e), --accent-soft (#e7f3ff -> #ccfbf1), and --cover-gradient (blue gradient -> #0d9488 / #0f766e / #115e59).",
+              "Dark theme tokens in web-client/src/styles.css updated: --accent (#2d88ff -> #14b8a6), --accent-hover (#4599ff -> #2dd4bf), and --accent-soft (rgba(45, 136, 255, 0.18) -> rgba(20, 184, 166, 0.18)). Remaining dark-theme diff lines were truncated.",
+              "web-client/src/app/app.html removes the <nav class=\"top-tabs\" aria-label=\"Quick navigation\"> block (further template diff lines truncated).",
+              "web-client/src/app/app.css replaces .rail-divider and .rail-section-label with .rail-footer (flex layout with muted text) and .rail-meta-link (truncated after transition declaration).",
+              "Feature CSS updates: .post-card:hover border-color (--border-strong) with border-color/box-shadow transition in feed.component.ts; .notification-card:hover border-color (--border-strong) with border-color transition in notifications.component.ts; .timeline-post:hover border-color (--border-strong) with transition in profile.component.ts; .search-form:focus-within border-color (--accent) with transition in search.component.ts; .user-row rule updated in friends.component.ts (exact replacement truncated)."
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/styles.css",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/styles.css"
+              },
+              {
+                "label": "web-client/src/app/app.html",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.html"
+              },
+              {
+                "label": "web-client/src/app/app.css",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.css"
+              },
+              {
+                "label": "web-client/src/app/features/feed/feed.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/features/feed/feed.component.ts"
+              }
+            ]
           }
         ],
         "data": [
@@ -8036,6 +8077,23 @@
               {
                 "label": "web-client/src/app/features/notifications/notifications.component.spec.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/notifications/notifications.component.spec.ts"
+              }
+            ]
+          },
+          {
+            "id": "ui-acceptance-gate-and-spec-updates",
+            "title": "Shell Spec Selector Updates & Approved UI Acceptance Criteria",
+            "summary": "Updates app.spec.ts queries to reflect the simplified left-rail structure and documents the approved acceptance criteria for the 54-case real-app UI verification gate.",
+            "items": [
+              "web-client/src/app/app.spec.ts updates primaryNav query from aside.left-rail nav.rail-nav:not(.secondary) to aside.left-rail nav.rail-nav, and opsNav query from aside.left-rail nav[aria-label=\"Operational navigation\"] to aside.left-rail footer[aria-label=\"Operational navigation\"].",
+              "Per approved acceptance criteria: 5 core routes verified across 30 viewport/theme cases against the original target.",
+              "Per approved acceptance criteria: 24 additional states (12 states at desktop light and mobile dark) captured from the real application with deterministic seed and reviewed with no unresolved issues.",
+              "Per approved acceptance criteria: independent trusted QA evidence verifier required to PASS the 54-case matrix bound to approved payload hash, target hash, and exact head/base, alongside passing production build, full unit suite, and browser interaction tests."
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/app/app.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.spec.ts"
               }
             ]
           }
@@ -8642,6 +8700,41 @@
               "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f553284af4a22cd8bcdf9b3623cb2a38e5400dc5/web-client/src/app/features/notifications/notifications.component.spec.ts"
             }
           ]
+        },
+        {
+          "id": "web-client-ui-shell",
+          "name": "Web Client Shell & Visual Theme",
+          "description": "Angular web client global CSS theme tokens (light and dark), application shell navigation and rail footer layout, shell unit tests, and card/form interaction styling across the five core feature views (feed, friends, notifications, profile, search).",
+          "evidence": "Merged PR #14 (5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1)",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "web-client/src/styles.css",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/styles.css"
+            },
+            {
+              "path": "web-client/src/app/app.html",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.html"
+            },
+            {
+              "path": "web-client/src/app/app.css",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.css"
+            },
+            {
+              "path": "web-client/src/app/app.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/app.spec.ts"
+            },
+            {
+              "path": "web-client/src/app/features/feed/feed.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/features/feed/feed.component.ts"
+            },
+            {
+              "path": "web-client/src/app/features/friends/friends.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1/web-client/src/app/features/friends/friends.component.ts"
+            }
+          ]
         }
       ],
       "featureRecords": [
@@ -8761,14 +8854,15 @@
         {
           "id": "ui-ux-design-system",
           "name": "UI/UX Redesign & Design System",
-          "description": "Extends the Angular web client design system and shell (merged PR #13, SOCIALMEAI-12 / TASK-001) to apply a cohesive Facebook-inspired visual language across the shell and primary social screens while retaining the application's own identity (brand mark 'S' and appTitle). Expands global CSS custom properties in web-client/src/styles.css (--bg-input, --bg-hover-soft, --border-subtle, --ok-border, --warn-border) and refines existing surface, text, and border tokens (--bg-subtle, --bg-hover, --text-primary, --text-muted, --border-color, --border-strong). Adds a header quick-search form (role='search', aria-label='Quick search', submitting via submitQuickSearch()) grouped with the brand link in app.html, refactors shell styles in app.css, updates AvatarComponent (adds xl 92px profile hero size, subtle border, adjusts md to 40px), EmptyStateComponent (adds decorative SVG badge and card shadow), and SkeletonComponent (adds card shadow), and adopts shared .social-* layout/control classes and shared components across FeedComponent, FriendsComponent, NotificationsComponent, ProfileComponent, and SearchComponent. (Portions of app.css, app.html, styles.css, and feature component bodies/templates were truncated in the merged diff; dark-theme tokens and full layout rules were not completely visible.)",
+          "description": "Follow-up correction to merged PR #13 (SOCIALMEAI-12) in PR #14 (SOCIALMEAI-13 / TASK-001) to align the Angular web client with the approved original teal/neutral design target. Updates global light and dark brand/accent tokens and light-theme --cover-gradient in web-client/src/styles.css from blue to teal, removes the <nav class=\"top-tabs\" aria-label=\"Quick navigation\"> block from web-client/src/app/app.html, replaces .rail-divider and .rail-section-label with .rail-footer and .rail-meta-link in web-client/src/app/app.css, and updates web-client/src/app/app.spec.ts selectors to target aside.left-rail nav.rail-nav and aside.left-rail footer[aria-label=\"Operational navigation\"]. Adds border-color transitions and hover/focus-within border highlights to .post-card (feed), .notification-card (notifications), .timeline-post (profile), and .search-form (search), and adjusts .user-row styling (friends). Per the approved acceptance criteria, the 5 core routes retain all existing auth, feed, privacy, profile, search, friends, notifications, and guest/empty/error/loading flows while matching the original teal/neutral palette, card radius, typography, gaps, and hierarchy without duplicated prominent navigation or clipped content. (Exact remaining hunks in app.css, app.html, app.spec.ts, friends.component.ts, and styles.css were truncated in the merged diff.)",
           "status": "source-documented",
           "moduleIds": [
             "frontend-ui",
             "automated-tests",
             "web-client-shell",
             "web-client-shared-ui",
-            "web-client-social-features"
+            "web-client-social-features",
+            "web-client-ui-shell"
           ],
           "rules": [
             "Selected light or dark theme is stored in localStorage under 'social_media_theme' and reflected via the 'data-theme' attribute on document.documentElement.",
@@ -8776,9 +8870,12 @@
             "Per PR description, operational screens are moved out of primary navigation.",
             "Retain the application's own identity (brand mark 'S' and appTitle) with no Facebook trademarks, logos, or proprietary assets.",
             "Preserve existing navigation, post, comment, like, profile, friendship, notification, and search interactions across refreshed screens.",
-            "Responsive layouts must have no horizontal overflow at 375px, 768px, and 1280px while preserving usable navigation in both light and dark themes."
+            "Responsive layouts must have no horizontal overflow at 375px, 768px, and 1280px while preserving usable navigation in both light and dark themes.",
+            "Core routes must match the original teal/neutral palette, card radius, typography, gaps, and hierarchy without admin-shell appearance, duplicated prominent navigation, clipped content, or fallback dashboard styling.",
+            "All existing user flows (auth, feed pagination/create/edit/delete/like/comment, privacy, profile update, search users/posts and pagination, friends requests/accept/reject/cancel/remove, notifications read actions) and guest/empty/error/loading states remain usable.",
+            "Missing or invalid QA evidence for the 54-case matrix blocks acceptance (NEED_FIX/BLOCKED) and must not auto-merge or deploy."
           ],
-          "verification": "Approved acceptance criteria require passing Angular production build, passing affected frontend tests, and screenshot review of representative light/dark responsive states; PR #13 adds and expands Vitest unit test specs across App, FeedComponent, FriendsComponent, NotificationsComponent, ProfileComponent, SearchComponent, and AvatarComponent."
+          "verification": "Grounded in merged PR #14 (5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1) and updated app.spec.ts selectors. Approved acceptance criteria specify production build, full unit suite, browser interaction tests, and an independent QA evidence verifier PASS across the 54-case matrix (30 viewport/theme cases across 5 core routes plus 24 additional states)."
         },
         {
           "id": "user-and-post-search",
@@ -8852,11 +8949,11 @@
       "contextPath": "knowledge/projects/social-media/INDEX.json",
       "upcomingFeatures": [],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-19T10:04:41Z",
-        "ticket": "SOCIALMEAI-12",
-        "pullRequestNumber": 13,
-        "sourceCommit": "f553284af4a22cd8bcdf9b3623cb2a38e5400dc5",
-        "revision": 102
+        "syncedAt": "2026-12-19T11:02:35Z",
+        "ticket": "SOCIALMEAI-13",
+        "pullRequestNumber": 14,
+        "sourceCommit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
+        "revision": 105
       },
       "production": {
         "updatedAt": "2026-12-19T10:06:33Z",
@@ -8868,7 +8965,7 @@
           "deployedAt": "2026-12-19T10:05:15.0560000+00:00",
           "applicationUrl": "http://127.0.0.1:49674/",
           "sourceCommitMatchesDeployed": true,
-          "includesLatestMergedSource": true,
+          "includesLatestMergedSource": false,
           "architecture": "Docker Compose application with an isolated project network",
           "infrastructure": "Local Docker host and project-managed storage"
         },
@@ -8936,7 +9033,8 @@
             "SOCIALMEAI-6",
             "SOCIALMEAI-7",
             "SOCIALMEAI-8",
-            "SOCIALMEAI-9"
+            "SOCIALMEAI-9",
+            "SOCIALMEAI-13"
           ],
           "deployedTickets": [
             "SOCIALMEAI-1",
@@ -8952,7 +9050,9 @@
             "SOCIALMEAI-8",
             "SOCIALMEAI-9"
           ],
-          "implementedPendingDeployTickets": []
+          "implementedPendingDeployTickets": [
+            "SOCIALMEAI-13"
+          ]
         },
         "environments": {
           "production": {
@@ -10549,6 +10649,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 105,
+      "title": "PR #14: Align UI with teal design target and simplify shell navigation",
+      "description": "Updated light/dark global accent tokens from blue to teal, removed the top-tabs quick navigation bar, converted operational rail styling to a footer layout, updated app.spec.ts selectors, and added hover/focus-within border transitions across the five core Angular feature components (SOCIALMEAI-13 / TASK-001).",
+      "source": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1"
+    },
     {
       "revision": 104,
       "title": "social-media: Production docker-compose Running (f553284a)",
