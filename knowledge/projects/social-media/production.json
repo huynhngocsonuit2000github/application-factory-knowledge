@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 75,
+  "revision": 76,
   "visibility": "public",
   "sourceCommit": "447b470b8f72a601d369a38dd507e278a68b8a04",
-  "updatedAt": "2026-12-19T04:11:13Z",
+  "updatedAt": "2026-12-19T04:16:58Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/social-media-ai",
     "branch": "main",
@@ -15,9 +15,9 @@
   "deployedVersion": {
     "mode": "docker-compose",
     "environment": "production",
-    "version": "0d6c613c39ee4ec3891bcf27a7fd3583",
-    "deployedCommitSha": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
-    "deployedAt": "2026-12-19T04:10:29.7660000+00:00",
+    "version": "88016c1c6b27439c921b6244f0518932",
+    "deployedCommitSha": "2f2a9a0d0b7950e52600f97b9c83e086eb028d8f",
+    "deployedAt": "2026-12-19T04:16:25.2990000+00:00",
     "applicationUrl": "http://127.0.0.1:49674/",
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": true,
@@ -30,20 +30,20 @@
     "status": "Running",
     "mode": "docker-compose",
     "environment": "production",
-    "version": "0d6c613c39ee4ec3891bcf27a7fd3583",
-    "deployedCommitSha": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
-    "timestamp": "2026-12-19T04:10:29.7660000+00:00",
+    "version": "88016c1c6b27439c921b6244f0518932",
+    "deployedCommitSha": "2f2a9a0d0b7950e52600f97b9c83e086eb028d8f",
+    "timestamp": "2026-12-19T04:16:25.2990000+00:00",
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage",
     "applicationUrl": "http://127.0.0.1:49674/",
-    "recordPath": "docs/deployments/social-media/docker-compose/1797653387262-0d6c613c39ee4ec3891bcf27a7fd3583.json",
-    "pullRequestNumber": 176
+    "recordPath": "docs/deployments/social-media/docker-compose/1797653730949-88016c1c6b27439c921b6244f0518932.json",
+    "pullRequestNumber": 180
   },
   "observedRuntimeHealth": {
     "status": "Healthy",
-    "lastObservedAt": "2026-12-19T04:10:29.7660000+00:00",
+    "lastObservedAt": "2026-12-19T04:16:25.2990000+00:00",
     "isLiveCheck": false,
-    "summary": "Historical verification observed at 2026-12-19T04:10:29.7660000+00:00 during docker-compose deployment (Healthy). Static public knowledge does not continuously poll live runtime health.",
+    "summary": "Historical verification observed at 2026-12-19T04:16:25.2990000+00:00 during docker-compose deployment (Healthy). Static public knowledge does not continuously poll live runtime health.",
     "services": [
       {
         "name": "api-gateway",
@@ -95,18 +95,28 @@
       "environment": "production",
       "mode": "docker-compose",
       "outcomeStatus": "Running",
-      "version": "0d6c613c39ee4ec3891bcf27a7fd3583",
-      "deployedCommitSha": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
-      "deployedAt": "2026-12-19T04:10:29.7660000+00:00",
+      "version": "88016c1c6b27439c921b6244f0518932",
+      "deployedCommitSha": "2f2a9a0d0b7950e52600f97b9c83e086eb028d8f",
+      "deployedAt": "2026-12-19T04:16:25.2990000+00:00",
       "runtimeHealthStatus": "Healthy",
-      "lastObservedAt": "2026-12-19T04:10:29.7660000+00:00",
+      "lastObservedAt": "2026-12-19T04:16:25.2990000+00:00",
       "isLiveCheck": false,
       "applicationUrl": "http://127.0.0.1:49674/",
       "snapshotPath": "docs/deployments/social-media/environments/production.json",
-      "recordPath": "docs/deployments/social-media/docker-compose/1797653387262-0d6c613c39ee4ec3891bcf27a7fd3583.json"
+      "recordPath": "docs/deployments/social-media/docker-compose/1797653730949-88016c1c6b27439c921b6244f0518932.json"
     }
   },
   "recentRecords": [
+    {
+      "mode": "docker-compose",
+      "environment": "production",
+      "status": "Running",
+      "version": "88016c1c6b27439c921b6244f0518932",
+      "deployedCommitSha": "2f2a9a0d0b7950e52600f97b9c83e086eb028d8f",
+      "timestamp": "2026-12-19T04:16:25.2990000+00:00",
+      "runtimeHealthStatus": "Healthy",
+      "recordPath": "docs/deployments/social-media/docker-compose/1797653730949-88016c1c6b27439c921b6244f0518932.json"
+    },
     {
       "mode": "docker-compose",
       "environment": "production",
