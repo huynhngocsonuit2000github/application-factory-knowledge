@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 79,
+  "revision": 80,
   "visibility": "public",
-  "sourceCommit": "99b9ae4f3526ec30b36da0a597baf13a92723f7d",
+  "sourceCommit": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3",
   "features": [
     {
       "id": "task-001",
@@ -43,6 +43,25 @@
         "Users cannot edit another user's profile."
       ],
       "verification": "Merged PR #2 (merge commit 99b9ae4f3526ec30b36da0a597baf13a92723f7d); acceptance criteria approved under SOCIALMEAI-2 / TASK-002; integration and Angular unit tests added."
+    },
+    {
+      "id": "post-and-news-feed",
+      "name": "Post & News Feed",
+      "description": "Adds PostgreSQL-backed posts and a latest-first news feed across SocialService and the Angular web client, including shared post DTO contracts, authenticated user identity lookup on /api/social/me, paginated feed retrieval via GET /api/posts, and a standalone /feed view.",
+      "status": "source-documented",
+      "moduleIds": [
+        "shared-contracts",
+        "persistence-and-data-model",
+        "social-posts-feed",
+        "frontend-ui",
+        "automated-tests"
+      ],
+      "rules": [
+        "Newest posts appear first.",
+        "Only owners can edit or delete posts.",
+        "Data survives restart; API errors never display fake data."
+      ],
+      "verification": "Verified via merged PR #3 (commit 2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3), tests/Foundation.Tests/PostAndFeedTests.cs, and web-client/src/app/core/services/post.service.spec.ts."
     }
   ],
   "journeys": [
@@ -111,6 +130,31 @@
         {
           "label": "web-client/src/app/app.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.ts"
+        }
+      ]
+    },
+    {
+      "id": "news-feed-journey",
+      "title": "News Feed Navigation & View",
+      "summary": "User-facing route and standalone component for viewing and refreshing the news feed.",
+      "items": [
+        "App shell navigation adds a News Feed link targeting /feed with active route styling.",
+        "App routing maps /feed to standalone FeedComponent with title 'News Feed | Social Media'.",
+        "FeedComponent injects AuthService and PostService, tracks loading state with an Angular signal, and provides a Refresh button invoking loadFeed().",
+        "Per approved acceptance criteria, newest posts appear first, only owners can edit or delete posts, and API errors never display fake data."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/app.html"
+        },
+        {
+          "label": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/app.routes.ts"
+        },
+        {
+          "label": "web-client/src/app/features/feed/feed.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/features/feed/feed.component.ts"
         }
       ]
     }

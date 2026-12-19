@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 79,
+  "revision": 80,
   "projects": [
     {
       "id": "factory",
@@ -6404,6 +6404,10 @@
         [
           "Account & Profile",
           "Adds persistent user accounts backed by IdentityDbContext (identity.users), PBKDF2-HMAC-SHA256 password hashing, signed expiring JWT authentication across IdentityService and SocialService, and standalone Angular screens for registration, sign-in, and profile management with client-side session logout."
+        ],
+        [
+          "Post & News Feed",
+          "Adds PostgreSQL-backed posts and a latest-first news feed across SocialService and the Angular web client, including shared post DTO contracts, authenticated user identity lookup on /api/social/me, paginated feed retrieval via GET /api/posts, and a standalone /feed view."
         ]
       ],
       "modules": [
@@ -6414,22 +6418,22 @@
         ],
         [
           "Automated Tests",
-          "Adds backend AccountAndProfileTests using WebApplicationFactory for IdentityService, Angular AuthService unit tests verifying login persistence and logout clearing via HttpTestingController, and resets TestBed between App component tests.",
+          "Adds backend PostAndFeedTests using WebApplicationFactory<IdentityServiceEntryPoint> (Development environment) and Angular PostService unit tests using HttpTestingController verifying latest-first feed requests with pagination parameters.",
           "source-documented"
         ],
         [
           "Persistence & Data Model",
-          "Extends IdentityDbContext with a Users DbSet for UserAccount mapped to the identity.users table, including required Username (max length 64) and primary key Id.",
+          "Extends SocialDbContext with a Posts DbSet for PostEntity mapped to the social.posts table with primary key Id, required AuthorId, and required AuthorUsername (max length 64).",
           "source-documented"
         ],
         [
           "Frontend UI",
-          "Adds AuthService (signal-based session state backed by localStorage), authInterceptor (attaches Bearer tokens to /api/ requests), authGuard (redirects unauthenticated navigation to /login), auth TypeScript models, conditional navigation links with logout, /login and /register routes, and standalone LoginComponent, RegisterComponent, and ProfileComponent.",
+          "Adds TypeScript post/feed models, root-provided PostService (getFeed with limit/offset query params and createPost), standalone FeedComponent (/feed) using AuthService, PostService, and signal-based loading state with a refresh action, /feed route registration, and a News Feed navigation link.",
           "source-documented"
         ],
         [
           "Shared Contracts",
-          "Defines shared account and profile DTO records in BuildingBlocks: RegisterRequest, LoginRequest (username or email identifier), and UserProfileResponse.",
+          "Extends ServiceFoundationContracts with post and feed DTO records: CreatePostRequest, UpdatePostRequest, PostResponse (id, author identity fields, content, timestamps, isEdited), and FeedResponse.",
           "source-documented"
         ],
         [
@@ -6440,6 +6444,11 @@
         [
           "Social Service Authentication",
           "Adds Microsoft.AspNetCore.Authentication.JwtBearer (10.0.0) and configures JWT Bearer authentication reading issuer, audience, and signing key from the Jwt configuration section with MapInboundClaims set to false.",
+          "source-documented"
+        ],
+        [
+          "Social Service Posts & Feed",
+          "Updates GET /api/social/me to require authorization and extract user identity from claims (returning 401 when missing), and adds GET /api/posts returning totalCount and latest-first paginated posts (limit clamped 1–100 defaulting to 50, offset >= 0 defaulting to 0) ordered by CreatedAtUtc descending then Id descending.",
           "source-documented"
         ]
       ],
@@ -6468,15 +6477,21 @@
           "Symmetric JWT Bearer authentication across services",
           "Issue signed expiring JWT access tokens (2-hour lifetime) from IdentityService via JwtTokenService and configure Microsoft.AspNetCore.Authentication.JwtBearer in both IdentityService and SocialService using Jwt configuration settings (with MapInboundClaims set to false in SocialService).",
           "Documented"
+        ],
+        [
+          "D-04",
+          "Bounded pagination and deterministic latest-first feed ordering",
+          "GET /api/posts queries with AsNoTracking(), clamps limit to 1–100 (default 50) and offset to >= 0 (default 0), returns totalCount, and orders posts by CreatedAtUtc descending with Id descending as a deterministic tie-breaker.",
+          "Documented"
         ]
       ],
       "projectId": "social-media",
       "source": {
         "repository": "huynhngocsonuit2000github/social-media-ai",
         "branch": "main",
-        "commit": "99b9ae4f3526ec30b36da0a597baf13a92723f7d",
-        "version": "sync-20261219-r79",
-        "status": "Merged implementation verified via PR #2; knowledge synchronized."
+        "commit": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3",
+        "version": "sync-20261219-r80",
+        "status": "Merged implementation verified via PR #3; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -6547,6 +6562,31 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.ts"
               }
             ]
+          },
+          {
+            "id": "news-feed-journey",
+            "title": "News Feed Navigation & View",
+            "summary": "User-facing route and standalone component for viewing and refreshing the news feed.",
+            "items": [
+              "App shell navigation adds a News Feed link targeting /feed with active route styling.",
+              "App routing maps /feed to standalone FeedComponent with title 'News Feed | Social Media'.",
+              "FeedComponent injects AuthService and PostService, tracks loading state with an Angular signal, and provides a Refresh button invoking loadFeed().",
+              "Per approved acceptance criteria, newest posts appear first, only owners can edit or delete posts, and API errors never display fake data."
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/app/app.html",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/app.html"
+              },
+              {
+                "label": "web-client/src/app/app.routes.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/app.routes.ts"
+              },
+              {
+                "label": "web-client/src/app/features/feed/feed.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/features/feed/feed.component.ts"
+              }
+            ]
           }
         ],
         "interfaces": [
@@ -6613,6 +6653,36 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/core/interceptors/auth.interceptor.ts"
               }
             ]
+          },
+          {
+            "id": "post-and-feed-api",
+            "title": "Post & News Feed API and Client Contracts",
+            "summary": "API endpoints and shared TypeScript/C# contracts introduced for posts and the news feed.",
+            "items": [
+              "GET /api/social/me requires authorization, resolves identity via ExtractUserIdentity(principal), and returns 401 Unauthorized when absent or 200 OK with the identity.",
+              "GET /api/posts accepts optional limit (default 50, clamped 1–100) and offset (default 0, clamped >= 0), counts total posts, and queries with AsNoTracking() ordered by CreatedAtUtc descending then Id descending.",
+              "C# contracts add CreatePostRequest(Content), UpdatePostRequest(Content), PostResponse(Id, AuthorId, AuthorUsername, AuthorDisplayName, Content, CreatedAtUtc, UpdatedAtUtc, IsEdited), and FeedResponse.",
+              "Angular post.models.ts defines PostResponse, FeedResponse (posts: PostResponse[], totalCount: number), CreatePostRequest, and UpdatePostRequest.",
+              "Angular PostService uses HttpClient with environment.apiBaseUrl and exposes getFeed(limit = 50, offset = 0) targeting GET {apiBaseUrl}/posts with limit and offset HttpParams, plus createPost(request)."
+            ],
+            "refs": [
+              {
+                "label": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+              },
+              {
+                "label": "src/SocialService/Program.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/src/SocialService/Program.cs"
+              },
+              {
+                "label": "web-client/src/app/core/models/post.models.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/core/models/post.models.ts"
+              },
+              {
+                "label": "web-client/src/app/core/services/post.service.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/core/services/post.service.ts"
+              }
+            ]
           }
         ],
         "data": [
@@ -6673,6 +6743,23 @@
               {
                 "label": "src/IdentityService/Services/PasswordHashingService.cs",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/IdentityService/Services/PasswordHashingService.cs"
+              }
+            ]
+          },
+          {
+            "id": "social-posts-schema",
+            "title": "Social Service Posts Table Mapping",
+            "summary": "EF Core persistence mapping for posts in SocialDbContext.",
+            "items": [
+              "SocialDbContext exposes DbSet<PostEntity> Posts.",
+              "PostEntity maps to table social.posts with primary key Id.",
+              "AuthorId is required and AuthorUsername is required with max length 64.",
+              "Posts are persisted in PostgreSQL so data survives service restarts."
+            ],
+            "refs": [
+              {
+                "label": "src/SocialService/Data/SocialDbContext.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/src/SocialService/Data/SocialDbContext.cs"
               }
             ]
           }
@@ -6741,6 +6828,25 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.spec.ts"
               }
             ]
+          },
+          {
+            "id": "post-and-feed-tests",
+            "title": "Post & News Feed Test Coverage",
+            "summary": "Automated backend and frontend tests added with PR #3.",
+            "items": [
+              "tests/Foundation.Tests/PostAndFeedTests.cs adds WebApplicationFactory-based test infrastructure referencing IdentityServiceEntryPoint, SocialService, and SocialMedia.Contracts.",
+              "web-client/src/app/core/services/post.service.spec.ts tests PostService via HttpTestingController, asserting latest-first feed requests with pagination parameters (limit 25, offset 0) and verifying no unexpected HTTP calls remain."
+            ],
+            "refs": [
+              {
+                "label": "tests/Foundation.Tests/PostAndFeedTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/tests/Foundation.Tests/PostAndFeedTests.cs"
+              },
+              {
+                "label": "web-client/src/app/core/services/post.service.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/core/services/post.service.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -6779,27 +6885,24 @@
         {
           "id": "automated-tests",
           "name": "Automated Tests",
-          "description": "Adds backend AccountAndProfileTests using WebApplicationFactory for IdentityService, Angular AuthService unit tests verifying login persistence and logout clearing via HttpTestingController, and resets TestBed between App component tests.",
-          "evidence": "Merged PR #2 (TASK-002)",
+          "description": "Adds backend PostAndFeedTests using WebApplicationFactory<IdentityServiceEntryPoint> (Development environment) and Angular PostService unit tests using HttpTestingController verifying latest-first feed requests with pagination parameters.",
+          "evidence": "Merged PR #3",
           "status": "source-documented",
           "dependsOn": [
             "identity-authentication",
             "social-service-auth",
-            "frontend-ui"
+            "frontend-ui",
+            "social-posts-feed"
           ],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "tests/Foundation.Tests/AccountAndProfileTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/tests/Foundation.Tests/AccountAndProfileTests.cs"
+              "path": "tests/Foundation.Tests/PostAndFeedTests.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/tests/Foundation.Tests/PostAndFeedTests.cs"
             },
             {
-              "path": "web-client/src/app/core/services/auth.service.spec.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/core/services/auth.service.spec.ts"
-            },
-            {
-              "path": "web-client/src/app/app.spec.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.spec.ts"
+              "path": "web-client/src/app/core/services/post.service.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/core/services/post.service.spec.ts"
             }
           ]
         },
@@ -6837,50 +6940,46 @@
         {
           "id": "frontend-ui",
           "name": "Frontend UI",
-          "description": "Adds AuthService (signal-based session state backed by localStorage), authInterceptor (attaches Bearer tokens to /api/ requests), authGuard (redirects unauthenticated navigation to /login), auth TypeScript models, conditional navigation links with logout, /login and /register routes, and standalone LoginComponent, RegisterComponent, and ProfileComponent.",
-          "evidence": "Merged PR #2 (TASK-002)",
+          "description": "Adds TypeScript post/feed models, root-provided PostService (getFeed with limit/offset query params and createPost), standalone FeedComponent (/feed) using AuthService, PostService, and signal-based loading state with a refresh action, /feed route registration, and a News Feed navigation link.",
+          "evidence": "Merged PR #3",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "web-client/src/app/app.config.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.config.ts"
-            },
-            {
               "path": "web-client/src/app/app.html",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.html"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/app.html"
             },
             {
               "path": "web-client/src/app/app.routes.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.routes.ts"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/app.routes.ts"
             },
             {
-              "path": "web-client/src/app/app.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/app.ts"
+              "path": "web-client/src/app/core/models/post.models.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/core/models/post.models.ts"
             },
             {
-              "path": "web-client/src/app/core/guards/auth.guard.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/core/guards/auth.guard.ts"
+              "path": "web-client/src/app/core/services/post.service.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/core/services/post.service.ts"
             },
             {
-              "path": "web-client/src/app/core/interceptors/auth.interceptor.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/web-client/src/app/core/interceptors/auth.interceptor.ts"
+              "path": "web-client/src/app/features/feed/feed.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/web-client/src/app/features/feed/feed.component.ts"
             }
           ]
         },
         {
           "id": "shared-contracts",
           "name": "Shared Contracts",
-          "description": "Defines shared account and profile DTO records in BuildingBlocks: RegisterRequest, LoginRequest (username or email identifier), and UserProfileResponse.",
-          "evidence": "Merged PR #2 (TASK-002)",
+          "description": "Extends ServiceFoundationContracts with post and feed DTO records: CreatePostRequest, UpdatePostRequest, PostResponse (id, author identity fields, content, timestamps, isEdited), and FeedResponse.",
+          "evidence": "Merged PR #3",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
               "path": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
             }
           ]
         },
@@ -6949,6 +7048,39 @@
               "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/99b9ae4f3526ec30b36da0a597baf13a92723f7d/src/SocialService/Program.cs"
             }
           ]
+        },
+        {
+          "id": "persistence-and-data-model",
+          "name": "Persistence & Data Model",
+          "description": "Extends SocialDbContext with a Posts DbSet for PostEntity mapped to the social.posts table with primary key Id, required AuthorId, and required AuthorUsername (max length 64).",
+          "evidence": "Merged PR #3",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "src/SocialService/Data/SocialDbContext.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/src/SocialService/Data/SocialDbContext.cs"
+            }
+          ]
+        },
+        {
+          "id": "social-posts-feed",
+          "name": "Social Service Posts & Feed",
+          "description": "Updates GET /api/social/me to require authorization and extract user identity from claims (returning 401 when missing), and adds GET /api/posts returning totalCount and latest-first paginated posts (limit clamped 1–100 defaulting to 50, offset >= 0 defaulting to 0) ordered by CreatedAtUtc descending then Id descending.",
+          "evidence": "Merged PR #3",
+          "status": "source-documented",
+          "dependsOn": [
+            "shared-contracts",
+            "persistence-and-data-model"
+          ],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "src/SocialService/Program.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3/src/SocialService/Program.cs"
+            }
+          ]
         }
       ],
       "featureRecords": [
@@ -6990,6 +7122,25 @@
             "Users cannot edit another user's profile."
           ],
           "verification": "Merged PR #2 (merge commit 99b9ae4f3526ec30b36da0a597baf13a92723f7d); acceptance criteria approved under SOCIALMEAI-2 / TASK-002; integration and Angular unit tests added."
+        },
+        {
+          "id": "post-and-news-feed",
+          "name": "Post & News Feed",
+          "description": "Adds PostgreSQL-backed posts and a latest-first news feed across SocialService and the Angular web client, including shared post DTO contracts, authenticated user identity lookup on /api/social/me, paginated feed retrieval via GET /api/posts, and a standalone /feed view.",
+          "status": "source-documented",
+          "moduleIds": [
+            "shared-contracts",
+            "persistence-and-data-model",
+            "social-posts-feed",
+            "frontend-ui",
+            "automated-tests"
+          ],
+          "rules": [
+            "Newest posts appear first.",
+            "Only owners can edit or delete posts.",
+            "Data survives restart; API errors never display fake data."
+          ],
+          "verification": "Verified via merged PR #3 (commit 2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3), tests/Foundation.Tests/PostAndFeedTests.cs, and web-client/src/app/core/services/post.service.spec.ts."
         }
       ],
       "questions": [
@@ -7005,11 +7156,11 @@
         "UI/UX Redesign & Social Network"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-19T04:55:23Z",
-        "ticket": "SOCIALMEAI-2",
-        "pullRequestNumber": 2,
-        "sourceCommit": "99b9ae4f3526ec30b36da0a597baf13a92723f7d",
-        "revision": 79
+        "syncedAt": "2026-12-19T04:56:21Z",
+        "ticket": "SOCIALMEAI-3",
+        "pullRequestNumber": 3,
+        "sourceCommit": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3",
+        "revision": 80
       },
       "production": {
         "updatedAt": "2026-12-19T04:47:02Z",
@@ -7079,13 +7230,15 @@
         "features": {
           "implementedTickets": [
             "SOCIALMEAI-1",
-            "SOCIALMEAI-2"
+            "SOCIALMEAI-2",
+            "SOCIALMEAI-3"
           ],
           "deployedTickets": [
             "SOCIALMEAI-1"
           ],
           "implementedPendingDeployTickets": [
-            "SOCIALMEAI-2"
+            "SOCIALMEAI-2",
+            "SOCIALMEAI-3"
           ]
         },
         "environments": {
@@ -8663,6 +8816,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 80,
+      "title": "Post & News Feed (SOCIALMEAI-3)",
+      "description": "Merged PR #3 adds shared post/feed contracts, the social.posts EF Core mapping in SocialDbContext, authorized /api/social/me identity lookup and paginated latest-first GET /api/posts in SocialService, the Angular /feed route, FeedComponent, PostService, and corresponding backend/frontend tests.",
+      "source": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3"
+    },
     {
       "revision": 79,
       "title": "PR #2: Account & Profile",
