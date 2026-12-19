@@ -25,6 +25,16 @@ jobs:
       - run: node tests/approved-inbox.cjs
       - run: node tests/greenfield.cjs
       - run: node tests/requirement-v3.cjs
+      - run: node tests/prepare-requirement.cjs
+      - name: Prepare public-safe draft / prohibit draft publication
+        run: node scripts/prepare-requirement.cjs "$RUNNER_TEMP/requirement-preparation"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && startsWith(github.ref_name, 'feature/requirement-intake/')
+        with:
+          name: requirement-preparation
+          path: ${{ runner.temp }}/requirement-preparation/
+          if-no-files-found: error
+          retention-days: 30
       - run: node --check docs/app.js
       - run: node docs/requirements.test.cjs
       - run: node docs/greenfield.test.cjs
