@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "social-media",
   "routeId": "social-media",
-  "revision": 110,
+  "revision": 111,
   "visibility": "public",
   "executionEnabled": false,
   "source": {
@@ -13,7 +13,7 @@
     "status": "Merged implementation verified via PR #15; knowledge synchronized."
   },
   "productionSummary": {
-    "status": "Deploying",
+    "status": "Running",
     "environment": "production",
     "mode": "docker-compose",
     "version": "1ef4517c6a4743fea73942164fefbe27",
@@ -22,12 +22,12 @@
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T13:12:51.5620000+00:00",
-    "lastObservedRuntimeHealth": "Incomplete",
-    "lastObservedAt": "2026-12-19T13:12:51.5620000+00:00",
+    "lastObservedRuntimeHealth": "Healthy",
+    "lastObservedAt": "2026-12-19T13:14:01.0790000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 0,
     "implementedPendingDeployCount": 13,
-    "applicationUrl": null,
+    "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"
   },

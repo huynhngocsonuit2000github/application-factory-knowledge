@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "projectId": "social-media",
-  "updatedAt": "2026-12-19T13:13:47Z",
+  "updatedAt": "2026-12-19T13:15:05Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/social-media-ai",
     "branch": "main",
@@ -15,7 +15,7 @@
     "version": "1ef4517c6a4743fea73942164fefbe27",
     "deployedCommitSha": null,
     "deployedAt": "2026-12-19T13:12:51.5620000+00:00",
-    "applicationUrl": null,
+    "applicationUrl": "http://127.0.0.1:49674/",
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
     "architecture": "Docker Compose application with an isolated project network",
@@ -24,7 +24,7 @@
   "sourceCommitMatchesDeployed": false,
   "includesLatestMergedSource": false,
   "lastDeploymentOutcome": {
-    "status": "Deploying",
+    "status": "Running",
     "mode": "docker-compose",
     "environment": "production",
     "version": "1ef4517c6a4743fea73942164fefbe27",
@@ -32,16 +32,47 @@
     "timestamp": "2026-12-19T13:12:51.5620000+00:00",
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage",
-    "applicationUrl": null,
+    "applicationUrl": "http://127.0.0.1:49674/",
     "recordPath": "docs/deployments/social-media/docker-compose/1797685971562-1ef4517c6a4743fea73942164fefbe27.json",
     "pullRequestNumber": 254
   },
   "observedRuntimeHealth": {
-    "status": "Incomplete",
-    "lastObservedAt": "2026-12-19T13:12:51.5620000+00:00",
+    "status": "Healthy",
+    "lastObservedAt": "2026-12-19T13:14:01.0790000+00:00",
     "isLiveCheck": false,
-    "summary": "Historical verification observed at 2026-12-19T13:12:51.5620000+00:00 during docker-compose deployment (Incomplete). Static public knowledge does not continuously poll live runtime health.",
-    "services": []
+    "summary": "Historical verification observed at 2026-12-19T13:14:01.0790000+00:00 during docker-compose deployment (Healthy). Static public knowledge does not continuously poll live runtime health.",
+    "services": [
+      {
+        "name": "api-gateway",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "name": "identity-db",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "name": "identity-service",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "name": "social-db",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "name": "social-service",
+        "state": "running",
+        "health": "healthy"
+      },
+      {
+        "name": "web-client",
+        "state": "running",
+        "health": "healthy"
+      }
+    ]
   },
   "features": {
     "implementedTickets": [
@@ -80,14 +111,14 @@
     "production": {
       "environment": "production",
       "mode": "docker-compose",
-      "outcomeStatus": "Deploying",
+      "outcomeStatus": "Running",
       "version": "1ef4517c6a4743fea73942164fefbe27",
       "deployedCommitSha": null,
       "deployedAt": "2026-12-19T13:12:51.5620000+00:00",
-      "runtimeHealthStatus": "Incomplete",
-      "lastObservedAt": "2026-12-19T13:12:51.5620000+00:00",
+      "runtimeHealthStatus": "Healthy",
+      "lastObservedAt": "2026-12-19T13:14:01.0790000+00:00",
       "isLiveCheck": false,
-      "applicationUrl": null,
+      "applicationUrl": "http://127.0.0.1:49674/",
       "snapshotPath": "docs/deployments/social-media/environments/production.json",
       "recordPath": "docs/deployments/social-media/docker-compose/1797685971562-1ef4517c6a4743fea73942164fefbe27.json"
     }
@@ -96,11 +127,11 @@
     {
       "mode": "docker-compose",
       "environment": "production",
-      "status": "Deploying",
+      "status": "Running",
       "version": "1ef4517c6a4743fea73942164fefbe27",
       "deployedCommitSha": null,
       "timestamp": "2026-12-19T13:12:51.5620000+00:00",
-      "runtimeHealthStatus": "Incomplete",
+      "runtimeHealthStatus": "Healthy",
       "recordPath": "docs/deployments/social-media/docker-compose/1797685971562-1ef4517c6a4743fea73942164fefbe27.json"
     },
     {
