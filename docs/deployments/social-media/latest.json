@@ -1,78 +1,47 @@
 {
   "schemaVersion": "1.0",
   "projectId": "social-media",
-  "updatedAt": "2026-12-19T11:04:23Z",
+  "updatedAt": "2026-12-19T13:07:22Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/social-media-ai",
     "branch": "main",
-    "commit": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
-    "version": "sync-20261219-r105",
-    "status": "Merged implementation verified via PR #14; knowledge synchronized."
+    "commit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
+    "version": "sync-20261219-r108",
+    "status": "Merged implementation verified via PR #15; knowledge synchronized."
   },
   "deployedVersion": {
     "mode": "docker-compose",
     "environment": "production",
-    "version": "a673841a139a4327b9020581a824123d",
-    "deployedCommitSha": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
-    "deployedAt": "2026-12-19T11:02:37.7280000+00:00",
-    "applicationUrl": "http://127.0.0.1:49674/",
-    "sourceCommitMatchesDeployed": true,
-    "includesLatestMergedSource": true,
+    "version": "72a6245a93184a8e8b1fce724736ecb6",
+    "deployedCommitSha": null,
+    "deployedAt": "2026-12-19T13:06:15.5920000+00:00",
+    "applicationUrl": null,
+    "sourceCommitMatchesDeployed": false,
+    "includesLatestMergedSource": false,
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage"
   },
-  "sourceCommitMatchesDeployed": true,
-  "includesLatestMergedSource": true,
+  "sourceCommitMatchesDeployed": false,
+  "includesLatestMergedSource": false,
   "lastDeploymentOutcome": {
-    "status": "Running",
+    "status": "Failed",
     "mode": "docker-compose",
     "environment": "production",
-    "version": "a673841a139a4327b9020581a824123d",
-    "deployedCommitSha": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
-    "timestamp": "2026-12-19T11:02:37.7280000+00:00",
+    "version": "72a6245a93184a8e8b1fce724736ecb6",
+    "deployedCommitSha": null,
+    "timestamp": "2026-12-19T13:06:15.5920000+00:00",
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage",
-    "applicationUrl": "http://127.0.0.1:49674/",
-    "recordPath": "docs/deployments/social-media/docker-compose/1797678118061-a673841a139a4327b9020581a824123d.json",
-    "pullRequestNumber": 246
+    "applicationUrl": null,
+    "recordPath": "docs/deployments/social-media/docker-compose/1797684740798-72a6245a93184a8e8b1fce724736ecb6.json",
+    "pullRequestNumber": 251
   },
   "observedRuntimeHealth": {
-    "status": "Healthy",
-    "lastObservedAt": "2026-12-19T11:02:37.7280000+00:00",
+    "status": "Incomplete",
+    "lastObservedAt": "2026-12-19T13:06:15.5920000+00:00",
     "isLiveCheck": false,
-    "summary": "Historical verification observed at 2026-12-19T11:02:37.7280000+00:00 during docker-compose deployment (Healthy). Static public knowledge does not continuously poll live runtime health.",
-    "services": [
-      {
-        "name": "api-gateway",
-        "state": "running",
-        "health": "healthy"
-      },
-      {
-        "name": "identity-db",
-        "state": "running",
-        "health": "healthy"
-      },
-      {
-        "name": "identity-service",
-        "state": "running",
-        "health": "healthy"
-      },
-      {
-        "name": "social-db",
-        "state": "running",
-        "health": "healthy"
-      },
-      {
-        "name": "social-service",
-        "state": "running",
-        "health": "healthy"
-      },
-      {
-        "name": "web-client",
-        "state": "running",
-        "health": "healthy"
-      }
-    ]
+    "summary": "Historical verification observed at 2026-12-19T13:06:15.5920000+00:00 during docker-compose deployment (Incomplete). Static public knowledge does not continuously poll live runtime health.",
+    "services": []
   },
   "features": {
     "implementedTickets": [
@@ -90,7 +59,8 @@
       "SOCIALMEAI-8",
       "SOCIALMEAI-9"
     ],
-    "deployedTickets": [
+    "deployedTickets": [],
+    "implementedPendingDeployTickets": [
       "SOCIALMEAI-1",
       "SOCIALMEAI-10",
       "SOCIALMEAI-11",
@@ -104,26 +74,35 @@
       "SOCIALMEAI-7",
       "SOCIALMEAI-8",
       "SOCIALMEAI-9"
-    ],
-    "implementedPendingDeployTickets": []
+    ]
   },
   "environments": {
     "production": {
       "environment": "production",
       "mode": "docker-compose",
-      "outcomeStatus": "Running",
-      "version": "a673841a139a4327b9020581a824123d",
-      "deployedCommitSha": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1",
-      "deployedAt": "2026-12-19T11:02:37.7280000+00:00",
-      "runtimeHealthStatus": "Healthy",
-      "lastObservedAt": "2026-12-19T11:02:37.7280000+00:00",
+      "outcomeStatus": "Failed",
+      "version": "72a6245a93184a8e8b1fce724736ecb6",
+      "deployedCommitSha": null,
+      "deployedAt": "2026-12-19T13:06:15.5920000+00:00",
+      "runtimeHealthStatus": "Incomplete",
+      "lastObservedAt": "2026-12-19T13:06:15.5920000+00:00",
       "isLiveCheck": false,
-      "applicationUrl": "http://127.0.0.1:49674/",
+      "applicationUrl": null,
       "snapshotPath": "docs/deployments/social-media/environments/production.json",
-      "recordPath": "docs/deployments/social-media/docker-compose/1797678118061-a673841a139a4327b9020581a824123d.json"
+      "recordPath": "docs/deployments/social-media/docker-compose/1797684740798-72a6245a93184a8e8b1fce724736ecb6.json"
     }
   },
   "recentRecords": [
+    {
+      "mode": "docker-compose",
+      "environment": "production",
+      "status": "Failed",
+      "version": "72a6245a93184a8e8b1fce724736ecb6",
+      "deployedCommitSha": null,
+      "timestamp": "2026-12-19T13:06:15.5920000+00:00",
+      "runtimeHealthStatus": "Incomplete",
+      "recordPath": "docs/deployments/social-media/docker-compose/1797684740798-72a6245a93184a8e8b1fce724736ecb6.json"
+    },
     {
       "mode": "docker-compose",
       "environment": "production",
