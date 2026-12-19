@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 91,
+  "revision": 92,
   "visibility": "public",
-  "sourceCommit": "8736bee61352b5fad4fed11b162cf453390cbd24",
+  "sourceCommit": "f06920676adc29470f57af1971af6d625018b553",
   "quality": [
     {
       "id": "verification-coverage",
@@ -192,6 +192,36 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/core/services/post.service.spec.ts"
         }
       ]
+    },
+    {
+      "id": "search-tests-and-smoke-checks",
+      "title": "Search Verification & Smoke Checks",
+      "summary": "Automated backend, frontend, gateway routing, and smoke-test coverage added in PR #12.",
+      "items": [
+        "scripts/smoke-test.sh checks GET /api/users/search?q=smoke and GET /api/posts/search?q=smoke through the gateway for JSON containing totalCount.",
+        "GatewayRoutingTests adds GatewayRoutes_ForwardUserAndPostSearchRequestsToTargetServices verifying Query == 'test' and Page == 1 for both routes.",
+        "Adds tests/Foundation.Tests/SearchTests.cs (440 lines; body truncated in diff).",
+        "Adds web-client/src/app/core/services/search.service.spec.ts (97 lines) and web-client/src/app/features/search/search.component.spec.ts (183 lines) (bodies truncated in diff).",
+        "Updates web-client/src/app/app.spec.ts to assert 'Search' appears in both primaryNav and mobileNav."
+      ],
+      "refs": [
+        {
+          "label": "scripts/smoke-test.sh",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/scripts/smoke-test.sh"
+        },
+        {
+          "label": "tests/Foundation.Tests/GatewayRoutingTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/tests/Foundation.Tests/GatewayRoutingTests.cs"
+        },
+        {
+          "label": "tests/Foundation.Tests/SearchTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/tests/Foundation.Tests/SearchTests.cs"
+        },
+        {
+          "label": "web-client/src/app/core/services/search.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/core/services/search.service.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -239,15 +269,15 @@
     "mode": "docker-compose",
     "version": "53ee7486adad44efbfdba85da0889531",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "8736bee61352b5fad4fed11b162cf453390cbd24",
-    "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": false,
+    "latestMergedCommit": "f06920676adc29470f57af1971af6d625018b553",
+    "sourceCommitMatchesDeployed": true,
+    "includesLatestMergedSource": true,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 1,
-    "implementedPendingDeployCount": 7,
+    "implementedPendingDeployCount": 8,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 91,
+  "revision": 92,
   "visibility": "public",
-  "sourceCommit": "8736bee61352b5fad4fed11b162cf453390cbd24",
+  "sourceCommit": "f06920676adc29470f57af1971af6d625018b553",
   "features": [
     {
       "id": "task-001",
@@ -133,6 +133,25 @@
         "Per PR description, operational screens are moved out of primary navigation."
       ],
       "verification": "Merged in PR #7 (merge commit b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5) with added/updated unit tests in app.spec.ts, theme.service.spec.ts, avatar.component.spec.ts, and skeleton.component.spec.ts."
+    },
+    {
+      "id": "user-and-post-search",
+      "name": "User & Post Search",
+      "description": "Adds user and visible text post search with separate result tabs ('users' | 'posts') and pagination across shared contracts, backend services, gateway routes, smoke tests, and the Angular web client. Defines public UserSearchItemResponse (id, username, displayName, avatarUrl, bio, createdAtUtc) excluding private account fields such as email, UserSearchResponse, and PostSearchResponse. Adds a DisplayName index on identity.users, maps GET /api/users/search in IdentityService, routes /api/users/search and /api/posts/search through the gateway, and introduces the public /search route (SearchComponent), SearchService, desktop top-bar quick search form (maxlength 100), and Search navigation links in primary and mobile nav. Per the PR description and approved acceptance criteria, the feature provides relevant results, empty states, separate tabs, pagination, and no unauthorized posts or private account fields. (Handler bodies in IdentityService/Program.cs and SocialService/Program.cs, C# PostSearchResponse fields, submitQuickSearch(), SearchComponent template/logic, and full test assertions were truncated in the merged diff.)",
+      "status": "source-documented",
+      "moduleIds": [
+        "search-contracts",
+        "identity-user-search",
+        "social-post-search",
+        "web-client-search"
+      ],
+      "rules": [
+        "User search results use UserSearchItemResponse and exclude private account fields such as email.",
+        "Post search returns visible text posts only, without unauthorized posts.",
+        "Search results are organized into separate 'users' and 'posts' tabs with pagination and empty states.",
+        "Quick search input in the app shell is capped at 100 characters."
+      ],
+      "verification": "Verified via merged PR #12 (commit f06920676adc29470f57af1971af6d625018b553), Foundation.Tests (GatewayRoutingTests, SearchTests), Angular unit specs (app.spec.ts, search.service.spec.ts, search.component.spec.ts), and scripts/smoke-test.sh."
     }
   ],
   "journeys": [
@@ -337,6 +356,35 @@
         {
           "label": "web-client/src/app/features/feed/feed.component.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/features/feed/feed.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "search-navigation-and-ui",
+      "title": "Search Route, Quick Search & Navigation",
+      "summary": "User entry points for searching people and posts from the Angular app shell.",
+      "items": [
+        "Adds public route /search rendering standalone SearchComponent (title: 'Search | Social Media').",
+        "Adds quick search form in the top bar (role='search', aria-label='Quick search', maxlength='100', placeholder='Search people and posts...', bound to searchQuery and submitQuickSearch()), hidden below 768px and displayed at min-width: 768px.",
+        "Adds Search navigation link in the primary rail and mobile navigation (verified by app.spec.ts).",
+        "SearchComponent imports AvatarComponent, EmptyStateComponent, and SkeletonComponent to support results, empty states, and loading states (template/body truncated in diff)."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.routes.ts"
+        },
+        {
+          "label": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.html"
+        },
+        {
+          "label": "web-client/src/app/app.css",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.css"
+        },
+        {
+          "label": "web-client/src/app/app.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.ts"
         }
       ]
     }

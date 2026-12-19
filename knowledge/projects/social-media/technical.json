@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 91,
+  "revision": 92,
   "visibility": "public",
-  "sourceCommit": "8736bee61352b5fad4fed11b162cf453390cbd24",
+  "sourceCommit": "f06920676adc29470f57af1971af6d625018b553",
   "modules": [
     {
       "id": "core-application",
@@ -362,6 +362,97 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/features/feed/feed.component.ts"
         }
       ]
+    },
+    {
+      "id": "search-contracts",
+      "name": "Search DTO Contracts",
+      "description": "Shared request/response records for paginated public user search (UserSearchItemResponse, UserSearchResponse) and visible post search (PostSearchResponse; full C# member list truncated in diff).",
+      "evidence": "Merged PR #12 (src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs)",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+        }
+      ]
+    },
+    {
+      "id": "identity-user-search",
+      "name": "Identity User Search",
+      "description": "Maps GET /api/users/search to SearchUsersAsync (without RequireAuthorization on route mapping) and adds a DisplayName index on identity.users in IdentityDbContext and idempotent startup SQL DDL. SearchUsersAsync implementation was truncated in the merged diff.",
+      "evidence": "Merged PR #12 (src/IdentityService/Program.cs, src/IdentityService/Data/IdentityDbContext.cs)",
+      "status": "source-documented",
+      "dependsOn": [
+        "search-contracts"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "src/IdentityService/Program.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/IdentityService/Program.cs"
+        },
+        {
+          "path": "src/IdentityService/Data/IdentityDbContext.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/IdentityService/Data/IdentityDbContext.cs"
+        }
+      ]
+    },
+    {
+      "id": "social-post-search",
+      "name": "Social Post Search",
+      "description": "Modifies SocialService/Program.cs to support paginated visible post search via GET /api/posts/search (route forwarding verified in GatewayRoutingTests and smoke-test.sh). The merged diff hunk for SocialService/Program.cs was truncated after refactoring around feed commentCounts/likeCounts enrichment and does not show the search handler body.",
+      "evidence": "Merged PR #12 (src/SocialService/Program.cs, tests/Foundation.Tests/GatewayRoutingTests.cs, scripts/smoke-test.sh)",
+      "status": "source-documented",
+      "dependsOn": [
+        "search-contracts"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "src/SocialService/Program.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/SocialService/Program.cs"
+        }
+      ]
+    },
+    {
+      "id": "web-client-search",
+      "name": "Web Client Search Feature",
+      "description": "Standalone Angular SearchComponent at public route /search with SearchService, TypeScript search models (SearchTab, UserSearchItemResponse, UserSearchResponse, PostSearchResponse), top-bar quick search form (visible at min-width 768px), and Search links in primary and mobile navigation. Reuses AvatarComponent, EmptyStateComponent, and SkeletonComponent. SearchComponent implementation/template and submitQuickSearch() body were truncated in the merged diff.",
+      "evidence": "Merged PR #12 (web-client/src/app/features/search/search.component.ts, web-client/src/app/core/services/search.service.ts, web-client/src/app/core/models/search.models.ts, web-client/src/app/app.routes.ts, web-client/src/app/app.ts, web-client/src/app/app.html, web-client/src/app/app.css)",
+      "status": "source-documented",
+      "dependsOn": [
+        "identity-user-search",
+        "social-post-search"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "web-client/src/app/features/search/search.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/features/search/search.component.ts"
+        },
+        {
+          "path": "web-client/src/app/core/services/search.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/core/services/search.service.ts"
+        },
+        {
+          "path": "web-client/src/app/core/models/search.models.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/core/models/search.models.ts"
+        },
+        {
+          "path": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.routes.ts"
+        },
+        {
+          "path": "web-client/src/app/app.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.ts"
+        },
+        {
+          "path": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.html"
+        }
+      ]
     }
   ],
   "interfaces": [
@@ -613,6 +704,36 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/core/services/post.service.ts"
         }
       ]
+    },
+    {
+      "id": "search-api-and-contracts",
+      "title": "Search API Endpoints & DTO Contracts",
+      "summary": "Public gateway-routed endpoints and shared C#/TypeScript models for paginated user and post search.",
+      "items": [
+        "GET /api/users/search mapped to SearchUsersAsync in IdentityService (no RequireAuthorization on route mapping); queried with q, page (default 1), and pageSize (default 10) from SearchService.searchUsers.",
+        "GET /api/posts/search forwarded via gateway to Social Service (verified by GatewayRoutingTests and smoke-test.sh returning totalCount); SearchService.searchPosts signature accepts (query, page = 1, pageSize = 10).",
+        "UserSearchItemResponse includes Id, Username, DisplayName, AvatarUrl, Bio, and CreatedAtUtc, explicitly excluding private account fields such as email.",
+        "UserSearchResponse includes Query, Users, TotalCount, Page, PageSize, and HasMore.",
+        "TypeScript PostSearchResponse defines query, posts (PostResponse[]), totalCount, page, pageSize, and hasMore; SearchTab is 'users' | 'posts'. (C# PostSearchResponse body was truncated in diff.)"
+      ],
+      "refs": [
+        {
+          "label": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+        },
+        {
+          "label": "src/IdentityService/Program.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/IdentityService/Program.cs"
+        },
+        {
+          "label": "src/SocialService/Program.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/SocialService/Program.cs"
+        },
+        {
+          "label": "web-client/src/app/core/models/search.models.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/core/models/search.models.ts"
+        }
+      ]
     }
   ],
   "data": [
@@ -747,6 +868,25 @@
         {
           "label": "src/IdentityService/Program.cs",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/IdentityService/Program.cs"
+        }
+      ]
+    },
+    {
+      "id": "identity-displayname-index",
+      "title": "Identity Users DisplayName Index",
+      "summary": "Adds a non-unique database index on DisplayName in identity.users to support user search lookups.",
+      "items": [
+        "IdentityDbContext configures entity.HasIndex(x => x.DisplayName) alongside existing unique indexes on NormalizedUsername and NormalizedEmail.",
+        "IdentityService startup DDL runs CREATE INDEX IF NOT EXISTS \"IX_users_DisplayName\" ON identity.users (\"DisplayName\"); idempotently."
+      ],
+      "refs": [
+        {
+          "label": "src/IdentityService/Data/IdentityDbContext.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/IdentityService/Data/IdentityDbContext.cs"
+        },
+        {
+          "label": "src/IdentityService/Program.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/IdentityService/Program.cs"
         }
       ]
     }
