@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "projectId": "social-media",
   "routeId": "social-media",
-  "revision": 82,
+  "revision": 83,
   "visibility": "public",
   "executionEnabled": false,
   "source": {
     "repository": "huynhngocsonuit2000github/social-media-ai",
     "branch": "main",
-    "commit": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3",
-    "version": "sync-20261219-r81",
-    "status": "Merged implementation verified via PR #3; knowledge synchronized."
+    "commit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
+    "version": "sync-20261219-r83",
+    "status": "Merged implementation verified via PR #5; knowledge synchronized."
   },
   "productionSummary": {
     "status": "Running",
@@ -18,15 +18,15 @@
     "mode": "docker-compose",
     "version": "53ee7486adad44efbfdba85da0889531",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3",
+    "latestMergedCommit": "31a064dc565c503c97e312786d2a7ab35f4cf88a",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 1,
-    "implementedPendingDeployCount": 2,
+    "implementedPendingDeployCount": 3,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"
