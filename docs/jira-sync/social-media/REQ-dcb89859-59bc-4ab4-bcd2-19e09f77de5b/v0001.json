@@ -4,16 +4,16 @@
   "requirementId": "REQ-dcb89859-59bc-4ab4-bcd2-19e09f77de5b",
   "version": 1,
   "payloadHash": "06e914daba8d594bceeabbf56853f59a1c56f6382e8bd6203289c6a7a0c9a854",
-  "revision": 4,
-  "observedAt": "2026-12-19T12:43:51Z",
+  "revision": 5,
+  "observedAt": "2026-12-19T12:52:14Z",
   "jiraProjectUrl": "https://huynhngocsonuit2000.atlassian.net/browse/SOCIALMEAI",
   "tasks": [
     {
       "taskId": "TASK-001",
       "issueKey": "SOCIALMEAI-13",
       "status": "In Progress",
-      "prUrl": "https://github.com/huynhngocsonuit2000github/social-media-ai/pull/14",
-      "mergeCommitSha": "5dcd1a0b8f669ed540d2e0a94e66d0a575c805c1"
+      "prUrl": "https://github.com/huynhngocsonuit2000github/social-media-ai/pull/15",
+      "mergeCommitSha": "727e84ca3273ec7da130ccbc1257106ff02d827b"
     }
   ],
   "links": [],
