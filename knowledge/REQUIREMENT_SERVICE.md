@@ -1,6 +1,6 @@
 # Requirement preparation service — V4 execution path, V3 wire contract
 
-This service removes local Node, SHA tooling and temporary recovery-file work from the conversational assistant. It is a read-only GitHub Actions preparation path; not an approval, not a Central runtime, not an autonomous publication service. Use only for drafts explicitly authorized for public disclosure. Private drafts stay in private compute/artifacts. Do not publish confidential requirements.
+This service removes local Node, SHA tooling and temporary recovery-file work from the conversational assistant. It is a read-only GitHub Actions preparation path; not an approval or a Central runtime. After approval, PUBLICATION_ENGINE.md defines the separate trusted-main publication engine. Use only for drafts explicitly authorized for public disclosure. Private drafts stay in private compute/artifacts. Do not publish confidential requirements.
 
 ## Submit (one tool write after branch creation)
 1. Inspect current main/source, relevant knowledge packs, existing scopes and actual source as required; discuss business scope and mode.
@@ -17,3 +17,6 @@ Next integration (not deployed here): Factory Central local Requirement Service 
 
 ## Verification
 Run `node tests/prepare-requirement.cjs` and full contract CI. It exercises actual temporary Git trees, historical pin/lineage, V3 hash, identical replay, tamper, stale/unreachable base, unrelated advances, dependency failure, new/existing project and intake merge guard. A synthetic intake push can test CI artifact upload without publishing real requirements.
+
+## Remote publication engine
+After explicit bound human approval, use PUBLICATION_ENGINE.md to submit the minimal trusted request; never require the chat assistant to generate approved JSON before submission. Actual approval evidence must be recovered, not fabricated. Verified account, immutable V3 wire, required CI and downstream local authorization remain unchanged.
