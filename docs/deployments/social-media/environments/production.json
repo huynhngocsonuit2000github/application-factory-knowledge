@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "projectId": "social-media",
   "environment": "production",
-  "generatedAt": "2026-12-19T04:44:59Z",
+  "generatedAt": "2026-12-19T04:47:02Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/social-media-ai",
     "branch": "main",
@@ -13,9 +13,9 @@
   "deployedVersion": {
     "mode": "docker-compose",
     "environment": "production",
-    "version": "8f47d760eef84ce488fc96b75d4d0f73",
-    "deployedCommitSha": "036409a2fbc0abadc8c6d40b0adff36540c32671",
-    "deployedAt": "2026-12-19T04:44:32.5030000+00:00",
+    "version": "53ee7486adad44efbfdba85da0889531",
+    "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
+    "deployedAt": "2026-12-19T04:46:27.6260000+00:00",
     "applicationUrl": "http://127.0.0.1:49674/",
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": true,
@@ -28,20 +28,20 @@
     "status": "Running",
     "mode": "docker-compose",
     "environment": "production",
-    "version": "8f47d760eef84ce488fc96b75d4d0f73",
-    "deployedCommitSha": "036409a2fbc0abadc8c6d40b0adff36540c32671",
-    "timestamp": "2026-12-19T04:44:32.5030000+00:00",
+    "version": "53ee7486adad44efbfdba85da0889531",
+    "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
+    "timestamp": "2026-12-19T04:46:27.6260000+00:00",
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage",
     "applicationUrl": "http://127.0.0.1:49674/",
-    "recordPath": "docs/deployments/social-media/docker-compose/1797654110588-8f47d760eef84ce488fc96b75d4d0f73.json",
-    "pullRequestNumber": 187
+    "recordPath": "docs/deployments/social-media/docker-compose/1797655474260-53ee7486adad44efbfdba85da0889531.json",
+    "pullRequestNumber": 189
   },
   "observedRuntimeHealth": {
     "status": "Healthy",
-    "lastObservedAt": "2026-12-19T04:44:32.5030000+00:00",
+    "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
-    "summary": "Historical verification observed at 2026-12-19T04:44:32.5030000+00:00 during docker-compose deployment (Healthy). Static public knowledge does not continuously poll live runtime health.",
+    "summary": "Historical verification observed at 2026-12-19T04:46:27.6260000+00:00 during docker-compose deployment (Healthy). Static public knowledge does not continuously poll live runtime health.",
     "services": [
       {
         "name": "api-gateway",
@@ -85,6 +85,16 @@
     "implementedPendingDeployTickets": []
   },
   "recentRecords": [
+    {
+      "mode": "docker-compose",
+      "environment": "production",
+      "status": "Running",
+      "version": "53ee7486adad44efbfdba85da0889531",
+      "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
+      "timestamp": "2026-12-19T04:46:27.6260000+00:00",
+      "runtimeHealthStatus": "Healthy",
+      "recordPath": "docs/deployments/social-media/docker-compose/1797655474260-53ee7486adad44efbfdba85da0889531.json"
+    },
     {
       "mode": "docker-compose",
       "environment": "production",
