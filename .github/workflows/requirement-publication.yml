@@ -1,0 +1,39 @@
+name: Requirement publication engine
+on:
+  workflow_run:
+    workflows: ["Requirement contracts"]
+    types: [completed]
+    branches: ['feature/requirement-publish/**']
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: requirement-publication-${{ github.repository_id }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.id == github.event.repository.id && github.event.workflow_run.actor.id == 120291698
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify request and resume publication
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FACTORY_PUBLISH_TOKEN: ${{ secrets.FACTORY_PUBLISH_TOKEN }}
+        run: node scripts/publish-requirement.cjs "$RUNNER_TEMP/publication-output"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publication-recovery
+          path: ${{ runner.temp }}/publication-output/
+          if-no-files-found: warn
+          retention-days: 30
