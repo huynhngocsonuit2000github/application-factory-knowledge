@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 85,
+  "revision": 86,
   "visibility": "public",
-  "sourceCommit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
+  "sourceCommit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
   "quality": [
     {
       "id": "verification-coverage",
@@ -120,6 +120,35 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/tests/Foundation.Tests/CommentAndNotificationTests.cs"
         }
       ]
+    },
+    {
+      "id": "ui-redesign-unit-tests",
+      "title": "UI Design System & Theme Unit Tests",
+      "summary": "Adds Angular unit tests covering theme persistence, AvatarComponent fallback/image rendering, SkeletonComponent card count, and updated App navigation structure.",
+      "items": [
+        "theme.service.spec.ts verifies toggling updates theme(), persists to localStorage key 'social_media_theme', sets document.documentElement data-theme, and restores persisted 'dark' theme.",
+        "avatar.component.spec.ts verifies initials fallback ('Ada Lovelace' -> 'AL') when src is absent and image rendering when src is provided.",
+        "skeleton.component.spec.ts verifies variant='post' with count=4 renders 4 .skeleton-card elements.",
+        "app.spec.ts resets localStorage 'social_media_theme' in beforeEach and updates navigation assertions for primary navigation, operational section, and mobile navigation."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.spec.ts"
+        },
+        {
+          "label": "web-client/src/app/core/services/theme.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/core/services/theme.service.spec.ts"
+        },
+        {
+          "label": "web-client/src/app/shared/components/avatar/avatar.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/avatar/avatar.component.spec.ts"
+        },
+        {
+          "label": "web-client/src/app/shared/components/skeleton/skeleton.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/skeleton/skeleton.component.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -153,6 +182,18 @@
       "Bounded, deterministic latest-first feed pagination",
       "GET /api/posts normalizes limit to [1, 100] (default 50) and offset to >= 0 (default 0), reads with AsNoTracking, and orders by CreatedAtUtc descending with Id descending as a deterministic tie-breaker.",
       "Documented"
+    ],
+    [
+      "D-UI-01",
+      "Signal-based ThemeService with data-theme and localStorage persistence",
+      "Manages 'light' | 'dark' theme state via a root-provided Angular service using signals (theme, isDark), applying the theme to the document root data-theme attribute and persisting choices in localStorage under 'social_media_theme'.",
+      "Documented"
+    ],
+    [
+      "D-UI-02",
+      "Centralized CSS design tokens and standalone UI primitives",
+      "Defines surface, text, border, brand/accent, semantic status, and skeleton CSS custom properties in web-client/src/styles.css and introduces reusable standalone components (AvatarComponent, EmptyStateComponent, SkeletonComponent) consumed across shell and feature screens.",
+      "Documented"
     ]
   ],
   "production": {
@@ -161,7 +202,7 @@
     "mode": "docker-compose",
     "version": "53ee7486adad44efbfdba85da0889531",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "40ef1de6ef5547ec71d396d3381059fb636b9d0e",
+    "latestMergedCommit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
@@ -169,7 +210,7 @@
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 1,
-    "implementedPendingDeployCount": 4,
+    "implementedPendingDeployCount": 5,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"
