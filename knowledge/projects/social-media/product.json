@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 89,
+  "revision": 90,
   "visibility": "public",
-  "sourceCommit": "2f2a9a0d0b7950e52600f97b9c83e086eb028d8f",
+  "sourceCommit": "8736bee61352b5fad4fed11b162cf453390cbd24",
   "features": [
     {
       "id": "task-001",
@@ -54,7 +54,7 @@
     {
       "id": "post-news-feed",
       "name": "Post & News Feed",
-      "description": "Extends the existing PostgreSQL-backed Post & News Feed feature with optional authorId timeline filtering on GET /api/posts in SocialService and an optional authorId parameter on Angular PostService.getFeed(limit, offset, authorId) so timelines return posts belonging to the specified author. (Portions of the GET /api/posts handler in SocialService/Program.cs were truncated in the merged diff.)",
+      "description": "Extends the existing Post & News Feed feature (PR #11, SOCIALMEAI-10 / TASK-005, merge commit 8736bee61352b5fad4fed11b162cf453390cbd24) with keyset cursor pagination fields (NextCursor, HasMore) on FeedResponse, optional cursor query parameter handling and invalid-cursor rejection (HTTP 400 invalid_cursor) in SocialService, optional cursor support on Angular PostService.getFeed, and FeedComponent imports for AfterViewInit, ElementRef, OnDestroy, ViewChild, and AvatarComponent. Per the PR description and approved acceptance criteria, the Advanced News Feed covers own and friends posts plus eligible public posts with avatar display, stable pagination, infinite scroll, and retained likes and comments. (Portions of SocialService/Program.cs, PostAndFeedTests.cs, and feed.component.ts were truncated in the merged diff.)",
       "status": "source-documented",
       "moduleIds": [
         "shared-contracts",
@@ -62,7 +62,8 @@
         "social-posts-api",
         "frontend-ui",
         "automated-tests",
-        "social-service"
+        "social-service",
+        "web-client-feed"
       ],
       "rules": [
         "Newest posts appear first (ordered by CreatedAtUtc descending, then Id descending).",
@@ -70,9 +71,12 @@
         "Post data is persisted in PostgreSQL and survives service restarts.",
         "API errors never display fake data.",
         "When authorId is supplied to GET /api/posts, results are filtered to posts where AuthorId equals the requested Guid.",
-        "Timeline filtering returns an empty list with TotalCount 0 for an authorId with no posts."
+        "Timeline filtering returns an empty list with TotalCount 0 for an authorId with no posts.",
+        "Cursor-based feed queries filter strictly after the decoded (CreatedAtUtc, Id) keyset position to avoid duplicate or skipped posts on a stable dataset.",
+        "Non-whitespace invalid feed cursors are rejected with HTTP 400 Bad Request and error code invalid_cursor.",
+        "Per approved acceptance criteria, restricted posts must never leak and existing like and comment engagement must continue to work."
       ],
-      "verification": "Verified via merged PR #8 (merge commit 2f2a9a0d0b7950e52600f97b9c83e086eb028d8f) and PostAndFeedTests.cs"
+      "verification": "Verified via merged PR #11 (merge commit 8736bee61352b5fad4fed11b162cf453390cbd24), PostAndFeedTests.CursorPagination_ReturnsStableNonOverlappingPages_AndRejectsInvalidCursor, and post.service.spec.ts cursor query parameter spec (test bodies partially truncated in diff)."
     },
     {
       "id": "like-and-unlike",
@@ -318,6 +322,21 @@
         {
           "label": "web-client/src/app/features/profile/profile.component.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/features/profile/profile.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "advanced-news-feed-loading",
+      "title": "Advanced News Feed Display & Infinite Scroll",
+      "summary": "Prepares FeedComponent for view-lifecycle-managed infinite scroll and avatar rendering while preserving existing post engagement.",
+      "items": [
+        "FeedComponent adds Angular imports AfterViewInit, ElementRef, OnDestroy, ViewChild, and shared AvatarComponent (component implementation and template were truncated in the merged diff).",
+        "Per PR #11 description and approved acceptance criteria, the feed shows own and friends posts plus eligible public posts with avatars, stable pagination, infinite scroll, and existing like/comment behavior."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/features/feed/feed.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/features/feed/feed.component.ts"
         }
       ]
     }

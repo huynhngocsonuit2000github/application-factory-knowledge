@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 89,
+  "revision": 90,
   "visibility": "public",
-  "sourceCommit": "2f2a9a0d0b7950e52600f97b9c83e086eb028d8f",
+  "sourceCommit": "8736bee61352b5fad4fed11b162cf453390cbd24",
   "quality": [
     {
       "id": "verification-coverage",
@@ -173,6 +173,25 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/features/profile/profile.component.spec.ts"
         }
       ]
+    },
+    {
+      "id": "feed-cursor-pagination-tests",
+      "title": "Cursor Pagination Test Coverage",
+      "summary": "Adds automated backend and frontend tests targeting cursor parameter forwarding, page stability, and invalid cursor rejection.",
+      "items": [
+        "Backend test CursorPagination_ReturnsStableNonOverlappingPages_AndRejectsInvalidCursor added to PostAndFeedTests.cs (+54/-0 lines; assertions truncated in diff).",
+        "Frontend unit test 'passes cursor query parameter when loading next feed page' verifies GET /posts sends limit=10 and cursor=cursor-123 and exposes hasMore and nextCursor from the response."
+      ],
+      "refs": [
+        {
+          "label": "tests/Foundation.Tests/PostAndFeedTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/tests/Foundation.Tests/PostAndFeedTests.cs"
+        },
+        {
+          "label": "web-client/src/app/core/services/post.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/core/services/post.service.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -206,6 +225,12 @@
       "Bounded, deterministic latest-first feed pagination",
       "GET /api/posts normalizes limit to [1, 100] (default 50) and offset to >= 0 (default 0), reads with AsNoTracking, and orders by CreatedAtUtc descending with Id descending as a deterministic tie-breaker.",
       "Documented"
+    ],
+    [
+      "D-11",
+      "Keyset Cursor Pagination Using CreatedAtUtc and Id",
+      "PR #11 (SOCIALMEAI-10 / TASK-005) introduces an optional opaque cursor parameter on GET /api/posts validated by TryDecodeFeedCursor, filtering strictly before (CreatedAtUtc, Id) and returning NextCursor and HasMore on FeedResponse. Invalid non-whitespace cursors fail fast with HTTP 400 invalid_cursor. (Exact cursor encoding format and visibility query predicates were truncated in the merged diff.)",
+      "Documented"
     ]
   ],
   "production": {
@@ -214,7 +239,7 @@
     "mode": "docker-compose",
     "version": "53ee7486adad44efbfdba85da0889531",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "2f2a9a0d0b7950e52600f97b9c83e086eb028d8f",
+    "latestMergedCommit": "8736bee61352b5fad4fed11b162cf453390cbd24",
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
@@ -222,7 +247,7 @@
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 1,
-    "implementedPendingDeployCount": 6,
+    "implementedPendingDeployCount": 7,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"
