@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 93,
+  "revision": 94,
   "visibility": "public",
-  "sourceCommit": "f06920676adc29470f57af1971af6d625018b553",
+  "sourceCommit": "036409a2fbc0abadc8c6d40b0adff36540c32671",
   "features": [
     {
       "id": "task-001",
@@ -152,6 +152,28 @@
         "Quick search input in the top bar enforces maxlength=\"100\" and is displayed at viewport widths of 768px and above."
       ],
       "verification": "Verified via merged PR #12 (merge commit f06920676adc29470f57af1971af6d625018b553) with GatewayRoutingTests, SearchTests, smoke-test.sh gateway checks, app.spec.ts, search.service.spec.ts, and search.component.spec.ts."
+    },
+    {
+      "id": "friendship-management",
+      "name": "Friendship Management",
+      "description": "Adds friendship management (send, accept, reject, and cancel friend requests; unfriend; list friends and pending incoming/outgoing requests; persistent friend notifications). The merged diff adds IdentityDbContext.Friendships mapped to identity.friendships, ApiGateway route friends-api-route (/api/friends/{**catch-all} -> identity-cluster), a named 'SocialService' HttpClient in IdentityService (3-second timeout), SocialService internal endpoint POST /api/social/internal/notifications/friend, nullable PostId/CommentId on notification contracts and entity mapping, CreateFriendNotificationRequest and FriendshipStatus contracts, Angular FriendService and friend models, an authenticated /friends route with FriendsComponent and navigation link, and an authenticated other-profile section hook in ProfileComponent. (Portions of IdentityService/Program.cs, IdentityDbContext.cs, SocialService/Program.cs, SocialDbContext.cs, ServiceFoundationContracts.cs, FriendshipTests.cs, friend.service.ts, friend.service.spec.ts, friends.component.ts, and profile.component.ts were truncated in the merged diff.)",
+      "status": "source-documented",
+      "moduleIds": [
+        "api-gateway",
+        "shared-contracts",
+        "identity-service",
+        "social-service",
+        "web-client"
+      ],
+      "rules": [
+        "No self friend requests are allowed.",
+        "No duplicate friend requests are allowed.",
+        "Only the recipient can accept or reject a pending friend request.",
+        "Only the sender can cancel a pending friend request.",
+        "An accepted friendship relationship is symmetric.",
+        "POST /api/social/internal/notifications/friend validates that RecipientUserId and ActorUserId are non-empty GUIDs and Type is non-whitespace, returning HTTP 400 (invalid_notification) otherwise."
+      ],
+      "verification": "Verified via merged PR #9 (merge commit 036409a2fbc0abadc8c6d40b0adff36540c32671); adds tests/Foundation.Tests/FriendshipTests.cs and web-client/src/app/core/services/friend.service.spec.ts, and updates web-client/src/app/features/profile/profile.component.spec.ts (test assertions partially truncated in diff)."
     }
   ],
   "journeys": [
@@ -386,6 +408,35 @@
         {
           "label": "web-client/src/app/app.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.ts"
+        }
+      ]
+    },
+    {
+      "id": "friends-ui-and-profile-integration",
+      "title": "Friends Page Navigation and Profile Hook",
+      "summary": "Angular routing, navigation, and component updates for managing friendships and viewing other users' profiles.",
+      "items": [
+        "app.html adds an authenticated Friends navigation link (routerLink='/friends', routerLinkActive='active') inside the authService.isAuthenticated() block.",
+        "app.routes.ts registers /friends rendering standalone FriendsComponent guarded by authGuard with title 'Friends | Social Media'.",
+        "FriendsComponent imports CommonModule, RouterLink, and AvatarComponent, injects FriendService, and uses signal-based loading state with a loadAll() refresh button (remaining template and component body truncated).",
+        "ProfileComponent imports FriendshipStatus and FriendService and adds an @else if (authService.isAuthenticated()) branch when viewing another user's profile (branch contents truncated)."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/app.html"
+        },
+        {
+          "label": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/app.routes.ts"
+        },
+        {
+          "label": "web-client/src/app/features/friends/friends.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/features/friends/friends.component.ts"
+        },
+        {
+          "label": "web-client/src/app/features/profile/profile.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/features/profile/profile.component.ts"
         }
       ]
     }

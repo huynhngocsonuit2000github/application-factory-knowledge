@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 93,
+  "revision": 94,
   "visibility": "public",
-  "sourceCommit": "f06920676adc29470f57af1971af6d625018b553",
+  "sourceCommit": "036409a2fbc0abadc8c6d40b0adff36540c32671",
   "diagrams": [
     {
       "id": "social-media-architecture",

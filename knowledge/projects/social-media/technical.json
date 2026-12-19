@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 93,
+  "revision": 94,
   "visibility": "public",
-  "sourceCommit": "f06920676adc29470f57af1971af6d625018b553",
+  "sourceCommit": "036409a2fbc0abadc8c6d40b0adff36540c32671",
   "modules": [
     {
       "id": "core-application",
@@ -137,15 +137,15 @@
     {
       "id": "shared-contracts",
       "name": "Shared Contracts",
-      "description": "Adds paginated search response and public user summary contracts (UserSearchItemResponse, UserSearchResponse, and PostSearchResponse; PostSearchResponse C# fields were truncated in the merged diff).",
-      "evidence": "Merged PR #12",
+      "description": "Changes NotificationResponse.PostId and NotificationResponse.CommentId to nullable Guid? and adds CreateFriendNotificationRequest and FriendshipStatus static class (body truncated in diff).",
+      "evidence": "Merged PR #9",
       "status": "source-documented",
       "dependsOn": [],
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
           "path": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
         }
       ]
     },
@@ -274,30 +274,35 @@
     {
       "id": "identity-service",
       "name": "Identity Service & Profile Contracts",
-      "description": "Maps GET /api/users/search to SearchUsersAsync (without RequireAuthorization) and adds a non-unique DisplayName index on identity.users via EF Core model configuration and idempotent startup SQL DDL. SearchUsersAsync implementation details were truncated in the merged diff.",
-      "evidence": "Merged PR #12",
+      "description": "Adds DbSet<FriendshipEntity> Friendships mapped to identity.friendships (Id primary key, required LowUserId; remaining mapping truncated), registers a named 'SocialService' HttpClient configured from SocialService:BaseUrl with a 3-second timeout (friendship handlers truncated in diff), and receives SocialService__BaseUrl configuration in docker-compose.yml (also added on the service depending on social-db).",
+      "evidence": "Merged PR #9",
       "status": "source-documented",
       "dependsOn": [
         "persistence-and-data-model",
-        "shared-contracts"
+        "shared-contracts",
+        "social-service"
       ],
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
           "path": "src/IdentityService/Data/IdentityDbContext.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/IdentityService/Data/IdentityDbContext.cs"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/IdentityService/Data/IdentityDbContext.cs"
         },
         {
           "path": "src/IdentityService/Program.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/IdentityService/Program.cs"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/IdentityService/Program.cs"
+        },
+        {
+          "path": "docker-compose.yml",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/docker-compose.yml"
         }
       ]
     },
     {
       "id": "social-service",
       "name": "Social Service & Feed Filtering",
-      "description": "Updated to support post search responses exposed at GET /api/posts/search through the gateway (verified by GatewayRoutingTests and smoke-test.sh) and refactors post count/like aggregation in Program.cs. Full post search handler implementation and visibility filtering logic were truncated in the merged diff.",
-      "evidence": "Merged PR #12",
+      "description": "Removes required constraint from NotificationEntity.PostId and NotificationEntity.CommentId (remaining mapping truncated) and adds POST /api/social/internal/notifications/friend accepting CreateFriendNotificationRequest to persist friend notifications (handler tail truncated in diff).",
+      "evidence": "Merged PR #9",
       "status": "source-documented",
       "dependsOn": [
         "shared-contracts"
@@ -305,8 +310,12 @@
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
+          "path": "src/SocialService/Data/SocialDbContext.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/SocialService/Data/SocialDbContext.cs"
+        },
+        {
           "path": "src/SocialService/Program.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/SocialService/Program.cs"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/SocialService/Program.cs"
         }
       ]
     },
@@ -396,6 +405,60 @@
         {
           "path": "web-client/src/app/core/services/search.service.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/core/services/search.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "api-gateway",
+      "name": "API Gateway",
+      "description": "Adds YARP route friends-api-route forwarding /api/friends/{**catch-all} to identity-cluster.",
+      "evidence": "Merged PR #9",
+      "status": "source-documented",
+      "dependsOn": [
+        "identity-service"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "src/ApiGateway/appsettings.json",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/ApiGateway/appsettings.json"
+        }
+      ]
+    },
+    {
+      "id": "web-client",
+      "name": "Angular Web Client",
+      "description": "Adds friend TypeScript models, FriendService and unit spec, standalone FriendsComponent behind authGuard at /friends with an authenticated Friends navigation link, and FriendService/FriendshipStatus integration in ProfileComponent and its spec.",
+      "evidence": "Merged PR #9",
+      "status": "source-documented",
+      "dependsOn": [
+        "api-gateway"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/app.html"
+        },
+        {
+          "path": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/app.routes.ts"
+        },
+        {
+          "path": "web-client/src/app/core/models/friend.models.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/core/models/friend.models.ts"
+        },
+        {
+          "path": "web-client/src/app/core/services/friend.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/core/services/friend.service.ts"
+        },
+        {
+          "path": "web-client/src/app/core/services/friend.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/core/services/friend.service.spec.ts"
+        },
+        {
+          "path": "web-client/src/app/features/friends/friends.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/features/friends/friends.component.ts"
         }
       ]
     }
@@ -680,6 +743,37 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/core/models/search.models.ts"
         }
       ]
+    },
+    {
+      "id": "friendship-api-and-contracts",
+      "title": "Friendship Routing, Endpoints, and Shared Contracts",
+      "summary": "Gateway routing, visible friend and internal notification endpoints, and shared DTO/TypeScript contract updates introduced in PR #9.",
+      "items": [
+        "ApiGateway adds friends-api-route matching /api/friends/{**catch-all} and forwarding to identity-cluster.",
+        "FriendService exposes getFriends() (GET /friends returning FriendListResponse), getPendingRequests() (GET /friends/requests returning PendingFriendRequestsResponse), and getStatus(targetUserId) (body truncated); friend.service.spec.ts also calls sendRequest(targetId) and describes send, accept, and unfriend endpoint checks.",
+        "SocialService maps POST /api/social/internal/notifications/friend accepting CreateFriendNotificationRequest (RecipientUserId, ActorUserId, ActorUsername, ActorDisplayName, Type, Message); returns HTTP 400 ApiErrorResponse with code invalid_notification when RecipientUserId or ActorUserId is empty or Type is whitespace (remaining handler, response, and authorization configuration truncated).",
+        "NotificationResponse changes PostId and CommentId from Guid to nullable Guid? so friend notifications do not require post or comment IDs.",
+        "ServiceFoundationContracts.cs adds FriendshipStatus static class (members truncated); web-client friend.models.ts defines FriendshipStatus ('None' | 'PendingOutgoing' | 'PendingIncoming' | 'Accepted'), FriendUserResponse, FriendshipStatusResponse, FriendListResponse, and PendingFriendRequestsResponse.",
+        "IdentityService registers named HttpClient 'SocialService' with BaseAddress set from SocialService:BaseUrl (when non-whitespace, absolute URI) and a 3-second timeout; docker-compose.yml adds the SocialService__BaseUrl setting."
+      ],
+      "refs": [
+        {
+          "label": "src/ApiGateway/appsettings.json",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/ApiGateway/appsettings.json"
+        },
+        {
+          "label": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+        },
+        {
+          "label": "src/IdentityService/Program.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/IdentityService/Program.cs"
+        },
+        {
+          "label": "src/SocialService/Program.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/SocialService/Program.cs"
+        }
+      ]
     }
   ],
   "data": [
@@ -833,6 +927,25 @@
         {
           "label": "src/IdentityService/Program.cs",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/src/IdentityService/Program.cs"
+        }
+      ]
+    },
+    {
+      "id": "friendship-schema-and-nullable-notifications",
+      "title": "Friendship Table and Optional Notification References",
+      "summary": "Database mapping updates in IdentityDbContext and SocialDbContext for friendships and non-post/comment notifications.",
+      "items": [
+        "IdentityDbContext adds DbSet<FriendshipEntity> Friendships mapped to table friendships in schema identity with primary key Id and required LowUserId (additional columns and indexes truncated in diff).",
+        "SocialDbContext removes .IsRequired() from NotificationEntity.PostId and NotificationEntity.CommentId to allow persistent notifications without post or comment references (remaining entity configuration truncated in diff)."
+      ],
+      "refs": [
+        {
+          "label": "src/IdentityService/Data/IdentityDbContext.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/IdentityService/Data/IdentityDbContext.cs"
+        },
+        {
+          "label": "src/SocialService/Data/SocialDbContext.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/src/SocialService/Data/SocialDbContext.cs"
         }
       ]
     }
