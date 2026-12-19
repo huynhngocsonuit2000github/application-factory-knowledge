@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 99,
+  "revision": 100,
   "visibility": "public",
-  "sourceCommit": "c4df2b727a6cefa826b9cf8e8a73e2d54973838a",
+  "sourceCommit": "807bac30cb777f22c731e7731391e2a01b81a253",
   "features": [
     {
       "id": "todo-read-apis",
@@ -529,6 +529,27 @@
         "Viewer and non-member writes fail; stale or failed moves recover without inconsistent UI."
       ],
       "verification": "Merged PR #41 @ c4df2b727a6c"
+    },
+    {
+      "id": "project-dashboard-reports",
+      "name": "Project Dashboard & Reports",
+      "description": "Summarizes project-level progress, sprint progress (including historical sprint scope), and member workload from authoritative Issue, Sprint, ProjectMember, and IssueHistory records via project-scoped backend endpoints and an auth-guarded Angular reporting view.",
+      "status": "source-documented",
+      "moduleIds": [
+        "project-reports-api",
+        "project-reports-contracts",
+        "project-reports-ui",
+        "project-navigation-shells"
+      ],
+      "rules": [
+        "Project and sprint counts, completion, and workload match the underlying issue, board, and backlog state after changes.",
+        "Empty projects, unassigned issues, and missing estimates display accurately without errors.",
+        "Only authorized project members can view reports; cross-project filter validation is enforced and no cross-project aggregates are exposed.",
+        "Archived issues are excluded from active counts, progress, and active workload while surfaced explicitly via ArchivedIssueCount.",
+        "Historical sprint scope is preserved in sprint progress reports.",
+        "Personal Todos are isolated from project report aggregates."
+      ],
+      "verification": "Verified via merged PR #42 (commit 807bac30cb777f22c731e7731391e2a01b81a253) including ProjectReportsIntegrationTests, ContractSpecificationAlignmentTests, ProjectReportService specs, ProjectReportsShellComponent specs, and ProjectsShellComponent specs."
     }
   ],
   "journeys": [
@@ -1029,6 +1050,34 @@
         {
           "label": "frontend/src/app/features/projects/pages/project-board-shell/project-board-shell.component.spec.ts",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/c4df2b727a6cefa826b9cf8e8a73e2d54973838a/frontend/src/app/features/projects/pages/project-board-shell/project-board-shell.component.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "project-reports-routing-and-navigation",
+      "title": "Project Dashboard & Reports Routing and Navigation",
+      "summary": "Entry routes and in-project navigation links connecting Projects, Issues, Backlog & Sprints, Board, and Dashboard & Reports views.",
+      "items": [
+        "Both /projects/:projectId/reports and /projects/:projectId/dashboard lazy-load ProjectReportsShellComponent with title 'Project Dashboard & Reports | TodoApp' behind authGuard.",
+        "ProjectReportsShellComponent provides project sub-navigation links to Projects, Issues, Backlog & Sprints, Board, and Dashboard & Reports (current page), renders project name and key badge when loaded, and includes a filter bar.",
+        "ProjectBacklogShellComponent, ProjectBoardShellComponent, ProjectIssuesShellComponent, and ProjectsShellComponent were updated to add project view navigation links (including Dashboard & Reports links from Backlog and Board)."
+      ],
+      "refs": [
+        {
+          "label": "frontend/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/app.routes.ts"
+        },
+        {
+          "label": "frontend/src/app/features/projects/pages/project-reports-shell/project-reports-shell.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/features/projects/pages/project-reports-shell/project-reports-shell.component.html"
+        },
+        {
+          "label": "frontend/src/app/features/projects/pages/project-backlog-shell/project-backlog-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/features/projects/pages/project-backlog-shell/project-backlog-shell.component.ts"
+        },
+        {
+          "label": "frontend/src/app/features/projects/pages/project-board-shell/project-board-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/features/projects/pages/project-board-shell/project-board-shell.component.ts"
         }
       ]
     }

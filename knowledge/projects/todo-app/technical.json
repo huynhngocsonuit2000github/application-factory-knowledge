@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "todo-app",
-  "revision": 99,
+  "revision": 100,
   "visibility": "public",
-  "sourceCommit": "c4df2b727a6cefa826b9cf8e8a73e2d54973838a",
+  "sourceCommit": "807bac30cb777f22c731e7731391e2a01b81a253",
   "modules": [
     {
       "id": "todoapp-api",
@@ -1273,6 +1273,124 @@
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/f94850869f1a74037b2a7702273639a6cdb59df9/frontend/src/app/features/projects/pages/projects-shell/projects-shell.component.ts"
         }
       ]
+    },
+    {
+      "id": "project-reports-api",
+      "name": "Project Reports Backend API",
+      "description": "Exposes authorized project-scoped dashboard, sprint progress, and member workload endpoints under api/projects/{projectId:int}/reports via ProjectReportsController, IProjectReportService, ProjectReportService, and ProjectReportDtos, wired as a scoped service in DependencyInjection.cs. Computes metrics from TodoDbContext using IProjectAuthorizationService and TimeProvider, with an 'unassigned' filter value constant.",
+      "evidence": "Merged PR #42",
+      "status": "source-documented",
+      "dependsOn": [],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "backend/TodoApp.Api/Configuration/DependencyInjection.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/backend/TodoApp.Api/Configuration/DependencyInjection.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Contracts/ProjectReportDtos.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/backend/TodoApp.Api/Contracts/ProjectReportDtos.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Controllers/ProjectReportsController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/backend/TodoApp.Api/Controllers/ProjectReportsController.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/IProjectReportService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/backend/TodoApp.Api/Services/IProjectReportService.cs"
+        },
+        {
+          "path": "backend/TodoApp.Api/Services/ProjectReportService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/backend/TodoApp.Api/Services/ProjectReportService.cs"
+        }
+      ]
+    },
+    {
+      "id": "project-reports-contracts",
+      "name": "Project Reports API Contracts",
+      "description": "Documents the ProjectReports OpenAPI tag, the three project report endpoints, and report schemas in contracts/openapi.yaml, and adds route builders (projectDashboardReport, projectSprintReport, projectWorkloadReport) plus ProjectReportStatus, ProjectReportRole, and SprintReportStatus types in contracts/todo-api.types.ts.",
+      "evidence": "Merged PR #42",
+      "status": "source-documented",
+      "dependsOn": [
+        "project-reports-api"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "contracts/openapi.yaml",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/contracts/openapi.yaml"
+        },
+        {
+          "path": "contracts/todo-api.types.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/contracts/todo-api.types.ts"
+        }
+      ]
+    },
+    {
+      "id": "project-reports-ui",
+      "name": "Project Reports Angular UI & Client",
+      "description": "Provides frontend TypeScript models (project-report.models.ts), root-provided HTTP client ProjectReportService targeting /api/projects/{projectId}/reports/..., standalone OnPush ProjectReportsShellComponent with project sub-navigation and filter controls, and lazy-loaded authGuard-protected routes at projects/:projectId/reports and projects/:projectId/dashboard.",
+      "evidence": "Merged PR #42",
+      "status": "source-documented",
+      "dependsOn": [
+        "project-reports-contracts"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/app.routes.ts"
+        },
+        {
+          "path": "frontend/src/app/core/models/project-report.models.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/core/models/project-report.models.ts"
+        },
+        {
+          "path": "frontend/src/app/core/services/project-report.service.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/core/services/project-report.service.ts"
+        },
+        {
+          "path": "frontend/src/app/features/projects/pages/project-reports-shell/project-reports-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/features/projects/pages/project-reports-shell/project-reports-shell.component.ts"
+        },
+        {
+          "path": "frontend/src/app/features/projects/pages/project-reports-shell/project-reports-shell.component.html",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/features/projects/pages/project-reports-shell/project-reports-shell.component.html"
+        },
+        {
+          "path": "frontend/src/app/features/projects/pages/project-reports-shell/project-reports-shell.component.css",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/features/projects/pages/project-reports-shell/project-reports-shell.component.css"
+        }
+      ]
+    },
+    {
+      "id": "project-navigation-shells",
+      "name": "Project Shell Navigation Updates",
+      "description": "Updates project workspace shells with navigation links: project-backlog-shell adds a project navigation bar linking to Issues, Board, and Dashboard & Reports; project-board-shell adds a Dashboard & Reports link; project-issues-shell expands its header link area to include project navigation links (including Backlog & Sprints); projects-shell imports RouterLink and adds a workspace-links nav for selected project views.",
+      "evidence": "Merged PR #42",
+      "status": "source-documented",
+      "dependsOn": [
+        "project-reports-ui"
+      ],
+      "relationType": "logical; updated from merged PR diff",
+      "sources": [
+        {
+          "path": "frontend/src/app/features/projects/pages/project-backlog-shell/project-backlog-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/features/projects/pages/project-backlog-shell/project-backlog-shell.component.ts"
+        },
+        {
+          "path": "frontend/src/app/features/projects/pages/project-board-shell/project-board-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/features/projects/pages/project-board-shell/project-board-shell.component.ts"
+        },
+        {
+          "path": "frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/features/projects/pages/project-issues-shell/project-issues-shell.component.ts"
+        },
+        {
+          "path": "frontend/src/app/features/projects/pages/projects-shell/projects-shell.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/frontend/src/app/features/projects/pages/projects-shell/projects-shell.component.ts"
+        }
+      ]
     }
   ],
   "interfaces": [
@@ -2068,6 +2186,38 @@
         {
           "label": "backend/TodoApp.Api/Services/IssueService.cs",
           "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/c4df2b727a6cefa826b9cf8e8a73e2d54973838a/backend/TodoApp.Api/Services/IssueService.cs"
+        }
+      ]
+    },
+    {
+      "id": "project-reports-endpoints",
+      "title": "Project Reports REST Endpoints & Contracts",
+      "summary": "Authenticated, project-scoped reporting endpoints exposed by ProjectReportsController and documented under the ProjectReports OpenAPI tag and TODO_API_ROUTES helpers.",
+      "items": [
+        "GET /api/projects/{projectId}/reports/dashboard (operationId: getProjectDashboardReport; accepts positive integer projectId, optional sprintId query parameter in OpenAPI, and optional sprintId / assigneeUserId parameters in IProjectReportService.GetDashboardAsync) returning ProjectDashboardReportDto.",
+        "GET /api/projects/{projectId}/reports/sprints/{sprintId} (IProjectReportService.GetSprintReportAsync) returning SprintProgressReportDto (includes sprintId, projectId, and name).",
+        "GET /api/projects/{projectId}/reports/workload (IProjectReportService.GetWorkloadAsync) returning ProjectWorkloadSummaryDto.",
+        "ProjectProgressMetricsDto exposes totalIssueCount, toDoCount, inProgressCount, doneCount, openIssueCount, completedIssueCount, archivedIssueCount, backlogIssueCount, unassignedIssueCount, completionRate, totalStoryPoints, completedStoryPoints, remainingStoryPoints, storyPointCompletionRate, estimatedIssueCount, unestimatedIssueCount, epicCount, storyCount, taskCount, bugCount, and subtaskCount.",
+        "MemberWorkloadDto is documented in OpenAPI and verified by ContractSpecificationAlignmentTests.",
+        "ProjectReportStatus values are 'active' | 'archived'; ProjectReportRole values are 'owner' | 'admin' | 'member' | 'viewer'; SprintReportStatus values are 'planned' | 'active' | 'completed'.",
+        "ProjectReportsController is decorated with [ApiController], [Authorize], and [Route(\"api/projects/{projectId:int}/reports\")]."
+      ],
+      "refs": [
+        {
+          "label": "backend/TodoApp.Api/Contracts/ProjectReportDtos.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/backend/TodoApp.Api/Contracts/ProjectReportDtos.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Controllers/ProjectReportsController.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/backend/TodoApp.Api/Controllers/ProjectReportsController.cs"
+        },
+        {
+          "label": "backend/TodoApp.Api/Services/IProjectReportService.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/backend/TodoApp.Api/Services/IProjectReportService.cs"
+        },
+        {
+          "label": "contracts/openapi.yaml",
+          "url": "https://github.com/huynhngocsonuit2000github/todo-app/blob/807bac30cb777f22c731e7731391e2a01b81a253/contracts/openapi.yaml"
         }
       ]
     }

@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0",
   "projectId": "todo-app",
-  "revision": 71,
-  "updatedAt": "2026-12-17T16:44:06Z",
-  "lastKnowledgeSyncAt": "2026-12-17T16:44:06Z",
+  "revision": 100,
+  "updatedAt": "2026-12-19T09:14:50Z",
+  "lastKnowledgeSyncAt": "2026-12-19T09:14:50Z",
   "knowledgeCommitSha": null,
-  "knowledgeRevision": 71,
+  "knowledgeRevision": 100,
   "pagesStatus": "repo_published_pending_pages",
   "pagesVerifiedAt": null,
   "publicSourcePublished": true,
@@ -69,17 +69,15 @@
       "approvalStatus": "Approved v1",
       "jiraCreated": 7,
       "jiraTotal": 7,
-      "implementedCount": 6,
-      "knowledgeSyncedCount": 6,
-      "implementationStatus": "In Progress",
-      "knowledgeSyncStatus": "Partial",
-      "overallStatus": "In Progress",
-      "lastSyncedAt": "2026-12-17T16:29:53.5561819+00:00",
-      "lastCommitSha": "ee6ce6587e1496b58dec7d70f1d86f44ed8c3ed0",
+      "implementedCount": 7,
+      "knowledgeSyncedCount": 7,
+      "implementationStatus": "Implemented",
+      "knowledgeSyncStatus": "Synced",
+      "overallStatus": "Completed",
+      "lastSyncedAt": "2026-12-17T16:44:39.4314876+00:00",
+      "lastCommitSha": "b0d94b04b25573ee3878e1098ae00a04c2d2b772",
       "lastError": null
     }
   ],
-  "upcomingFeatures": [
-    "Todo App V4 - Project Management (Mini Jira)"
-  ]
+  "upcomingFeatures": []
 }
