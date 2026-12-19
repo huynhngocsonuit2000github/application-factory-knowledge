@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 92,
+  "revision": 93,
   "visibility": "public",
-  "sourceCommit": "8736bee61352b5fad4fed11b162cf453390cbd24",
+  "sourceCommit": "f06920676adc29470f57af1971af6d625018b553",
   "features": [
     {
       "id": "task-001",
@@ -133,6 +133,25 @@
         "Per PR description, operational screens are moved out of primary navigation."
       ],
       "verification": "Merged in PR #7 (merge commit b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5) with added/updated unit tests in app.spec.ts, theme.service.spec.ts, avatar.component.spec.ts, and skeleton.component.spec.ts."
+    },
+    {
+      "id": "user-and-post-search",
+      "name": "User & Post Search",
+      "description": "Adds user and visible text post search with separate result tabs and pagination across shared contracts, IdentityService, SocialService, and the Angular web client. Adds GET /api/users/search in IdentityService (mapped without RequireAuthorization), a DisplayName index on identity.users, UserSearchItemResponse (excluding private account fields such as email), UserSearchResponse, and PostSearchResponse (C# definition truncated; TypeScript interface defines query, posts, totalCount, page, pageSize, and hasMore). In the Angular client, adds the /search route (SearchComponent), SearchService (GET /users/search with q, page, pageSize query parameters; searchPosts body truncated), a desktop top-bar quick search form (maxlength 100), and Search navigation links. Per the PR description and approved acceptance criteria, the feature provides relevant results, empty states, separate result tabs, pagination, and excludes unauthorized posts and private account fields. (Portions of IdentityService/Program.cs search handler, SocialService/Program.cs post search handler and feed helper refactor, PostSearchResponse C# record, SearchService.searchPosts, App.submitQuickSearch, SearchComponent template/body, and test bodies were truncated in the merged diff.)",
+      "status": "source-documented",
+      "moduleIds": [
+        "shared-contracts",
+        "identity-service",
+        "social-service",
+        "web-client-search"
+      ],
+      "rules": [
+        "UserSearchItemResponse returns public user summary fields only (Id, Username, DisplayName, AvatarUrl, Bio, CreatedAtUtc) and explicitly excludes private account fields such as email.",
+        "Search results use separate 'users' and 'posts' tabs (SearchTab) with paginated responses containing query, totalCount, page, pageSize, and hasMore.",
+        "Per approved acceptance criteria, search must return relevant results, show empty states, and exclude unauthorized posts and private account fields.",
+        "Quick search input in the top bar enforces maxlength=\"100\" and is displayed at viewport widths of 768px and above."
+      ],
+      "verification": "Verified via merged PR #12 (merge commit f06920676adc29470f57af1971af6d625018b553) with GatewayRoutingTests, SearchTests, smoke-test.sh gateway checks, app.spec.ts, search.service.spec.ts, and search.component.spec.ts."
     }
   ],
   "journeys": [
@@ -337,6 +356,36 @@
         {
           "label": "web-client/src/app/features/feed/feed.component.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/features/feed/feed.component.ts"
+        }
+      ]
+    },
+    {
+      "id": "search-web-navigation",
+      "title": "Search Route & Shell Navigation",
+      "summary": "Exposes search entry points in the Angular application shell and registers the /search route.",
+      "items": [
+        "app.routes.ts maps path 'search' to SearchComponent with page title 'Search | Social Media'.",
+        "app.html adds a role=\"search\" quick search form (.top-search) bound via FormsModule to searchQuery, with maxlength=\"100\", autocomplete=\"off\", placeholder \"Search people and posts...\", and screen-reader label \"Search users and posts\".",
+        "app.css hides .top-search below 768px and displays it as a flexible bar (max-width: 340px) at min-width: 768px.",
+        "app.html adds a rail-link pointing to /search; app.spec.ts asserts both primaryNav and mobileNav contain 'Search'.",
+        "SearchComponent is a standalone component importing CommonModule, FormsModule, ActivatedRoute, Router, RouterLink, SearchService, AvatarComponent, EmptyStateComponent, and SkeletonComponent (template and method bodies truncated in the merged diff)."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.css",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.css"
+        },
+        {
+          "label": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.html"
+        },
+        {
+          "label": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.routes.ts"
+        },
+        {
+          "label": "web-client/src/app/app.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.ts"
         }
       ]
     }
