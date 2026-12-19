@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "projectId": "social-media",
   "environment": "production",
-  "generatedAt": "2026-12-19T13:07:22Z",
+  "generatedAt": "2026-12-19T13:13:47Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/social-media-ai",
     "branch": "main",
@@ -13,9 +13,9 @@
   "deployedVersion": {
     "mode": "docker-compose",
     "environment": "production",
-    "version": "72a6245a93184a8e8b1fce724736ecb6",
+    "version": "1ef4517c6a4743fea73942164fefbe27",
     "deployedCommitSha": null,
-    "deployedAt": "2026-12-19T13:06:15.5920000+00:00",
+    "deployedAt": "2026-12-19T13:12:51.5620000+00:00",
     "applicationUrl": null,
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
@@ -25,23 +25,23 @@
   "sourceCommitMatchesDeployed": false,
   "includesLatestMergedSource": false,
   "lastDeploymentOutcome": {
-    "status": "Failed",
+    "status": "Deploying",
     "mode": "docker-compose",
     "environment": "production",
-    "version": "72a6245a93184a8e8b1fce724736ecb6",
+    "version": "1ef4517c6a4743fea73942164fefbe27",
     "deployedCommitSha": null,
-    "timestamp": "2026-12-19T13:06:15.5920000+00:00",
+    "timestamp": "2026-12-19T13:12:51.5620000+00:00",
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage",
     "applicationUrl": null,
-    "recordPath": "docs/deployments/social-media/docker-compose/1797684740798-72a6245a93184a8e8b1fce724736ecb6.json",
-    "pullRequestNumber": 251
+    "recordPath": "docs/deployments/social-media/docker-compose/1797685971562-1ef4517c6a4743fea73942164fefbe27.json",
+    "pullRequestNumber": 254
   },
   "observedRuntimeHealth": {
     "status": "Incomplete",
-    "lastObservedAt": "2026-12-19T13:06:15.5920000+00:00",
+    "lastObservedAt": "2026-12-19T13:12:51.5620000+00:00",
     "isLiveCheck": false,
-    "summary": "Historical verification observed at 2026-12-19T13:06:15.5920000+00:00 during docker-compose deployment (Incomplete). Static public knowledge does not continuously poll live runtime health.",
+    "summary": "Historical verification observed at 2026-12-19T13:12:51.5620000+00:00 during docker-compose deployment (Incomplete). Static public knowledge does not continuously poll live runtime health.",
     "services": []
   },
   "features": {
@@ -78,6 +78,16 @@
     ]
   },
   "recentRecords": [
+    {
+      "mode": "docker-compose",
+      "environment": "production",
+      "status": "Deploying",
+      "version": "1ef4517c6a4743fea73942164fefbe27",
+      "deployedCommitSha": null,
+      "timestamp": "2026-12-19T13:12:51.5620000+00:00",
+      "runtimeHealthStatus": "Incomplete",
+      "recordPath": "docs/deployments/social-media/docker-compose/1797685971562-1ef4517c6a4743fea73942164fefbe27.json"
+    },
     {
       "mode": "docker-compose",
       "environment": "production",
