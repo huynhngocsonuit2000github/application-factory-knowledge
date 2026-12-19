@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 96,
+  "revision": 97,
   "visibility": "public",
-  "sourceCommit": "036409a2fbc0abadc8c6d40b0adff36540c32671",
+  "sourceCommit": "0ac146713ffbf93d1b93e547dc5b98de4cd2d70c",
   "quality": [
     {
       "id": "verification-coverage",
@@ -247,6 +247,21 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/features/profile/profile.component.spec.ts"
         }
       ]
+    },
+    {
+      "id": "post-privacy-tests",
+      "title": "Post Privacy Integration Tests",
+      "summary": "Adds dedicated PostPrivacyTests covering IdentityService and SocialService.",
+      "items": [
+        "Adds tests/Foundation.Tests/PostPrivacyTests.cs (+244 lines) using WebApplicationFactory<IdentityServiceEntryPoint> and referencing SocialService and SocialMedia.Contracts.",
+        "Individual test methods and assertions were truncated in the merged diff."
+      ],
+      "refs": [
+        {
+          "label": "tests/Foundation.Tests/PostPrivacyTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/0ac146713ffbf93d1b93e547dc5b98de4cd2d70c/tests/Foundation.Tests/PostPrivacyTests.cs"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -298,6 +313,18 @@
       "Persist friend notifications in SocialService via internal endpoint and nullable PostId/CommentId",
       "IdentityService registers a named HttpClient (\"SocialService\") with a 3-second timeout configured via SocialService:BaseUrl (added in docker-compose.yml) to deliver friend notifications to POST /api/social/internal/notifications/friend, while NotificationResponse and SocialDbContext make PostId and CommentId nullable to reuse the existing notification storage.",
       "Documented"
+    ],
+    [
+      "D-PR10-01",
+      "String Serialization and Storage for PostAudience",
+      "PostAudience uses JsonStringEnumConverter in API contracts and HasConversion<string>() (max length 32, required, default Public) in SocialDbContext so audience values remain explicit strings across JSON payloads and database records.",
+      "Documented"
+    ],
+    [
+      "D-PR10-02",
+      "Named IdentityService HttpClient with Bounded Timeout",
+      "SocialService registers a named 'IdentityService' HttpClient configured from IdentityService:BaseUrl (parsed as an absolute URI) with a 5-second timeout, paired with IdentityService__BaseUrl configuration entries in docker-compose.yml.",
+      "Documented"
     ]
   ],
   "production": {
@@ -306,15 +333,15 @@
     "mode": "docker-compose",
     "version": "53ee7486adad44efbfdba85da0889531",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "036409a2fbc0abadc8c6d40b0adff36540c32671",
+    "latestMergedCommit": "0ac146713ffbf93d1b93e547dc5b98de4cd2d70c",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 1,
-    "implementedPendingDeployCount": 9,
+    "implementedPendingDeployCount": 10,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"

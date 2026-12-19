@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 96,
+  "revision": 97,
   "visibility": "public",
-  "sourceCommit": "036409a2fbc0abadc8c6d40b0adff36540c32671",
+  "sourceCommit": "0ac146713ffbf93d1b93e547dc5b98de4cd2d70c",
   "updatedAt": "2026-12-19T05:20:11Z",
   "latestMergedSource": {
     "repository": "huynhngocsonuit2000github/social-media-ai",
     "branch": "main",
-    "commit": "036409a2fbc0abadc8c6d40b0adff36540c32671",
-    "version": "sync-20261219-r95",
-    "status": "Merged implementation verified via PR #9; knowledge synchronized."
+    "commit": "0ac146713ffbf93d1b93e547dc5b98de4cd2d70c",
+    "version": "sync-20261219-r97",
+    "status": "Merged implementation verified via PR #10; knowledge synchronized."
   },
   "deployedVersion": {
     "mode": "docker-compose",
@@ -20,12 +20,12 @@
     "deployedAt": "2026-12-19T04:46:27.6260000+00:00",
     "applicationUrl": "http://127.0.0.1:49674/",
     "sourceCommitMatchesDeployed": false,
-    "includesLatestMergedSource": true,
+    "includesLatestMergedSource": false,
     "architecture": "Docker Compose application with an isolated project network",
     "infrastructure": "Local Docker host and project-managed storage"
   },
   "sourceCommitMatchesDeployed": false,
-  "includesLatestMergedSource": true,
+  "includesLatestMergedSource": false,
   "lastDeploymentOutcome": {
     "status": "Running",
     "mode": "docker-compose",
@@ -78,7 +78,7 @@
     ]
   },
   "implementedTickets": {
-    "count": 10,
+    "count": 11,
     "tickets": [
       "SOCIALMEAI-1",
       "SOCIALMEAI-10",
@@ -89,7 +89,8 @@
       "SOCIALMEAI-5",
       "SOCIALMEAI-6",
       "SOCIALMEAI-7",
-      "SOCIALMEAI-8"
+      "SOCIALMEAI-8",
+      "SOCIALMEAI-9"
     ]
   },
   "deployedTickets": {
@@ -107,7 +108,8 @@
     "SOCIALMEAI-5",
     "SOCIALMEAI-6",
     "SOCIALMEAI-7",
-    "SOCIALMEAI-8"
+    "SOCIALMEAI-8",
+    "SOCIALMEAI-9"
   ],
   "environments": {
     "production": {
