@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 88,
+  "revision": 89,
   "projects": [
     {
       "id": "factory",
@@ -6403,11 +6403,11 @@
         ],
         [
           "Account & Profile",
-          "Adds persistent user accounts backed by IdentityDbContext (identity.users), PBKDF2-HMAC-SHA256 password hashing, signed expiring JWT authentication across IdentityService and SocialService, and standalone Angular screens for registration, sign-in, and profile management with client-side session logout."
+          "Extends the existing Account & Profile feature (backed by IdentityDbContext / identity.users, PBKDF2-HMAC-SHA256 hashing, JWT auth, and standalone Angular screens) with optional CoverUrl and Bio fields (up to 500 characters in IdentityDbContext and idempotent Npgsql ALTER TABLE startup DDL), a public /users/:id route rendering ProfileComponent without authGuard, AuthService.getUserProfile(userId), and updated ProfileComponent imports for ActivatedRoute, PostService, and computed signals. Per the PR description and approved acceptance criteria, the feature supports editable avatar, cover URL, bio, and display name, owner-only profile editing, field persistence, and viewing other profiles with their author timeline. (Portions of IdentityService/Program.cs update logic, AccountAndProfileTests assertions, and ProfileComponent template/body were truncated in the merged diff.)"
         ],
         [
           "Post & News Feed",
-          "Adds PostgreSQL-backed post creation, editing, deletion, and a latest-first news feed across SocialService and the Angular client (PostService, standalone FeedComponent at /feed, and News Feed navigation link)."
+          "Extends the existing PostgreSQL-backed Post & News Feed feature with optional authorId timeline filtering on GET /api/posts in SocialService and an optional authorId parameter on Angular PostService.getFeed(limit, offset, authorId) so timelines return posts belonging to the specified author. (Portions of the GET /api/posts handler in SocialService/Program.cs were truncated in the merged diff.)"
         ],
         [
           "Like & Unlike",
@@ -6430,12 +6430,12 @@
         ],
         [
           "Automated Tests",
-          "Adds Angular unit tests for ThemeService (toggling, persistence to localStorage key 'social_media_theme', documentElement data-theme attribute, and restoration), AvatarComponent (initials fallback and image rendering), and SkeletonComponent (renders requested count of .skeleton-card elements for variant 'post'). Updates App tests to clear 'social_media_theme' before each test and check primary navigation, operational section, and mobile navigation. (Some test assertions were truncated in the merged diff.)",
+          "Updates AccountAndProfileTests to send CoverUrl and Bio on PUT /api/users/me (further assertions truncated), extends PostAndFeedTests to verify GET /api/posts?authorId=... for both matching and non-matching author IDs, and adds Vitest-based Angular unit tests in profile.component.spec.ts (test bodies truncated).",
           "source-documented"
         ],
         [
           "Persistence & Data Model",
-          "Extends SocialDbContext with Comments (CommentEntity) and Notifications (NotificationEntity) DbSets, mapping CommentEntity to social.comments with primary key Id and required PostId (remaining CommentEntity and NotificationEntity model configurations were truncated in diff).",
+          "Extends IdentityDbContext and UserAccount with nullable CoverUrl and Bio properties (HasMaxLength(500)) and adds idempotent Npgsql startup DDL in IdentityService/Program.cs to add CoverUrl and Bio columns to identity.users if missing.",
           "source-documented"
         ],
         [
@@ -6461,6 +6461,21 @@
         [
           "Social Service Posts & Feed API",
           "Queries dbContext.Comments with AsNoTracking() grouped by PostId to build commentCounts for returned postIds (defaulting to an empty dictionary when no posts are returned) and passes commentCounts.GetValueOrDefault(p.Id, 0) into ToPostResponse alongside likeCounts and likedPostIds. Remaining endpoint and handler changes in Program.cs were truncated in diff.",
+          "source-documented"
+        ],
+        [
+          "Identity Service & Profile Contracts",
+          "Extends shared UserProfileResponse and UpdateProfileRequest DTO contracts with optional CoverUrl and Bio fields, updates IdentityService startup schema initialization for PostgreSQL, and begins CoverUrl whitespace normalization in UpdateUserProfileInternalAsync (remainder truncated in diff).",
+          "source-documented"
+        ],
+        [
+          "Social Service & Feed Filtering",
+          "Adds optional Guid? authorId query parameter filtering to GET /api/posts so callers can fetch a specific author's timeline (remainder of handler truncated in diff).",
+          "source-documented"
+        ],
+        [
+          "Angular Profile & API Clients",
+          "Adds coverUrl and bio to UserProfile and UpdateProfilePayload models, adds AuthService.getUserProfile(userId), adds optional authorId query support to PostService.getFeed, registers the unguarded /users/:id route, and updates standalone ProfileComponent imports to support route-driven profile viewing and timelines (template and implementation body truncated in diff).",
           "source-documented"
         ]
       ],
@@ -6501,9 +6516,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/social-media-ai",
         "branch": "main",
-        "commit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
-        "version": "sync-20261219-r87",
-        "status": "Merged implementation verified via PR #7; knowledge synchronized."
+        "commit": "2f2a9a0d0b7950e52600f97b9c83e086eb028d8f",
+        "version": "sync-20261219-r89",
+        "status": "Merged implementation verified via PR #8; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -6674,6 +6689,25 @@
               {
                 "label": "web-client/src/app/features/auth/login.component.ts",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/features/auth/login.component.ts"
+              }
+            ]
+          },
+          {
+            "id": "user-profile-route-and-timeline",
+            "title": "Public User Profile Route (/users/:id)",
+            "summary": "Adds routing and service integration for viewing user profiles and author-filtered timelines.",
+            "items": [
+              "app.routes.ts registers path 'users/:id' with ProfileComponent and title 'User Profile | Social Media' without authGuard.",
+              "ProfileComponent imports ActivatedRoute, PostService, UserProfile, PostResponse, and Angular computed signals (template markup, edit controls, and timeline rendering were truncated in the merged diff)."
+            ],
+            "refs": [
+              {
+                "label": "web-client/src/app/app.routes.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/app.routes.ts"
+              },
+              {
+                "label": "web-client/src/app/features/profile/profile.component.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/features/profile/profile.component.ts"
               }
             ]
           }
@@ -6864,6 +6898,38 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/empty-state/empty-state.component.ts"
               }
             ]
+          },
+          {
+            "id": "profile-and-timeline-api-pr8",
+            "title": "Profile DTOs, User Profile Fetch, and Author Timeline Filtering",
+            "summary": "PR #8 extends profile DTOs and adds optional author-scoped timeline filtering across backend services and Angular HTTP clients.",
+            "items": [
+              "UserProfileResponse adds optional trailing fields string? CoverUrl = null and string? Bio = null.",
+              "UpdateProfileRequest adds optional trailing fields string? CoverUrl = null and string? Bio = null.",
+              "PUT /api/users/me accepts UpdateProfileRequest including CoverUrl and Bio (exercised in AccountAndProfileTests; server-side handler body beyond initial CoverUrl normalization was truncated in diff).",
+              "GET /api/posts accepts optional query parameter Guid? authorId alongside limit and offset and filters query results by AuthorId when provided.",
+              "Angular AuthService adds getUserProfile(userId: string) calling GET {baseUrl}/users/{userId}.",
+              "Angular PostService.getFeed(limit = 50, offset = 0, authorId?: string) appends the authorId HTTP query parameter when provided.",
+              "Angular auth.models.ts adds coverUrl and bio to UserProfile and optional coverUrl and bio to UpdateProfilePayload."
+            ],
+            "refs": [
+              {
+                "label": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+              },
+              {
+                "label": "src/IdentityService/Program.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/IdentityService/Program.cs"
+              },
+              {
+                "label": "src/SocialService/Program.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/SocialService/Program.cs"
+              },
+              {
+                "label": "web-client/src/app/core/models/auth.models.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/core/models/auth.models.ts"
+              }
+            ]
           }
         ],
         "data": [
@@ -6978,6 +7044,26 @@
               {
                 "label": "src/SocialService/Program.cs",
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/src/SocialService/Program.cs"
+              }
+            ]
+          },
+          {
+            "id": "identity-users-cover-bio",
+            "title": "identity.users CoverUrl and Bio Columns",
+            "summary": "Adds nullable CoverUrl and Bio columns to IdentityService's UserAccount model and identity.users table.",
+            "items": [
+              "IdentityDbContext configures UserAccount.CoverUrl with HasMaxLength(500) (nullable).",
+              "IdentityDbContext configures UserAccount.Bio with HasMaxLength(500) (nullable).",
+              "InitializeDatabaseSafelyAsync executes idempotent Npgsql SQL (ALTER TABLE identity.users ADD COLUMN IF NOT EXISTS) for \"CoverUrl\" character varying(500) and \"Bio\" character varying(500)."
+            ],
+            "refs": [
+              {
+                "label": "src/IdentityService/Data/IdentityDbContext.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/IdentityService/Data/IdentityDbContext.cs"
+              },
+              {
+                "label": "src/IdentityService/Program.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/IdentityService/Program.cs"
               }
             ]
           }
@@ -7127,6 +7213,30 @@
                 "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/skeleton/skeleton.component.spec.ts"
               }
             ]
+          },
+          {
+            "id": "pr8-profile-timeline-tests",
+            "title": "Profile and Author Timeline Test Coverage",
+            "summary": "Extends backend integration tests and adds a frontend unit test spec for ProfileComponent.",
+            "items": [
+              "AccountAndProfileTests.ProfileUpdate_EnforcesOwnership_And_RejectsInvalidTokens sends CoverUrl and Bio to PUT /api/users/me and asserts HTTP 200 OK and updated DisplayName (subsequent assertions truncated).",
+              "PostAndFeedTests.PostCrud_LatestFirstFeed_And_Persistence_WorkEndToEnd verifies GET /api/posts?authorId=... returns TotalCount 2 with matching AuthorId for the creating author and TotalCount 0 with empty Posts for a random Guid.",
+              "Adds web-client/src/app/features/profile/profile.component.spec.ts using Vitest, provideRouter, ActivatedRoute, and mocked AuthService and PostService (test cases truncated)."
+            ],
+            "refs": [
+              {
+                "label": "tests/Foundation.Tests/AccountAndProfileTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/tests/Foundation.Tests/AccountAndProfileTests.cs"
+              },
+              {
+                "label": "tests/Foundation.Tests/PostAndFeedTests.cs",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/tests/Foundation.Tests/PostAndFeedTests.cs"
+              },
+              {
+                "label": "web-client/src/app/features/profile/profile.component.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/features/profile/profile.component.spec.ts"
+              }
+            ]
           }
         ]
       },
@@ -7165,8 +7275,8 @@
         {
           "id": "automated-tests",
           "name": "Automated Tests",
-          "description": "Adds Angular unit tests for ThemeService (toggling, persistence to localStorage key 'social_media_theme', documentElement data-theme attribute, and restoration), AvatarComponent (initials fallback and image rendering), and SkeletonComponent (renders requested count of .skeleton-card elements for variant 'post'). Updates App tests to clear 'social_media_theme' before each test and check primary navigation, operational section, and mobile navigation. (Some test assertions were truncated in the merged diff.)",
-          "evidence": "Merged PR #7",
+          "description": "Updates AccountAndProfileTests to send CoverUrl and Bio on PUT /api/users/me (further assertions truncated), extends PostAndFeedTests to verify GET /api/posts?authorId=... for both matching and non-matching author IDs, and adds Vitest-based Angular unit tests in profile.component.spec.ts (test bodies truncated).",
+          "evidence": "Merged PR #8",
           "status": "source-documented",
           "dependsOn": [
             "identity-authentication",
@@ -7179,20 +7289,16 @@
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "web-client/src/app/app.spec.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.spec.ts"
+              "path": "tests/Foundation.Tests/AccountAndProfileTests.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/tests/Foundation.Tests/AccountAndProfileTests.cs"
             },
             {
-              "path": "web-client/src/app/core/services/theme.service.spec.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/core/services/theme.service.spec.ts"
+              "path": "tests/Foundation.Tests/PostAndFeedTests.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/tests/Foundation.Tests/PostAndFeedTests.cs"
             },
             {
-              "path": "web-client/src/app/shared/components/avatar/avatar.component.spec.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/avatar/avatar.component.spec.ts"
-            },
-            {
-              "path": "web-client/src/app/shared/components/skeleton/skeleton.component.spec.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/skeleton/skeleton.component.spec.ts"
+              "path": "web-client/src/app/features/profile/profile.component.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/features/profile/profile.component.spec.ts"
             }
           ]
         },
@@ -7387,15 +7493,86 @@
         {
           "id": "persistence-and-data-model",
           "name": "Persistence & Data Model",
-          "description": "Extends SocialDbContext with Comments (CommentEntity) and Notifications (NotificationEntity) DbSets, mapping CommentEntity to social.comments with primary key Id and required PostId (remaining CommentEntity and NotificationEntity model configurations were truncated in diff).",
-          "evidence": "Merged PR #4 (40ef1de6ef5547ec71d396d3381059fb636b9d0e)",
+          "description": "Extends IdentityDbContext and UserAccount with nullable CoverUrl and Bio properties (HasMaxLength(500)) and adds idempotent Npgsql startup DDL in IdentityService/Program.cs to add CoverUrl and Bio columns to identity.users if missing.",
+          "evidence": "Merged PR #8",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "src/SocialService/Data/SocialDbContext.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/40ef1de6ef5547ec71d396d3381059fb636b9d0e/src/SocialService/Data/SocialDbContext.cs"
+              "path": "src/IdentityService/Data/IdentityDbContext.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/IdentityService/Data/IdentityDbContext.cs"
+            },
+            {
+              "path": "src/IdentityService/Program.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/IdentityService/Program.cs"
+            }
+          ]
+        },
+        {
+          "id": "identity-service",
+          "name": "Identity Service & Profile Contracts",
+          "description": "Extends shared UserProfileResponse and UpdateProfileRequest DTO contracts with optional CoverUrl and Bio fields, updates IdentityService startup schema initialization for PostgreSQL, and begins CoverUrl whitespace normalization in UpdateUserProfileInternalAsync (remainder truncated in diff).",
+          "evidence": "Merged PR #8",
+          "status": "source-documented",
+          "dependsOn": [
+            "persistence-and-data-model"
+          ],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/BuildingBlocks/Contracts/ServiceFoundationContracts.cs"
+            },
+            {
+              "path": "src/IdentityService/Program.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/IdentityService/Program.cs"
+            }
+          ]
+        },
+        {
+          "id": "social-service",
+          "name": "Social Service & Feed Filtering",
+          "description": "Adds optional Guid? authorId query parameter filtering to GET /api/posts so callers can fetch a specific author's timeline (remainder of handler truncated in diff).",
+          "evidence": "Merged PR #8",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "src/SocialService/Program.cs",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/src/SocialService/Program.cs"
+            }
+          ]
+        },
+        {
+          "id": "web-client-profile",
+          "name": "Angular Profile & API Clients",
+          "description": "Adds coverUrl and bio to UserProfile and UpdateProfilePayload models, adds AuthService.getUserProfile(userId), adds optional authorId query support to PostService.getFeed, registers the unguarded /users/:id route, and updates standalone ProfileComponent imports to support route-driven profile viewing and timelines (template and implementation body truncated in diff).",
+          "evidence": "Merged PR #8",
+          "status": "source-documented",
+          "dependsOn": [],
+          "relationType": "logical; updated from merged PR diff",
+          "sources": [
+            {
+              "path": "web-client/src/app/app.routes.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/app.routes.ts"
+            },
+            {
+              "path": "web-client/src/app/core/models/auth.models.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/core/models/auth.models.ts"
+            },
+            {
+              "path": "web-client/src/app/core/services/auth.service.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/core/services/auth.service.ts"
+            },
+            {
+              "path": "web-client/src/app/core/services/post.service.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/core/services/post.service.ts"
+            },
+            {
+              "path": "web-client/src/app/features/profile/profile.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/2f2a9a0d0b7950e52600f97b9c83e086eb028d8f/web-client/src/app/features/profile/profile.component.ts"
             }
           ]
         }
@@ -7423,7 +7600,7 @@
         {
           "id": "account-and-profile",
           "name": "Account & Profile",
-          "description": "Adds persistent user accounts backed by IdentityDbContext (identity.users), PBKDF2-HMAC-SHA256 password hashing, signed expiring JWT authentication across IdentityService and SocialService, and standalone Angular screens for registration, sign-in, and profile management with client-side session logout.",
+          "description": "Extends the existing Account & Profile feature (backed by IdentityDbContext / identity.users, PBKDF2-HMAC-SHA256 hashing, JWT auth, and standalone Angular screens) with optional CoverUrl and Bio fields (up to 500 characters in IdentityDbContext and idempotent Npgsql ALTER TABLE startup DDL), a public /users/:id route rendering ProfileComponent without authGuard, AuthService.getUserProfile(userId), and updated ProfileComponent imports for ActivatedRoute, PostService, and computed signals. Per the PR description and approved acceptance criteria, the feature supports editable avatar, cover URL, bio, and display name, owner-only profile editing, field persistence, and viewing other profiles with their author timeline. (Portions of IdentityService/Program.cs update logic, AccountAndProfileTests assertions, and ProfileComponent template/body were truncated in the merged diff.)",
           "status": "source-documented",
           "moduleIds": [
             "shared-contracts",
@@ -7431,34 +7608,44 @@
             "identity-authentication",
             "social-service-auth",
             "frontend-ui",
-            "automated-tests"
+            "automated-tests",
+            "persistence-and-data-model",
+            "identity-service",
+            "web-client-profile"
           ],
           "rules": [
             "Accounts persist; passwords are hashed before storage.",
             "Authentication tokens are verified; logout ends the client session.",
-            "Users cannot edit another user's profile."
+            "Users cannot edit another user's profile.",
+            "Only the profile owner can edit profile fields (approved acceptance criteria; ownership test exists in AccountAndProfileTests.ProfileUpdate_EnforcesOwnership_And_RejectsInvalidTokens).",
+            "CoverUrl and Bio are optional nullable fields with a maximum length of 500 characters on identity.users.",
+            "Profile fields persist in PostgreSQL via IdentityDbContext (identity.users), with idempotent Npgsql column additions on startup.",
+            "The /users/:id route renders ProfileComponent without authGuard so other user profiles can be viewed."
           ],
-          "verification": "Merged PR #2 (merge commit 99b9ae4f3526ec30b36da0a597baf13a92723f7d); acceptance criteria approved under SOCIALMEAI-2 / TASK-002; integration and Angular unit tests added."
+          "verification": "Verified via merged PR #8 (merge commit 2f2a9a0d0b7950e52600f97b9c83e086eb028d8f), AccountAndProfileTests.cs, and added profile.component.spec.ts"
         },
         {
           "id": "post-news-feed",
           "name": "Post & News Feed",
-          "description": "Adds PostgreSQL-backed post creation, editing, deletion, and a latest-first news feed across SocialService and the Angular client (PostService, standalone FeedComponent at /feed, and News Feed navigation link).",
+          "description": "Extends the existing PostgreSQL-backed Post & News Feed feature with optional authorId timeline filtering on GET /api/posts in SocialService and an optional authorId parameter on Angular PostService.getFeed(limit, offset, authorId) so timelines return posts belonging to the specified author. (Portions of the GET /api/posts handler in SocialService/Program.cs were truncated in the merged diff.)",
           "status": "source-documented",
           "moduleIds": [
             "shared-contracts",
             "persistence-data-model",
             "social-posts-api",
             "frontend-ui",
-            "automated-tests"
+            "automated-tests",
+            "social-service"
           ],
           "rules": [
             "Newest posts appear first (ordered by CreatedAtUtc descending, then Id descending).",
             "Only post owners can edit or delete posts.",
             "Post data is persisted in PostgreSQL and survives service restarts.",
-            "API errors never display fake data."
+            "API errors never display fake data.",
+            "When authorId is supplied to GET /api/posts, results are filtered to posts where AuthorId equals the requested Guid.",
+            "Timeline filtering returns an empty list with TotalCount 0 for an authorId with no posts."
           ],
-          "verification": "Verified via merged PR #3 (merge commit 2c83bf6f9d5f4bcbb40fefa33e6d1cd038a79da3), including backend PostAndFeedTests and Angular post.service.spec.ts; full diff for edit/delete handlers and component template was truncated in input."
+          "verification": "Verified via merged PR #8 (merge commit 2f2a9a0d0b7950e52600f97b9c83e086eb028d8f) and PostAndFeedTests.cs"
         },
         {
           "id": "like-and-unlike",
@@ -7529,11 +7716,11 @@
         "UI/UX Redesign & Social Network"
       ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-19T05:04:34Z",
-        "ticket": "SOCIALMEAI-6",
-        "pullRequestNumber": 7,
-        "sourceCommit": "b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5",
-        "revision": 87
+        "syncedAt": "2026-12-19T05:06:56Z",
+        "ticket": "SOCIALMEAI-7",
+        "pullRequestNumber": 8,
+        "sourceCommit": "2f2a9a0d0b7950e52600f97b9c83e086eb028d8f",
+        "revision": 89
       },
       "production": {
         "updatedAt": "2026-12-19T05:05:32Z",
@@ -7545,7 +7732,7 @@
           "deployedAt": "2026-12-19T04:46:27.6260000+00:00",
           "applicationUrl": "http://127.0.0.1:49674/",
           "sourceCommitMatchesDeployed": false,
-          "includesLatestMergedSource": true,
+          "includesLatestMergedSource": false,
           "architecture": "Docker Compose application with an isolated project network",
           "infrastructure": "Local Docker host and project-managed storage"
         },
@@ -7607,7 +7794,8 @@
             "SOCIALMEAI-3",
             "SOCIALMEAI-4",
             "SOCIALMEAI-5",
-            "SOCIALMEAI-6"
+            "SOCIALMEAI-6",
+            "SOCIALMEAI-7"
           ],
           "deployedTickets": [
             "SOCIALMEAI-1"
@@ -7617,7 +7805,8 @@
             "SOCIALMEAI-3",
             "SOCIALMEAI-4",
             "SOCIALMEAI-5",
-            "SOCIALMEAI-6"
+            "SOCIALMEAI-6",
+            "SOCIALMEAI-7"
           ]
         },
         "environments": {
@@ -9195,6 +9384,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 89,
+      "title": "Advanced User Profile (PR #8 / SOCIALMEAI-7)",
+      "description": "Added optional CoverUrl and Bio fields to profile contracts, IdentityDbContext (identity.users with max length 500), and Angular auth models, plus idempotent Npgsql column migration SQL. Added the unguarded /users/:id route, AuthService.getUserProfile, optional authorId filtering on GET /api/posts and PostService.getFeed, ProfileComponent updates, and backend/frontend test coverage.",
+      "source": "2f2a9a0d0b7950e52600f97b9c83e086eb028d8f"
+    },
     {
       "revision": 88,
       "title": "social-media: Production docker-compose Running (f0692067)",
