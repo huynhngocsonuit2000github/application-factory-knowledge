@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "mode": "dry-run",
+  "intakeCommit": "74d5096497c3b3294fde03904278a05b8d4ebf8d",
+  "intakeRunId": 50468125707,
+  "reviewedMainCommit": "b5a955f3ed68ceb96df4a4c7afd9964dc947d487",
+  "reviewedSource": null,
+  "payloadHash": "078686fa7e79410c7af0df49b03d9415869328c07a647f2a36387bb2d4be7560",
+  "approvalStatement": null,
+  "approvedAt": null,
+  "semanticReview": "test-only"
+}
