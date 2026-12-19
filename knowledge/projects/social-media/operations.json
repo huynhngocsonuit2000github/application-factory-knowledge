@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 94,
+  "revision": 95,
   "visibility": "public",
-  "sourceCommit": "f06920676adc29470f57af1971af6d625018b553",
+  "sourceCommit": "036409a2fbc0abadc8c6d40b0adff36540c32671",
   "quality": [
     {
       "id": "verification-coverage",
@@ -223,6 +223,30 @@
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.spec.ts"
         }
       ]
+    },
+    {
+      "id": "friendship-verification-coverage",
+      "title": "Friendship Verification & Test Coverage",
+      "summary": "Backend integration fixture and Angular unit tests added or updated in PR #9.",
+      "items": [
+        "tests/Foundation.Tests/FriendshipTests.cs hosts both IdentityServiceEntryPoint and SocialServiceEntryPoint using WebApplicationFactory (test methods truncated in diff).",
+        "web-client/src/app/core/services/friend.service.spec.ts tests FriendService send, accept, and unfriend calls using HttpClientTestingModule and HttpTestingController (assertions truncated in diff).",
+        "web-client/src/app/features/profile/profile.component.spec.ts adds a FriendService mock (getStatus returning { status: 'None' }) and AuthService.isAuthenticated mock."
+      ],
+      "refs": [
+        {
+          "label": "tests/Foundation.Tests/FriendshipTests.cs",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/tests/Foundation.Tests/FriendshipTests.cs"
+        },
+        {
+          "label": "web-client/src/app/core/services/friend.service.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/core/services/friend.service.spec.ts"
+        },
+        {
+          "label": "web-client/src/app/features/profile/profile.component.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/features/profile/profile.component.spec.ts"
+        }
+      ]
     }
   ],
   "roadmap": [
@@ -262,6 +286,18 @@
       "Optional Keyset Cursor Pagination on Feed",
       "Extends the existing offset-capable feed endpoint with an optional cursor parameter filtering strictly by descending (CreatedAtUtc, Id) and optional NextCursor/HasMore response properties, keeping existing FeedResponse consumers and offset callers compatible while failing fast with HTTP 400 ('invalid_cursor') on invalid cursors.",
       "Documented"
+    ],
+    [
+      "D-FRIENDS-01",
+      "Host friendship persistence in IdentityService and route /api/friends via ApiGateway",
+      "Friendships are stored in identity.friendships under IdentityDbContext and exposed through ApiGateway's friends-api-route pointing to identity-cluster, keeping user-relationship ownership in IdentityService.",
+      "Documented"
+    ],
+    [
+      "D-FRIENDS-02",
+      "Persist friend notifications in SocialService via internal endpoint and nullable PostId/CommentId",
+      "IdentityService registers a named HttpClient (\"SocialService\") with a 3-second timeout configured via SocialService:BaseUrl (added in docker-compose.yml) to deliver friend notifications to POST /api/social/internal/notifications/friend, while NotificationResponse and SocialDbContext make PostId and CommentId nullable to reuse the existing notification storage.",
+      "Documented"
     ]
   ],
   "production": {
@@ -270,15 +306,15 @@
     "mode": "docker-compose",
     "version": "53ee7486adad44efbfdba85da0889531",
     "deployedCommitSha": "f06920676adc29470f57af1971af6d625018b553",
-    "latestMergedCommit": "f06920676adc29470f57af1971af6d625018b553",
-    "sourceCommitMatchesDeployed": true,
-    "includesLatestMergedSource": true,
+    "latestMergedCommit": "036409a2fbc0abadc8c6d40b0adff36540c32671",
+    "sourceCommitMatchesDeployed": false,
+    "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T04:46:27.6260000+00:00",
     "lastObservedRuntimeHealth": "Healthy",
     "lastObservedAt": "2026-12-19T04:46:27.6260000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 1,
-    "implementedPendingDeployCount": 8,
+    "implementedPendingDeployCount": 9,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"

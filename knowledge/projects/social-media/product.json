@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 94,
+  "revision": 95,
   "visibility": "public",
-  "sourceCommit": "f06920676adc29470f57af1971af6d625018b553",
+  "sourceCommit": "036409a2fbc0abadc8c6d40b0adff36540c32671",
   "features": [
     {
       "id": "task-001",
@@ -152,6 +152,28 @@
         "Quick search input in the top bar enforces maxlength=\"100\" and is displayed at viewport widths of 768px and above."
       ],
       "verification": "Verified via merged PR #12 (merge commit f06920676adc29470f57af1971af6d625018b553) with GatewayRoutingTests, SearchTests, smoke-test.sh gateway checks, app.spec.ts, search.service.spec.ts, and search.component.spec.ts."
+    },
+    {
+      "id": "friendship-management",
+      "name": "Friendship Management",
+      "description": "Adds friendship management (send, accept, reject, and cancel friend requests; unfriend; list friends and pending requests; and persistent friend notifications) across ApiGateway, shared contracts, IdentityService (backed by identity.friendships), SocialService (internal friend-notification endpoint with nullable PostId/CommentId), integration/unit tests, and the Angular web client (FriendService, /friends FriendsComponent, authenticated navigation link, and ProfileComponent friendship status integration). (Portions of IdentityService/Program.cs, IdentityDbContext.cs, ServiceFoundationContracts.cs, SocialService/Program.cs, SocialDbContext.cs, FriendService, FriendsComponent, ProfileComponent, and test files were truncated in the merged diff.)",
+      "status": "source-documented",
+      "moduleIds": [
+        "api-gateway",
+        "service-foundation-contracts",
+        "identity-service",
+        "social-service",
+        "web-client-friends",
+        "web-client-profile",
+        "foundation-tests"
+      ],
+      "rules": [
+        "No self or duplicate friend requests.",
+        "Only the recipient can accept or reject a friend request.",
+        "Only the sender can cancel a friend request.",
+        "An accepted friendship relationship is symmetric."
+      ],
+      "verification": "Verified via merged PR #9 (merge commit 036409a2fbc0abadc8c6d40b0adff36540c32671), including FriendshipTests, friend.service.spec.ts, and updated profile.component.spec.ts."
     }
   ],
   "journeys": [
@@ -386,6 +408,35 @@
         {
           "label": "web-client/src/app/app.ts",
           "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/f06920676adc29470f57af1971af6d625018b553/web-client/src/app/app.ts"
+        }
+      ]
+    },
+    {
+      "id": "friendship-web-client-journeys",
+      "title": "Web Client Friends Route & Profile Integration",
+      "summary": "Angular UI navigation and component additions supporting friendship management.",
+      "items": [
+        "app.html adds an authenticated Friends rail link pointing to /friends.",
+        "app.routes.ts registers /friends rendering standalone FriendsComponent protected by authGuard with page title 'Friends | Social Media'.",
+        "FriendsComponent renders a Friends page header, subtitle ('Manage your connections and pending friend requests.'), and a refresh button wired to loadAll() (remaining template and component logic truncated in diff).",
+        "ProfileComponent imports FriendshipStatus and FriendService and adds an authenticated @else if branch for viewing other users' profiles (remaining template and logic truncated in diff)."
+      ],
+      "refs": [
+        {
+          "label": "web-client/src/app/app.html",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/app.html"
+        },
+        {
+          "label": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/app.routes.ts"
+        },
+        {
+          "label": "web-client/src/app/features/friends/friends.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/features/friends/friends.component.ts"
+        },
+        {
+          "label": "web-client/src/app/features/profile/profile.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/036409a2fbc0abadc8c6d40b0adff36540c32671/web-client/src/app/features/profile/profile.component.ts"
         }
       ]
     }
