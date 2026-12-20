@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 113,
+  "revision": 114,
   "projects": [
     {
       "id": "factory",
@@ -9061,7 +9061,7 @@
         "revision": 113
       },
       "production": {
-        "updatedAt": "2026-12-19T13:15:05Z",
+        "updatedAt": "2026-12-20T15:17:19Z",
         "deployedVersion": {
           "mode": "docker-compose",
           "environment": "production",
@@ -9132,6 +9132,7 @@
             "SOCIALMEAI-11",
             "SOCIALMEAI-12",
             "SOCIALMEAI-13",
+            "SOCIALMEAI-14",
             "SOCIALMEAI-2",
             "SOCIALMEAI-3",
             "SOCIALMEAI-4",
@@ -9139,8 +9140,7 @@
             "SOCIALMEAI-6",
             "SOCIALMEAI-7",
             "SOCIALMEAI-8",
-            "SOCIALMEAI-9",
-            "SOCIALMEAI-14"
+            "SOCIALMEAI-9"
           ],
           "deployedTickets": [],
           "implementedPendingDeployTickets": [
@@ -9149,6 +9149,7 @@
             "SOCIALMEAI-11",
             "SOCIALMEAI-12",
             "SOCIALMEAI-13",
+            "SOCIALMEAI-14",
             "SOCIALMEAI-2",
             "SOCIALMEAI-3",
             "SOCIALMEAI-4",
@@ -9156,8 +9157,7 @@
             "SOCIALMEAI-6",
             "SOCIALMEAI-7",
             "SOCIALMEAI-8",
-            "SOCIALMEAI-9",
-            "SOCIALMEAI-14"
+            "SOCIALMEAI-9"
           ]
         },
         "environments": {
@@ -10785,6 +10785,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 114,
+      "title": "social-media: Production docker-compose Running (unpinned)",
+      "description": "Reconciled deployment snapshot for social-media (production / docker-compose): outcome Running, observed health Healthy (historical check, isLiveCheck: false), deployed features 0.",
+      "source": "66f178fddc92c072642f1bd267b85f7f2cd8e1dd"
+    },
     {
       "revision": 113,
       "title": "Social Media AI: Responsive Shell and Modern Blue Design System",
