@@ -4,8 +4,8 @@
   "requirementId": "REQ-2d9d3882-976c-4a27-a5ea-d6ed7187906d",
   "version": 1,
   "payloadHash": "1954145491fc7225bb6830d49cb688c2a888c85db5c27c87254c33cf07859c3e",
-  "revision": 2,
-  "observedAt": "2026-12-20T15:16:13Z",
+  "revision": 3,
+  "observedAt": "2026-12-20T15:16:52Z",
   "jiraProjectUrl": "https://huynhngocsonuit2000.atlassian.net/browse/SOCIALMEAI",
   "tasks": [
     {
@@ -23,22 +23,22 @@
     {
       "taskId": "TASK-003",
       "issueKey": "SOCIALMEAI-16",
-      "status": "To Do"
+      "status": "In Progress"
     },
     {
       "taskId": "TASK-004",
       "issueKey": "SOCIALMEAI-17",
-      "status": "To Do"
+      "status": "In Progress"
     },
     {
       "taskId": "TASK-005",
       "issueKey": "SOCIALMEAI-18",
-      "status": "To Do"
+      "status": "In Progress"
     },
     {
       "taskId": "TASK-006",
       "issueKey": "SOCIALMEAI-19",
-      "status": "To Do"
+      "status": "In Progress"
     }
   ],
   "links": [
@@ -67,8 +67,8 @@
   "implementationProgress": {
     "total": 6,
     "done": 0,
-    "inProgress": 2,
-    "todo": 4,
+    "inProgress": 6,
+    "todo": 0,
     "percent": 0
   }
 }
