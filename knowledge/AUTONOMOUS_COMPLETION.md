@@ -33,3 +33,7 @@ scripts/assistant-checkpoint.cjs is an advisory next-action selector based on in
 
 ## Deterministic remote preparation
 For public-safe drafts authorized for public disclosure, prefer the executable intake service in REQUIREMENT_SERVICE.md: commit the single unapproved draft to a dedicated non-mergeable intake branch, then read the exact push CI/hash/artifact. This removes local compute dependency without changing V3 approval or publication trust. Source/semantic overlap checks remain required; no automatic approval, merge of intake, Central authorization or private disclosure.
+
+
+## Design binary transfer recovery
+For pre-freeze design ZIP/PNG transport follow knowledge/DESIGN_ARTIFACT_TRANSPORT.md (in knowledge/ files, the same-directory runbook). Attempt a supported bounded exact-byte local-to-connector transfer before declaring binary-tool failure; use the independently verified Factory Central ZIP bridge if necessary. Keep original package, manifest SHA and checkpoint; verify actual candidate PR, required CI, merged/current-main bytes before freezing. Public-safe design publication is separate from the single bound requirement approval. Never activate Jira/workers or relax existing gates.

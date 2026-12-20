@@ -41,3 +41,7 @@ For all user-facing UI/UX work follow knowledge/VISUAL_ACCEPTANCE.md. Freeze an 
 
 ## Universal design artifacts
 For UI/UX read knowledge/DESIGN_ARTIFACT_PIPELINE.md. Publish public-safe original mockups/images and manifest in an append-only design PR before freezing; show actual images and bind the manifest SHA-256, pinned knowledgeCommit and task screens in V3. Central imports actual image bytes into Jira/agent handoffs; one payload approval, no immutable rewrites.
+
+
+## Design binary transfer recovery
+For pre-freeze design ZIP/PNG transport follow knowledge/DESIGN_ARTIFACT_TRANSPORT.md (in knowledge/ files, the same-directory runbook). Attempt a supported bounded exact-byte local-to-connector transfer before declaring binary-tool failure; use the independently verified Factory Central ZIP bridge if necessary. Keep original package, manifest SHA and checkpoint; verify actual candidate PR, required CI, merged/current-main bytes before freezing. Public-safe design publication is separate from the single bound requirement approval. Never activate Jira/workers or relax existing gates.
