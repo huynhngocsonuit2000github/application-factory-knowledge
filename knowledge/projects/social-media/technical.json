@@ -1,46 +1,30 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 112,
+  "revision": 113,
   "visibility": "public",
-  "sourceCommit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
+  "sourceCommit": "66f178fddc92c072642f1bd267b85f7f2cd8e1dd",
   "modules": [
     {
       "id": "core-application",
       "name": "Application Core",
-      "description": "Handles application core (.dockerignore, .env.example, .gitignore, README.md).",
-      "evidence": "Verified from merged PR #1 (447b470b)",
+      "description": "Handles application core (web-client/public/favicon.svg).",
+      "evidence": "Verified from merged PR #16 (66f178fd)",
       "status": "source-documented",
       "dependsOn": [],
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
-          "path": ".dockerignore",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/.dockerignore"
-        },
-        {
-          "path": ".env.example",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/.env.example"
-        },
-        {
-          "path": ".gitignore",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/.gitignore"
-        },
-        {
-          "path": "README.md",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/README.md"
-        },
-        {
-          "path": "SocialMedia.sln",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/SocialMedia.sln"
+          "path": "web-client/public/favicon.svg",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/public/favicon.svg"
         }
       ]
     },
     {
       "id": "automated-tests",
       "name": "Automated Tests",
-      "description": "Adds backend test CursorPagination_ReturnsStableNonOverlappingPages_AndRejectsInvalidCursor (body truncated in diff) and frontend unit test verifying PostService.getFeed passes the cursor query parameter and handles nextCursor/hasMore fields.",
-      "evidence": "Merged PR #11",
+      "description": "Handles automated tests (web-client/src/app/app.spec.ts).",
+      "evidence": "Verified from merged PR #16 (66f178fd)",
       "status": "source-documented",
       "dependsOn": [
         "identity-authentication",
@@ -55,12 +39,8 @@
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
-          "path": "tests/Foundation.Tests/PostAndFeedTests.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/tests/Foundation.Tests/PostAndFeedTests.cs"
-        },
-        {
-          "path": "web-client/src/app/core/services/post.service.spec.ts",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/core/services/post.service.spec.ts"
+          "path": "web-client/src/app/app.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.spec.ts"
         }
       ]
     },
@@ -98,8 +78,8 @@
     {
       "id": "frontend-ui",
       "name": "Frontend UI",
-      "description": "Extends the Angular client styling and shell with CSS design tokens in styles.css, root-provided ThemeService (light/dark signals, localStorage persistence), sticky top-bar shell wiring ThemeService.toggleTheme() and AvatarComponent in App, reusable standalone AvatarComponent, EmptyStateComponent, and SkeletonComponent, CSS token updates in LoginComponent, RegisterComponent, and ProfileComponent, and SkeletonComponent/EmptyStateComponent imports in FeedComponent and NotificationsComponent. (Portions of app.css, app.html, app.ts, styles.css, theme.service.ts, shared components, and feature components were truncated in the merged diff.)",
-      "evidence": "Merged PR #7",
+      "description": "Handles frontend ui (web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts, web-client/src/app/app.ts).",
+      "evidence": "Verified from merged PR #16 (66f178fd)",
       "status": "source-documented",
       "dependsOn": [
         "social-posts-api",
@@ -109,28 +89,24 @@
       "relationType": "logical; updated from merged PR diff",
       "sources": [
         {
-          "path": "web-client/src/styles.css",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/styles.css"
-        },
-        {
           "path": "web-client/src/app/app.css",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.css"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.css"
         },
         {
           "path": "web-client/src/app/app.html",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.html"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.html"
+        },
+        {
+          "path": "web-client/src/app/app.routes.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.routes.ts"
         },
         {
           "path": "web-client/src/app/app.ts",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.ts"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.ts"
         },
         {
-          "path": "web-client/src/app/core/services/theme.service.ts",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/core/services/theme.service.ts"
-        },
-        {
-          "path": "web-client/src/app/shared/components/avatar/avatar.component.ts",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/avatar/avatar.component.ts"
+          "path": "web-client/src/app/features/architecture/architecture.component.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/features/architecture/architecture.component.ts"
         }
       ]
     },

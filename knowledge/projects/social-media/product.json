@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 112,
+  "revision": 113,
   "visibility": "public",
-  "sourceCommit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
+  "sourceCommit": "66f178fddc92c072642f1bd267b85f7f2cd8e1dd",
   "features": [
     {
       "id": "task-001",
       "name": "Microservices Foundation",
-      "description": "Review fixes for [TASK-001] Microservices Foundation (Files: .dockerignore, .env.example, .gitignore, README.md, SocialMedia.sln)",
+      "description": "Review fixes for [TASK-001] Responsive Shell and Modern Blue Design System (Files: web-client/public/favicon.svg, web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts, web-client/src/app/app.spec.ts)",
       "status": "source-documented",
       "moduleIds": [
         "core-application",
@@ -20,9 +20,13 @@
         "All backend projects and Angular application build successfully from a clean checkout.",
         "Services start independently.",
         "Gateway routes correctly.",
-        "Each service connects to its own database."
+        "Each service connects to its own database.",
+        "Navigation structure matches breakpoint and theme target",
+        "No overflow 375/768/1440; keyboard tab/focus/contrast AA",
+        "No unsupported links as active features",
+        "All 74 task-mapped visual cases match the original candidate at the specified viewport/theme/state; verify interaction, authorization, responsive and accessibility acceptance."
       ],
-      "verification": "Merged PR #1 @ 447b470b8f72"
+      "verification": "Merged PR #16 @ 66f178fddc92"
     },
     {
       "id": "account-and-profile",
@@ -233,27 +237,28 @@
     },
     {
       "id": "ux-task-001",
-      "title": "Microservices Foundation UI flow",
-      "summary": "Review fixes for [TASK-001] Microservices Foundation",
+      "title": "Responsive Shell and Modern Blue Design System UI flow",
+      "summary": "Review fixes for [TASK-001] Responsive Shell and Modern Blue Design System",
       "items": [
-        "UI components updated: web-client/src/app/app.config.ts, web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts, web-client/src/app/app.spec.ts, web-client/src/app/app.ts (PR #1)."
+        "UI components updated: web-client/src/app/app.config.ts, web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts, web-client/src/app/app.spec.ts, web-client/src/app/app.ts (PR #1).",
+        "UI components updated: web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts, web-client/src/app/app.spec.ts, web-client/src/app/app.ts, web-client/src/app/features/architecture/architecture.component.ts (PR #16)."
       ],
       "refs": [
         {
-          "label": "web-client/src/app/app.config.ts",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.config.ts"
-        },
-        {
           "label": "web-client/src/app/app.css",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.css"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.css"
         },
         {
           "label": "web-client/src/app/app.html",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.html"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.html"
         },
         {
           "label": "web-client/src/app/app.routes.ts",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.routes.ts"
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.routes.ts"
+        },
+        {
+          "label": "web-client/src/app/app.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.spec.ts"
         }
       ]
     },
