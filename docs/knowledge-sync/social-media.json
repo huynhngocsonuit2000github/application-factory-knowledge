@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0",
   "projectId": "social-media",
-  "revision": 108,
-  "updatedAt": "2026-12-19T13:06:38Z",
-  "lastKnowledgeSyncAt": "2026-12-19T13:06:38Z",
+  "revision": 113,
+  "updatedAt": "2026-12-20T15:16:22Z",
+  "lastKnowledgeSyncAt": "2026-12-20T15:16:22Z",
   "knowledgeCommitSha": null,
-  "knowledgeRevision": 108,
+  "knowledgeRevision": 113,
   "pagesStatus": "repo_published_pending_pages",
   "pagesVerifiedAt": null,
   "publicSourcePublished": true,
@@ -57,7 +57,24 @@
       "implementationStatus": "Implemented",
       "knowledgeSyncStatus": "Synced",
       "overallStatus": "Completed",
-      "lastSyncedAt": "2026-12-19T13:06:11Z",
+      "lastSyncedAt": "2026-12-19T13:07:10.1655408+00:00",
+      "lastCommitSha": "36531824915b26462a6802b6dbcfbaa1d6384c9c",
+      "lastError": null
+    },
+    {
+      "requirementId": "REQ-2d9d3882-976c-4a27-a5ea-d6ed7187906d",
+      "version": 1,
+      "title": "Social Media V3 — Concept A Modern Blue corrective UI/UX",
+      "approvedAt": "Synced",
+      "approvalStatus": "Approved v1",
+      "jiraCreated": 6,
+      "jiraTotal": 6,
+      "implementedCount": 1,
+      "knowledgeSyncedCount": 1,
+      "implementationStatus": "In Progress",
+      "knowledgeSyncStatus": "Partial",
+      "overallStatus": "In Progress",
+      "lastSyncedAt": "2026-12-20T15:16:22Z",
       "lastCommitSha": null,
       "lastError": null
     },
@@ -79,5 +96,7 @@
       "lastError": null
     }
   ],
-  "upcomingFeatures": []
+  "upcomingFeatures": [
+    "Social Media V3 — Concept A Modern Blue corrective UI/UX"
+  ]
 }

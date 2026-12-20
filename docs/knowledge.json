@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "publication": "public-reviewed-projection",
-  "revision": 112,
+  "revision": 113,
   "projects": [
     {
       "id": "factory",
@@ -6697,17 +6697,21 @@
         [
           "Post Privacy & Authorization",
           "Adds Public, Friends, and OnlyMe post audience support across shared contracts, SocialDbContext, SocialService, docker-compose configuration, and the Angular web client. Adds a PostAudience enum (Public = 0, Friends = 1, OnlyMe = 2) with string JSON serialization, extends CreatePostRequest (defaulting Audience to Public) and UpdatePostRequest (optional Audience), persists Audience on PostEntity in SocialDbContext as a required string column (max length 32, default Public), registers a named IdentityService HttpClient with a 5-second timeout in SocialService alongside IdentityService__BaseUrl compose wiring, updates Angular PostResponse/CreatePostRequest/UpdatePostRequest models and FeedComponent imports/composer template, and adds PostPrivacyTests. Per the PR description and approved acceptance criteria, the feature supports audience selection and editing and enforces visibility on timeline, feed, direct access, and engagement. (Portions of ServiceFoundationContracts.cs, SocialDbContext.cs, SocialService/Program.cs, PostPrivacyTests.cs, and feed.component.ts—including endpoint authorization logic, status codes, UI audience controls, and test assertions—were truncated in the merged diff.)"
+        ],
+        [
+          "Responsive Shell and Modern Blue Design System",
+          "Review fixes for [TASK-001] Responsive Shell and Modern Blue Design System (Files: web-client/public/favicon.svg, web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts, web-client/src/app/app.spec.ts)"
         ]
       ],
       "modules": [
         [
           "Application Core",
-          "Handles application core (.dockerignore, .env.example, .gitignore, README.md).",
+          "Handles application core (web-client/public/favicon.svg).",
           "source-documented"
         ],
         [
           "Automated Tests",
-          "Adds backend test CursorPagination_ReturnsStableNonOverlappingPages_AndRejectsInvalidCursor (body truncated in diff) and frontend unit test verifying PostService.getFeed passes the cursor query parameter and handles nextCursor/hasMore fields.",
+          "Handles automated tests (web-client/src/app/app.spec.ts).",
           "source-documented"
         ],
         [
@@ -6717,7 +6721,7 @@
         ],
         [
           "Frontend UI",
-          "Extends the Angular client styling and shell with CSS design tokens in styles.css, root-provided ThemeService (light/dark signals, localStorage persistence), sticky top-bar shell wiring ThemeService.toggleTheme() and AvatarComponent in App, reusable standalone AvatarComponent, EmptyStateComponent, and SkeletonComponent, CSS token updates in LoginComponent, RegisterComponent, and ProfileComponent, and SkeletonComponent/EmptyStateComponent imports in FeedComponent and NotificationsComponent. (Portions of app.css, app.html, app.ts, styles.css, theme.service.ts, shared components, and feature components were truncated in the merged diff.)",
+          "Handles frontend ui (web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts, web-client/src/app/app.ts).",
           "source-documented"
         ],
         [
@@ -6932,9 +6936,9 @@
       "source": {
         "repository": "huynhngocsonuit2000github/social-media-ai",
         "branch": "main",
-        "commit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
-        "version": "sync-20261219-r108",
-        "status": "Merged implementation verified via PR #15; knowledge synchronized."
+        "commit": "66f178fddc92c072642f1bd267b85f7f2cd8e1dd",
+        "version": "sync-20261220-r113",
+        "status": "Merged implementation verified via PR #16; knowledge synchronized."
       },
       "details": {
         "journeys": [
@@ -6954,27 +6958,28 @@
           },
           {
             "id": "ux-task-001",
-            "title": "Microservices Foundation UI flow",
-            "summary": "Review fixes for [TASK-001] Microservices Foundation",
+            "title": "Responsive Shell and Modern Blue Design System UI flow",
+            "summary": "Review fixes for [TASK-001] Responsive Shell and Modern Blue Design System",
             "items": [
-              "UI components updated: web-client/src/app/app.config.ts, web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts, web-client/src/app/app.spec.ts, web-client/src/app/app.ts (PR #1)."
+              "UI components updated: web-client/src/app/app.config.ts, web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts, web-client/src/app/app.spec.ts, web-client/src/app/app.ts (PR #1).",
+              "UI components updated: web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts, web-client/src/app/app.spec.ts, web-client/src/app/app.ts, web-client/src/app/features/architecture/architecture.component.ts (PR #16)."
             ],
             "refs": [
               {
-                "label": "web-client/src/app/app.config.ts",
-                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.config.ts"
-              },
-              {
                 "label": "web-client/src/app/app.css",
-                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.css"
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.css"
               },
               {
                 "label": "web-client/src/app/app.html",
-                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.html"
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.html"
               },
               {
                 "label": "web-client/src/app/app.routes.ts",
-                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/web-client/src/app/app.routes.ts"
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.routes.ts"
+              },
+              {
+                "label": "web-client/src/app/app.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.spec.ts"
               }
             ]
           },
@@ -7877,27 +7882,16 @@
           },
           {
             "id": "quality-task-001",
-            "title": "Microservices Foundation automated tests",
-            "summary": "Tests merged in PR #1.",
+            "title": "Responsive Shell and Modern Blue Design System automated tests",
+            "summary": "Tests merged in PR #16.",
             "items": [
-              "Verified tests added/updated in scripts/smoke-test.sh, tests/Foundation.Tests/Foundation.Tests.csproj, tests/Foundation.Tests/GatewayRoutingTests.cs, tests/Foundation.Tests/IdentityServiceSmokeTests.cs, tests/Foundation.Tests/ServiceContractTests.cs, tests/Foundation.Tests/SocialServiceSmokeTests.cs."
+              "Verified tests added/updated in scripts/smoke-test.sh, tests/Foundation.Tests/Foundation.Tests.csproj, tests/Foundation.Tests/GatewayRoutingTests.cs, tests/Foundation.Tests/IdentityServiceSmokeTests.cs, tests/Foundation.Tests/ServiceContractTests.cs, tests/Foundation.Tests/SocialServiceSmokeTests.cs.",
+              "Verified tests added/updated in web-client/src/app/app.spec.ts."
             ],
             "refs": [
               {
-                "label": "scripts/smoke-test.sh",
-                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/scripts/smoke-test.sh"
-              },
-              {
-                "label": "tests/Foundation.Tests/Foundation.Tests.csproj",
-                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/Foundation.Tests.csproj"
-              },
-              {
-                "label": "tests/Foundation.Tests/GatewayRoutingTests.cs",
-                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/GatewayRoutingTests.cs"
-              },
-              {
-                "label": "tests/Foundation.Tests/IdentityServiceSmokeTests.cs",
-                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/IdentityServiceSmokeTests.cs"
+                "label": "web-client/src/app/app.spec.ts",
+                "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.spec.ts"
               }
             ]
           },
@@ -8200,39 +8194,23 @@
         {
           "id": "core-application",
           "name": "Application Core",
-          "description": "Handles application core (.dockerignore, .env.example, .gitignore, README.md).",
-          "evidence": "Verified from merged PR #1 (447b470b)",
+          "description": "Handles application core (web-client/public/favicon.svg).",
+          "evidence": "Verified from merged PR #16 (66f178fd)",
           "status": "source-documented",
           "dependsOn": [],
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": ".dockerignore",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/.dockerignore"
-            },
-            {
-              "path": ".env.example",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/.env.example"
-            },
-            {
-              "path": ".gitignore",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/.gitignore"
-            },
-            {
-              "path": "README.md",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/README.md"
-            },
-            {
-              "path": "SocialMedia.sln",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/SocialMedia.sln"
+              "path": "web-client/public/favicon.svg",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/public/favicon.svg"
             }
           ]
         },
         {
           "id": "automated-tests",
           "name": "Automated Tests",
-          "description": "Adds backend test CursorPagination_ReturnsStableNonOverlappingPages_AndRejectsInvalidCursor (body truncated in diff) and frontend unit test verifying PostService.getFeed passes the cursor query parameter and handles nextCursor/hasMore fields.",
-          "evidence": "Merged PR #11",
+          "description": "Handles automated tests (web-client/src/app/app.spec.ts).",
+          "evidence": "Verified from merged PR #16 (66f178fd)",
           "status": "source-documented",
           "dependsOn": [
             "identity-authentication",
@@ -8247,12 +8225,8 @@
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "tests/Foundation.Tests/PostAndFeedTests.cs",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/tests/Foundation.Tests/PostAndFeedTests.cs"
-            },
-            {
-              "path": "web-client/src/app/core/services/post.service.spec.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/8736bee61352b5fad4fed11b162cf453390cbd24/web-client/src/app/core/services/post.service.spec.ts"
+              "path": "web-client/src/app/app.spec.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.spec.ts"
             }
           ]
         },
@@ -8290,8 +8264,8 @@
         {
           "id": "frontend-ui",
           "name": "Frontend UI",
-          "description": "Extends the Angular client styling and shell with CSS design tokens in styles.css, root-provided ThemeService (light/dark signals, localStorage persistence), sticky top-bar shell wiring ThemeService.toggleTheme() and AvatarComponent in App, reusable standalone AvatarComponent, EmptyStateComponent, and SkeletonComponent, CSS token updates in LoginComponent, RegisterComponent, and ProfileComponent, and SkeletonComponent/EmptyStateComponent imports in FeedComponent and NotificationsComponent. (Portions of app.css, app.html, app.ts, styles.css, theme.service.ts, shared components, and feature components were truncated in the merged diff.)",
-          "evidence": "Merged PR #7",
+          "description": "Handles frontend ui (web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts, web-client/src/app/app.ts).",
+          "evidence": "Verified from merged PR #16 (66f178fd)",
           "status": "source-documented",
           "dependsOn": [
             "social-posts-api",
@@ -8301,28 +8275,24 @@
           "relationType": "logical; updated from merged PR diff",
           "sources": [
             {
-              "path": "web-client/src/styles.css",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/styles.css"
-            },
-            {
               "path": "web-client/src/app/app.css",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.css"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.css"
             },
             {
               "path": "web-client/src/app/app.html",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.html"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.html"
+            },
+            {
+              "path": "web-client/src/app/app.routes.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.routes.ts"
             },
             {
               "path": "web-client/src/app/app.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/app.ts"
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.ts"
             },
             {
-              "path": "web-client/src/app/core/services/theme.service.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/core/services/theme.service.ts"
-            },
-            {
-              "path": "web-client/src/app/shared/components/avatar/avatar.component.ts",
-              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/b9ca35b5a61de78bc14b67c1438a49f3b58ae3e5/web-client/src/app/shared/components/avatar/avatar.component.ts"
+              "path": "web-client/src/app/features/architecture/architecture.component.ts",
+              "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/features/architecture/architecture.component.ts"
             }
           ]
         },
@@ -8860,7 +8830,7 @@
         {
           "id": "task-001",
           "name": "Microservices Foundation",
-          "description": "Review fixes for [TASK-001] Microservices Foundation (Files: .dockerignore, .env.example, .gitignore, README.md, SocialMedia.sln)",
+          "description": "Review fixes for [TASK-001] Responsive Shell and Modern Blue Design System (Files: web-client/public/favicon.svg, web-client/src/app/app.css, web-client/src/app/app.html, web-client/src/app/app.routes.ts, web-client/src/app/app.spec.ts)",
           "status": "source-documented",
           "moduleIds": [
             "core-application",
@@ -8872,9 +8842,13 @@
             "All backend projects and Angular application build successfully from a clean checkout.",
             "Services start independently.",
             "Gateway routes correctly.",
-            "Each service connects to its own database."
+            "Each service connects to its own database.",
+            "Navigation structure matches breakpoint and theme target",
+            "No overflow 375/768/1440; keyboard tab/focus/contrast AA",
+            "No unsupported links as active features",
+            "All 74 task-mapped visual cases match the original candidate at the specified viewport/theme/state; verify interaction, authorization, responsive and accessibility acceptance."
           ],
-          "verification": "Merged PR #1 @ 447b470b8f72"
+          "verification": "Merged PR #16 @ 66f178fddc92"
         },
         {
           "id": "account-and-profile",
@@ -9076,13 +9050,15 @@
         }
       ],
       "contextPath": "knowledge/projects/social-media/INDEX.json",
-      "upcomingFeatures": [],
+      "upcomingFeatures": [
+        "Social Media V3 — Concept A Modern Blue corrective UI/UX"
+      ],
       "lastKnowledgeSync": {
-        "syncedAt": "2026-12-19T13:06:38Z",
-        "ticket": "SOCIALMEAI-13",
-        "pullRequestNumber": 15,
-        "sourceCommit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
-        "revision": 108
+        "syncedAt": "2026-12-20T15:16:22Z",
+        "ticket": "SOCIALMEAI-14",
+        "pullRequestNumber": 16,
+        "sourceCommit": "66f178fddc92c072642f1bd267b85f7f2cd8e1dd",
+        "revision": 113
       },
       "production": {
         "updatedAt": "2026-12-19T13:15:05Z",
@@ -9163,7 +9139,8 @@
             "SOCIALMEAI-6",
             "SOCIALMEAI-7",
             "SOCIALMEAI-8",
-            "SOCIALMEAI-9"
+            "SOCIALMEAI-9",
+            "SOCIALMEAI-14"
           ],
           "deployedTickets": [],
           "implementedPendingDeployTickets": [
@@ -9179,7 +9156,8 @@
             "SOCIALMEAI-6",
             "SOCIALMEAI-7",
             "SOCIALMEAI-8",
-            "SOCIALMEAI-9"
+            "SOCIALMEAI-9",
+            "SOCIALMEAI-14"
           ]
         },
         "environments": {
@@ -10807,6 +10785,12 @@
     }
   ],
   "history": [
+    {
+      "revision": 113,
+      "title": "Social Media AI: Responsive Shell and Modern Blue Design System",
+      "description": "Responsive Shell and Modern Blue Design System merged via PR #16 (17 changed file(s) grounded from GitHub diff).",
+      "source": "66f178fddc92c072642f1bd267b85f7f2cd8e1dd"
+    },
     {
       "revision": 112,
       "title": "todo-app: Production docker-compose Running (d5ac404b)",

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "projectId": "social-media",
-  "revision": 112,
+  "revision": 113,
   "visibility": "public",
-  "sourceCommit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
+  "sourceCommit": "66f178fddc92c072642f1bd267b85f7f2cd8e1dd",
   "quality": [
     {
       "id": "verification-coverage",
@@ -21,27 +21,16 @@
     },
     {
       "id": "quality-task-001",
-      "title": "Microservices Foundation automated tests",
-      "summary": "Tests merged in PR #1.",
+      "title": "Responsive Shell and Modern Blue Design System automated tests",
+      "summary": "Tests merged in PR #16.",
       "items": [
-        "Verified tests added/updated in scripts/smoke-test.sh, tests/Foundation.Tests/Foundation.Tests.csproj, tests/Foundation.Tests/GatewayRoutingTests.cs, tests/Foundation.Tests/IdentityServiceSmokeTests.cs, tests/Foundation.Tests/ServiceContractTests.cs, tests/Foundation.Tests/SocialServiceSmokeTests.cs."
+        "Verified tests added/updated in scripts/smoke-test.sh, tests/Foundation.Tests/Foundation.Tests.csproj, tests/Foundation.Tests/GatewayRoutingTests.cs, tests/Foundation.Tests/IdentityServiceSmokeTests.cs, tests/Foundation.Tests/ServiceContractTests.cs, tests/Foundation.Tests/SocialServiceSmokeTests.cs.",
+        "Verified tests added/updated in web-client/src/app/app.spec.ts."
       ],
       "refs": [
         {
-          "label": "scripts/smoke-test.sh",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/scripts/smoke-test.sh"
-        },
-        {
-          "label": "tests/Foundation.Tests/Foundation.Tests.csproj",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/Foundation.Tests.csproj"
-        },
-        {
-          "label": "tests/Foundation.Tests/GatewayRoutingTests.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/GatewayRoutingTests.cs"
-        },
-        {
-          "label": "tests/Foundation.Tests/IdentityServiceSmokeTests.cs",
-          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/447b470b8f72a601d369a38dd507e278a68b8a04/tests/Foundation.Tests/IdentityServiceSmokeTests.cs"
+          "label": "web-client/src/app/app.spec.ts",
+          "url": "https://github.com/huynhngocsonuit2000github/social-media-ai/blob/66f178fddc92c072642f1bd267b85f7f2cd8e1dd/web-client/src/app/app.spec.ts"
         }
       ]
     },
@@ -432,7 +421,7 @@
     "mode": "docker-compose",
     "version": "1ef4517c6a4743fea73942164fefbe27",
     "deployedCommitSha": null,
-    "latestMergedCommit": "727e84ca3273ec7da130ccbc1257106ff02d827b",
+    "latestMergedCommit": "66f178fddc92c072642f1bd267b85f7f2cd8e1dd",
     "sourceCommitMatchesDeployed": false,
     "includesLatestMergedSource": false,
     "lastDeploymentAt": "2026-12-19T13:12:51.5620000+00:00",
@@ -440,7 +429,7 @@
     "lastObservedAt": "2026-12-19T13:14:01.0790000+00:00",
     "isLiveCheck": false,
     "deployedFeaturesCount": 0,
-    "implementedPendingDeployCount": 13,
+    "implementedPendingDeployCount": 14,
     "applicationUrl": "http://127.0.0.1:49674/",
     "snapshotPath": "docs/deployments/social-media/latest.json",
     "productionPack": "knowledge/projects/social-media/production.json"
