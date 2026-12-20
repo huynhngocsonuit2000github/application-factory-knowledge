@@ -43,3 +43,7 @@ After explicit bound human approval, use PUBLICATION_ENGINE.md to submit the min
 
 ## Visual artifacts in handoff
 Before intake follow DESIGN_ARTIFACT_PIPELINE.md: original public-safe PNGs + manifest committed by separate append-only design PR, CI and byte readback, visual preview, hash-bound markers and pinned knowledge SHA. Central hands actual pinned image bytes (not just links) to authorized multimodal coding, review, fix and QA workers. No auto-approval or duplicate ticket.
+
+
+## Design binary transfer recovery
+For pre-freeze design ZIP/PNG transport follow knowledge/DESIGN_ARTIFACT_TRANSPORT.md (in knowledge/ files, the same-directory runbook). Attempt a supported bounded exact-byte local-to-connector transfer before declaring binary-tool failure; use the independently verified Factory Central ZIP bridge if necessary. Keep original package, manifest SHA and checkpoint; verify actual candidate PR, required CI, merged/current-main bytes before freezing. Public-safe design publication is separate from the single bound requirement approval. Never activate Jira/workers or relax existing gates.
