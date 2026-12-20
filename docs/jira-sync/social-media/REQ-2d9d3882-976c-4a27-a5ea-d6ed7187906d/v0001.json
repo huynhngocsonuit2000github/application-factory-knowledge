@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.2",
+  "projectId": "social-media",
+  "requirementId": "REQ-2d9d3882-976c-4a27-a5ea-d6ed7187906d",
+  "version": 1,
+  "payloadHash": "1954145491fc7225bb6830d49cb688c2a888c85db5c27c87254c33cf07859c3e",
+  "revision": 1,
+  "observedAt": "2026-12-20T14:10:31Z",
+  "jiraProjectUrl": "https://huynhngocsonuit2000.atlassian.net/browse/SOCIALMEAI",
+  "tasks": [
+    {
+      "taskId": "TASK-001",
+      "issueKey": "SOCIALMEAI-14",
+      "status": "In Progress"
+    },
+    {
+      "taskId": "TASK-002",
+      "issueKey": "SOCIALMEAI-15",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-003",
+      "issueKey": "SOCIALMEAI-16",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-004",
+      "issueKey": "SOCIALMEAI-17",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-005",
+      "issueKey": "SOCIALMEAI-18",
+      "status": "To Do"
+    },
+    {
+      "taskId": "TASK-006",
+      "issueKey": "SOCIALMEAI-19",
+      "status": "To Do"
+    }
+  ],
+  "links": [
+    {
+      "blocks": "TASK-001",
+      "blocked": "TASK-002"
+    },
+    {
+      "blocks": "TASK-001",
+      "blocked": "TASK-003"
+    },
+    {
+      "blocks": "TASK-001",
+      "blocked": "TASK-004"
+    },
+    {
+      "blocks": "TASK-001",
+      "blocked": "TASK-005"
+    },
+    {
+      "blocks": "TASK-001",
+      "blocked": "TASK-006"
+    }
+  ],
+  "provisioningState": "complete",
+  "implementationProgress": {
+    "total": 6,
+    "done": 0,
+    "inProgress": 1,
+    "todo": 5,
+    "percent": 0
+  }
+}
