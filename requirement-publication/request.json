@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.1",
+  "mode": "publish",
+  "intakeCommit": "d961b25aa9182de7fb117ecd71ce32635ebc0d26",
+  "intakeRunId": 50575531275,
+  "reviewedMainCommit": "a65af52793010b5a96f3681eec304dcdb44f9df4",
+  "reviewedSource": {
+    "repository": "huynhngocsonuit2000github/social-media-ai",
+    "branch": "main",
+    "commit": "727e84ca3273ec7da130ccbc1257106ff02d827b"
+  },
+  "payloadHash": "1954145491fc7225bb6830d49cb688c2a888c85db5c27c87254c33cf07859c3e",
+  "approvalStatement": "APPROVE REQ-2d9d3882-976c-4a27-a5ea-d6ed7187906d v1 sha256:1954145491fc7225bb6830d49cb688c2a888c85db5c27c87254c33cf07859c3e",
+  "approvedAt": null,
+  "approvalTimeBasis": "verified-at-request",
+  "approvalEvidenceRunId": null,
+  "semanticReview": "verified"
+}
