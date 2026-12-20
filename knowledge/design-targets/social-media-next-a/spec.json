@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0",
+  "id": "social-media-next-a",
+  "reference": "reference.html",
+  "screens": [
+    "feed",
+    "profile",
+    "friends",
+    "search",
+    "notifications",
+    "login",
+    "registration"
+  ],
+  "viewports": [
+    {
+      "width": 375,
+      "height": 812
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "checks": [
+    "layout",
+    "typography",
+    "spacing",
+    "colors",
+    "components",
+    "responsive",
+    "accessibility",
+    "interaction",
+    "noOverflow",
+    "noUnsupportedControls"
+  ],
+  "extraStates": [
+    "feed-composer",
+    "feed-comments",
+    "search-empty",
+    "notifications-empty",
+    "feed-loading",
+    "feed-error",
+    "feed-guest",
+    "profile-other",
+    "profile-edit",
+    "friends-empty",
+    "friends-pending",
+    "search-loading",
+    "search-error",
+    "notifications-read",
+    "login-error",
+    "registration-error"
+  ],
+  "regions": [
+    "header",
+    "navigation",
+    "content",
+    "primaryCard",
+    "forms",
+    "mobileBottomNavigation"
+  ],
+  "requirements": [
+    "Original visual identity Modern Blue: primary #3158D5, dark primary #7295FF, canvas #F6F8FC, surface #FFFFFF, text #17213A, Inter system fallback; never inherit legacy teal. Brand mark S is original, not Facebook logos or trademarks.",
+    "Desktop 1440x900: sticky 68px header, left 240px rail, center up to 650px, right 288px panel, 24px gaps, cards 16px radius; geometry default tolerance 8 CSS px.",
+    "Tablet 768x1024: hide right rail, retain discoverable navigation, no horizontal overflow; mobile 375x812: 60px header and fixed 66px 5-item bottom navigation, hide side rails; preserve content readability and focus.",
+    "Render 7 core routes at all 3 viewports and both themes, 42 screenshot cases. Eight additional screenshots cover composer-expanded, comments, empty search, and empty notifications at desktop light/mobile dark. Total 50 screenshot cases.",
+    "Preserve all existing real operations only: sign-in/register, posts create/edit/delete/like/comment and privacy, feed pagination, profile/timeline owner edit, friends request/send/accept/reject/cancel/remove, search people and authorized posts, notification read actions, theme persistence; test permissions and error/loading/guest states against actual app, not prototype fixtures.",
+    "No standalone stories service, live video, group, watch, marketplace, check-in, photo uploads, share, messaging or new social features from decorative design references. Prototype text and synthetic identities are not API data or business promises.",
+    "Independent QA uses fixed browser/font/seed/time, device scale 1, disabled animations, checks target and actual screenshot geometry within 8 CSS px and WCAG AA; each required state/viewport/theme and keyboard/interaction tests must PASS before READY_FOR_MERGE.",
+    "Prototype controls are illustrative; test only mapped existing features in actual deployed routes. Captures of this prototype do not constitute production screenshot QA."
+  ]
+}
